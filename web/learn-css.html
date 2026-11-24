@@ -2590,7 +2590,7 @@ function showWrapWidget(editor, onConfirm) {
   setTimeout(()=>{ input.focus(); input.select(); }, 50);
   function close() { try{editor.removeOverlayWidget(widget);}catch(e){} editor.focus(); }
   input.addEventListener('keydown', e=>{
-    if (e.key==='Enter') { const abbr=input.value.trim(); close(); if(abbr) onConfirm(abbr); }
+    if (e.key==='Enter') { e.preventDefault(); const abbr=input.value.trim(); close(); if(abbr) onConfirm(abbr); }
     else if (e.key==='Escape') close();
     e.stopPropagation();
   });

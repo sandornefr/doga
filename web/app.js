@@ -4513,6 +4513,7 @@ function buildTag(parsed, content, indent = '') {
 }
 
 // Wrap beviteli widget (VS Code stílusú, editor tetején)
+// Az Enter/Escape preventDefault-ja kell: különben a bezáráskor fókuszt kapó szerkesztőbe is új sor kerülne.
 function showWrapWidget(editor, onConfirm) {
   const WIDGET_ID = 'wrap-abbr-input-widget';
 
@@ -4563,7 +4564,7 @@ function showWrapWidget(editor, onConfirm) {
   }
 
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter') { e.preventDefault();
       const abbr = input.value.trim();
       close();
       if (abbr) onConfirm(abbr);
