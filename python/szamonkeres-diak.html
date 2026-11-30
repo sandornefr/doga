@@ -13,6 +13,8 @@
   <script src="tananyag/pyrunner.js?v=1"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
+    /* a touchpados oldalra húzás ne lapozzon vissza (Vissza-gesztus) – a munka nem vész el */
+    html,body{overscroll-behavior-x:none}
     body{background:#0b1120;color:#e0e0e0;font-family:'Segoe UI',sans-serif;min-height:100vh}
     .topbar{background:#16213e;border-bottom:1px solid #1f2937;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50}
     .topbar-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:#e0e0e0;text-decoration:none}
@@ -1384,6 +1386,21 @@ function frissitSzunetOra() {
     ? `Letelt a ${munka.szunetMaxPerc} perc. Az időd újra megy!<br>A tanár látja a szünet hosszát.`
     : `A munkád mentve van. Az időd áll (legfeljebb ${munka.szunetMaxPerc} percig).<br>A tanár látja a szünet hosszát.`;
 }
+
+// Vissza-őr (tanulói jelzés, 2026-11-30): ha számonkérés közben a Vissza gomb vagy a touchpados oldalra húzás
+// visszalapozna, az oldal marad, és a munka azonnal mentődik. Lezárt/kilépett számonkérésnél a Vissza normálisan működik.
+function szamonkeresNyitva() {
+  const ov = document.getElementById('diak-overlay');
+  return !!diakState.szamonkeres && !!ov && ov.style.display === 'flex';
+}
+history.pushState({ kandoOr: true }, '', location.href);
+window.addEventListener('popstate', () => {
+  if (!szamonkeresNyitva()) { history.back(); return; }
+  history.pushState({ kandoOr: true }, '', location.href);
+  if (munka.valtozott && !munka.szunetel) diakMentes(true);
+  mentesAllapot('A Vissza számonkérés közben nem működik – a munkád itt van.', 'ok');
+  setTimeout(halozatAllapot, 4000);
+});
 
 // Oldal elhagyásakor még elküldjük a mentetlen munkát
 window.addEventListener('beforeunload', (e) => {
