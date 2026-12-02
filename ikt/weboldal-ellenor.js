@@ -119,32 +119,32 @@
       const bek = kitoltott(doc, 'body p');
       const img = doc.querySelector('body img');
       return [
-        [nev ? 'h1: a neved' : 'h1 kitöltve', !!h1 && (!nev || nevEgyezik(h1, nev))],
-        ['1. bekezdés: bemutatkozás', !!bek[0] && szavak(bek[0]).length >= 5],
-        ['2. bekezdés: miért a sulinkat', !!bek[1] && szavak(bek[1]).length >= 5 && ISKOLA_RE.test(norm(bek[1]))],
-        ['kollázs kép megjelenik', await kepMegjelenik(img, cim)],
-        ['kép: alt és title', altTitle(img)],
+        [nev ? 'h1: a neved' : 'h1 kitöltve', !!h1 && (!nev || nevEgyezik(h1, nev)), 2],
+        ['1. bekezdés: bemutatkozás', !!bek[0] && szavak(bek[0]).length >= 5, 1],
+        ['2. bekezdés: miért a sulinkat', !!bek[1] && szavak(bek[1]).length >= 5 && ISKOLA_RE.test(norm(bek[1])), 1],
+        ['kollázs kép megjelenik', await kepMegjelenik(img, cim), 2],
+        ['kép: alt és title', altTitle(img), 1],
       ];
     }
     if (fajl === 'keplink.html') {
       const a = [...doc.querySelectorAll('body a[href]')].find(x => x.querySelector('img') && !x.closest('nav'));
       const img = a ? a.querySelector('img') : doc.querySelector('body img');
       return [
-        ['h1 kitöltve', !!h1],
-        ['kép megjelenik', await kepMegjelenik(img, cim)],
-        ['kép: alt és title', altTitle(img)],
-        ['a kép link egy weboldalra', !!a && /^https?:\/\/[^\s/]+\.[^\s]+/i.test(a.getAttribute('href').trim())],
-        ['link új lapon nyílik', !!a && (a.getAttribute('target') || '').trim().toLowerCase() === '_blank'],
+        ['h1 kitöltve', !!h1, 1],
+        ['kép megjelenik', await kepMegjelenik(img, cim), 2],
+        ['kép: alt és title', altTitle(img), 1],
+        ['a kép link egy weboldalra', !!a && /^https?:\/\/[^\s/]+\.[^\s]+/i.test(a.getAttribute('href').trim()), 2],
+        ['link új lapon nyílik', !!a && (a.getAttribute('target') || '').trim().toLowerCase() === '_blank', 1],
       ];
     }
     if (fajl === 'listak.html') {
       const ul = [...doc.querySelectorAll('ul')].find(x => !x.closest('nav'));
       const ol = doc.querySelector('ol');
       return [
-        ['h1 kitöltve', !!h1],
-        ['felsorolás (ul): legalább 3 kitöltött elem', !!ul && kitoltott(ul, 'li').length >= 3],
-        ['számozott lista (ol): legalább 3 kitöltött elem', !!ol && kitoltott(ol, 'li').length >= 3],
-        ['listacímek (2 db h2) kitöltve', kitoltott(doc, 'h2').length >= 2],
+        ['h1 kitöltve', !!h1, 1],
+        ['felsorolás (ul): legalább 3 kitöltött elem', !!ul && kitoltott(ul, 'li').length >= 3, 2],
+        ['számozott lista (ol): legalább 3 kitöltött elem', !!ol && kitoltott(ol, 'li').length >= 3, 2],
+        ['listacímek (2 db h2) kitöltve', kitoltott(doc, 'h2').length >= 2, 2],
       ];
     }
     if (fajl === 'orarend.html') {
@@ -153,10 +153,10 @@
       // Az órák: a 3. oszloptól (a napok) a kitöltött cellák.
       const orak = adatSorok.reduce((s, tr) => s + [...tr.children].slice(2).filter(c => szoveg(c)).length, 0);
       return [
-        ['h1 kitöltve', !!h1],
-        ['fejléc: legalább 5 kitöltött th', !!tabla && kitoltott(tabla, 'th').length >= 5],
-        ['legalább 5 órasor (óra, időpont kitöltve)', adatSorok.filter(tr => [...tr.children].slice(0, 2).some(c => szoveg(c))).length >= 5],
-        ['az órák beírva (legalább 5 cella)', orak >= 5],
+        ['h1 kitöltve', !!h1, 1],
+        ['fejléc: legalább 5 kitöltött th', !!tabla && kitoltott(tabla, 'th').length >= 5, 2],
+        ['legalább 5 órasor (óra, időpont kitöltve)', adatSorok.filter(tr => [...tr.children].slice(0, 2).some(c => szoveg(c))).length >= 5, 2],
+        ['az órák beírva (legalább 5 cella)', orak >= 5, 2],
       ];
     }
     if (fajl === 'tema.html') {
@@ -187,7 +187,22 @@
     return [];
   }
 
-  // Eredmény: { el: bool, oldalak: [{fajl, nev, van, pontok:[{szoveg, ok}]}], ok, ossz }
+  // ── Oldalankénti jegy (Réka, 2026-12-02): minden oldal 10 pontos, súlyozva ──
+  // A fejrész 3 pont: lang="hu" + title együtt 1, a css/style.css 1, a menü 1; a tartalom 7 pont (a fenti súlyokkal).
+  // Ponthatárok: 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. Ha az oldal nincs fent: 1.
+  // A tema.html-t (Témám) a Témaoldal saját, 20 pontos értékelése pontozza – itt nem kap jegyet.
+  const JEGYES = ['index.html', 'keplink.html', 'listak.html', 'orarend.html'];
+  const jegyPontbol = p => p >= 9 ? 5 : p >= 8 ? 4 : p >= 6 ? 3 : p >= 5 ? 2 : 1;
+  function oldalJegy(o) {
+    if (!JEGYES.includes(o.fajl)) return null;
+    if (!o.van) return { pont: 0, max: 10, jegy: 1 };
+    const ok = szo => { const x = o.pontok.find(p => p.szoveg === szo || p.szoveg.startsWith(szo)); return !!(x && x.ok); };
+    let pont = (ok('lang="hu"') && ok('title: Weboldalam') ? 1 : 0) + (ok('css/style.css') ? 1 : 0) + (ok('menü') ? 1 : 0);
+    pont += o.pontok.filter(p => p.suly && p.ok).reduce((s, p) => s + p.suly, 0);
+    return { pont, max: 10, jegy: jegyPontbol(pont) };
+  }
+
+  // Eredmény: { el: bool, oldalak: [{fajl, nev, van, pontok:[{szoveg, ok, suly}], jegy:{pont,max,jegy}|null}], ok, ossz }
   // opciok.nev: a tanuló neve (a főoldal h1-éhez).
   async function ellenoriz(url, opciok) {
     try { return await ellenorizBelso(url, opciok); }
@@ -215,8 +230,9 @@
         [vanTema ? 'menü mind az 5 oldalra' : 'menü mind a 4 oldalra', menuRendben(doc, vanTema)],
       ];
       p.push(...await tartalmiPontok(o.fajl, doc, a + o.fajl, nev));
-      return { ...o, van: true, pontok: p.map(([sz, ok]) => ({ szoveg: sz, ok })) };
+      return { ...o, van: true, pontok: p.map(([sz, ok, suly]) => ({ szoveg: sz, ok, suly: suly || 0 })) };
     }));
+    oldalak.forEach(o => { o.jegy = oldalJegy(o); });
     // Pont = az oldal megléte + a rajta lévő ellenőrzések (db = 1 + ellenőrzések száma).
     // A még el nem készült tema.html nem számít bele (később jön, nem hiba).
     const ossz = oldalak.reduce((s, o) => s + (o.kesobbJon ? 0 : o.db), 0);
@@ -225,6 +241,8 @@
   }
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // a javasolt jegy jelvénye (pont/10 · jegy), a fájlnév alatt
+  const jegyJel = j => j ? `<span class="we-jegy j${j.jegy}" title="Javasolt jegy: ${j.pont} / ${j.max} pont">${j.pont}/${j.max} · <b>${j.jegy}</b></span>` : '';
 
   // Kis táblázat: oldalanként egy sor. A rendben lévő pontok egy zöld jelben („✓ 9 rendben”, rámutatva a lista),
   // a hiányzók egyenként pirosan – így kifér a képernyőre, és rögtön látszik, mit kell javítani.
@@ -233,7 +251,7 @@
     if (e.hiba) return `<p class="we-hiba">${esc(e.hiba)}</p>`;
     if (!e.oldalak) return '';
     return `<table class="we-tabla"><tbody>${e.oldalak.map(o => `<tr>
-      <th>${o.van ? `<a href="${esc(e.alap + o.fajl)}" target="_blank" rel="noopener">${esc(o.fajl)}</a>` : esc(o.fajl)}</th>
+      <th>${o.van ? `<a href="${esc(e.alap + o.fajl)}" target="_blank" rel="noopener">${esc(o.fajl)}</a>` : esc(o.fajl)}${jegyJel(o.jegy)}</th>
       <td>${o.van
         ? (() => {
             const jok = o.pontok.filter(x => x.ok), rosszak = o.pontok.filter(x => !x.ok);
@@ -245,5 +263,5 @@
           : '<span class="we-p rossz"><i class="fas fa-xmark"></i> nincs fent a GitHubon</span>'}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  window.WebEllenor = { OLDALAK, alap, jo, ellenoriz, rajz, nevEgyezik };
+  window.WebEllenor = { OLDALAK, alap, jo, ellenoriz, rajz, nevEgyezik, JEGYES };
 })();

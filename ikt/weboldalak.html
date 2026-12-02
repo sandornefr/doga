@@ -48,7 +48,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 .linkszerk input{flex:1;min-width:16em;padding:.3em .5em;border:1px solid #d4cdf5;border-radius:8px;font:inherit;font-size:.9rem;}
 .linkszerk .all{font-size:.82rem;color:#52606d;}
 </style>
-<link rel="stylesheet" href="ikt.css?v=4">
+<link rel="stylesheet" href="ikt.css?v=5">
 </head>
 <body>
 <div class="topbar">
@@ -59,7 +59,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 <div class="wrap" id="app"><div class="kozep">Betöltés…</div></div>
 
 <script src="temak.js?v=2"></script>
-<script src="weboldal-ellenor.js?v=4"></script>
+<script src="weboldal-ellenor.js?v=5"></script>
 <script>
 // A 9.-esek github.io-s weboldalai csoportonként. A tanuló az ikt/weboldal.html-en küldi be (feladat: „weboldal”).
 // Aki még nem küldte be, de a Témaoldalnál megadott github.io címet, annál azt mutatjuk (dőlt betűvel).
@@ -123,7 +123,7 @@ async function betolt() {
       <button class="kisgomb" id="masgomb" onclick="masol()" title="Név és link, soronként – beilleszthető Classroomba vagy táblázatba"><i class="far fa-copy"></i> Linkek másolása</button>
     </div>
     <div id="lista"></div>
-    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.</p>`;
+    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.<br><b>Javasolt jegyek</b> oldalanként (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend), 10 pontból: a fejrész 3 pont (lang + title, CSS, menü), a tartalom 7 pont. 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. A Témám oldalt a Témaoldal értékelése pontozza.</p>`;
   csopRajz();
   listaRajz();
   mindetEllenoriz();
@@ -155,6 +155,17 @@ function pontHtml(t) {
   return `<button class="pont ${cls}" onclick="nyit(${em})">${e.ok} / ${e.ossz}</button>${forog}`;
 }
 
+// Oldalanként a javasolt jegy (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend); a részletekben pont is
+const JEGY_BETU = { 'index.html': 'F', 'keplink.html': 'K', 'listak.html': 'L', 'orarend.html': 'Ó' };
+function jegyekHtml(t) {
+  if (!link(t)) return '';
+  let e = ell[t.email];
+  if (e && e.fut) e = e.elozo;
+  if (!e || !e.oldalak) return '';
+  return '<span class="jegysor">' + e.oldalak.filter(o => o.jegy).map(o =>
+    `<span class="we-jegy j${o.jegy.jegy}" style="display:inline-block" title="${esc(o.nev)}: ${o.jegy.pont} / ${o.jegy.max} pont">${JEGY_BETU[o.fajl] || ''} ${o.jegy.jegy}</span>`).join('') + '</span>';
+}
+
 function vjAllapot(b) {
   const v = b.visszajelzes;
   if (!v) return '';
@@ -167,7 +178,7 @@ function listaRajz() {
   const kuldte = l.filter(t => t.beadas).length;
   const tema = l.filter(t => !t.beadas && t.temaUrl).length;
   document.getElementById('db').textContent = `${aktivCsop}: ${kuldte} / ${l.length} beküldte` + (tema ? ` · ${tema} csak a Témaoldalnál adta meg` : '');
-  document.getElementById('lista').innerHTML = `<table class="lista"><thead><tr><th>Név</th><th>github.io cím</th><th>Ellenőrzés</th><th>Beküldve</th></tr></thead><tbody>` +
+  document.getElementById('lista').innerHTML = `<table class="lista"><thead><tr><th>Név</th><th>github.io cím</th><th>Ellenőrzés</th><th title="Oldalanként: Főoldal, Kép és link, Listák, Órarend (10 pontos súlyozott pontozás)">Javasolt jegyek</th><th>Beküldve</th></tr></thead><tbody>` +
     l.map(t => {
       const em = esc(JSON.stringify(t.email));
       const sor = `<tr class="${link(t) ? '' : 'nincs'}">
@@ -177,10 +188,11 @@ function listaRajz() {
           : t.temaUrl ? `<a href="${esc(t.temaUrl)}" target="_blank" rel="noopener">${esc(t.temaUrl)}</a> <span class="tema">(a Témaoldalnál adta meg)</span>`
           : 'még nincs') + ` <button class="ceruza" title="Link megadása / módosítása a tanuló helyett" aria-label="Link megadása vagy módosítása" onclick="szerkNyit(${em})"><i class="fas fa-pen"></i></button>`}</td>
         <td>${pontHtml(t)}</td>
+        <td>${jegyekHtml(t)}</td>
         <td class="megj">${t.beadas ? esc(String(t.beadas.updatedAt || '').slice(0, 16)) : ''}</td></tr>`;
       if (!nyitva.has(t.email)) return sor;
       const er = ell[t.email] && ell[t.email].fut ? ell[t.email].elozo : ell[t.email];   // ellenőrzés közben a korábbi eredmény
-      return sor + `<tr class="reszlet"><td colspan="4">${er ? WebEllenor.rajz(er) : '<p class="megj"><i class="fas fa-spinner fa-spin"></i> Ellenőrzés…</p>'}` +
+      return sor + `<tr class="reszlet"><td colspan="5">${er ? WebEllenor.rajz(er) : '<p class="megj"><i class="fas fa-spinner fa-spin"></i> Ellenőrzés…</p>'}` +
         (t.beadas ? `<div class="vj"><textarea id="vj-${esc(t.beadas.id)}" maxlength="4000" placeholder="Üzenet a tanulónak (a Weboldalam oldalon látja)">${esc(t.beadas.visszajelzes ? t.beadas.visszajelzes.szoveg : '')}</textarea>
             <div><button class="kisgomb" onclick="vjKuld(${em})"><i class="fas fa-paper-plane"></i> Elküldöm</button><div class="vj-all" id="vja-${esc(t.beadas.id)}">${esc(vjAllapot(t.beadas))}</div></div></div>` : '') +
         `</td></tr>`;
