@@ -43,6 +43,10 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 .megj{color:#52606d;font-size:.88rem;}
 .kozep{text-align:center;padding:60px 20px;}
 .hiba{color:#b42318;}
+.ceruza{border:0;background:none;color:#7c3aed;cursor:pointer;font-size:.85rem;padding:0 .3em;}
+.linkszerk{display:flex;gap:.4em;align-items:center;flex-wrap:wrap;}
+.linkszerk input{flex:1;min-width:16em;padding:.3em .5em;border:1px solid #d4cdf5;border-radius:8px;font:inherit;font-size:.9rem;}
+.linkszerk .all{font-size:.82rem;color:#52606d;}
 </style>
 <link rel="stylesheet" href="ikt.css?v=4">
 </head>
@@ -71,6 +75,7 @@ let tanulok = [];      // { email, nev, csoport, beadas, temaUrl }
 let aktivCsop = '';
 const ell = {};        // email → ellenőrzés eredménye
 const nyitva = new Set();
+let szerkEmail = null;   // akinek a linkjét éppen a tanár szerkeszti
 
 const csopNev = (osztaly, csoport) => (osztaly || '–') + (csoport ? ' / ' + csoport + '. cs.' : '');
 const link = t => t.beadas ? t.beadas.githubUrl : t.temaUrl;
@@ -81,6 +86,10 @@ async function betolt() {
       fetch(API + '/api/users', { headers: AUTH }),
       fetch(API + '/api/ikt/beadasok?feladat=weboldal', { headers: AUTH }),
       fetch(API + '/api/ikt/beadasok?feladat=temaoldal', { headers: AUTH })]);
+    if (ru.status === 401 || rw.status === 401) {
+      app.innerHTML = '<div class="kozep"><h2>A bejelentkezésed lejárt.</h2><p class="megj">A biztonság miatt 7 nap után újra be kell lépni.</p><p style="margin-top:12px"><a class="kisgomb" href="../login.html"><i class="fas fa-right-to-bracket"></i> Belépés újra</a></p></div>';
+      return;
+    }
     if (!ru.ok || !rw.ok) throw new Error('Hiba ' + (ru.ok ? rw.status : ru.status));
     const users = await ru.json();
     const web = (await rw.json()).beadasok || [];
@@ -163,10 +172,10 @@ function listaRajz() {
       const em = esc(JSON.stringify(t.email));
       const sor = `<tr class="${link(t) ? '' : 'nincs'}">
         <td><b>${esc(t.nev)}</b>${temaJelzes(t)}</td>
-        <td class="link">${t.beadas
+        <td class="link">${szerkEmail === t.email ? linkSzerk(t) : (t.beadas
           ? `<a href="${esc(t.beadas.githubUrl)}" target="_blank" rel="noopener">${esc(t.beadas.githubUrl)}</a>`
           : t.temaUrl ? `<a href="${esc(t.temaUrl)}" target="_blank" rel="noopener">${esc(t.temaUrl)}</a> <span class="tema">(a Témaoldalnál adta meg)</span>`
-          : 'még nincs'}</td>
+          : 'még nincs') + ` <button class="ceruza" title="Link megadása / módosítása a tanuló helyett" aria-label="Link megadása vagy módosítása" onclick="szerkNyit(${em})"><i class="fas fa-pen"></i></button>`}</td>
         <td>${pontHtml(t)}</td>
         <td class="megj">${t.beadas ? esc(String(t.beadas.updatedAt || '').slice(0, 16)) : ''}</td></tr>`;
       if (!nyitva.has(t.email)) return sor;
@@ -257,6 +266,40 @@ async function masol() {
     gomb.innerHTML = '<i class="fas fa-xmark"></i> Nem sikerült';
   }
   setTimeout(() => { gomb.innerHTML = '<i class="far fa-copy"></i> Linkek másolása'; }, 2000);
+}
+
+// A tanár megadhatja / módosíthatja a tanuló github.io linkjét (pl.: ha a tanuló nem tud belépni).
+// A meglévő beadás fájljai és visszajelzése megmarad, csak a link változik.
+function linkSzerk(t) {
+  const em = esc(JSON.stringify(t.email));
+  return `<div class="linkszerk"><input id="linkbe" type="url" value="${esc(link(t) || '')}" placeholder="pl.: tanulo.github.io/ikt/" onkeydown="if(event.key==='Enter')linkMent(${em});if(event.key==='Escape')szerkZar()">
+    <button class="kisgomb" onclick="linkMent(${em})"><i class="fas fa-floppy-disk"></i> Mentés</button>
+    <button class="kisgomb" onclick="szerkZar()">Mégse</button><span class="all" id="linkall"></span></div>`;
+}
+function szerkNyit(email) { szerkEmail = email; listaRajz(); const i = document.getElementById('linkbe'); if (i) { i.focus(); i.select(); } }
+function szerkZar() { szerkEmail = null; listaRajz(); }
+// https:// nélkül beírt címet kiegészít; a végső ellenőrzést a szerver végzi (csak https://….github.io/…)
+const linkNorm = v => { v = v.trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; return v.replace(/^http:\/\//i, 'https://'); };
+async function linkMent(email) {
+  const t = tanulok.find(x => x.email === email);
+  const all = document.getElementById('linkall');
+  if (!t || !all) return;
+  const url = linkNorm(document.getElementById('linkbe').value);
+  if (!url) { all.textContent = 'Írd be a címet.'; return; }
+  all.textContent = 'Mentés…';
+  try {
+    const r = await fetch(API + '/api/ikt/tanulo/weboldal', {
+      method: 'PUT', headers: { ...AUTH, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, url }) });
+    const d = await r.json().catch(() => null);
+    if (!r.ok) throw new Error((d && d.error) || ('Hiba ' + r.status));
+    t.beadas = d.beadas;
+    szerkEmail = null;
+    delete ell[email];
+    csopRajz(); listaRajz();
+    ujraEgy(email);
+  } catch (e) {
+    all.textContent = e.message;
+  }
 }
 
 async function vjKuld(email) {

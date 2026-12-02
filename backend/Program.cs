@@ -3159,6 +3159,26 @@ app.MapGet("/api/ikt/szorgalmi", (HttpContext ctx, Database db) =>
     return Results.Ok(new { beadasok = db.GetIktSzorgalmiBeadasok().Where(b => l == null || l.Contains(b.Email)).Select(IktBeadasValasz) });
 });
 
+// A tanuló github.io weboldal-linkjének tanári megadása / módosítása (oktató, ikt jog, látható tanuló)
+// — PUT /api/ikt/tanulo/weboldal  { email, url }
+// A tanuló belépése nélkül (pl.: elfelejtett jelszó). A meglévő beadás fájljai, visszajelzése, értékelése megmarad,
+// csak a link változik (SaveIktBeadas fájlok nélkül a fájlokat nem érinti).
+app.MapPut("/api/ikt/tanulo/weboldal", (HttpContext ctx, IktTanariLinkKeres req, Database db) =>
+{
+    if (!ValidateOktato(ctx)) return Results.Unauthorized();
+    if (!OktatoJog(ctx, "ikt")) return NincsJog();
+    var email = (req.Email ?? "").Trim().ToLowerInvariant();
+    if (email.Length == 0) return Results.BadRequest(new { error = "Hiányzik a tanuló." });
+    if (!LathatoTanulo(ctx, email)) return NincsJog();
+    var user = db.GetUserByEmail(email);
+    if (user == null || user.Szerep != "tanulo") return Results.NotFound(new { error = "Nincs ilyen tanuló." });
+    var url = (req.Url ?? "").Trim();
+    if (!IktErvenyesGithubUrl(url)) return Results.BadRequest(new { error = "A link csak https://….github.io/… cím lehet." });
+    var id = db.SaveIktBeadas(user.Email, $"{user.Vezeteknev} {user.Keresztnev}", $"{user.Evfolyam}{user.Osztaly}", user.Csoport,
+        "weboldal", url, new List<IktFajlUj>());
+    return Results.Ok(new { beadas = IktBeadasValasz(db.GetIktBeadas(id)!) });
+}).RequireRateLimiting("auth");
+
 // Oktatói lista — GET /api/ikt/beadasok?feladat=temaoldal
 app.MapGet("/api/ikt/beadasok", (HttpContext ctx, string? feladat, Database db) =>
 {
@@ -3243,6 +3263,7 @@ namespace KandoTest
 {
     public record ChangePasswordRequest(string Username, string OldPassword, string NewPassword);
     public record IktVisszajelzesKeres(string? Szoveg);
+    public record IktTanariLinkKeres(string? Email, string? Url);
     public record IktTeendoKeres(string? Allapot, string? Megjegyzes);
     public record IktErtekelesKeres(int[]? Pontok);
     public record DeleteAccountRequest(string Email, string Jelszo);
