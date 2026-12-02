@@ -48,7 +48,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 .linkszerk input{flex:1;min-width:16em;padding:.3em .5em;border:1px solid #d4cdf5;border-radius:8px;font:inherit;font-size:.9rem;}
 .linkszerk .all{font-size:.82rem;color:#52606d;}
 </style>
-<link rel="stylesheet" href="ikt.css?v=5">
+<link rel="stylesheet" href="ikt.css?v=6">
 </head>
 <body>
 <div class="topbar">
@@ -96,6 +96,10 @@ async function betolt() {
     const tema = rt.ok ? ((await rt.json()).beadasok || []) : [];
     const webE = {}; web.forEach(b => { if (b.githubUrl) webE[b.email.toLowerCase()] = b; });
     const temaE = {}; tema.forEach(b => { if (b.githubUrl) temaE[b.email.toLowerCase()] = WebEllenor.alap(b.githubUrl) || b.githubUrl; });
+    // a Témaoldal végleges (tanári) jegye: a Témaoldal-beadásé, különben a Weboldalam-linkes beadásé (aki a GitHubon készítette el)
+    const temaErt = {};
+    web.forEach(b => { if (b.ertekeles) temaErt[b.email.toLowerCase()] = { ...b.ertekeles }; });
+    tema.forEach(b => { const k = b.email.toLowerCase(); if (b.ertekeles) temaErt[k] = { ...b.ertekeles }; else if (!temaErt[k]) temaErt[k] = { beadva: true }; });
     tanulok = (Array.isArray(users) ? users : [])
       .filter(x => (x.szerep || '') === 'tanulo' && String(x.evfolyam || '') === '9' && !TESZT.includes(String(x.email).toLowerCase()))
       .map(x => ({
@@ -104,10 +108,11 @@ async function betolt() {
         csoport: csopNev(String(x.evfolyam || '') + (x.osztaly || ''), x.csoport),
         beadas: webE[String(x.email).toLowerCase()] || null,
         temaUrl: temaE[String(x.email).toLowerCase()] || null,
+        temaErt: temaErt[String(x.email).toLowerCase()] || null,
       }));
     // Aki beküldte, de már nincs a 9.-es listában (pl. kipróbálta egy oktató), az is látszik.
     web.filter(b => b.githubUrl && !tanulok.some(t => t.email.toLowerCase() === b.email.toLowerCase()))
-       .forEach(b => tanulok.push({ email: b.email, nev: b.nev || b.email, csoport: csopNev(b.osztaly, b.csoport), beadas: b, temaUrl: null }));
+       .forEach(b => tanulok.push({ email: b.email, nev: b.nev || b.email, csoport: csopNev(b.osztaly, b.csoport), beadas: b, temaUrl: null, temaErt: temaErt[b.email.toLowerCase()] || null }));
     tanulok.sort((a, b) => a.csoport.localeCompare(b.csoport, 'hu') || a.nev.localeCompare(b.nev, 'hu'));
   } catch (e) {
     app.innerHTML = `<div class="kozep hiba">Nem sikerült betölteni: ${esc(e.message)}</div>`;
@@ -123,7 +128,7 @@ async function betolt() {
       <button class="kisgomb" id="masgomb" onclick="masol()" title="Név és link, soronként – beilleszthető Classroomba vagy táblázatba"><i class="far fa-copy"></i> Linkek másolása</button>
     </div>
     <div id="lista"></div>
-    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.<br><b>Javasolt jegyek</b> oldalanként (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend), 10 pontból: a fejrész 3 pont (lang + title, CSS, menü), a tartalom 7 pont. 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. A Témám oldalt a Témaoldal értékelése pontozza.</p>`;
+    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.<br><b>Javasolt jegyek</b> oldalanként (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend), 10 pontból: a fejrész 3 pont (lang + title, CSS, menü), a tartalom 7 pont. 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. A Témám oldalt a Témaoldal értékelése pontozza: a <b>T</b> a Témaoldal végleges jegye (a te értékelésed), „T –”: beadta, még nincs értékelve.</p>`;
   csopRajz();
   listaRajz();
   mindetEllenoriz();
@@ -157,13 +162,21 @@ function pontHtml(t) {
 
 // Oldalanként a javasolt jegy (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend); a részletekben pont is
 const JEGY_BETU = { 'index.html': 'F', 'keplink.html': 'K', 'listak.html': 'L', 'orarend.html': 'Ó' };
+// T = a Témaoldal végleges, tanári jegye (a Témaoldal-értékelésből, 20 pontos pontozó); „T –”: beadta, még nincs értékelve
+function temaJegyHtml(t) {
+  const r = t.temaErt;
+  if (!r) return '';
+  if (r.jegy) return `<span class="we-jegy j${r.jegy} tema-jegy" style="display:inline-block" title="Témaoldal – a te jegyed: ${esc(r.osszes)} / 20 pont">T ${r.jegy}</span>`;
+  if (r.osszes != null) return `<span class="we-jegy tema-jegy" style="display:inline-block" title="Témaoldal (szorgalmi): ${esc(r.osszes)} / 20 pont">T ${esc(r.osszes)} p</span>`;
+  return `<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="Témaoldal: beadta, még nincs értékelve">T –</span>`;
+}
 function jegyekHtml(t) {
-  if (!link(t)) return '';
   let e = ell[t.email];
   if (e && e.fut) e = e.elozo;
-  if (!e || !e.oldalak) return '';
-  return '<span class="jegysor">' + e.oldalak.filter(o => o.jegy).map(o =>
-    `<span class="we-jegy j${o.jegy.jegy}" style="display:inline-block" title="${esc(o.nev)}: ${o.jegy.pont} / ${o.jegy.max} pont">${JEGY_BETU[o.fajl] || ''} ${o.jegy.jegy}</span>`).join('') + '</span>';
+  const oldalak = link(t) && e && e.oldalak ? e.oldalak.filter(o => o.jegy).map(o =>
+    `<span class="we-jegy j${o.jegy.jegy}" style="display:inline-block" title="${esc(o.nev)}: ${o.jegy.pont} / ${o.jegy.max} pont">${JEGY_BETU[o.fajl] || ''} ${o.jegy.jegy}</span>`).join('') : '';
+  const tema = temaJegyHtml(t);
+  return oldalak || tema ? '<span class="jegysor">' + oldalak + tema + '</span>' : '';
 }
 
 function vjAllapot(b) {
@@ -178,7 +191,7 @@ function listaRajz() {
   const kuldte = l.filter(t => t.beadas).length;
   const tema = l.filter(t => !t.beadas && t.temaUrl).length;
   document.getElementById('db').textContent = `${aktivCsop}: ${kuldte} / ${l.length} beküldte` + (tema ? ` · ${tema} csak a Témaoldalnál adta meg` : '');
-  document.getElementById('lista').innerHTML = `<table class="lista"><thead><tr><th>Név</th><th>github.io cím</th><th>Ellenőrzés</th><th title="Oldalanként: Főoldal, Kép és link, Listák, Órarend (10 pontos súlyozott pontozás)">Javasolt jegyek</th><th>Beküldve</th></tr></thead><tbody>` +
+  document.getElementById('lista').innerHTML = `<table class="lista"><thead><tr><th>Név</th><th>github.io cím</th><th>Ellenőrzés</th><th title="Oldalanként: Főoldal, Kép és link, Listák, Órarend (10 pontos súlyozott pontozás); T = a Témaoldal jegye (a te értékelésed)">Jegyek</th><th>Beküldve</th></tr></thead><tbody>` +
     l.map(t => {
       const em = esc(JSON.stringify(t.email));
       const sor = `<tr class="${link(t) ? '' : 'nincs'}">

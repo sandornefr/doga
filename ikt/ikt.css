@@ -67,6 +67,7 @@ iframe.minta{border:1px solid var(--ikt-vonal);border-radius:14px;box-shadow:0 6
 .we-jegy.j5{background:#dcfce7;color:#067647;}.we-jegy.j4{background:#e0f2fe;color:#075985;}
 .we-jegy.j3{background:#fef3c7;color:#92400e;}.we-jegy.j2{background:#ffedd5;color:#9a3412;}.we-jegy.j1{background:#fee4e2;color:#b42318;}
 .jegysor{white-space:nowrap;font-size:.85rem;}
+.we-jegy.tema-jegy{margin-left:6px;outline:2px solid #7c3aed33;}.we-jegy.tema-jegy.nincs{background:#f1f5f9;color:#64748b;}
 .jegysor span{display:inline-block;min-width:2.4em;text-align:center;margin-right:3px;padding:1px 5px;border-radius:6px;font-weight:700;}
 .we-hiba{color:#b42318;}
 
