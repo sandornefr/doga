@@ -442,10 +442,38 @@ function nzIllesztElem(el, { max = 1, min = 0.55, oszlop = 1 } = {}) {
     }
   }
 }
+// A kód illesztése (Réka, 2026-12-02: „a kód megjelenítés annyira nem átlátható”): a sorok NEM törnek (mint a VS Code-ban),
+// a betűméret és az oszlopszám a leghosszabb sorhoz és a sorok számához igazodik. Több oszlop csak akkor, ha így
+// érezhetően (legalább 15%-kal) nagyobb a betű. Ha így sem fér ki olvasható méretben, a régi, tördelt elrendezés jön.
+function nzIllesztKod(el) {
+  if (!el || !el.offsetParent || !el.clientHeight) return;
+  const sorok = el.querySelectorAll('.ks');
+  if (!sorok.length) return;
+  // mérés oszlopok nélkül: a rögzített oszlopszámú doboz a kilógó részt új oszlopba tenné, és a magasság túl kicsinek látszana
+  el.classList.add('nowrap'); el.style.columnCount = 'auto'; el.style.fontSize = '1em';
+  // mérés 1em-nél: egy sor magassága és a leghosszabb sor szélessége (sorszámmal együtt)
+  const sorMag = el.scrollHeight / sorok.length;
+  el.classList.add('meres');   // a sorok saját (tartalom szerinti) szélessége, nem a dobozé
+  let szel = 0; sorok.forEach(s => { szel = Math.max(szel, s.getBoundingClientRect().width); });
+  el.classList.remove('meres');
+  const W = el.clientWidth, H = el.clientHeight, res = 24;   // res: oszlopköz és tartalék (px)
+  let legjobb = null;
+  for (let c = 1; c <= 3; c++) {
+    const fs = Math.min(1, ((W - res * (c - 1)) / c - 8) / szel, (H - 4) / (Math.ceil(sorok.length / c) * sorMag));
+    if (!legjobb || fs > legjobb.fs * 1.15) legjobb = { c, fs };
+  }
+  if (legjobb.fs >= 0.6) {
+    el.style.columnCount = legjobb.c;
+    el.style.fontSize = (Math.floor(legjobb.fs * 40) / 40).toFixed(3) + 'em';
+    return;
+  }
+  el.classList.remove('nowrap');   // túl hosszú/sok kód: tördelve, több oszlopban (a régi mód)
+  nzIllesztElem(el, { min: 0.5, oszlop: 3 });
+}
 function nzIllesztes() {
   if (!nz || innerWidth < 760) return;
   nzIllesztElem(document.getElementById('nz-fajlok'), { min: 0.6 });
-  nzIllesztElem(document.querySelector('#nz-kod .nz-forras'), { min: 0.5, oszlop: 3 });
+  nzIllesztKod(document.querySelector('#nz-kod .nz-forras'));
   nzIllesztElem(document.querySelector('#nz-pont .nzj-panel:not([hidden])'), { min: 0.55 });
   nzKinezetMeretez();
 }

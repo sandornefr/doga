@@ -32,6 +32,9 @@ table.ell td.p{width:60px;text-align:center;white-space:nowrap;}
 .nz-forras .ks{display:flex;break-inside:avoid;}
 .nz-forras .ln{flex:none;width:2.6em;text-align:right;padding-right:.7em;color:#64748b;user-select:none;}
 .nz-forras .kt{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+/* sortörés nélkül (mint a VS Code): az illesztő a betűméretet és az oszlopszámot a leghosszabb sorhoz igazítja */
+.nz-forras.nowrap .kt{white-space:pre;overflow-wrap:normal;}
+.nz-forras.meres .ks{width:max-content;}
 .sz-tag{color:#93c5fd;} .sz-attr{color:#fcd34d;} .sz-ertek{color:#86efac;} .sz-komment{color:#64748b;font-style:italic;}
 .nz-kinezet{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;}
 #nz-iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0;}
