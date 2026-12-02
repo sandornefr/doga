@@ -644,6 +644,7 @@
 <!-- MONACO LOADER -->
 <script src="practice_tasks.js"></script>
 <script src="../kando-store.js"></script>
+<script src="wrap-emmet.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.min.js"></script>
 <script src="emmet-monaco.min.js"></script>
 
@@ -1349,33 +1350,8 @@ function _showWrapWidget(editor,onConfirm){
   });
   input.addEventListener('blur',()=>{setTimeout(()=>{try{editor.removeOverlayWidget(widget);}catch(e){}},150);});
 }
-function _wrapWithAbbreviation(editor,abbreviation){
-  const selection=editor.getSelection();
-  const model=editor.getModel();
-  const selectedText=(selection&&!selection.isEmpty()?model.getValueInRange(selection):'').trim();
-  if(!selectedText){alert('Jelölj ki szöveget a becsomagoláshoz!');return;}
-  if(!abbreviation){_showWrapWidget(editor,a=>_wrapWithAbbreviation(editor,a));return;}
-  const lines=selectedText.split('\n').filter(l=>l.trim()!=='');
-  let wrappedText;
-  const wrapEachMatch=abbreviation.match(/^([a-zA-Z][\w.-]*(?:#[a-zA-Z0-9_-]+)?(?:\.[a-zA-Z0-9_-]+)*)>([a-zA-Z][\w.-]*(?:#[a-zA-Z0-9_-]+)?(?:\.[a-zA-Z0-9_-]+)*)\*$/);
-  const wrapEachSimple=abbreviation.match(/^([a-zA-Z][\w.-]*(?:#[a-zA-Z0-9_-]+)?(?:\.[a-zA-Z0-9_-]+)*)\*$/);
-  if(wrapEachMatch){
-    const outer=_parseTagAbbr(wrapEachMatch[1]),inner=_parseTagAbbr(wrapEachMatch[2]);
-    const items=lines.map(l=>`  ${_buildTag(inner,l.trim())}`).join('\n');
-    wrappedText=_buildTag(outer,'\n'+items+'\n','');
-  }else if(wrapEachSimple){
-    const parsed=_parseTagAbbr(wrapEachSimple[1]);
-    wrappedText=lines.map(l=>_buildTag(parsed,l.trim())).join('\n');
-  }else if(abbreviation.includes('>')){
-    let content=selectedText;
-    const parts=abbreviation.split('>');
-    for(let i=parts.length-1;i>=0;i--) content=_buildTag(_parseTagAbbr(parts[i]),content,'');
-    wrappedText=content;
-  }else{
-    wrappedText=_buildTag(_parseTagAbbr(abbreviation),selectedText,'');
-  }
-  editor.executeEdits('wrap-with-abbreviation',[{range:selection,text:wrappedText,forceMoveMarkers:true}]);
-}
+// Wrap with Abbreviation: a közös wrap-emmet.js végzi (javítani csak ott kell)
+function _wrapWithAbbreviation(editor, abbreviation) { return WrapEmmet.wrap(editor, window.monaco, abbreviation); }
 </script>
 <script src="../special-roles.js"></script>
 
