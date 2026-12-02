@@ -64,7 +64,7 @@ table.tbl th{background:#f0f4f8;}
 
 
 <script src="temak.js?v=2"></script>
-<script src="ikt-ellenor.js?v=6"></script>
+<script src="ikt-ellenor.js?v=7"></script>
 <script>
 const TEMAK = window.IKT_TEMAK;
 const API = 'https://agazati.up.railway.app';
@@ -268,7 +268,9 @@ function sorFrissit(b) {
     const fajlok = b.fajlok.map(f => /\.html$/i.test(f.fajlnev)
       ? `<a href="${esc(API + b.elonezet + encodeURIComponent(f.fajlnev))}" target="_blank" rel="noopener">${esc(f.fajlnev)}</a>`
       : `${esc(f.fajlnev)} <span>(${Math.max(1, Math.round(f.meret / 1024))} KB)</span>`).join('');
-    html += `<div class="fajlok"><b>Feltöltött fájlok:</b> ${fajlok}</div>` + (e ? tablaRajz(e) : '<p class="megj">Ellenőrzés…</p>');
+    html += `<div class="fajlok"><b>Feltöltött fájlok:</b> ${fajlok}</div>` +
+      (e && e.atmeneti ? `<p class="hiba"><i class="fas fa-triangle-exclamation"></i> ${esc(e.atmeneti)}</p>` : '') +
+      (e ? tablaRajz(e) : '<p class="megj">Ellenőrzés…</p>');
   }
   if (b.githubUrl) {
     html += `<div class="fajlok gh"><b><i class="fab fa-github"></i> GitHub:</b> <a href="${esc(b.githubUrl)}" target="_blank" rel="noopener">${esc(b.githubUrl)}</a>`;

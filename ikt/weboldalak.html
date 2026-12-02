@@ -60,7 +60,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 
 <script src="temak.js?v=2"></script>
 <script src="weboldal-ellenor.js?v=5"></script>
-<script src="ikt-ellenor.js?v=6"></script>
+<script src="ikt-ellenor.js?v=7"></script>
 <script>
 // A 9.-esek github.io-s weboldalai csoportonként. A tanuló az ikt/weboldal.html-en küldi be (feladat: „weboldal”).
 // Aki még nem küldte be, de a Témaoldalnál megadott github.io címet, annál azt mutatjuk (dőlt betűvel).
@@ -184,7 +184,7 @@ const JEGY_BETU = { 'index.html': 'F', 'keplink.html': 'K', 'listak.html': 'L', 
 // (a gép ezeknél csak az előfeltételt látja, a tartalmat te nézed meg), a Témaoldal ponthatárai szerint (18/15/12/10).
 function temaJavaslat(t) {
   const x = temaEll[t.email];
-  if (!x || !x.e || x.e.hiba || x.e.auto == null) return null;
+  if (!x || !x.e || x.e.hiba || x.e.atmeneti || x.e.auto == null) return null;
   const pont = x.e.auto + (x.e.keziMax || 0);
   return { pont, jegy: jegyPontbol(pont), auto: x.e.auto, kezi: x.e.keziMax || 0 };
 }
@@ -193,6 +193,8 @@ function temaJegyHtml(t) {
   if (r && r.jegy) return `<span class="we-jegy j${r.jegy} tema-jegy" style="display:inline-block" title="Témaoldal – a te jegyed: ${esc(r.osszes)} / 20 pont">T ${r.jegy}</span>`;
   if (r && r.osszes != null) return `<span class="we-jegy tema-jegy" style="display:inline-block" title="Témaoldal (szorgalmi): ${esc(r.osszes)} / 20 pont">T ${esc(r.osszes)} p</span>`;
   if (temaEll[t.email] && temaEll[t.email].fut) return '<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="A Témaoldal ellenőrzése…">T <i class="fas fa-spinner fa-spin"></i></span>';
+  const x = temaEll[t.email];
+  if (x && x.e && (x.e.atmeneti || x.e.hiba)) return `<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="Témaoldal: most nem sikerült ellenőrizni (${esc(x.e.hiba || x.e.atmeneti)}). Próbáld újra a sor frissítésével.">T <i class="fas fa-rotate"></i></span>`;
   const j = temaJavaslat(t);
   if (j) return `<span class="we-jegy j${j.jegy} tema-jegy gepi" style="display:inline-block" title="Témaoldal – gépi javaslat, még nincs értékelve: ${j.pont} / 20 pont (${j.auto} gépi + ${j.kezi} kézi pont rendben lévőnek véve). A végleges jegyet a Témaoldal beadások oldalon adod.">T ${j.jegy}?</span>`;
   if (r || t.temaB) return `<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="Témaoldal: beadta, még nincs értékelve">T –</span>`;
@@ -208,14 +210,17 @@ async function temaEllenoriz(t) {
     const temaVan = e && e.oldalak && e.oldalak.some(o => o.fajl === 'tema.html' && o.van);
     if (temaVan) { b = { ...t.beadas, weboldalbol: true }; mod = 'github'; }
   }
-  if (!mod) return;
-  temaEll[t.email] = { fut: true };
+  if (!mod) { delete temaEll[t.email]; return; }   // nincs (már) forrás: a régi gépi javaslat se maradjon
+  const fut = { fut: true };
+  temaEll[t.email] = fut;
+  let e;
   try {
     await futtat(b, mod);
-    temaEll[t.email] = { e: mod === 'github' ? ghEll[b.id] : ellenorzes[b.id], b };
+    e = mod === 'github' ? ghEll[b.id] : ellenorzes[b.id];
   } catch (x) {
-    temaEll[t.email] = { e: { hiba: 'Nem sikerült ellenőrizni.' }, b };
+    e = { hiba: 'Nem sikerült ellenőrizni.' };
   }
+  if (temaEll[t.email] === fut) temaEll[t.email] = { e, b };   // közben újraindult (pl.: linkcsere): a régi eredmény nem kell
 }
 function jegyekHtml(t) {
   let e = ell[t.email];
@@ -372,6 +377,8 @@ async function linkMent(email) {
     t.beadas = d.beadas;
     szerkEmail = null;
     delete ell[email];
+    delete temaFel[email];   // az új címen újra felismerjük a témát
+    delete temaEll[email];   // a régi címhez tartozó gépi javaslat se maradjon
     csopRajz(); listaRajz();
     ujraEgy(email);
   } catch (e) {

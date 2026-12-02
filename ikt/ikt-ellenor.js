@@ -42,12 +42,16 @@ async function futtat(b, mod) {
     try {
       const forras = forrasGithub(alap);
       ghEll[b.id] = await ellenoriz(b, forras);
-      if (!(await forras.letezik('index.html')))
+      // Átmeneti hiba (pl.: 503, hálózat): nem hiányzó fájl – nincs belőle pont, újra kell próbálni.
+      if (forras.atmeneti()) ghEll[b.id] = { hiba: 'A GitHub most nem válaszolt rendesen (átmeneti hiba) – próbáld újra kicsit később.', atmeneti: true };
+      else if (!(await forras.letezik('index.html')))
         ghEll[b.id].figyel = 'Ezen a címen nem található az index.html sem – lehet, hogy rossz a cím, vagy a GitHub Pages nincs bekapcsolva.';
     }
     catch (e) { ghEll[b.id] = { hiba: 'Nem sikerült letölteni a GitHubról: ' + e.message }; }
   } else {
-    ellenorzes[b.id] = await ellenoriz(b, forrasFajlok(b));
+    const forras = forrasFajlok(b);
+    ellenorzes[b.id] = await ellenoriz(b, forras);
+    if (forras.atmeneti()) ellenorzes[b.id].atmeneti = 'Néhány fájlt most nem sikerült letölteni a szerverről (átmeneti hiba) – az eredmény hiányos, próbáld újra.';
   }
   sorFrissit(b);
 }
@@ -156,14 +160,17 @@ const fajlnev = href => decodeURIComponent(String(href || '').split(/[?#]/)[0]).
 function forrasFajlok(b) {
   const keres = ut => b.fajlok.find(x => x.fajlnev.toLowerCase() === fajlnev(ut));
   const cache = {};
+  let atmeneti = false;   // a letöltés nem „nincs ilyen fájl” miatt hiúsult meg
   return {
     tipus: 'fajl',
+    atmeneti: () => atmeneti,
     hianyUzenet: ut => 'nincs beadva: ' + fajlnev(ut),
     szoveg(ut) {
       const f = keres(ut);
       if (!f) return Promise.resolve(null);
       return cache[f.fajlnev] ||= fetch(API + '/api/ikt/beadas/' + b.id + '/fajl/' + encodeURIComponent(f.fajlnev), { headers: AUTH })
-        .then(r => r.ok ? r.text() : null).catch(() => null);
+        .then(r => { if (r.ok) return r.text(); if (r.status !== 404) atmeneti = true; return null; })
+        .catch(() => { atmeneti = true; return null; });
     },
     letezik: ut => Promise.resolve(!!keres(ut)),
     meret: ut => Promise.resolve(keres(ut) ? keres(ut).meret : null),
@@ -186,15 +193,17 @@ function githubAlap(url) {
 
 function forrasGithub(alap) {
   const cache = {};
+  let atmeneti = false;   // csak a 404 jelent hiányzó fájlt; más hiba (pl.: 503, hálózat) átmeneti
   const letolt = ut => {
     const cel = new URL(String(ut).replace(/^\.\//, ''), alap).href;
     return cache[cel] ||= fetch(cel, { cache: 'no-store' })
-      .then(async r => r.ok ? { ok: true, blob: await r.blob() } : { ok: false })
-      .catch(() => ({ ok: false, hiba: true }));
+      .then(async r => { if (r.ok) return { ok: true, blob: await r.blob() }; if (r.status !== 404) atmeneti = true; return { ok: false }; })
+      .catch(() => { atmeneti = true; return { ok: false, hiba: true }; });
   };
   return {
     tipus: 'github',
     alap,
+    atmeneti: () => atmeneti,
     hianyUzenet: ut => ut + ' nem található a GitHubon – lehet, hogy nem töltötte fel',
     szoveg: async ut => { const r = await letolt(ut); return r.ok ? await r.blob.text() : null; },
     letezik: async ut => (await letolt(ut)).ok,
