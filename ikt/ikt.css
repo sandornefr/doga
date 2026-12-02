@@ -68,6 +68,10 @@ iframe.minta{border:1px solid var(--ikt-vonal);border-radius:14px;box-shadow:0 6
 .we-jegy.j3{background:#fef3c7;color:#92400e;}.we-jegy.j2{background:#ffedd5;color:#9a3412;}.we-jegy.j1{background:#fee4e2;color:#b42318;}
 .jegysor{white-space:nowrap;font-size:.85rem;}
 .we-jegy.tema-jegy{margin-left:6px;outline:2px solid #7c3aed33;}.we-jegy.tema-jegy.nincs{background:#f1f5f9;color:#64748b;}
+.we-jegy.tema-jegy.gepi{outline:2px dashed #7c3aed;outline-offset:-1px;}
+.tema-reszlet{margin-top:8px;}
+.tema-reszlet summary{cursor:pointer;font-size:.9rem;padding:4px 0;}
+.tema-reszlet summary a{margin-left:8px;font-size:.85rem;}
 .jegysor span{display:inline-block;min-width:2.4em;text-align:center;margin-right:3px;padding:1px 5px;border-radius:6px;font-weight:700;}
 .we-hiba{color:#b42318;}
 

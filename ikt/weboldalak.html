@@ -48,7 +48,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 .linkszerk input{flex:1;min-width:16em;padding:.3em .5em;border:1px solid #d4cdf5;border-radius:8px;font:inherit;font-size:.9rem;}
 .linkszerk .all{font-size:.82rem;color:#52606d;}
 </style>
-<link rel="stylesheet" href="ikt.css?v=6">
+<link rel="stylesheet" href="ikt.css?v=7">
 </head>
 <body>
 <div class="topbar">
@@ -60,6 +60,7 @@ table.lista .we-tabla td{background:none;border-top:0;padding:.2em 0;}
 
 <script src="temak.js?v=2"></script>
 <script src="weboldal-ellenor.js?v=5"></script>
+<script src="ikt-ellenor.js?v=4"></script>
 <script>
 // A 9.-esek github.io-s weboldalai csoportonként. A tanuló az ikt/weboldal.html-en küldi be (feladat: „weboldal”).
 // Aki még nem küldte be, de a Témaoldalnál megadott github.io címet, annál azt mutatjuk (dőlt betűvel).
@@ -71,7 +72,19 @@ const TOKEN = u && u.szerep === 'oktato' ? u.token : '';
 const AUTH = { 'Authorization': 'Bearer ' + TOKEN };
 const TESZT = ['tesztelek@kkszki.hu', 'bot@kkszki.hu'];
 
-let tanulok = [];      // { email, nev, csoport, beadas, temaUrl }
+// A Témaoldal gépi előellenőrzése a közös ikt-ellenor.js-sel (ugyanaz, mint a „Témaoldal beadások” oldalon); ezeket várja:
+const OLDALAK = ['index.html', 'keplink.html', 'listak.html', 'orarend.html', 'tema.html'];
+const H2_SORREND = ['Bemutatás', 'Érdekességek', 'Jellemzők', 'Adatok', 'Rangsor'];
+const TEMAK = window.IKT_TEMAK;
+const temak = {};          // email → a kapott téma (a h1 összevetéséhez)
+let beadasok = [];
+const ellenorzes = {};
+function sorFrissit() {}
+const csoportNev = b => (b.osztaly || '') + (b.csoport ? ' / ' + b.csoport + '. cs.' : '');
+function temaNev(b) { const n = beadasTemaSorszam(b); return n && TEMAK[n - 1] ? TEMAK[n - 1][0] : ''; }
+const temaEll = {};        // email → { fut } | { e: a gépi előellenőrzés eredménye, b: az ellenőrzött beadás }
+
+let tanulok = [];      // { email, nev, csoport, beadas, temaUrl, temaB, temaErt }
 let aktivCsop = '';
 const ell = {};        // email → ellenőrzés eredménye
 const nyitva = new Set();
@@ -82,10 +95,11 @@ const link = t => t.beadas ? t.beadas.githubUrl : t.temaUrl;
 
 async function betolt() {
   try {
-    const [ru, rw, rt] = await Promise.all([
+    const [ru, rw, rt, rk] = await Promise.all([
       fetch(API + '/api/users', { headers: AUTH }),
       fetch(API + '/api/ikt/beadasok?feladat=weboldal', { headers: AUTH }),
-      fetch(API + '/api/ikt/beadasok?feladat=temaoldal', { headers: AUTH })]);
+      fetch(API + '/api/ikt/beadasok?feladat=temaoldal', { headers: AUTH }),
+      fetch(API + '/api/ikt/temak?feladat=temaoldal', { headers: AUTH }).catch(() => null)]);
     if (ru.status === 401 || rw.status === 401) {
       app.innerHTML = '<div class="kozep"><h2>A bejelentkezésed lejárt.</h2><p class="megj">A biztonság miatt 7 nap után újra be kell lépni.</p><p style="margin-top:12px"><a class="kisgomb" href="../login.html"><i class="fas fa-right-to-bracket"></i> Belépés újra</a></p></div>';
       return;
@@ -94,6 +108,8 @@ async function betolt() {
     const users = await ru.json();
     const web = (await rw.json()).beadasok || [];
     const tema = rt.ok ? ((await rt.json()).beadasok || []) : [];
+    if (rk && rk.ok) ((await rk.json()).temak || []).forEach(x => { temak[x.email] = x; });
+    const temaBE = {}; tema.forEach(b => { if ((b.fajlok && b.fajlok.length) || b.githubUrl) temaBE[b.email.toLowerCase()] = b; });
     const webE = {}; web.forEach(b => { if (b.githubUrl) webE[b.email.toLowerCase()] = b; });
     const temaE = {}; tema.forEach(b => { if (b.githubUrl) temaE[b.email.toLowerCase()] = WebEllenor.alap(b.githubUrl) || b.githubUrl; });
     // a Témaoldal végleges (tanári) jegye: a Témaoldal-beadásé, különben a Weboldalam-linkes beadásé (aki a GitHubon készítette el)
@@ -109,10 +125,11 @@ async function betolt() {
         beadas: webE[String(x.email).toLowerCase()] || null,
         temaUrl: temaE[String(x.email).toLowerCase()] || null,
         temaErt: temaErt[String(x.email).toLowerCase()] || null,
+        temaB: temaBE[String(x.email).toLowerCase()] || null,
       }));
     // Aki beküldte, de már nincs a 9.-es listában (pl. kipróbálta egy oktató), az is látszik.
     web.filter(b => b.githubUrl && !tanulok.some(t => t.email.toLowerCase() === b.email.toLowerCase()))
-       .forEach(b => tanulok.push({ email: b.email, nev: b.nev || b.email, csoport: csopNev(b.osztaly, b.csoport), beadas: b, temaUrl: null, temaErt: temaErt[b.email.toLowerCase()] || null }));
+       .forEach(b => tanulok.push({ email: b.email, nev: b.nev || b.email, csoport: csopNev(b.osztaly, b.csoport), beadas: b, temaUrl: null, temaErt: temaErt[b.email.toLowerCase()] || null, temaB: temaBE[b.email.toLowerCase()] || null }));
     tanulok.sort((a, b) => a.csoport.localeCompare(b.csoport, 'hu') || a.nev.localeCompare(b.nev, 'hu'));
   } catch (e) {
     app.innerHTML = `<div class="kozep hiba">Nem sikerült betölteni: ${esc(e.message)}</div>`;
@@ -128,7 +145,7 @@ async function betolt() {
       <button class="kisgomb" id="masgomb" onclick="masol()" title="Név és link, soronként – beilleszthető Classroomba vagy táblázatba"><i class="far fa-copy"></i> Linkek másolása</button>
     </div>
     <div id="lista"></div>
-    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.<br><b>Javasolt jegyek</b> oldalanként (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend), 10 pontból: a fejrész 3 pont (lang + title, CSS, menü), a tartalom 7 pont. 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. A Témám oldalt a Témaoldal értékelése pontozza: a <b>T</b> a Témaoldal végleges jegye (a te értékelésed), „T –”: beadta, még nincs értékelve.</p>`;
+    <p class="megj" style="margin-top:8px">A pontszám a tanult elemeket és a kitöltöttséget nézi (5 oldal – a tema.html, ha már fent van –, lang, title, CSS, menü, címsor, bekezdés, kép, link, listák, táblázat). A szöveget betűre nem. Kattints rá a részletekért.<br><b>Javasolt jegyek</b> oldalanként (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend), 10 pontból: a fejrész 3 pont (lang + title, CSS, menü), a tartalom 7 pont. 9–10 → 5, 8 → 4, 6–7 → 3, 5 → 2, 0–4 → 1. A Témám oldalt a Témaoldal értékelése pontozza: a <b>T</b> a Témaoldal végleges jegye (a te értékelésed); <b>T 4?</b> szaggatott kerettel: még nem értékelted, ez a gépi javaslat (a „kézi” szempontokat rendben lévőnek véve); „T –”: beadta, nincs ellenőrizhető tartalom.</p>`;
   csopRajz();
   listaRajz();
   mindetEllenoriz();
@@ -162,13 +179,43 @@ function pontHtml(t) {
 
 // Oldalanként a javasolt jegy (F = Főoldal, K = Kép és link, L = Listák, Ó = Órarend); a részletekben pont is
 const JEGY_BETU = { 'index.html': 'F', 'keplink.html': 'K', 'listak.html': 'L', 'orarend.html': 'Ó' };
-// T = a Témaoldal végleges, tanári jegye (a Témaoldal-értékelésből, 20 pontos pontozó); „T –”: beadta, még nincs értékelve
+// T = a Témaoldal jegye. Ha már értékelted: a végleges, tanári jegy (folytonos keret).
+// Ha még nem: a gépi javaslat (szaggatott keret) – a gépi pontok + a „kézi” szempontok, amelyek előfeltétele rendben van
+// (a gép ezeknél csak az előfeltételt látja, a tartalmat te nézed meg), a Témaoldal ponthatárai szerint (18/15/12/10).
+function temaJavaslat(t) {
+  const x = temaEll[t.email];
+  if (!x || !x.e || x.e.hiba || x.e.auto == null) return null;
+  const pont = x.e.auto + (x.e.keziMax || 0);
+  return { pont, jegy: jegyPontbol(pont), auto: x.e.auto, kezi: x.e.keziMax || 0 };
+}
 function temaJegyHtml(t) {
   const r = t.temaErt;
-  if (!r) return '';
-  if (r.jegy) return `<span class="we-jegy j${r.jegy} tema-jegy" style="display:inline-block" title="Témaoldal – a te jegyed: ${esc(r.osszes)} / 20 pont">T ${r.jegy}</span>`;
-  if (r.osszes != null) return `<span class="we-jegy tema-jegy" style="display:inline-block" title="Témaoldal (szorgalmi): ${esc(r.osszes)} / 20 pont">T ${esc(r.osszes)} p</span>`;
-  return `<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="Témaoldal: beadta, még nincs értékelve">T –</span>`;
+  if (r && r.jegy) return `<span class="we-jegy j${r.jegy} tema-jegy" style="display:inline-block" title="Témaoldal – a te jegyed: ${esc(r.osszes)} / 20 pont">T ${r.jegy}</span>`;
+  if (r && r.osszes != null) return `<span class="we-jegy tema-jegy" style="display:inline-block" title="Témaoldal (szorgalmi): ${esc(r.osszes)} / 20 pont">T ${esc(r.osszes)} p</span>`;
+  if (temaEll[t.email] && temaEll[t.email].fut) return '<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="A Témaoldal ellenőrzése…">T <i class="fas fa-spinner fa-spin"></i></span>';
+  const j = temaJavaslat(t);
+  if (j) return `<span class="we-jegy j${j.jegy} tema-jegy gepi" style="display:inline-block" title="Témaoldal – gépi javaslat, még nincs értékelve: ${j.pont} / 20 pont (${j.auto} gépi + ${j.kezi} kézi pont rendben lévőnek véve). A végleges jegyet a Témaoldal beadások oldalon adod.">T ${j.jegy}?</span>`;
+  if (r || t.temaB) return `<span class="we-jegy tema-jegy nincs" style="display:inline-block" title="Témaoldal: beadta, még nincs értékelve">T –</span>`;
+  return '';
+}
+// A Témaoldal gépi előellenőrzése: a feltöltött fájlok, vagy a github.io oldal (a Témaoldal-beadás, különben a Weboldalam linkje, ha van rajta tema.html)
+async function temaEllenoriz(t) {
+  let b = t.temaB, mod = null;
+  if (b && b.fajlok && b.fajlok.length) mod = 'fajl';
+  else if (b && b.githubUrl) mod = 'github';
+  else if (t.beadas && t.beadas.githubUrl) {
+    const e = ell[t.email];
+    const temaVan = e && e.oldalak && e.oldalak.some(o => o.fajl === 'tema.html' && o.van);
+    if (temaVan) { b = { ...t.beadas, weboldalbol: true }; mod = 'github'; }
+  }
+  if (!mod) return;
+  temaEll[t.email] = { fut: true };
+  try {
+    await futtat(b, mod);
+    temaEll[t.email] = { e: mod === 'github' ? ghEll[b.id] : ellenorzes[b.id], b };
+  } catch (x) {
+    temaEll[t.email] = { e: { hiba: 'Nem sikerült ellenőrizni.' }, b };
+  }
 }
 function jegyekHtml(t) {
   let e = ell[t.email];
@@ -205,9 +252,13 @@ function listaRajz() {
         <td class="megj">${t.beadas ? esc(String(t.beadas.updatedAt || '').slice(0, 16)) : ''}</td></tr>`;
       if (!nyitva.has(t.email)) return sor;
       const er = ell[t.email] && ell[t.email].fut ? ell[t.email].elozo : ell[t.email];   // ellenőrzés közben a korábbi eredmény
-      return sor + `<tr class="reszlet"><td colspan="5">${er ? WebEllenor.rajz(er) : '<p class="megj"><i class="fas fa-spinner fa-spin"></i> Ellenőrzés…</p>'}` +
+      const te = temaEll[t.email];
+      const temaResz = te && te.e && !te.e.hiba && te.e.sorok
+        ? `<details class="tema-reszlet"><summary><b>Témaoldal</b> – gépi előellenőrzés: ${te.e.auto} / ${te.e.autoMax} gépi pont, ${te.e.keziMax} pont kézi${temaJavaslat(t) ? ' · javaslat: ' + temaJavaslat(t).jegy : ''} <a href="beadasok.html" onclick="event.stopPropagation()">→ pontozás a Témaoldal beadások oldalon</a></summary>${pontozoRajz(te.e, te.b, 'tanulo')}</details>`
+        : te && te.e && te.e.hiba ? `<p class="megj">Témaoldal: ${esc(te.e.hiba)}</p>` : '';
+      return sor + `<tr class="reszlet"><td colspan="5">${er ? WebEllenor.rajz(er) : link(t) ? '<p class="megj"><i class="fas fa-spinner fa-spin"></i> Ellenőrzés…</p>' : ''}` + temaResz +
         (t.beadas ? `<div class="vj"><textarea id="vj-${esc(t.beadas.id)}" maxlength="4000" placeholder="Üzenet a tanulónak (a Weboldalam oldalon látja)">${esc(t.beadas.visszajelzes ? t.beadas.visszajelzes.szoveg : '')}</textarea>
-            <div><button class="kisgomb" onclick="vjKuld(${em})"><i class="fas fa-paper-plane"></i> Elküldöm</button><div class="vj-all" id="vja-${esc(t.beadas.id)}">${esc(vjAllapot(t.beadas))}</div></div></div>` : '') +
+            <div><button class="kisgomb" onclick="weboldalVjKuld(${em})"><i class="fas fa-paper-plane"></i> Elküldöm</button><div class="vj-all" id="vja-${esc(t.beadas.id)}">${esc(vjAllapot(t.beadas))}</div></div></div>` : '') +
         `</td></tr>`;
     }).join('') + '</tbody></table>';
   illesztOldal();
@@ -249,6 +300,7 @@ async function egyEllenoriz(t) {
   } catch (e) {
     ell[t.email] = { halozat: true, hiba: 'Nem sikerült ellenőrizni.' };
   }
+  await temaEllenoriz(t);
 }
 async function ujraEgy(email) {
   const t = tanulok.find(x => x.email === email);
@@ -267,11 +319,11 @@ async function mindetEllenoriz() {
   gomb.disabled = true;
   const csop = aktivCsop;
   try {
-    const l = aktivLista().filter(t => link(t));
+    const l = aktivLista().filter(t => link(t) || t.temaB);
     l.forEach(t => { const r = ell[t.email]; ell[t.email] = { fut: true, elozo: r && !r.fut ? r : (r && r.elozo) || null }; });
     listaRajz();
     await parhuzamosan(l, 4, async t => {
-      await egyEllenoriz(t);
+      if (link(t)) await egyEllenoriz(t); else await temaEllenoriz(t);
       if (csop === aktivCsop) listaRajz();
     });
   } finally {
@@ -327,7 +379,7 @@ async function linkMent(email) {
   }
 }
 
-async function vjKuld(email) {
+async function weboldalVjKuld(email) {
   const t = tanulok.find(x => x.email === email);
   if (!t || !t.beadas) return;
   const id = t.beadas.id;
