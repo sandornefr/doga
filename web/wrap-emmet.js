@@ -220,14 +220,20 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
   const HTML_ELEMEK = new Set(('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script section select small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr').split(' '));
   function tabKibontas(editor, monaco) {
     monaco = monaco || window.monaco;
+    let keres = 0;   // szerkesztőnként egy érvényes Tab-kérés; az újabb érvényteleníti a régit
     editor.addCommand(monaco.KeyCode.Tab, () => {
+      const id = ++keres;
       const m = editor.getModel(), p = editor.getPosition(), sel = editor.getSelection();
       const elotte = m.getLineContent(p.lineNumber).slice(0, p.column - 1);
       const talalat = sel && sel.isEmpty() && elotte.match(/(?:^\s*|>)([a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*)$/);
       if (!talalat) { editor.trigger('keyboard', 'tab', null); return; }
       const rovid = talalat[1], sor = p.lineNumber, verzio = m.getVersionId();
+      // minden késleltetett lépés előtt: ugyanaz a kérés, modell, változat, kurzor, és nincs kijelölés – különben mellékhatás nélkül kilép
+      const ervenyes = () => { const k = editor.getSelection(), most = editor.getPosition();
+        return id === keres && editor.getModel() === m && m.getVersionId() === verzio && k && k.isEmpty() && most && most.lineNumber === sor && most.column === p.column; };
       editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
       setTimeout(() => {
+        if (!ervenyes()) return;
         const lista = editor.getDomNode() && editor.getDomNode().querySelector('.suggest-widget.visible .monaco-list-row');   // „Nincs javaslat” üzenetnél nincs sor
         if (lista) { editor.trigger('emmet-tab', 'acceptSelectedSuggestion', {}); return; }
         editor.trigger('emmet-tab', 'hideSuggestWidget', {});
@@ -236,23 +242,23 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
         // ul>li*3: az utolsó elem ismétlése külön sorokba (ChatGPT Kódellenőr P3)
         const ism = rovid.match(/^(.*?)\*(\d{1,2})$/), alap = ism ? ism[1] : rovid, db = ism ? Math.min(20, +ism[2]) : 1;
         const lanc = rovid !== '!' ? wrapLanc(alap) : null;
-        const most = editor.getPosition();
-        // közben semmi nem változhatott: ugyanaz a modell, ugyanaz a változat, ugyanott a kurzor (P2)
-        if (!lanc || editor.getModel() !== m || m.getVersionId() !== verzio || most.lineNumber !== sor || most.column !== p.column ||
-            // csak valódi HTML-elemből lesz tag: a közönséges szóból (Ibiza, Szofi) nem (P2)
-            !lanc.every(el => HTML_ELEMEK.has(el.tag.toLowerCase()))) { editor.trigger('keyboard', 'tab', null); return; }
+        if (!ervenyes()) return;
+        // csak valódi HTML-elemből lesz tag: a közönséges szóból (Ibiza, Szofi) nem – ilyenkor sima behúzás
+        if (!lanc || !lanc.every(el => HTML_ELEMEK.has(el.tag.toLowerCase()))) { editor.trigger('keyboard', 'tab', null); return; }
+        const ures = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track']);
         if (db > 1) {
           const behuz = (m.getLineContent(sor).match(/^\s*/) || [''])[0], egyseg = '  ';
-          const sorok = wrapBlokk(lanc.slice(0, -1), Array.from({ length: db }, () => wrapEgysor([lanc[lanc.length - 1]], '')), egyseg);
+          const ut = lanc[lanc.length - 1], utNev = ut.tag.toLowerCase();
+          const egyElem = ures.has(utNev) ? wrapNyito(ut).replace(/>$/, utNev === 'img' ? ' src="" alt="">' : '>') : wrapEgysor([ut], '');   // üres elemnek nincs zárótagja
+          const sorok = wrapBlokk(lanc.slice(0, -1), Array.from({ length: db }, () => egyElem), egyseg);
           const szov = sorok.map((l, i) => (i ? behuz : '') + l).join(String.fromCharCode(10));
           const kezd0 = p.column - rovid.length;
           editor.executeEdits('emmet-tab', [{ range: new monaco.Range(sor, kezd0, sor, p.column), text: szov }]);
-          const elsoLi = sorok.findIndex(l => l.trim().startsWith('<' + lanc[lanc.length - 1].tag));
-          const ls = sor + elsoLi, lc = m.getLineContent(ls);
-          editor.setPosition({ lineNumber: ls, column: lc.indexOf('></') + 2 });
+          const ls = sor + (lanc.length - 1), lc = m.getLineContent(ls);   // az első ismételt elem sora a szerkezetből
+          const belul = lc.lastIndexOf('></');
+          editor.setPosition({ lineNumber: ls, column: belul >= 0 ? belul + 2 : lc.length + 1 });
           return;
         }
-        const ures = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track']);
         const utolso = lanc[lanc.length - 1].tag.toLowerCase();
         let szoveg = wrapEgysor(lanc, ''), kurzor;
         if (ures.has(utolso)) {
