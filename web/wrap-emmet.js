@@ -221,13 +221,33 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
     editor.addCommand(monaco.KeyCode.Tab, () => {
       const m = editor.getModel(), p = editor.getPosition(), sel = editor.getSelection();
       const elotte = m.getLineContent(p.lineNumber).slice(0, p.column - 1);
-      const rovid = sel && sel.isEmpty() && /(?:^\s*|>)[a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*$/.test(elotte);
-      if (!rovid) { editor.trigger('keyboard', 'tab', null); return; }
+      const talalat = sel && sel.isEmpty() && elotte.match(/(?:^\s*|>)([a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*)$/);
+      if (!talalat) { editor.trigger('keyboard', 'tab', null); return; }
+      const rovid = talalat[1], sor = p.lineNumber;
       editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
       setTimeout(() => {
-        const lista = editor.getDomNode() && editor.getDomNode().querySelector('.suggest-widget.visible');
-        if (lista) editor.trigger('emmet-tab', 'acceptSelectedSuggestion', {});
-        else editor.trigger('keyboard', 'tab', null);
+        const lista = editor.getDomNode() && editor.getDomNode().querySelector('.suggest-widget.visible .monaco-list-row');   // „Nincs javaslat” üzenetnél nincs sor
+        if (lista) { editor.trigger('emmet-tab', 'acceptSelectedSuggestion', {}); return; }
+        editor.trigger('emmet-tab', 'hideSuggestWidget', {});
+        // Tartalék: ha az Emmet-bővítmény nem ad javaslatot (pl.: az Európa szigetei lábléc-span-jében hibát dob),
+        // a saját láncértelmezőnk bontja ki egy sorba (a, p.kiemelt, nav>ul>li) – Réka, 2026-12-03
+        const lanc = rovid !== '!' ? wrapLanc(rovid) : null;
+        const most = editor.getPosition();
+        if (!lanc || most.lineNumber !== sor || most.column !== p.column) { editor.trigger('keyboard', 'tab', null); return; }
+        const ures = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track']);
+        const utolso = lanc[lanc.length - 1].tag.toLowerCase();
+        let szoveg = wrapEgysor(lanc, ''), kurzor;
+        if (ures.has(utolso)) {
+          const nyito = lanc.slice(0, -1).map(wrapNyito).join(''), elem = wrapNyito(lanc[lanc.length - 1]).replace(/>$/, utolso === 'img' ? ' src="" alt="">' : '>');
+          szoveg = nyito + elem + lanc.slice(0, -1).reverse().map(wrapZaro).join('');
+          kurzor = nyito.length + elem.length;
+        } else {
+          kurzor = lanc.map(wrapNyito).join('').length;
+          if (lanc.length === 1 && utolso === 'a') kurzor = szoveg.indexOf('href="') + 6;   // mint a VS Code: a href idézőjelei közé
+        }
+        const kezd = p.column - rovid.length;
+        editor.executeEdits('emmet-tab', [{ range: new monaco.Range(sor, kezd, sor, p.column), text: szoveg }]);
+        editor.setPosition({ lineNumber: sor, column: kezd + kurzor });
       }, 250);
     }, '!suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
   }
