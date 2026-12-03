@@ -296,15 +296,25 @@ const temaJelzes = t => { const g = temaFel[t.email]; return g && g.sorszam ? ` 
 const TEMAK_ = window.IKT_TEMAK;
 
 // Egy tanuló ellenőrzése; a korábbi eredmény addig látszik (elozo), hiba esetén sem marad forgó ikon.
+// tanulónként futásazonosító: ha közben új ellenőrzés indult (pl.: linkcsere), a régi eredménye minden await után eldobódik (Kódellenőr P2)
+const ellFut = {};
 async function egyEllenoriz(t) {
+  const azon = (ellFut[t.email] || 0) + 1; ellFut[t.email] = azon;
+  const aktualis = () => ellFut[t.email] === azon;
+  const cim = link(t);
   const regi = ell[t.email];
   ell[t.email] = { fut: true, elozo: regi && !regi.fut ? regi : (regi && regi.elozo) || null };
+  let e;
   try {
-    ell[t.email] = await WebEllenor.ellenoriz(link(t), { nev: t.nev && !t.nev.includes('@') ? t.nev : null });
-    if (temaFel[t.email] === undefined) temaFel[t.email] = await window.iktGithubTema(WebEllenor.alap(link(t))).catch(() => null);
-  } catch (e) {
+    e = await WebEllenor.ellenoriz(cim, { nev: t.nev && !t.nev.includes('@') ? t.nev : null });
+    if (!aktualis()) return;
+    ell[t.email] = e;
+    if (temaFel[t.email] === undefined) { const tf = await window.iktGithubTema(WebEllenor.alap(cim)).catch(() => null); if (!aktualis()) return; temaFel[t.email] = tf; }
+  } catch (x) {
+    if (!aktualis()) return;
     ell[t.email] = { halozat: true, hiba: 'Nem sikerült ellenőrizni.' };
   }
+  if (!aktualis()) return;
   await temaEllenoriz(t);
 }
 async function ujraEgy(email) {
