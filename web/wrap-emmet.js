@@ -216,6 +216,8 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
      javaslatlista nem jelent meg, a Tab pedig csak a listából tudott kibontani). Csak sor elején (behúzás után)
      vagy közvetlenül egy „>” után, hogy a szövegbeli „a” névelőből ne legyen hivatkozás. Ha nincs mit kibontani,
      a Tab a szokásos behúzás marad. */
+  // a HTML elemek neve: a tartalék kibontás csak ezekből készít taget
+  const HTML_ELEMEK = new Set(('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script section select small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr').split(' '));
   function tabKibontas(editor, monaco) {
     monaco = monaco || window.monaco;
     editor.addCommand(monaco.KeyCode.Tab, () => {
@@ -223,7 +225,7 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
       const elotte = m.getLineContent(p.lineNumber).slice(0, p.column - 1);
       const talalat = sel && sel.isEmpty() && elotte.match(/(?:^\s*|>)([a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*)$/);
       if (!talalat) { editor.trigger('keyboard', 'tab', null); return; }
-      const rovid = talalat[1], sor = p.lineNumber;
+      const rovid = talalat[1], sor = p.lineNumber, verzio = m.getVersionId();
       editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
       setTimeout(() => {
         const lista = editor.getDomNode() && editor.getDomNode().querySelector('.suggest-widget.visible .monaco-list-row');   // „Nincs javaslat” üzenetnél nincs sor
@@ -231,9 +233,25 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
         editor.trigger('emmet-tab', 'hideSuggestWidget', {});
         // Tartalék: ha az Emmet-bővítmény nem ad javaslatot (pl.: az Európa szigetei lábléc-span-jében hibát dob),
         // a saját láncértelmezőnk bontja ki egy sorba (a, p.kiemelt, nav>ul>li) – Réka, 2026-12-03
-        const lanc = rovid !== '!' ? wrapLanc(rovid) : null;
+        // ul>li*3: az utolsó elem ismétlése külön sorokba (ChatGPT Kódellenőr P3)
+        const ism = rovid.match(/^(.*?)\*(\d{1,2})$/), alap = ism ? ism[1] : rovid, db = ism ? Math.min(20, +ism[2]) : 1;
+        const lanc = rovid !== '!' ? wrapLanc(alap) : null;
         const most = editor.getPosition();
-        if (!lanc || most.lineNumber !== sor || most.column !== p.column) { editor.trigger('keyboard', 'tab', null); return; }
+        // közben semmi nem változhatott: ugyanaz a modell, ugyanaz a változat, ugyanott a kurzor (P2)
+        if (!lanc || editor.getModel() !== m || m.getVersionId() !== verzio || most.lineNumber !== sor || most.column !== p.column ||
+            // csak valódi HTML-elemből lesz tag: a közönséges szóból (Ibiza, Szofi) nem (P2)
+            !lanc.every(el => HTML_ELEMEK.has(el.tag.toLowerCase()))) { editor.trigger('keyboard', 'tab', null); return; }
+        if (db > 1) {
+          const behuz = (m.getLineContent(sor).match(/^\s*/) || [''])[0], egyseg = '  ';
+          const sorok = wrapBlokk(lanc.slice(0, -1), Array.from({ length: db }, () => wrapEgysor([lanc[lanc.length - 1]], '')), egyseg);
+          const szov = sorok.map((l, i) => (i ? behuz : '') + l).join(String.fromCharCode(10));
+          const kezd0 = p.column - rovid.length;
+          editor.executeEdits('emmet-tab', [{ range: new monaco.Range(sor, kezd0, sor, p.column), text: szov }]);
+          const elsoLi = sorok.findIndex(l => l.trim().startsWith('<' + lanc[lanc.length - 1].tag));
+          const ls = sor + elsoLi, lc = m.getLineContent(ls);
+          editor.setPosition({ lineNumber: ls, column: lc.indexOf('></') + 2 });
+          return;
+        }
         const ures = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track']);
         const utolso = lanc[lanc.length - 1].tag.toLowerCase();
         let szoveg = wrapEgysor(lanc, ''), kurzor;
