@@ -254,9 +254,10 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
           const szov = sorok.map((l, i) => (i ? behuz : '') + l).join(String.fromCharCode(10));
           const kezd0 = p.column - rovid.length;
           editor.executeEdits('emmet-tab', [{ range: new monaco.Range(sor, kezd0, sor, p.column), text: szov }]);
-          const ls = sor + (lanc.length - 1), lc = m.getLineContent(ls);   // az első ismételt elem sora a szerkezetből
-          const belul = lc.lastIndexOf('></');
-          editor.setPosition({ lineNumber: ls, column: belul >= 0 ? belul + 2 : lc.length + 1 });
+          // a kurzor az első ismételt elembe: sora a szerkezetből, oszlopa a beszúrt sor saját tartalmából (nem a sor régi részéből)
+          const ls = sor + (lanc.length - 1), kezdoOszlop = lanc.length > 1 ? behuz.length + egyseg.length * (lanc.length - 1) : kezd0 - 1;
+          const zaro = egyElem.indexOf('></');
+          editor.setPosition({ lineNumber: ls, column: kezdoOszlop + (zaro >= 0 ? zaro + 1 : egyElem.length) + 1 });
           return;
         }
         const utolso = lanc[lanc.length - 1].tag.toLowerCase();
