@@ -5606,6 +5606,7 @@ if (btnToggleTasks) btnToggleTasks.addEventListener('click', () => {
 
     // Auto Close Tag beállítása
     setupAutoCloseTag(htmlEditor, monaco);
+    if (window.WrapEmmet && WrapEmmet.tabKibontas) WrapEmmet.tabKibontas(htmlEditor, monaco);   // Tab = Emmet, mint a VS Code-ban
 
     // Wrap gomb eseménykezelő
     btnWrap.addEventListener('click', handleWrapButton);

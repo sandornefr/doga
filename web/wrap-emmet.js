@@ -212,5 +212,25 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
   }]);
 }
 
-  window.WrapEmmet = { wrap: (editor, monaco, abbr) => wrapWithAbbreviation(editor, monaco || window.monaco, abbr), lanc: wrapLanc };
+  /* Tab = Emmet-kibontás, mint a VS Code-ban (Réka, 2026-12-03: az „a” + Tab nem adott hivatkozást, mert a
+     javaslatlista nem jelent meg, a Tab pedig csak a listából tudott kibontani). Csak sor elején (behúzás után)
+     vagy közvetlenül egy „>” után, hogy a szövegbeli „a” névelőből ne legyen hivatkozás. Ha nincs mit kibontani,
+     a Tab a szokásos behúzás marad. */
+  function tabKibontas(editor, monaco) {
+    monaco = monaco || window.monaco;
+    editor.addCommand(monaco.KeyCode.Tab, () => {
+      const m = editor.getModel(), p = editor.getPosition(), sel = editor.getSelection();
+      const elotte = m.getLineContent(p.lineNumber).slice(0, p.column - 1);
+      const rovid = sel && sel.isEmpty() && /(?:^\s*|>)[a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*$/.test(elotte);
+      if (!rovid) { editor.trigger('keyboard', 'tab', null); return; }
+      editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
+      setTimeout(() => {
+        const lista = editor.getDomNode() && editor.getDomNode().querySelector('.suggest-widget.visible');
+        if (lista) editor.trigger('emmet-tab', 'acceptSelectedSuggestion', {});
+        else editor.trigger('keyboard', 'tab', null);
+      }, 250);
+    }, '!suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
+  }
+
+  window.WrapEmmet = { wrap: (editor, monaco, abbr) => wrapWithAbbreviation(editor, monaco || window.monaco, abbr), lanc: wrapLanc, tabKibontas };
 })();
