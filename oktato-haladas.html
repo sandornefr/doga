@@ -750,17 +750,34 @@ function applyFilters() {
 
 // UTC string → Budapest dátum (YYYY-MM-DD)
 // A szerver 2026-10-03 0:31 óta helyi (budapesti) időt ír, korábban UTC-t volt.
-function tsHelyi(ts) { return String(ts).replace('T', ' ') >= '2026-10-03 00:31:00'; }
+function tsHelyi(ts) { return !/Z$/.test(String(ts)) && String(ts).replace('T', ' ') >= '2026-10-03 00:31:00'; }
+// Budapesti falióra-idő („ÉÉÉÉ-HH-NN ÓÓ:PP:MM”) → ms, a néző gép időzónájától függetlenül
+// (az őszi óraátállítás ismétlődő órája ebből az adatból nem dönthető el)
+function budapestMs(ts) {
+    const m = String(ts).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return 0;
+    const fal = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+    let t = fal;
+    for (let i = 0; i < 2; i++) {
+        const b = new Date(t).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
+        t -= Date.UTC(+b[1], b[2] - 1, +b[3], +b[4], +b[5], +b[6]) - fal;
+    }
+    return t;
+}
+// Abszolút (UTC) idő → budapesti „ÉÉÉÉ-HH-NN ÓÓ:PP:MM” (megjelenítéshez, rendezéshez)
+function bpHelyi(ts) { return new Date(ts).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }); }
 // A progress-időbélyeg ms-ban (a régi UTC és az új helyi alak is), a vázlat ISO-idejével összevethető
 function tsMs(ts) {
     if (!ts) return 0;
-    const t = String(ts).replace(' ', 'T');
-    return tsHelyi(ts) ? new Date(t).getTime() : new Date(t + 'Z').getTime();
+    const t = String(ts);
+    if (/Z$/.test(t)) return Date.parse(t);                 // abszolút (pl.: a javítás-esemény ideje)
+    if (tsHelyi(t)) return budapestMs(t);                   // 2026-10-03 0:31 óta helyi (budapesti) idő
+    return Date.parse(t.replace(' ', 'T') + 'Z');           // előtte UTC
 }
 function utcDate(ts) {
     if (!ts) return '';
     if (tsHelyi(ts)) return String(ts).replace('T', ' ').slice(0, 10);
-    return new Date(ts.replace(' ','T')+'Z').toLocaleDateString('sv-SE', { timeZone:'Europe/Budapest' });
+    return new Date(String(ts).replace(' ','T').replace(/Z?$/, 'Z')).toLocaleDateString('sv-SE', { timeZone:'Europe/Budapest' });
 }
 // Ma Budapest szerint
 function todayBp() {
@@ -1494,7 +1511,7 @@ let _napiSelDate  = null;
 function fmtIdo(ts) {
     if (!ts) return '';
     if (tsHelyi(ts)) return String(ts).replace('T', ' ').slice(11, 16);
-    return new Date(ts.replace(' ','T')+'Z').toLocaleTimeString('hu-HU', {
+    return new Date(String(ts).replace(' ','T').replace(/Z?$/, 'Z')).toLocaleTimeString('hu-HU', {
         hour:'2-digit', minute:'2-digit', timeZone:'Europe/Budapest'
     });
 }
@@ -1631,22 +1648,27 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
             btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
     });
 
-    // WEB javított újrabeadás (a jobb pont ideje: frissitve; az első beadás napja a datum)
-    progressItems.filter(p => p.targy==='web' && p.frissitve && utcDate(p.frissitve)===effectiveDate).forEach(p => {
+    // WEB javított újrabeadások: minden sikeres pontjavítás a saját napján (abszolút idő → budapesti nap)
+    progressItems.filter(p => p.targy==='web' && Array.isArray(p.javitasok)).forEach(p => {
         const webNev = AGAZATI_LABELS[p.feladat] || p.feladat;
         const van = !!(_napiCache?.webvazlatok || {})[p.feladat];
-        acts.push({ ts:p.frissitve, icon:'fas fa-rotate-right', color:'#f472b6', ido:fmtIdo(p.frissitve),
-            title:`WEB ágazati: ${webNev} – újra beadva`,
-            sub:`${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%) · első beadás: ${utcDate(p.datum)}`
-                + (van && p.pont < p.maxPont && _napiCache.webvazlatok[p.feladat].ms > tsMs(p.frissitve) ? ' · utána még dolgozott rajta' : ''),
-            btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
+        p.javitasok.forEach((j, i) => {
+            const helyi = bpHelyi(j.ido);
+            if (helyi.slice(0, 10) !== effectiveDate) return;
+            const utolso = i === p.javitasok.length - 1;
+            acts.push({ ts:helyi, icon:'fas fa-rotate-right', color:'#f472b6', ido:helyi.slice(11, 16),
+                title:`WEB ágazati: ${webNev} – újra beadva`,
+                sub:`${j.pont}/${j.maxPont} pont (${Math.round(j.pont/j.maxPont*100)}%) · első beadás: ${utcDate(p.datum)}`
+                    + (van && utolso && j.pont < j.maxPont && _napiCache.webvazlatok[p.feladat].ms > tsMs(j.ido) ? ' · utána még dolgozott rajta' : ''),
+                btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
+        });
     });
 
     // Folyamatban lévő (nem „Kész”-re nyomott) WEB munkák, azon a napon, amikor utoljára módosította
     Object.values(_napiCache?.webvazlatok || {}).filter(v => v.dt.slice(0, 10) === effectiveDate).forEach(v => {
         const sorok = progressItems.filter(p => p.targy === 'web' && p.feladat === v.id);
         // aznapi (első vagy javított) beadás sorához már van Kód gomb és utána-munka jelzés
-        if (sorok.some(p => utcDate(p.datum) === effectiveDate || (p.frissitve && utcDate(p.frissitve) === effectiveDate))) return;
+        if (sorok.some(p => utcDate(p.datum) === effectiveDate || (p.javitasok || []).some(j => utcDate(j.ido) === effectiveDate))) return;
         // a mentett munkát utána még beadta → nincs folyamatban lévő rész (a valós időrend dönt, nem a nap)
         if (sorok.length && v.ms <= Math.max(...sorok.map(p => tsMs(p.frissitve || p.datum)))) return;
         // ha korábban már beadta: a legjobb beadott pont mellett jelezzük, hogy utána is dolgozott rajta
@@ -1782,7 +1804,7 @@ async function renderNapiContent(s, dateStr) {
     _napiCache = { email: s.email, progressItems, quizItems, megoldasok: mg.megoldasok || [], plusz: mg.plusz || [], webvazlatok, regiKodok,
                    activeDays: buildActiveDays(s, progressItems, quizItems) };
     Object.values(webvazlatok).forEach(v => { if (v.dt) _napiCache.activeDays.add(v.dt.slice(0, 10)); });
-    progressItems.forEach(p => { if (p.frissitve) _napiCache.activeDays.add(utcDate(p.frissitve)); });   // WEB javított újrabeadás
+    progressItems.forEach(p => (p.javitasok || []).forEach(j => _napiCache.activeDays.add(utcDate(j.ido))));   // WEB javított újrabeadások
     (_napiCache.megoldasok).forEach(m => { if (m.frissitve) _napiCache.activeDays.add(utcDate(m.frissitve)); });
 
     if (document.getElementById('detail-content')) renderNapiView();
@@ -1892,20 +1914,24 @@ function renderKodModal() {
         const beadott = (_napiCache?.progressItems || []).filter(p => p.targy === 'web' && p.feladat === m.feladat)
             .reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
         const u = m.ujraszamolt;
+        // validálási kép letöltési hibájánál a két validálási szempont nem bizonyítottan hiányzik, csak bizonytalan
+        const VALID_SZ = ['html-validated', 'css-validated'];
+        const bizonytalan = u && !u.hiba && u.validHiba ? u.reszletek.filter(x => !x.ok && VALID_SZ.includes(x.id)) : [];
         let meta = `Utoljára mentve: ${escHtml(m.frissitve)}`;
-        meta += beadott ? ` · beadva: <b>${beadott.pont}/${beadott.maxPont}</b> (${escHtml(beadott.frissitve ? 'javítva ' + beadott.frissitve : beadott.datum)})` : ' · még nem nyomott Kész-t';
+        meta += beadott ? ` · beadva: <b>${beadott.pont}/${beadott.maxPont}</b> (${escHtml(beadott.frissitve ? 'javítva ' + bpHelyi(beadott.frissitve).slice(0, 16) : String(beadott.datum).slice(0, 16))})` : ' · még nem nyomott Kész-t';
         meta += !u ? ' · <i class="fas fa-spinner fa-spin"></i> pontok újraszámolása…'
               : u.hiba ? ' · az újraszámolás nem sikerült'
               : ` · a mentett munka most: <b style="color:${u.pont >= u.max ? '#3fb950' : '#d29922'}">${u.pont}/${u.max}</b> pont`
-                + (beadott && u.pont > beadott.pont ? ' (javított, de még nem adta be újra)' : '')
-                + (u.validHiba ? ' · <span style="color:#f85149">a validálás képeket nem sikerült betölteni – a 2 validálási szempont bizonytalan</span>' : '');
+                + (bizonytalan.length ? ` <span style="color:#f85149">(+ legfeljebb ${bizonytalan.length} bizonytalan: a validálás képeket nem sikerült betölteni)</span>` : '')
+                + (beadott && u.pont > beadott.pont ? ' (javított, de még nem adta be újra)' : '');
         document.getElementById('kod-meta').innerHTML = meta;
         document.getElementById('kod-szoveg').textContent = `<!-- ===== HTML ===== -->\n${m.kod || '(üres)'}\n\n/* ===== CSS ===== */\n${m.css || '(üres)'}`;
-        const hianyzo = u && !u.hiba ? u.reszletek.filter(x => !x.ok) : [];
-        document.getElementById('kod-elfogad-sor').innerHTML = hianyzo.length
-            ? `<details><summary style="cursor:pointer;color:#d29922">Hiányzó szempontok (${hianyzo.length})</summary>`
-              + `<ul style="margin:6px 0 0 18px;color:#c9d1d9;font-size:.85rem">${hianyzo.map(x => `<li>${escHtml(x.c)}</li>`).join('')}</ul></details>`
-            : '';
+        const hianyzo = u && !u.hiba ? u.reszletek.filter(x => !x.ok && !bizonytalan.includes(x)) : [];
+        const lista = (cim, szin, l) => `<details><summary style="cursor:pointer;color:${szin}">${cim} (${l.length})</summary>`
+            + `<ul style="margin:6px 0 0 18px;color:#c9d1d9;font-size:.85rem">${l.map(x => `<li>${escHtml(x.c)}</li>`).join('')}</ul></details>`;
+        document.getElementById('kod-elfogad-sor').innerHTML =
+            (hianyzo.length ? lista('Hiányzó szempontok', '#d29922', hianyzo) : '')
+            + (bizonytalan.length ? lista('Bizonytalan – a validálás képek nem töltődtek be', '#f85149', bizonytalan) : '');
         renderKodPluszLista();
         return;
     }
@@ -2476,7 +2502,7 @@ function _renderVizsgaBecslésTabla(adatok) {
 </script>
 <script src="python/gyakorlo/feladatok/alapok.js?v=4"></script>
 <script src="python/gyakorlo/feladatok/ciklus.js?v=5"></script>
-<script src="web/web-ellenorzes.js?v=1"></script>
+<script src="web/web-ellenorzes.js?v=2"></script>
 <script>
 // ── Órai munka: a kiválasztott csoport mai munkája egy helyen ───────────────
 // Adat: /api/csoportjaim/orarend (csoportok), /api/haladas (névsor, allData), /api/csoportjaim/online (ki van bent),

@@ -34,7 +34,7 @@ async function feladat(base, taskId) {
   return (await betolt(base))({ html: null, css: null })[taskId] || null;
 }
 
-// → { pont, max, reszletek:[{c: szempont, ok}] } – ugyanúgy, mint a WEB dolgozat beadásakor
+// → { pont, max, reszletek:[{c: szempont, ok, id: szempont-azonosító}] } – ugyanúgy, mint a WEB dolgozat beadásakor
 async function pontoz(base, taskId, kod) {
   const m = munka(kod);
   const task = (await betolt(base))({ html: m.vh ? 'van' : null, css: m.vc ? 'van' : null })[taskId];
@@ -47,7 +47,7 @@ async function pontoz(base, taskId, kod) {
       else if (ch.id === 'css-validated') ok = m.vc;
       else ok = !!ch.check(doc, m.html, m.css);
     } catch {}
-    return { c: ch.label, ok };
+    return { c: ch.label, ok, id: ch.id };
   });
   return { pont: reszletek.filter(r => r.ok).length, max: reszletek.length, reszletek };
 }

@@ -3736,14 +3736,15 @@ async function loadWebBeadva(u) {
   try {
     const r = await fetch(`${WEB_API}/api/progress/${encodeURIComponent(u.email)}/items`,
       { headers: { 'Authorization': 'Bearer ' + u.token } });
-    if (!r.ok) return;
+    if (!r.ok) return false;
     (await r.json()).filter(x => x.targy === 'web' && x.feladat).forEach(x => {
       _webBeadva.add(x.feladat);
       const p = Number(x.pont) || 0;
       if (p > (_webLegjobb.get(x.feladat) || 0)) _webLegjobb.set(x.feladat, p);
     });
     updateKeszBtnState();
-  } catch {}
+    return true;   // a hiteles (szerveres) állapot betöltve – az egyeztetés ebből dönt
+  } catch { return false; }
 }
 
 // ── Progress tracking ─────────────────────────────────────────────────────
@@ -3752,6 +3753,12 @@ const _progressPosted = new Set(); // "email:web:taskId" – nem tanulónál (a 
 // legjobb pont külön (_webLegjobb) – így feladatváltás vagy késő válasz nem ír rossz helyre (ChatGPT WEB6A89 P2)
 const _webKuldes = new Map();      // taskId -> { gen, pont } – úton lévő beküldés
 let _webKuldGen = 0;
+const WEB_BEADAS_UZENETEK = [
+  'A beadás nem sikerült – próbáld újra!',
+  'Ellenőrzöm, rögzült-e a beadás…',
+  'A beadás rögzült, de a pontodat nem sikerült frissíteni – töltsd újra az oldalt!',
+  'Nem tudtam ellenőrizni, rögzült-e a beadás – próbáld újra!'
+];
 
 // Tanulónál az újrabeadás: ha már beadta, de most több pontja van, mint a legjobb megerősített (a szerver felülírja)
 function webUjrabeadhato(taskId, score, total) {
@@ -3787,16 +3794,29 @@ function maybePostProgress() {
     localStorage.setItem(lsKey, '1');
   }
   // a válasz csak a saját (küldéskori) feladatát és beküldését kezeli
-  const vege = (ok, mentve) => {
+  // üzenet csak akkor, ha a tanuló még ennél a feladatnál van; sikernél a korábbi beadási hibaüzenet eltűnik
+  const uzen = t => { if (currentTask && currentTask.id === taskId) statusEl.textContent = t; };
+  const sikerult = () => { if (WEB_BEADAS_UZENETEK.includes(statusEl.textContent)) statusEl.textContent = ''; };
+  // eredmény: 'ok' | 'nem' (mentve:false – a szerveren már legalább ennyi van) | 'bizonytalan' (200, de olvashatatlan válasz) | 'hiba'
+  const vege = eredmeny => {
     if (!kuldes || _webKuldes.get(taskId) !== kuldes) return;
     _webKuldes.delete(taskId);
-    if (ok) {
+    if (eredmeny === 'ok' || eredmeny === 'nem') {
       _webBeadva.add(taskId);
       if (score > (_webLegjobb.get(taskId) || 0)) _webLegjobb.set(taskId, score);
-      // mentve:false → a szerveren már legalább ennyi volt (pl.: másik lapon beadta): a hiteles pont a szerverről
-      if (mentve === false) loadWebBeadva(tanulo);
-    } else if (currentTask && currentTask.id === taskId) {
-      statusEl.textContent = 'A beadás nem sikerült – próbáld újra!';
+      sikerult();
+      // a hiteles pont a szerverről (pl.: másik lapon többet adott be); ha ez nem jön meg, látszódjon
+      if (eredmeny === 'nem') loadWebBeadva(tanulo).then(ok => { if (!ok) uzen(WEB_BEADAS_UZENETEK[2]); });
+    } else if (eredmeny === 'bizonytalan') {
+      // nem tudjuk, rögzült-e: a szerver állapota dönt; ha az sem jön meg, újra beadható marad
+      uzen(WEB_BEADAS_UZENETEK[1]);
+      loadWebBeadva(tanulo).then(ok => {
+        if (!ok) return uzen(WEB_BEADAS_UZENETEK[3]);
+        if ((_webLegjobb.get(taskId) || 0) >= score) sikerult(); else uzen(WEB_BEADAS_UZENETEK[0]);
+        updateKeszBtnState();
+      });
+    } else {
+      uzen(WEB_BEADAS_UZENETEK[0]);
     }
     updateKeszBtnState();
   };
@@ -3813,11 +3833,12 @@ function maybePostProgress() {
       maxPont: total
     })
   }).then(async r => {
-    if (!r.ok) return vege(false);
-    let d = {};
-    try { d = await r.json(); } catch {}
-    vege(true, d && d.mentve);
-  }).catch(() => vege(false));
+    if (!r.ok) return vege('hiba');
+    let d;
+    try { d = await r.json(); } catch { return vege('bizonytalan'); }
+    if (!d || d.success !== true) return vege('bizonytalan');
+    vege(d.mentve === false ? 'nem' : 'ok');   // a régi szerver mentve nélkül válaszol: siker
+  }).catch(() => vege('hiba'));
 }
 
 function markWebTaskDone() {

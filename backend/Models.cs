@@ -403,7 +403,15 @@ public class ProgressDetailItem
     public int    Pont    { get; set; }
     public int    MaxPont { get; set; }
     public string Datum   { get; set; } = "";
-    public string? Frissitve { get; set; }   // WEB újrabeadás: a jobb pont ideje (a Datum az első beadásé)
+    public string? Frissitve { get; set; }   // WEB újrabeadás: az utolsó javítás ideje, UTC ISO (a Datum az első beadásé, helyi idő)
+    public List<ProgressJavitas>? Javitasok { get; set; }   // minden sikeres pontjavítás (UTC ISO idővel)
+}
+
+public class ProgressJavitas
+{
+    public int    Pont    { get; set; }
+    public int    MaxPont { get; set; }
+    public string Ido     { get; set; } = "";
 }
 
 // ── Számonkérés ───────────────────────────────────────────────────────────────

@@ -215,6 +215,14 @@ public partial class Database
         try { Exec(conn, "ALTER TABLE progress ADD COLUMN cel_honap INTEGER"); } catch { }
         // WEB újrabeadás: a jobb pont ideje (a datum az első beadás ideje marad)
         try { Exec(conn, "ALTER TABLE progress ADD COLUMN frissitve TEXT"); } catch { }
+        // WEB újrabeadás: minden sikeres pontjavítás külön esemény (helyi dátum a backend napi számításaihoz,
+        // ido_utc abszolút idő a felületeknek); a progress_aktivitas nézet a munkanapokat számoló lekérdezéseké
+        Exec(conn, @"CREATE TABLE IF NOT EXISTS progress_javitas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, progress_id INTEGER NOT NULL, email TEXT NOT NULL,
+            targy TEXT NOT NULL, feladat TEXT NOT NULL, pont INTEGER NOT NULL, max_pont INTEGER NOT NULL,
+            datum TEXT NOT NULL, ido_utc TEXT NOT NULL)");
+        Exec(conn, "CREATE INDEX IF NOT EXISTS ix_progress_javitas_email ON progress_javitas(email)");
+        Exec(conn, "CREATE VIEW IF NOT EXISTS progress_aktivitas AS SELECT email, datum FROM progress UNION ALL SELECT email, datum FROM progress_javitas");
         try { Exec(conn, "ALTER TABLE szamonkeres ADD COLUMN perc_limit INTEGER NOT NULL DEFAULT 60"); } catch { }
         try { Exec(conn, "ALTER TABLE szamonkeres ADD COLUMN started_at TEXT"); } catch { }
         Exec(conn, @"
@@ -1740,6 +1748,19 @@ public partial class Database
                 upd.Parameters.AddWithValue("$osztaly",  string.IsNullOrWhiteSpace(r.Osztaly) ? DBNull.Value : r.Osztaly);
                 upd.Parameters.AddWithValue("$id",       id);
                 var valtozott = upd.ExecuteNonQuery() > 0;
+                if (valtozott)
+                {
+                    using var ev = conn.CreateCommand();
+                    ev.Transaction = tx;
+                    ev.CommandText = @"INSERT INTO progress_javitas (progress_id, email, targy, feladat, pont, max_pont, datum, ido_utc)
+                        VALUES ($id, $email, 'web', $feladat, $pont, $max_pont, datetime('now', 'localtime'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))";
+                    ev.Parameters.AddWithValue("$id",       id);
+                    ev.Parameters.AddWithValue("$email",    r.Email.ToLower().Trim());
+                    ev.Parameters.AddWithValue("$feladat",  r.Feladat);
+                    ev.Parameters.AddWithValue("$pont",     r.Pont);
+                    ev.Parameters.AddWithValue("$max_pont", r.MaxPont);
+                    ev.ExecuteNonQuery();
+                }
                 tx!.Commit();
                 return valtozott;
             }
@@ -2245,7 +2266,7 @@ public partial class Database
                    COUNT(DISTINCT feladat) as distinct_db,
                    ROUND(AVG(CAST(pont AS REAL)/NULLIF(max_pont,0)*100),1) as avg_pct,
                    ROUND(MAX(CAST(pont AS REAL)/NULLIF(max_pont,0)*100),1) as best_pct,
-                   MAX(datum) as last_date
+                   MAX(MAX(datum, COALESCE(frissitve, datum))) as last_date
             FROM progress WHERE targy='web' GROUP BY LOWER(email)
         ) wb ON LOWER(u.email)=LOWER(wb.email)
         LEFT JOIN (
@@ -2486,7 +2507,7 @@ public partial class Database
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
-            SELECT DISTINCT DATE(datum) FROM progress
+            SELECT DISTINCT DATE(datum) FROM progress_aktivitas
             WHERE LOWER(email) = $email AND datum IS NOT NULL AND datum != ''
             ORDER BY 1 DESC";
         cmd.Parameters.AddWithValue("$email", email.ToLower().Trim());
@@ -2503,7 +2524,7 @@ public partial class Database
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
-            SELECT DISTINCT DATE(datum) FROM progress
+            SELECT DISTINCT DATE(datum) FROM progress_aktivitas
             WHERE LOWER(email)=$email AND datum IS NOT NULL AND datum != ''
             ORDER BY 1 DESC";
         cmd.Parameters.AddWithValue("$email", email.ToLower().Trim());
@@ -2530,7 +2551,7 @@ public partial class Database
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
-            SELECT LOWER(email), datum FROM progress
+            SELECT LOWER(email), datum FROM progress_aktivitas
             WHERE datum IS NOT NULL AND datum != ''
             ORDER BY email, datum DESC";
         var byEmail = new Dictionary<string, List<DateTime>>();
@@ -3795,20 +3816,39 @@ public partial class Database
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = @"SELECT targy, feladat, pont, max_pont, datum, frissitve
+        // a javítás-események progress_id szerint (abszolút UTC idővel)
+        var javitasok = new Dictionary<long, List<ProgressJavitas>>();
+        using (var jc = conn.CreateCommand())
+        {
+            jc.CommandText = @"SELECT progress_id, pont, max_pont, ido_utc FROM progress_javitas
+                WHERE LOWER(email) = LOWER($email) ORDER BY id";
+            jc.Parameters.AddWithValue("$email", email.Trim());
+            using var jr = jc.ExecuteReader();
+            while (jr.Read())
+            {
+                var pid = jr.GetInt64(0);
+                if (!javitasok.TryGetValue(pid, out var l)) javitasok[pid] = l = new List<ProgressJavitas>();
+                l.Add(new ProgressJavitas { Pont = jr.GetInt32(1), MaxPont = jr.GetInt32(2), Ido = jr.GetString(3) });
+            }
+        }
+        cmd.CommandText = @"SELECT targy, feladat, pont, max_pont, datum, id
             FROM progress WHERE LOWER(email) = LOWER($email) ORDER BY datum DESC";
         cmd.Parameters.AddWithValue("$email", email.Trim());
         var list = new List<ProgressDetailItem>();
         using var r = cmd.ExecuteReader();
         while (r.Read())
+        {
+            javitasok.TryGetValue(r.GetInt64(5), out var jl);
             list.Add(new ProgressDetailItem {
                 Targy     = r.GetString(0),
                 Feladat   = r.IsDBNull(1) ? "" : r.GetString(1),
                 Pont      = r.GetInt32(2),
                 MaxPont   = r.GetInt32(3),
                 Datum     = r.IsDBNull(4) ? "" : r.GetString(4),
-                Frissitve = r.IsDBNull(5) ? null : r.GetString(5)
+                Frissitve = jl?.LastOrDefault()?.Ido,
+                Javitasok = jl
             });
+        }
         return list;
     }
 
@@ -4787,7 +4827,7 @@ public partial class Database
         // aktív napok az adott hónapban
         {
             var cmd = conn.CreateCommand();
-            cmd.CommandText = @"SELECT COUNT(DISTINCT DATE(datum)) FROM progress
+            cmd.CommandText = @"SELECT COUNT(DISTINCT DATE(datum)) FROM progress_aktivitas
                 WHERE LOWER(email)=$e AND CAST(strftime('%m',datum) AS INTEGER)=$h AND CAST(strftime('%Y',datum) AS INTEGER)=$y";
             cmd.Parameters.AddWithValue("$e", e); cmd.Parameters.AddWithValue("$h", honap); cmd.Parameters.AddWithValue("$y", ev);
             sor.AktivNapok = Convert.ToInt32(cmd.ExecuteScalar());
