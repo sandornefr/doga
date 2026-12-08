@@ -1619,7 +1619,8 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
         const van = !!(_napiCache?.webvazlatok || {})[p.feladat];
         acts.push({ ts:p.datum, icon:'fas fa-code', color: isKavezos ? '#22c55e' : '#f472b6', ido:fmtIdo(p.datum),
             title:`${isKavezos ? 'WEB kávézó' : 'WEB ágazati'}: ${webNev}`,
-            sub:`${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%)`,
+            sub:`${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%)`
+                + (van && p.pont < p.maxPont && _napiCache.webvazlatok[p.feladat].dt > (p.datum || '') ? ' · beadás után még dolgozott rajta – a Kód ablak újraszámolja' : ''),
             btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
     });
 
@@ -1627,9 +1628,12 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
     Object.values(_napiCache?.webvazlatok || {}).filter(v => v.dt.slice(0, 10) === effectiveDate).forEach(v => {
         const keszAznap = progressItems.some(p => p.targy === 'web' && p.feladat === v.id && utcDate(p.datum) === effectiveDate);
         if (keszAznap) return;   // a kész sorhoz már van Kód gomb
+        // ha korábban már beadta: a legjobb beadott pont mellett jelezzük, hogy utána is dolgozott rajta
+        const beadott = progressItems.filter(p => p.targy === 'web' && p.feladat === v.id).reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
         acts.push({ ts:v.dt, icon:'fas fa-code', color:'#d29922', ido:v.dt.slice(11, 16),
             title:`WEB ágazati (folyamatban): ${AGAZATI_LABELS[v.id] || v.id}`,
-            sub:'utoljára módosítva – nem nyomott Kész-t',
+            sub: beadott ? `beadás (${beadott.pont}/${beadott.maxPont}) után is dolgozott rajta – a Kód ablak újraszámolja`
+                         : 'utoljára módosítva – nem nyomott Kész-t',
             btn:`<button class="kod-btn" onclick="openWebKodModal('${v.id}')"><i class="fas fa-eye"></i> Kód</button>` });
     });
 
@@ -1806,7 +1810,25 @@ function openWebKodModal(feladat) {
     document.getElementById('kod-modal').style.display = 'flex';
     document.getElementById('kod-info').textContent = '';
     _kodAktualis = { id: null, web: true, email: _napiCache.email, nev: currentDetailData?.nev || _napiCache.email,
-                     feladat, kod: v.html, css: v.css, frissitve: v.dt };
+                     feladat, kod: v.html, css: v.css, frissitve: v.dt, ujraszamolt: null };
+    renderKodModal();
+    webUjraszamol(_kodAktualis);
+}
+
+// A mentett WEB munka pontjainak újraszámolása a WEB dolgozat ellenőrzéseivel (web/web-ellenorzes.js → web/app.js),
+// a validálás képekkel együtt (webvalid_<feladat>) – így a beadás után végzett javítás is látszik (Réka, 2026-12-08)
+async function webUjraszamol(m) {
+    try {
+        let vh = false, vc = false;
+        const r = await authFetch(`${API}/api/user-state/${encodeURIComponent(m.email)}/webvalid_${m.feladat}`);
+        if (r.ok) { try { const k = JSON.parse((await r.json()).value || '{}'); vh = !!k.html; vc = !!k.css; } catch (e) {} }
+        const e = await WebEllenorzes.pontoz('web/', m.feladat, JSON.stringify({ html: m.kod, css: m.css, vh, vc }));
+        if (_kodAktualis !== m) return;
+        m.ujraszamolt = e;
+    } catch (err) {
+        if (_kodAktualis !== m) return;
+        m.ujraszamolt = { hiba: true };
+    }
     renderKodModal();
 }
 
@@ -1828,9 +1850,23 @@ function renderKodModal() {
     }
     if (m.web) {
         document.getElementById('kod-cim').textContent = `${m.nev || m.email} – WEB: ${AGAZATI_LABELS[m.feladat] || m.feladat}`;
-        document.getElementById('kod-meta').textContent = `Utoljára mentve: ${m.frissitve}`;
+        // beadott (legjobb) pont + a mentett munka újraszámolt pontja
+        const beadott = (_napiCache?.progressItems || []).filter(p => p.targy === 'web' && p.feladat === m.feladat)
+            .reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
+        const u = m.ujraszamolt;
+        let meta = `Utoljára mentve: ${escHtml(m.frissitve)}`;
+        meta += beadott ? ` · beadva: <b>${beadott.pont}/${beadott.maxPont}</b> (${escHtml(beadott.datum)})` : ' · még nem nyomott Kész-t';
+        meta += !u ? ' · <i class="fas fa-spinner fa-spin"></i> pontok újraszámolása…'
+              : u.hiba ? ' · az újraszámolás nem sikerült'
+              : ` · a mentett munka most: <b style="color:${u.pont >= u.max ? '#3fb950' : '#d29922'}">${u.pont}/${u.max}</b> pont`
+                + (beadott && u.pont > beadott.pont ? ' (javított, de még nem adta be újra)' : '');
+        document.getElementById('kod-meta').innerHTML = meta;
         document.getElementById('kod-szoveg').textContent = `<!-- ===== HTML ===== -->\n${m.kod || '(üres)'}\n\n/* ===== CSS ===== */\n${m.css || '(üres)'}`;
-        document.getElementById('kod-elfogad-sor').innerHTML = '';
+        const hianyzo = u && !u.hiba ? u.reszletek.filter(x => !x.ok) : [];
+        document.getElementById('kod-elfogad-sor').innerHTML = hianyzo.length
+            ? `<details><summary style="cursor:pointer;color:#d29922">Hiányzó szempontok (${hianyzo.length})</summary>`
+              + `<ul style="margin:6px 0 0 18px;color:#c9d1d9;font-size:.85rem">${hianyzo.map(x => `<li>${escHtml(x.c)}</li>`).join('')}</ul></details>`
+            : '';
         renderKodPluszLista();
         return;
     }
@@ -2401,6 +2437,7 @@ function _renderVizsgaBecslésTabla(adatok) {
 </script>
 <script src="python/gyakorlo/feladatok/alapok.js?v=4"></script>
 <script src="python/gyakorlo/feladatok/ciklus.js?v=5"></script>
+<script src="web/web-ellenorzes.js?v=1"></script>
 <script>
 // ── Órai munka: a kiválasztott csoport mai munkája egy helyen ───────────────
 // Adat: /api/csoportjaim/orarend (csoportok), /api/haladas (névsor, allData), /api/csoportjaim/online (ki van bent),

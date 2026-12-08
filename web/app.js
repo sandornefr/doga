@@ -3653,6 +3653,7 @@ let draftPutTimer = null;
 let draftLastPut = {};             // taskId -> utoljára elküldött tartalom (fölösleges PUT ellen)
 let validLastPut = {};
 const _webBeadva = new Set();      // szerver szerint "Kész"-re nyomott feladatok (taskId)
+const _webLegjobb = new Map();     // taskId -> a legjobb beadott pont (tanulónál, a szerverről) – az újrabeadáshoz
 
 function portalTanulo() {
   try {
@@ -3736,13 +3737,24 @@ async function loadWebBeadva(u) {
     const r = await fetch(`${WEB_API}/api/progress/${encodeURIComponent(u.email)}/items`,
       { headers: { 'Authorization': 'Bearer ' + u.token } });
     if (!r.ok) return;
-    (await r.json()).filter(x => x.targy === 'web' && x.feladat).forEach(x => _webBeadva.add(x.feladat));
+    (await r.json()).filter(x => x.targy === 'web' && x.feladat).forEach(x => {
+      _webBeadva.add(x.feladat);
+      const p = Number(x.pont) || 0;
+      if (p > (_webLegjobb.get(x.feladat) || 0)) _webLegjobb.set(x.feladat, p);
+    });
     updateKeszBtnState();
   } catch {}
 }
 
 // ── Progress tracking ─────────────────────────────────────────────────────
-const _progressPosted = new Set(); // "email:web:taskId" – session per post
+const _progressPosted = new Map(); // "email:web:taskId" -> az ebben a munkamenetben beadott pont
+
+// Tanulónál az újrabeadás: ha már beadta, de most több pontja van, mint a legjobb beadott (a szerver felülírja)
+function webUjrabeadhato(score, total) {
+  if (!currentTask || !portalTanulo() || !_webBeadva.has(currentTask.id)) return false;
+  const legjobb = _webLegjobb.get(currentTask.id) || 0;
+  return legjobb < total && score > legjobb;
+}
 
 function maybePostProgress() {
   const kandoRaw = sessionStorage.getItem('kandoUser');
@@ -3758,9 +3770,22 @@ function maybePostProgress() {
   const tanuloE = !!portalTanulo();
   // Tanulónál a szerver tudja (progress), máshol localStorage – oldalfrissítés után sem postol újra
   const lsKey = 'webDone_' + key;
-  if (_progressPosted.has(key) || (tanuloE ? _webBeadva.has(currentTask.id) : localStorage.getItem(lsKey))) return;
-  _progressPosted.add(key);
-  if (tanuloE) _webBeadva.add(currentTask.id); else localStorage.setItem(lsKey, '1');
+  // Tanulónál újra beadható, ha javított (webUjrabeadhato) – a szerver csak a jobb pontot írja felül
+  if (tanuloE) {
+    if (_webBeadva.has(currentTask.id) && !webUjrabeadhato(score, total)) return;
+  } else if (_progressPosted.has(key) || localStorage.getItem(lsKey)) return;
+  const elozo = { beadva: _webBeadva.has(currentTask.id), legjobb: _webLegjobb.get(currentTask.id), posted: _progressPosted.get(key) };
+  _progressPosted.set(key, score);
+  if (tanuloE) { _webBeadva.add(currentTask.id); _webLegjobb.set(currentTask.id, Math.max(score, elozo.legjobb || 0)); }
+  else localStorage.setItem(lsKey, '1');
+  const visszaallit = () => {   // sikertelen küldésnél újra próbálható legyen
+    if (!tanuloE) return;
+    if (!elozo.beadva) _webBeadva.delete(currentTask.id);
+    if (elozo.legjobb === undefined) _webLegjobb.delete(currentTask.id); else _webLegjobb.set(currentTask.id, elozo.legjobb);
+    if (elozo.posted === undefined) _progressPosted.delete(key); else _progressPosted.set(key, elozo.posted);
+    statusEl.textContent = 'A beadás nem sikerült – próbáld újra!';
+    updateKeszBtnState();
+  };
   fetch('https://agazati.up.railway.app/api/progress', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -3773,7 +3798,7 @@ function maybePostProgress() {
       pont: score,
       maxPont: total
     })
-  }).catch(() => {});
+  }).then(r => { if (!r.ok) visszaallit(); }).catch(visszaallit);
 }
 
 function markWebTaskDone() {
@@ -3791,13 +3816,25 @@ function updateKeszBtnState() {
   const key = `${u.email}:web:${currentTask.id}`;
   const done = _progressPosted.has(key) || _webBeadva.has(currentTask.id)
     || (!portalTanulo() && !!localStorage.getItem('webDone_' + key));
-  if (done) {
-    btn.textContent = '✔ Beadva';
+  const score = parseInt(scoreCurrent?.textContent || '0'), total = parseInt(scoreTotal?.textContent || '0');
+  const legjobb = portalTanulo() ? _webLegjobb.get(currentTask.id) : undefined;
+  if (done && webUjrabeadhato(score, total)) {
+    // beadás után javított: újra beadhatja, a jobb pont felülírja a korábbit
+    btn.innerHTML = `<i class="fas fa-rotate-right"></i> Újra beadom (${score}/${total})`;
+    btn.title = `Eddig beadva: ${legjobb || 0}/${total}. Az újabb, jobb beadás felülírja a korábbit.`;
+    btn.disabled = false;
+    btn.style.background = '#d97706';
+    btn.style.borderColor = '#f59e0b';
+    btn.style.cursor = 'pointer';
+  } else if (done) {
+    btn.textContent = legjobb !== undefined && total > 0 ? `✔ Beadva (${legjobb}/${total})` : '✔ Beadva';
+    btn.title = legjobb !== undefined && legjobb < total ? 'Ha javítasz rajta és több pontod lesz, újra beadhatod.' : '';
     btn.disabled = true;
     btn.style.background = '#374151';
     btn.style.borderColor = '#4b5563';
     btn.style.cursor = 'default';
   } else {
+    btn.title = '';
     btn.textContent = '✔ Kész';
     btn.disabled = false;
     btn.style.background = '#16a34a';
@@ -4065,6 +4102,7 @@ function updateProgressBar(completed, total) {
   if (scoreCurrent) scoreCurrent.textContent = completed;
   if (scoreTotal) scoreTotal.textContent = (currentTask && currentTask.maxPoints) ? currentTask.maxPoints : total;
   updateGradeBadge(completed, 40);
+  try { updateKeszBtnState(); } catch {}   // beadás után javított pontnál „Újra beadom” lesz a gombból
   if (!progressBar) return;
 
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;

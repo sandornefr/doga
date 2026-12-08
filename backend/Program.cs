@@ -826,8 +826,8 @@ app.MapPost("/api/progress", (HttpContext ctx, ProgressRequest req, Database db)
         Mode = string.IsNullOrWhiteSpace(req.Mode) ? "gyakorlo" : req.Mode.Trim().ToLowerInvariant()
     };
 
-    db.SaveProgress(normalizedReq);
-    return Results.Ok(new { success = true });
+    var mentve = db.SaveProgress(normalizedReq);   // WEB: a gyengébb újrabeadás nem ír (mentve = false)
+    return Results.Ok(new { success = true, mentve });
 });
 
 // Saját haladás lekérése (saját token szükséges, vagy oktató)

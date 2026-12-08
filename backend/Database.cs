@@ -1701,9 +1701,39 @@ public partial class Database
 
     // ── Progress ──────────────────────────────────────────────────────────────
 
-    public void SaveProgress(ProgressRequest r)
+    // Visszaad: true, ha új sor került be vagy a meglévő javult.
+    public bool SaveProgress(ProgressRequest r)
     {
         using var conn = Open();
+        // WEB: feladatonként egy sor – az újabb, jobb beadás felülírja a korábbit (pont + dátum),
+        // a gyengébb vagy egyenlő nem ír semmit (Réka, 2026-12-08: „felülírja, amit korábban megcsinált”)
+        if (r.Targy.ToLower() == "web")
+        {
+            using var chk = conn.CreateCommand();
+            chk.CommandText = @"SELECT id, pont FROM progress
+                WHERE LOWER(email) = $email AND targy = 'web' AND feladat = $feladat
+                ORDER BY pont DESC, id DESC LIMIT 1";
+            chk.Parameters.AddWithValue("$email",   r.Email.ToLower().Trim());
+            chk.Parameters.AddWithValue("$feladat", r.Feladat);
+            long? regiId = null; int regiPont = 0;
+            using (var rd = chk.ExecuteReader())
+                if (rd.Read()) { regiId = rd.GetInt64(0); regiPont = rd.GetInt32(1); }
+            if (regiId is long id)
+            {
+                if (r.Pont <= regiPont) return false;
+                using var upd = conn.CreateCommand();
+                upd.CommandText = @"UPDATE progress SET pont = $pont, max_pont = $max_pont,
+                    nev = COALESCE($nev, nev), osztaly = COALESCE($osztaly, osztaly), datum = datetime('now', 'localtime')
+                    WHERE id = $id";
+                upd.Parameters.AddWithValue("$pont",     r.Pont);
+                upd.Parameters.AddWithValue("$max_pont", r.MaxPont);
+                upd.Parameters.AddWithValue("$nev",      string.IsNullOrWhiteSpace(r.Nev) ? DBNull.Value : r.Nev);
+                upd.Parameters.AddWithValue("$osztaly",  string.IsNullOrWhiteSpace(r.Osztaly) ? DBNull.Value : r.Osztaly);
+                upd.Parameters.AddWithValue("$id",       id);
+                upd.ExecuteNonQuery();
+                return true;
+            }
+        }
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
             INSERT INTO progress (email, nev, osztaly, targy, feladat, pont, max_pont, mode, datum)
@@ -1717,6 +1747,7 @@ public partial class Database
         cmd.Parameters.AddWithValue("$max_pont",r.MaxPont);
         cmd.Parameters.AddWithValue("$mode",    r.Mode ?? "gyakorlo");
         cmd.ExecuteNonQuery();
+        return true;
     }
 
     public StudentProgress GetStudentProgress(string email)
