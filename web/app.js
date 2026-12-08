@@ -3796,26 +3796,40 @@ function maybePostProgress() {
   // a válasz csak a saját (küldéskori) feladatát és beküldését kezeli
   // üzenet csak akkor, ha a tanuló még ennél a feladatnál van; sikernél a korábbi beadási hibaüzenet eltűnik
   const uzen = t => { if (currentTask && currentTask.id === taskId) statusEl.textContent = t; };
-  const sikerult = () => { if (WEB_BEADAS_UZENETEK.includes(statusEl.textContent)) statusEl.textContent = ''; };
+  const sikerult = () => {
+    if (currentTask && currentTask.id === taskId && WEB_BEADAS_UZENETEK.includes(statusEl.textContent)) statusEl.textContent = '';
+  };
+  // a beküldés az egyeztetés végéig „úton” marad (nincs közben második POST); a késő visszahívás csak a sajátját zárja
+  const lezar = () => { if (_webKuldes.get(taskId) !== kuldes) return false; _webKuldes.delete(taskId); return true; };
   // eredmény: 'ok' | 'nem' (mentve:false – a szerveren már legalább ennyi van) | 'bizonytalan' (200, de olvashatatlan válasz) | 'hiba'
   const vege = eredmeny => {
     if (!kuldes || _webKuldes.get(taskId) !== kuldes) return;
-    _webKuldes.delete(taskId);
-    if (eredmeny === 'ok' || eredmeny === 'nem') {
+    if (eredmeny === 'ok') {
+      lezar();
       _webBeadva.add(taskId);
       if (score > (_webLegjobb.get(taskId) || 0)) _webLegjobb.set(taskId, score);
       sikerult();
-      // a hiteles pont a szerverről (pl.: másik lapon többet adott be); ha ez nem jön meg, látszódjon
-      if (eredmeny === 'nem') loadWebBeadva(tanulo).then(ok => { if (!ok) uzen(WEB_BEADAS_UZENETEK[2]); });
+    } else if (eredmeny === 'nem') {
+      // rögzült (a szerveren legalább ennyi van); a hiteles pont a szerverről – ha nem jön meg, látszódjon
+      _webBeadva.add(taskId);
+      if (score > (_webLegjobb.get(taskId) || 0)) _webLegjobb.set(taskId, score);
+      loadWebBeadva(tanulo).then(ok => {
+        if (!lezar()) return;
+        if (ok) sikerult(); else uzen(WEB_BEADAS_UZENETEK[2]);
+        updateKeszBtnState();
+      });
     } else if (eredmeny === 'bizonytalan') {
       // nem tudjuk, rögzült-e: a szerver állapota dönt; ha az sem jön meg, újra beadható marad
       uzen(WEB_BEADAS_UZENETEK[1]);
       loadWebBeadva(tanulo).then(ok => {
-        if (!ok) return uzen(WEB_BEADAS_UZENETEK[3]);
-        if ((_webLegjobb.get(taskId) || 0) >= score) sikerult(); else uzen(WEB_BEADAS_UZENETEK[0]);
+        if (!lezar()) return;
+        if (!ok) uzen(WEB_BEADAS_UZENETEK[3]);
+        else if ((_webLegjobb.get(taskId) || 0) >= score) sikerult();
+        else uzen(WEB_BEADAS_UZENETEK[0]);
         updateKeszBtnState();
       });
     } else {
+      lezar();
       uzen(WEB_BEADAS_UZENETEK[0]);
     }
     updateKeszBtnState();

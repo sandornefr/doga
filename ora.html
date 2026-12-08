@@ -243,6 +243,11 @@ const st = { targy: 'python', kszuro: '', kOrak: [], kAkt: -1, kFeloldas: new Ma
 // Az új leckék (python/kezdo-uj.html) még nem biztos, hogy élesben vannak: ha nincs, a gomb helyett szöveg jelenik meg
 fetch('python/kezdo-uj.html', { method: 'HEAD' }).then(r => { st.leckeVan = r.ok; rajzolReszlet(); }).catch(() => {});
 
+// WEB újrabeadás: a javítás-események is munkavégzés – külön tételként, a saját (budapesti helyi) idejükkel
+function javitasokkal(l) {   // függvény-deklaráció: a betöltéskor futó kód is elérheti
+  return (l || []).flatMap(x => [x, ...(x.javitasok || []).map(j => ({ ...x, pont: j.pont, maxPont: j.maxPont,
+    datum: new Date(j.ido).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }), javitas: true }))]);
+}
 async function kerd(url, opt = {}, token = TOKEN) {
   const r = await fetch(API + url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + token } });
   if (r.status === 401) { if (token === TOKEN) location.replace('login.html?expired=1'); throw new Error('401'); }
@@ -434,7 +439,7 @@ async function kovetes(csendes) {
         const em = encodeURIComponent(t.email);
         try {
           const [m, p] = await Promise.all([kerd(`/api/oktato/megoldasok/${em}`), kerd(`/api/progress/${em}/items`).catch(() => [])]);
-          adat.set(t.email, { m: m.megoldasok || [], p: p || [] });
+          adat.set(t.email, { m: m.megoldasok || [], p: javitasokkal(p) });
         } catch { adat.set(t.email, null); }
       }));
     }
@@ -601,7 +606,7 @@ async function tanuloAdat(email) {
   let d = null;
   try {
     const [m, p] = await Promise.all([kerd(`/api/oktato/megoldasok/${em}`), kerd(`/api/progress/${em}/items`).catch(() => [])]);
-    d = { m: m.megoldasok || [], p: p || [] };
+    d = { m: m.megoldasok || [], p: javitasokkal(p) };
     st.kAdat.set(email, d);
   } catch {}
   return d;

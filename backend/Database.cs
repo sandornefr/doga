@@ -1440,6 +1440,7 @@ public partial class Database
     {
         ("submissions",               "email"),
         ("progress",                  "email"),
+        ("progress_javitas",          "email"),   // WEB újrabeadás: javítás-események
         ("task_ratings",              "email"),
         ("user_state",                "email"),
         ("otlet_lada",                "email"),
@@ -1788,8 +1789,8 @@ public partial class Database
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
-            SELECT targy, pont, max_pont, datum
-            FROM progress WHERE email = $email ORDER BY datum DESC";
+            SELECT targy, pont, max_pont, MAX(datum, COALESCE(frissitve, datum)) AS utolso
+            FROM progress WHERE email = $email ORDER BY utolso DESC";
         cmd.Parameters.AddWithValue("$email", email.ToLower().Trim());
 
         var records = new List<(string targy, int pont, int maxPont, string datum)>();
@@ -1809,8 +1810,8 @@ public partial class Database
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"
-            SELECT email, nev, osztaly, targy, pont, max_pont, datum
-            FROM progress ORDER BY email, datum DESC";
+            SELECT email, nev, osztaly, targy, pont, max_pont, MAX(datum, COALESCE(frissitve, datum)) AS utolso
+            FROM progress ORDER BY email, utolso DESC";
 
         var raw = new Dictionary<string, (string? nev, string? osztaly,
             List<(string targy, int pont, int maxPont, string datum)> rows)>();
@@ -1985,7 +1986,7 @@ public partial class Database
                 COUNT(*)       as sessions,
                 ROUND(AVG(CAST(p.pont AS REAL) / NULLIF(p.max_pont,0) * 100), 1) as avg_pct,
                 ROUND(MAX(CAST(p.pont AS REAL) / NULLIF(p.max_pont,0) * 100), 1) as best_pct,
-                MAX(p.datum)   as last_session
+                MAX(MAX(p.datum, COALESCE(p.frissitve, p.datum))) as last_session   -- WEB javítás is
             FROM progress p
             LEFT JOIN users u ON LOWER(p.email) = LOWER(u.email)
             {(where.Count > 0 ? "WHERE " + string.Join(" AND ", where) : "")}
@@ -4262,7 +4263,7 @@ public partial class Database
                    u.email, u.osztaly, u.csoport, u.evfolyam,
                    COUNT(DISTINCT DATE(p.datum)) AS aktiv_napok
             FROM users u
-            LEFT JOIN progress p ON LOWER(p.email)=LOWER(u.email)
+            LEFT JOIN progress_aktivitas p ON LOWER(p.email)=LOWER(u.email)
             {whereStr}
             GROUP BY u.email
             ORDER BY aktiv_napok DESC

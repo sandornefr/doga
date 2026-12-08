@@ -765,6 +765,11 @@ function budapestMs(ts) {
     return t;
 }
 // Abszolút (UTC) idő → budapesti „ÉÉÉÉ-HH-NN ÓÓ:PP:MM” (megjelenítéshez, rendezéshez)
+// WEB újrabeadás: a javítás-események is munkavégzés – külön tételként, a saját (budapesti helyi) idejükkel
+function javitasokkal(l) {   // függvény-deklaráció: a betöltéskor futó kód is elérheti
+    return (l || []).flatMap(x => [x, ...(x.javitasok || []).map(j => ({ ...x, pont: j.pont, maxPont: j.maxPont,
+        datum: new Date(j.ido).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }), javitas: true }))]);
+}
 function bpHelyi(ts) { return new Date(ts).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }); }
 // A progress-időbélyeg ms-ban (a régi UTC és az új helyi alak is), a vázlat ISO-idejével összevethető
 function tsMs(ts) {
@@ -1656,7 +1661,7 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
             const helyi = bpHelyi(j.ido);
             if (helyi.slice(0, 10) !== effectiveDate) return;
             const utolso = i === p.javitasok.length - 1;
-            acts.push({ ts:helyi, icon:'fas fa-rotate-right', color:'#f472b6', ido:helyi.slice(11, 16),
+            acts.push({ ts:helyi, ms:Date.parse(j.ido), icon:'fas fa-rotate-right', color:'#f472b6', ido:helyi.slice(11, 16),
                 title:`WEB ágazati: ${webNev} – újra beadva`,
                 sub:`${j.pont}/${j.maxPont} pont (${Math.round(j.pont/j.maxPont*100)}%) · első beadás: ${utcDate(p.datum)}`
                     + (van && utolso && j.pont < j.maxPont && _napiCache.webvazlatok[p.feladat].ms > tsMs(j.ido) ? ' · utána még dolgozott rajta' : ''),
@@ -1673,7 +1678,7 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
         if (sorok.length && v.ms <= Math.max(...sorok.map(p => tsMs(p.frissitve || p.datum)))) return;
         // ha korábban már beadta: a legjobb beadott pont mellett jelezzük, hogy utána is dolgozott rajta
         const beadott = sorok.reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
-        acts.push({ ts:v.dt, icon:'fas fa-code', color:'#d29922', ido:v.dt.slice(11, 16),
+        acts.push({ ts:v.dt, ms:v.ms, icon:'fas fa-code', color:'#d29922', ido:v.dt.slice(11, 16),
             title:`WEB ágazati (folyamatban): ${AGAZATI_LABELS[v.id] || v.id}`,
             sub: beadott ? `beadás (${beadott.pont}/${beadott.maxPont}) után is dolgozott rajta – a Kód ablak újraszámolja`
                          : 'utoljára módosítva – nem nyomott Kész-t',
@@ -1715,7 +1720,9 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
             sub:`${q.pont}/${q.maxPont} pont · ${q.szazalek}%${idoMpStr}` });
     });
 
-    acts.sort((a,b) => (a.ts||'') < (b.ts||'') ? -1 : 1);
+    // abszolút időrend (az őszi óraátállítás ismétlődő órájában is jó, ahol van abszolút idő – ms)
+    const kulcs = a => { const v = a.ms || tsMs(a.ts); return Number.isFinite(v) ? v : 0; };
+    acts.sort((a, b) => kulcs(a) - kulcs(b) || ((a.ts || '') < (b.ts || '') ? -1 : 1));
     return acts;
 }
 
@@ -2560,7 +2567,7 @@ async function omBetolt(csendes) {
             const em = encodeURIComponent(t.email);
             try {
                 const [m, p] = await Promise.all([omJson(`/api/oktato/megoldasok/${em}`), omJson(`/api/progress/${em}/items`).catch(() => [])]);
-                adat.set(t.email, { m: m.megoldasok || [], p: p || [] });
+                adat.set(t.email, { m: m.megoldasok || [], p: javitasokkal(p) });
             } catch { adat.set(t.email, null); }
         }));
     }

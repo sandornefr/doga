@@ -689,6 +689,8 @@ async function loadTanuloProfile(u, page) {
         const ACTIVITY_START = '2026-03-01';
         const activeDates = [];
         items.forEach(i => { if(i.datum) { const d=utcDate(i.datum); if(d>=ACTIVITY_START) activeDates.push(d); } });
+        // WEB újrabeadás: a javítás-események napja is aktív nap (abszolút idő → budapesti nap)
+        items.forEach(i => (i.javitasok || []).forEach(j => { const d = new Date(j.ido).toLocaleDateString('sv-SE', { timeZone:'Europe/Budapest' }); if (d >= ACTIVITY_START) activeDates.push(d); }));
         quizItems.forEach(q => { if(q.submittedAt) { const d=utcDate(q.submittedAt); if(d>=ACTIVITY_START) activeDates.push(d); } });
 
         const maxConsec = calcMaxConsecutive(activeDates);
