@@ -213,6 +213,8 @@ public partial class Database
         try { Exec(conn, "ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0"); } catch { }
         try { Exec(conn, "ALTER TABLE otlet_lada ADD COLUMN tipus TEXT NOT NULL DEFAULT 'otlet'"); } catch { }
         try { Exec(conn, "ALTER TABLE progress ADD COLUMN cel_honap INTEGER"); } catch { }
+        // WEB újrabeadás: a jobb pont ideje (a datum az első beadás ideje marad)
+        try { Exec(conn, "ALTER TABLE progress ADD COLUMN frissitve TEXT"); } catch { }
         try { Exec(conn, "ALTER TABLE szamonkeres ADD COLUMN perc_limit INTEGER NOT NULL DEFAULT 60"); } catch { }
         try { Exec(conn, "ALTER TABLE szamonkeres ADD COLUMN started_at TEXT"); } catch { }
         Exec(conn, @"
@@ -1705,11 +1707,17 @@ public partial class Database
     public bool SaveProgress(ProgressRequest r)
     {
         using var conn = Open();
-        // WEB: feladatonként egy sor – az újabb, jobb beadás felülírja a korábbit (pont + dátum),
-        // a gyengébb vagy egyenlő nem ír semmit (Réka, 2026-12-08: „felülírja, amit korábban megcsinált”)
-        if (r.Targy.ToLower() == "web")
+        // WEB: feladatonként egy sor – az újabb, jobb beadás felülírja a korábbi pontot, a gyengébb vagy egyenlő
+        // nem ír semmit (Réka, 2026-12-08: „felülírja, amit korábban megcsinált”). Az első beadás dátuma (datum)
+        // megmarad, a javítás ideje a frissitve oszlopba kerül (aktív napok, első WEB-nap, régi időszakok változatlanok).
+        // Tranzakcióban (BEGIN IMMEDIATE): két egyszerre érkező beadás sorban fut, így nem vész el a jobb pont,
+        // és az első létrehozás sem duplázódik; az UPDATE feltétele (pont < új pont) is véd (ChatGPT WEB6A89 P1).
+        var web = r.Targy.ToLower() == "web";
+        using var tx = web ? conn.BeginTransaction() : null;
+        if (web)
         {
             using var chk = conn.CreateCommand();
+            chk.Transaction = tx;
             chk.CommandText = @"SELECT id, pont FROM progress
                 WHERE LOWER(email) = $email AND targy = 'web' AND feladat = $feladat
                 ORDER BY pont DESC, id DESC LIMIT 1";
@@ -1720,21 +1728,24 @@ public partial class Database
                 if (rd.Read()) { regiId = rd.GetInt64(0); regiPont = rd.GetInt32(1); }
             if (regiId is long id)
             {
-                if (r.Pont <= regiPont) return false;
+                if (r.Pont <= regiPont) return false;   // a tranzakció írás nélkül zárul
                 using var upd = conn.CreateCommand();
+                upd.Transaction = tx;
                 upd.CommandText = @"UPDATE progress SET pont = $pont, max_pont = $max_pont,
-                    nev = COALESCE($nev, nev), osztaly = COALESCE($osztaly, osztaly), datum = datetime('now', 'localtime')
-                    WHERE id = $id";
+                    nev = COALESCE($nev, nev), osztaly = COALESCE($osztaly, osztaly), frissitve = datetime('now', 'localtime')
+                    WHERE id = $id AND pont < $pont";
                 upd.Parameters.AddWithValue("$pont",     r.Pont);
                 upd.Parameters.AddWithValue("$max_pont", r.MaxPont);
                 upd.Parameters.AddWithValue("$nev",      string.IsNullOrWhiteSpace(r.Nev) ? DBNull.Value : r.Nev);
                 upd.Parameters.AddWithValue("$osztaly",  string.IsNullOrWhiteSpace(r.Osztaly) ? DBNull.Value : r.Osztaly);
                 upd.Parameters.AddWithValue("$id",       id);
-                upd.ExecuteNonQuery();
-                return true;
+                var valtozott = upd.ExecuteNonQuery() > 0;
+                tx!.Commit();
+                return valtozott;
             }
         }
         using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
         cmd.CommandText = @"
             INSERT INTO progress (email, nev, osztaly, targy, feladat, pont, max_pont, mode, datum)
             VALUES ($email, $nev, $osztaly, $targy, $feladat, $pont, $max_pont, $mode, datetime('now', 'localtime'))";
@@ -1747,6 +1758,7 @@ public partial class Database
         cmd.Parameters.AddWithValue("$max_pont",r.MaxPont);
         cmd.Parameters.AddWithValue("$mode",    r.Mode ?? "gyakorlo");
         cmd.ExecuteNonQuery();
+        tx?.Commit();
         return true;
     }
 
@@ -3783,18 +3795,19 @@ public partial class Database
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = @"SELECT targy, feladat, pont, max_pont, datum
+        cmd.CommandText = @"SELECT targy, feladat, pont, max_pont, datum, frissitve
             FROM progress WHERE LOWER(email) = LOWER($email) ORDER BY datum DESC";
         cmd.Parameters.AddWithValue("$email", email.Trim());
         var list = new List<ProgressDetailItem>();
         using var r = cmd.ExecuteReader();
         while (r.Read())
             list.Add(new ProgressDetailItem {
-                Targy   = r.GetString(0),
-                Feladat = r.IsDBNull(1) ? "" : r.GetString(1),
-                Pont    = r.GetInt32(2),
-                MaxPont = r.GetInt32(3),
-                Datum   = r.IsDBNull(4) ? "" : r.GetString(4)
+                Targy     = r.GetString(0),
+                Feladat   = r.IsDBNull(1) ? "" : r.GetString(1),
+                Pont      = r.GetInt32(2),
+                MaxPont   = r.GetInt32(3),
+                Datum     = r.IsDBNull(4) ? "" : r.GetString(4),
+                Frissitve = r.IsDBNull(5) ? null : r.GetString(5)
             });
         return list;
     }

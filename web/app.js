@@ -3747,12 +3747,16 @@ async function loadWebBeadva(u) {
 }
 
 // ── Progress tracking ─────────────────────────────────────────────────────
-const _progressPosted = new Map(); // "email:web:taskId" -> az ebben a munkamenetben beadott pont
+const _progressPosted = new Set(); // "email:web:taskId" – nem tanulónál (a localStorage-os jelző mellett)
+// Tanulónál a beküldés a küldéskori feladathoz kötve (taskId + generáció); a szerver által megerősített
+// legjobb pont külön (_webLegjobb) – így feladatváltás vagy késő válasz nem ír rossz helyre (ChatGPT WEB6A89 P2)
+const _webKuldes = new Map();      // taskId -> { gen, pont } – úton lévő beküldés
+let _webKuldGen = 0;
 
-// Tanulónál az újrabeadás: ha már beadta, de most több pontja van, mint a legjobb beadott (a szerver felülírja)
-function webUjrabeadhato(score, total) {
-  if (!currentTask || !portalTanulo() || !_webBeadva.has(currentTask.id)) return false;
-  const legjobb = _webLegjobb.get(currentTask.id) || 0;
+// Tanulónál az újrabeadás: ha már beadta, de most több pontja van, mint a legjobb megerősített (a szerver felülírja)
+function webUjrabeadhato(taskId, score, total) {
+  if (!portalTanulo() || !_webBeadva.has(taskId)) return false;
+  const legjobb = _webLegjobb.get(taskId) || 0;
   return legjobb < total && score > legjobb;
 }
 
@@ -3766,24 +3770,34 @@ function maybePostProgress() {
   try { u = JSON.parse(kandoRaw); } catch { return; }
   const email = u.email;
   if (!email) return;
-  const key = `${email}:web:${currentTask.id}`;
-  const tanuloE = !!portalTanulo();
+  const taskId = currentTask.id;
+  const key = `${email}:web:${taskId}`;
+  const tanulo = portalTanulo();
   // Tanulónál a szerver tudja (progress), máshol localStorage – oldalfrissítés után sem postol újra
   const lsKey = 'webDone_' + key;
-  // Tanulónál újra beadható, ha javított (webUjrabeadhato) – a szerver csak a jobb pontot írja felül
-  if (tanuloE) {
-    if (_webBeadva.has(currentTask.id) && !webUjrabeadhato(score, total)) return;
-  } else if (_progressPosted.has(key) || localStorage.getItem(lsKey)) return;
-  const elozo = { beadva: _webBeadva.has(currentTask.id), legjobb: _webLegjobb.get(currentTask.id), posted: _progressPosted.get(key) };
-  _progressPosted.set(key, score);
-  if (tanuloE) { _webBeadva.add(currentTask.id); _webLegjobb.set(currentTask.id, Math.max(score, elozo.legjobb || 0)); }
-  else localStorage.setItem(lsKey, '1');
-  const visszaallit = () => {   // sikertelen küldésnél újra próbálható legyen
-    if (!tanuloE) return;
-    if (!elozo.beadva) _webBeadva.delete(currentTask.id);
-    if (elozo.legjobb === undefined) _webLegjobb.delete(currentTask.id); else _webLegjobb.set(currentTask.id, elozo.legjobb);
-    if (elozo.posted === undefined) _progressPosted.delete(key); else _progressPosted.set(key, elozo.posted);
-    statusEl.textContent = 'A beadás nem sikerült – próbáld újra!';
+  let kuldes = null;
+  if (tanulo) {
+    if (_webKuldes.has(taskId)) return;   // ehhez a feladathoz már úton van egy beküldés
+    if (_webBeadva.has(taskId) && !webUjrabeadhato(taskId, score, total)) return;
+    kuldes = { gen: ++_webKuldGen, pont: score };
+    _webKuldes.set(taskId, kuldes);
+  } else {
+    if (_progressPosted.has(key) || localStorage.getItem(lsKey)) return;
+    _progressPosted.add(key);
+    localStorage.setItem(lsKey, '1');
+  }
+  // a válasz csak a saját (küldéskori) feladatát és beküldését kezeli
+  const vege = (ok, mentve) => {
+    if (!kuldes || _webKuldes.get(taskId) !== kuldes) return;
+    _webKuldes.delete(taskId);
+    if (ok) {
+      _webBeadva.add(taskId);
+      if (score > (_webLegjobb.get(taskId) || 0)) _webLegjobb.set(taskId, score);
+      // mentve:false → a szerveren már legalább ennyi volt (pl.: másik lapon beadta): a hiteles pont a szerverről
+      if (mentve === false) loadWebBeadva(tanulo);
+    } else if (currentTask && currentTask.id === taskId) {
+      statusEl.textContent = 'A beadás nem sikerült – próbáld újra!';
+    }
     updateKeszBtnState();
   };
   fetch('https://agazati.up.railway.app/api/progress', {
@@ -3794,11 +3808,16 @@ function maybePostProgress() {
       nev: u.nev || '',
       osztaly: u.osztaly ? `${u.evfolyam || ''}.${u.osztaly}` : '',
       targy: 'web',
-      feladat: currentTask.id,
+      feladat: taskId,
       pont: score,
       maxPont: total
     })
-  }).then(r => { if (!r.ok) visszaallit(); }).catch(visszaallit);
+  }).then(async r => {
+    if (!r.ok) return vege(false);
+    let d = {};
+    try { d = await r.json(); } catch {}
+    vege(true, d && d.mentve);
+  }).catch(() => vege(false));
 }
 
 function markWebTaskDone() {
@@ -3813,12 +3832,22 @@ function updateKeszBtnState() {
   if (!kandoRaw || !currentTask) return;
   let u;
   try { u = JSON.parse(kandoRaw); } catch { return; }
-  const key = `${u.email}:web:${currentTask.id}`;
-  const done = _progressPosted.has(key) || _webBeadva.has(currentTask.id)
-    || (!portalTanulo() && !!localStorage.getItem('webDone_' + key));
+  const taskId = currentTask.id;
+  const key = `${u.email}:web:${taskId}`;
+  const tanuloE = !!portalTanulo();
   const score = parseInt(scoreCurrent?.textContent || '0'), total = parseInt(scoreTotal?.textContent || '0');
-  const legjobb = portalTanulo() ? _webLegjobb.get(currentTask.id) : undefined;
-  if (done && webUjrabeadhato(score, total)) {
+  if (tanuloE && _webKuldes.has(taskId)) {
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Beküldés…';
+    btn.title = '';
+    btn.disabled = true;
+    btn.style.background = '#374151';
+    btn.style.borderColor = '#4b5563';
+    btn.style.cursor = 'default';
+    return;
+  }
+  const done = tanuloE ? _webBeadva.has(taskId) : (_progressPosted.has(key) || !!localStorage.getItem('webDone_' + key));
+  const legjobb = tanuloE ? _webLegjobb.get(taskId) : undefined;
+  if (done && webUjrabeadhato(taskId, score, total)) {
     // beadás után javított: újra beadhatja, a jobb pont felülírja a korábbit
     btn.innerHTML = `<i class="fas fa-rotate-right"></i> Újra beadom (${score}/${total})`;
     btn.title = `Eddig beadva: ${legjobb || 0}/${total}. Az újabb, jobb beadás felülírja a korábbit.`;

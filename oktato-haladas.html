@@ -751,6 +751,12 @@ function applyFilters() {
 // UTC string → Budapest dátum (YYYY-MM-DD)
 // A szerver 2026-10-03 0:31 óta helyi (budapesti) időt ír, korábban UTC-t volt.
 function tsHelyi(ts) { return String(ts).replace('T', ' ') >= '2026-10-03 00:31:00'; }
+// A progress-időbélyeg ms-ban (a régi UTC és az új helyi alak is), a vázlat ISO-idejével összevethető
+function tsMs(ts) {
+    if (!ts) return 0;
+    const t = String(ts).replace(' ', 'T');
+    return tsHelyi(ts) ? new Date(t).getTime() : new Date(t + 'Z').getTime();
+}
 function utcDate(ts) {
     if (!ts) return '';
     if (tsHelyi(ts)) return String(ts).replace('T', ' ').slice(0, 10);
@@ -1570,7 +1576,8 @@ async function betoltWebVazlatok(email) {
             const d = JSON.parse(v);
             if (!(d.html || d.css) || !d.lastSaved) return;
             // a lastSaved UTC (ISO) → budapesti idő "YYYY-MM-DD HH:MM:SS"
-            ki[id] = { id, html: d.html || '', css: d.css || '', dt: new Date(d.lastSaved).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }) };
+            ki[id] = { id, html: d.html || '', css: d.css || '', ms: Date.parse(d.lastSaved) || 0,
+                       dt: new Date(d.lastSaved).toLocaleString('sv-SE', { timeZone: 'Europe/Budapest' }) };
         } catch (e) { /* nincs mentés / hiba: kihagyjuk */ }
     }));
     return ki;
@@ -1619,17 +1626,31 @@ function buildActsForDate(s, progressItems, quizItems, effectiveDate) {
         const van = !!(_napiCache?.webvazlatok || {})[p.feladat];
         acts.push({ ts:p.datum, icon:'fas fa-code', color: isKavezos ? '#22c55e' : '#f472b6', ido:fmtIdo(p.datum),
             title:`${isKavezos ? 'WEB kávézó' : 'WEB ágazati'}: ${webNev}`,
-            sub:`${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%)`
-                + (van && p.pont < p.maxPont && _napiCache.webvazlatok[p.feladat].dt > (p.datum || '') ? ' · beadás után még dolgozott rajta – a Kód ablak újraszámolja' : ''),
+            sub: (p.frissitve ? `első beadás – azóta javítva: most ${p.pont}/${p.maxPont} pont` : `${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%)`)
+                + (van && p.pont < p.maxPont && _napiCache.webvazlatok[p.feladat].ms > tsMs(p.frissitve || p.datum) ? ' · beadás után még dolgozott rajta – a Kód ablak újraszámolja' : ''),
+            btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
+    });
+
+    // WEB javított újrabeadás (a jobb pont ideje: frissitve; az első beadás napja a datum)
+    progressItems.filter(p => p.targy==='web' && p.frissitve && utcDate(p.frissitve)===effectiveDate).forEach(p => {
+        const webNev = AGAZATI_LABELS[p.feladat] || p.feladat;
+        const van = !!(_napiCache?.webvazlatok || {})[p.feladat];
+        acts.push({ ts:p.frissitve, icon:'fas fa-rotate-right', color:'#f472b6', ido:fmtIdo(p.frissitve),
+            title:`WEB ágazati: ${webNev} – újra beadva`,
+            sub:`${p.pont}/${p.maxPont} pont (${Math.round(p.pont/p.maxPont*100)}%) · első beadás: ${utcDate(p.datum)}`
+                + (van && p.pont < p.maxPont && _napiCache.webvazlatok[p.feladat].ms > tsMs(p.frissitve) ? ' · utána még dolgozott rajta' : ''),
             btn: van ? `<button class="kod-btn" onclick="openWebKodModal('${p.feladat}')"><i class="fas fa-eye"></i> Kód</button>` : '' });
     });
 
     // Folyamatban lévő (nem „Kész”-re nyomott) WEB munkák, azon a napon, amikor utoljára módosította
     Object.values(_napiCache?.webvazlatok || {}).filter(v => v.dt.slice(0, 10) === effectiveDate).forEach(v => {
-        const keszAznap = progressItems.some(p => p.targy === 'web' && p.feladat === v.id && utcDate(p.datum) === effectiveDate);
-        if (keszAznap) return;   // a kész sorhoz már van Kód gomb
+        const sorok = progressItems.filter(p => p.targy === 'web' && p.feladat === v.id);
+        // aznapi (első vagy javított) beadás sorához már van Kód gomb és utána-munka jelzés
+        if (sorok.some(p => utcDate(p.datum) === effectiveDate || (p.frissitve && utcDate(p.frissitve) === effectiveDate))) return;
+        // a mentett munkát utána még beadta → nincs folyamatban lévő rész (a valós időrend dönt, nem a nap)
+        if (sorok.length && v.ms <= Math.max(...sorok.map(p => tsMs(p.frissitve || p.datum)))) return;
         // ha korábban már beadta: a legjobb beadott pont mellett jelezzük, hogy utána is dolgozott rajta
-        const beadott = progressItems.filter(p => p.targy === 'web' && p.feladat === v.id).reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
+        const beadott = sorok.reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
         acts.push({ ts:v.dt, icon:'fas fa-code', color:'#d29922', ido:v.dt.slice(11, 16),
             title:`WEB ágazati (folyamatban): ${AGAZATI_LABELS[v.id] || v.id}`,
             sub: beadott ? `beadás (${beadott.pont}/${beadott.maxPont}) után is dolgozott rajta – a Kód ablak újraszámolja`
@@ -1761,6 +1782,7 @@ async function renderNapiContent(s, dateStr) {
     _napiCache = { email: s.email, progressItems, quizItems, megoldasok: mg.megoldasok || [], plusz: mg.plusz || [], webvazlatok, regiKodok,
                    activeDays: buildActiveDays(s, progressItems, quizItems) };
     Object.values(webvazlatok).forEach(v => { if (v.dt) _napiCache.activeDays.add(v.dt.slice(0, 10)); });
+    progressItems.forEach(p => { if (p.frissitve) _napiCache.activeDays.add(utcDate(p.frissitve)); });   // WEB javított újrabeadás
     (_napiCache.megoldasok).forEach(m => { if (m.frissitve) _napiCache.activeDays.add(utcDate(m.frissitve)); });
 
     if (document.getElementById('detail-content')) renderNapiView();
@@ -1779,6 +1801,7 @@ function updatePills(students) {
 
 // ── Kód megtekintése + elfogadás + plusz pont ────────────────────────────────
 let _kodAktualis = null;   // a megnyitott megoldás
+let _kodNyitas = 0;        // minden megnyitás/bezárás lépteti – a késő aszinkron válasz így nem fest át másik nézetet
 
 async function openKodModal(id) {
     document.getElementById('kod-modal').style.display = 'flex';
@@ -1787,12 +1810,16 @@ async function openKodModal(id) {
     document.getElementById('kod-meta').textContent = '';
     document.getElementById('kod-elfogad-sor').innerHTML = '';
     document.getElementById('kod-info').textContent = '';
+    const n = ++_kodNyitas;
+    _kodAktualis = null;
     try {
         const res = await authFetch(`${API}/api/oktato/megoldas/${id}`);
         if (!res.ok) throw new Error(res.status);
-        _kodAktualis = await res.json();
+        const adat = await res.json();
+        if (n !== _kodNyitas) return;
+        _kodAktualis = adat;
         renderKodModal();
-    } catch (e) { document.getElementById('kod-cim').textContent = 'Betöltési hiba: ' + e.message; }
+    } catch (e) { if (n === _kodNyitas) document.getElementById('kod-cim').textContent = 'Betöltési hiba: ' + e.message; }
 }
 
 function openRegiKodModal(feladat) {
@@ -1800,6 +1827,7 @@ function openRegiKodModal(feladat) {
     if (!kod) return;
     document.getElementById('kod-modal').style.display = 'flex';
     document.getElementById('kod-info').textContent = '';
+    ++_kodNyitas;
     _kodAktualis = { id: null, egyszeru: true, email: _napiCache.email, nev: currentDetailData?.nev || _napiCache.email, feladat, kod };
     renderKodModal();
 }
@@ -1809,24 +1837,33 @@ function openWebKodModal(feladat) {
     if (!v) return;
     document.getElementById('kod-modal').style.display = 'flex';
     document.getElementById('kod-info').textContent = '';
+    const n = ++_kodNyitas;
     _kodAktualis = { id: null, web: true, email: _napiCache.email, nev: currentDetailData?.nev || _napiCache.email,
                      feladat, kod: v.html, css: v.css, frissitve: v.dt, ujraszamolt: null };
     renderKodModal();
-    webUjraszamol(_kodAktualis);
+    webUjraszamol(_kodAktualis, n);
 }
 
 // A mentett WEB munka pontjainak újraszámolása a WEB dolgozat ellenőrzéseivel (web/web-ellenorzes.js → web/app.js),
 // a validálás képekkel együtt (webvalid_<feladat>) – így a beadás után végzett javítás is látszik (Réka, 2026-12-08)
-async function webUjraszamol(m) {
+async function webUjraszamol(m, n) {
+    const ervenyes = () => n === _kodNyitas && _kodAktualis === m;
     try {
-        let vh = false, vc = false;
-        const r = await authFetch(`${API}/api/user-state/${encodeURIComponent(m.email)}/webvalid_${m.feladat}`);
-        if (r.ok) { try { const k = JSON.parse((await r.json()).value || '{}'); vh = !!k.html; vc = !!k.css; } catch (e) {} }
+        // a validálás képek: nincs mentve → nincs pont; letöltési/olvasási hiba → külön jelezzük (nem „hiányzik”)
+        let vh = false, vc = false, validHiba = false;
+        try {
+            const r = await authFetch(`${API}/api/user-state/${encodeURIComponent(m.email)}/webvalid_${m.feladat}`);
+            if (!r.ok) validHiba = true;
+            else {
+                const v = (await r.json()).value;
+                if (v) { const k = JSON.parse(v); vh = !!k.html; vc = !!k.css; }
+            }
+        } catch (e) { validHiba = true; }
         const e = await WebEllenorzes.pontoz('web/', m.feladat, JSON.stringify({ html: m.kod, css: m.css, vh, vc }));
-        if (_kodAktualis !== m) return;
-        m.ujraszamolt = e;
+        if (!ervenyes()) return;
+        m.ujraszamolt = Object.assign(e, { validHiba });
     } catch (err) {
-        if (_kodAktualis !== m) return;
+        if (!ervenyes()) return;
         m.ujraszamolt = { hiba: true };
     }
     renderKodModal();
@@ -1834,6 +1871,7 @@ async function webUjraszamol(m) {
 
 function closeKodModal() {
     document.getElementById('kod-modal').style.display = 'none';
+    ++_kodNyitas;
     _kodAktualis = null;
 }
 
@@ -1855,11 +1893,12 @@ function renderKodModal() {
             .reduce((a, p) => (!a || p.pont > a.pont ? p : a), null);
         const u = m.ujraszamolt;
         let meta = `Utoljára mentve: ${escHtml(m.frissitve)}`;
-        meta += beadott ? ` · beadva: <b>${beadott.pont}/${beadott.maxPont}</b> (${escHtml(beadott.datum)})` : ' · még nem nyomott Kész-t';
+        meta += beadott ? ` · beadva: <b>${beadott.pont}/${beadott.maxPont}</b> (${escHtml(beadott.frissitve ? 'javítva ' + beadott.frissitve : beadott.datum)})` : ' · még nem nyomott Kész-t';
         meta += !u ? ' · <i class="fas fa-spinner fa-spin"></i> pontok újraszámolása…'
               : u.hiba ? ' · az újraszámolás nem sikerült'
               : ` · a mentett munka most: <b style="color:${u.pont >= u.max ? '#3fb950' : '#d29922'}">${u.pont}/${u.max}</b> pont`
-                + (beadott && u.pont > beadott.pont ? ' (javított, de még nem adta be újra)' : '');
+                + (beadott && u.pont > beadott.pont ? ' (javított, de még nem adta be újra)' : '')
+                + (u.validHiba ? ' · <span style="color:#f85149">a validálás képeket nem sikerült betölteni – a 2 validálási szempont bizonytalan</span>' : '');
         document.getElementById('kod-meta').innerHTML = meta;
         document.getElementById('kod-szoveg').textContent = `<!-- ===== HTML ===== -->\n${m.kod || '(üres)'}\n\n/* ===== CSS ===== */\n${m.css || '(üres)'}`;
         const hianyzo = u && !u.hiba ? u.reszletek.filter(x => !x.ok) : [];
