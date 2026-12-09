@@ -35,7 +35,7 @@
   // Gyorsítótár (Réka, 2026-12-09: „30 perc is eltelik, mire látszik a javítás”): a GitHub Pages 10 percig
   // engedi tárolni a fájlt, ezért a böngésző minden ellenőrzésnél rákérdez, változott-e (no-cache: ha nem, rövid
   // „nem változott” válasz jön, így az újraellenőrzés gyors marad). A GitHub saját tárolóját (CDN) és a közzététel
-  // idejét a böngésző nem tudja megkerülni – ezért az eredmény mutatja, mikor frissült utoljára az oldal a GitHubon.
+  // idejét a böngésző nem tudja megkerülni – ezért az eredmény mutatja a letöltött HTML-oldalak módosítási idejét.
   const IDOKORLAT = 15000;
   class HalozatHiba extends Error {}
   async function kerFetch(cim, opciok) {
@@ -270,8 +270,10 @@
           ? '<span class="we-p kesobb"><i class="fas fa-hourglass-half"></i> még nincs fent – a Témaoldal feladatnál készíted el</span>'
           : '<span class="we-p rossz"><i class="fas fa-xmark"></i> nincs fent a GitHubon</span>'}</td></tr>`).join('')}</tbody></table>` + frissSor(e);
   }
-  // „Ellenőrizve 10:55 · a GitHubon utoljára frissült: 10:42 (13 perce)” – ha a tanuló javítása ennél későbbi,
-  // a GitHub még nem tette közzé (pár perc, terheléskor több), nem a pontozó késik.
+  // „Ellenőrizve 10:55 · a HTML-oldalak módosítási ideje a GitHubon: 10:42 (13 perce)”. Ez a kiszolgáló által jelzett
+  // idő (Last-Modified, a HTML-ek legkésőbbije; a CSS és a képek nem számítanak bele) – támpont, nem a közzététel
+  // bizonyított ideje (ChatGPT Kódellenőr, 2026-12-09, P3). Ha a tanuló ennél később töltött fel, lehet, hogy a
+  // GitHub még a régi változatot adja.
   const IDO = { hour: '2-digit', minute: '2-digit' };
   function idoSzoveg(ms) {
     const d = new Date(ms), ma = new Date();
@@ -283,9 +285,9 @@
     let t = 'Ellenőrizve ' + new Date(e.ellenorizve).toLocaleTimeString('hu-HU', IDO);
     if (e.frissult) {
       const perc = Math.max(0, Math.round((e.ellenorizve - e.frissult) / 60000));
-      t += ' · a GitHubon utoljára frissült: ' + idoSzoveg(e.frissult) + (perc < 120 ? ` (${perc ? perc + ' perce' : 'most'})` : '');
+      t += ' · a HTML-oldalak módosítási ideje a GitHubon: ' + idoSzoveg(e.frissult) + (perc < 120 ? ` (${perc ? perc + ' perce' : 'most'})` : '');
     }
-    return `<p class="we-friss" title="A GitHub a feltöltés után pár perccel (terheléskor később) teszi közzé az oldalt. Ha a tanuló ennél később javított, a GitHubon még a régi változat van fent."><i class="far fa-clock"></i> ${esc(t)}</p>`;
+    return `<p class="we-friss" title="A GitHub által jelzett idő, csak támpont. A GitHub a feltöltés után általában pár perc alatt teszi közzé az oldalt, terheléskor később. Ha a tanuló ennél később töltött fel, lehet, hogy még a régi változat jön: várj pár percet, és ellenőrizd újra."><i class="far fa-clock"></i> ${esc(t)}</p>`;
   }
 
   window.WebEllenor = { OLDALAK, alap, jo, ellenoriz, rajz, nevEgyezik, JEGYES };
