@@ -359,6 +359,7 @@ const KEP_KIT = /\.(jpe?g|png|gif|webp)$/i;
 // hogy egy rossz fájl ne buktassa el az egész beadást (ChatGPT kontroll, 2026-12-09).
 const NEV_RE = /^[\p{L}\p{M}\p{N} ._()\-]+$/u;
 function nevHiba(nev) {
+  nev = String(nev || '').trim();   // a szerver is levágja a szélső szóközöket
   if (!nev || nev.length > 100) return 'túl hosszú vagy üres fájlnév (legfeljebb 100 karakter)';
   if (nev.startsWith('.')) return 'a fájlnév nem kezdődhet ponttal';
   if (!NEV_RE.test(nev)) return 'a fájlnévben nem megengedett karakter van';
@@ -430,7 +431,7 @@ async function pillanatkep(url) {
   // A képek laposan, a nevükkel mentődnek (mint a kézi feltöltésnél); az ellenőrző név szerint keresi őket.
   const nevek = new Map();   // kisbetűs név → az első kép útvonala
   for (const [ut, cim] of kepek) {
-    const nev = ut.split('/').pop(), kulcs = nev.toLowerCase();
+    const nev = ut.split('/').pop().trim(), kulcs = nev.toLowerCase();
     if (nevek.has(kulcs)) { kihagyva.push(ut + ' (ugyanilyen nevű kép már van: ' + nevek.get(kulcs) + ')'); continue; }
     nevek.set(kulcs, ut);
     const nh = nevHiba(nev);

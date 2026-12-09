@@ -153,6 +153,16 @@ function temaEgyezik(h1, tema) {
   return n(h1) === n(tema) || n(h1) === n(tema.replace(/\s*\(.*?\)\s*/g, ' '));
 }
 const fajlnev = href => decodeURIComponent(String(href || '').split(/[?#]/)[0]).split('/').pop().toLowerCase();
+// A href ugyanarra a gyökérbeli fájlra mutat-e, mint a cel (pl.: index.html). Az alap a GitHub-cím, fájlforrásnál egy
+// helyettesítő gyökér; query és # nem számít, a kis-nagybetű sem (mint a fajlnev-nél).
+function egyezoCel(href, cel, alap) {
+  const gyoker = alap || 'https://beadas.invalid/oldal/';
+  try {
+    const u = new URL(String(href || '').trim(), gyoker), c = new URL(cel, gyoker);
+    u.search = ''; u.hash = '';
+    return decodeURIComponent(u.href).toLowerCase() === decodeURIComponent(c.href).toLowerCase();
+  } catch (e) { return false; }
+}
 
 // ── Források: ugyanazt az ellenőrzést kapja a feltöltött fájl és a github.io oldal ──
 // szoveg(út): a fájl szövege vagy null · letezik(út): van-e ilyen fájl · meret(út): bájt vagy null
@@ -273,7 +283,11 @@ async function ellenoriz(b, f) {
     const d = new DOMParser().parseFromString(t, 'text/html');
     const linkek = [...d.querySelectorAll('nav a, a')].map(a => a.getAttribute('href') || '');
     const kell = sz.uj && o === sz.tema ? 'index.html' : sz.tema;
-    if (!linkek.some(h => fajlnev(h) === kell)) hianyzik.push(o);
+    // Új szorgalmi: a link a gyökérben lévő fájlra mutasson (a „nincs/pingvinek.html” nem jó, ChatGPT kontroll,
+    // 2026-12-09). A feloldás a weboldal gyökeréhez képest; GitHubról a valódi cím is elfogadott.
+    // Régi szerkezet: változatlanul a fájlnév számít.
+    const jo = sz.uj ? h => egyezoCel(h, kell, f.alap) : h => fajlnev(h) === kell;
+    if (!linkek.some(jo)) hianyzik.push(o);
     // Új szorgalmi: csak az index ↔ témaoldal út számít. A közös index a korábbi szorgalmikra is linkel, ezek nincsenek
     // a beadásban (pillanatkép, kézi feltöltés) – nem hibák (ChatGPT kontroll, 2026-12-09, P2).
     if (sz.uj) continue;
