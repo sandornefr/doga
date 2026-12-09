@@ -38,6 +38,16 @@ window.IKT_TEMAK = [
   ['Programozási nyelvek', 'nyelv | megalkotás éve | mire használják', 'a 3 legnépszerűbb programozási nyelvet'],
 ];
 
+// Szorgalmi témaoldal fájlneve (Réka, 2026-12-09: „mi adjuk a fájlnevet”): a téma neve ékezet, zárójeles rész
+// és névelő nélkül, kötőjellel, pl.: 9. Pingvinek → pingvinek.html, 3. A Naprendszer bolygói → naprendszer-bolygoi.html.
+// A tanuló a külön „szorgalmi” repójában ezen a néven készíti el a témaoldalt.
+window.iktTemaFajl = function (sorszam) {
+  const t = window.IKT_TEMAK[sorszam - 1];
+  if (!t) return null;
+  return String(t[0]).replace(/\(.*?\)/g, ' ').replace(/^\s*az?\s+/i, '').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.html';
+};
+
 // Egy szövegből (a tanuló témaoldalának h1-éből vagy title-jéből) melyik téma: a sorszám, vagy null.
 // Kis-nagybetű, ékezet, írásjel, zárójeles rész nem számít; ha több téma is illik, a leghosszabb nevű nyer.
 window.iktTemaAzonosit = function (szoveg) {

@@ -81,20 +81,20 @@ iframe.minta{width:100%;height:200px;border:1px solid #cbd2d9;border-radius:8px;
   <div class="alcim">9. évfolyam · az eddig tanultak: HTML oldal, címsorok, bekezdés, kép, link, listák, táblázat, menü</div>
 
   <div class="card">
-    <div class="sarga" style="margin-top:0;margin-bottom:12px"><b>Hol dolgozz?</b> A saját meghajtódon lévő IKT mappában nyisd meg a korábban megkezdett weboldaladat VS Code-ban, és azt folytasd! Nem kell új weboldalt kezdened.</div>
-    <p>A saját weboldaladra készíts egy új oldalt a témádról.</p>
+    <div class="sarga" id="hol" style="margin-top:0;margin-bottom:12px"><b>Hol dolgozz?</b> A saját meghajtódon lévő IKT mappában nyisd meg a korábban megkezdett weboldaladat VS Code-ban, és azt folytasd! Nem kell új weboldalt kezdened.</div>
+    <p id="bevezeto">A saját weboldaladra készíts egy új oldalt a témádról.</p>
     <div id="temam" class="temam">A témád betöltése…</div>
   </div>
 
   <h2>Feladatok</h2>
   <div class="card">
-    <ol class="lepesek">
-      <li>Az IKT mappádban hozz létre egy új fájlt <code>tema.html</code> néven! (Ugyanott, ahol az <code>index.html</code> van.)</li>
+    <ol class="lepesek" id="lepesek">
+      <li data-k="fajl">Az IKT mappádban hozz létre egy új fájlt <code>tema.html</code> néven! (Ugyanott, ahol az <code>index.html</code> van.)</li>
       <li>Hozd létre az alap HTML szerkezetet!</li>
       <li>Állítsd a nyelvet magyarra!</li>
       <li>Csatold a css mappában lévő style.css-t!</li>
-      <li>A weboldal lapfülön megjelenő címe: Weboldalam</li>
-      <li>Készítsd el a navigációt! Ügyelj arra, hogy a többi oldaladról is elérhető legyen az új témaoldalad!</li>
+      <li data-k="title">A weboldal lapfülön megjelenő címe: Weboldalam</li>
+      <li data-k="nav">Készítsd el a navigációt! Ügyelj arra, hogy a többi oldaladról is elérhető legyen az új témaoldalad!</li>
       <li>Főcímként írd ki a témád nevét!</li>
       <li>Készíts öt alcímet ebben a sorrendben: Bemutatás, Érdekességek, Jellemzők, Adatok, Rangsor!</li>
       <li>A Bemutatás alcím alá írj egy legalább 2 mondatos bekezdést, amelyben a saját szavaiddal bemutatod a témádat!</li>
@@ -111,10 +111,10 @@ th, td {
     padding: 5px;
 }</pre></li>
       <li>Nézz utána az interneten, mi a 3 „leg” a témádban! Hogy mit keress, azt a témád alatt látod. Írd be őket a Rangsor alá rendezett listába, a legelsővel kezdve! (Pl.: a 3 legnagyobb lófajta: shire, belga hidegvérű, clydesdale.)</li>
-      <li>Mentsd el! A munkádat lent, a <b>Beadás</b> részben add be, kétféleképpen teheted:
+      <li data-k="beadas">Mentsd el! A munkádat lent, a <b>Beadás</b> részben add be, kétféleképpen teheted:
         <ul class="masold">
           <li>Töltsd fel ide az összes fájlodat: <code>index.html</code>, <code>keplink.html</code>, <code>listak.html</code>, <code>orarend.html</code>, <code>tema.html</code>, <code>style.css</code>, a kollázs képed (<code>kollazs.jpg</code> vagy <code>kollazs.png</code>), a kedvenc gyümölcsöd képe és a témád képe!</li>
-          <li>Vagy töltsd fel GitHubra az új oldalt, frissítsd a többi oldaladat is (a navigáció miatt), ne felejtsd el feltölteni a képet sem, és másold be ide a github.io-s webcímedet!</li>
+          <li>Vagy töltsd fel GitHubra az új oldalt, frissítsd a többi oldaladat is (a navigáció miatt), ne felejtsd el feltölteni a képet sem, és másold be ide a github.io-s webcímedet! A beadáskor elmentjük az oldalad mostani állapotát.</li>
         </ul></li>
     </ol>
     <div class="sarga"><i class="fas fa-magnifying-glass"></i> Ellenőrizd a böngészőben: minden menüpont működik? A kép látszik?</div>
@@ -136,7 +136,7 @@ th, td {
   <div id="beadas-resz">
     <h2 id="beadas-cim">Beadás</h2>
     <div class="card">
-      <p>Válaszd ki a fájljaidat (több is lehet egyszerre), vagy húzd ide őket. Vagy csak a github.io-s webcímedet add meg. Újra beadva a régi fájlok helyére az újak kerülnek.</p>
+      <p>Válaszd ki a fájljaidat (több is lehet egyszerre), vagy húzd ide őket. Vagy csak a github.io-s webcímedet add meg: ilyenkor a beadás pillanatában elmentjük az oldalad mostani állapotát. Újra beadva a régi fájlok helyére az újak kerülnek.</p>
       <div class="drop" id="drop" tabindex="0">
         <i class="fas fa-cloud-arrow-up"></i>
         Kattints ide, vagy húzd ide a fájlokat<br>
@@ -157,7 +157,7 @@ th, td {
   </div>
 </template>
 
-<script src="temak.js?v=2"></script>
+<script src="temak.js?v=3"></script>
 <script>
 const TEMAK = window.IKT_TEMAK;
 const API = 'https://agazati.up.railway.app';
@@ -236,6 +236,7 @@ const JOGOS = !!u && (u.szerep === 'oktato' || u._tesztMod || String(u.evfolyam 
 const SZORG = (() => { const n = +new URLSearchParams(location.search).get('szorgalmi'); return n >= 1 && n <= 35 ? n : null; })();
 let kapottSorszam = null;   // a kötelező téma sorszáma
 const aktivFeladat = SZORG ? 'szorgalmi-' + SZORG : FELADAT;   // amit bead: 'temaoldal' vagy 'szorgalmi-<sorszám>'
+const SZ_FAJL = SZORG ? window.iktTemaFajl(SZORG) : null;      // a szorgalmi témaoldal fájlneve, pl.: pingvinek.html
 let temaIgeret = Promise.resolve();
 
 let valasztott = [];   // File objektumok
@@ -260,7 +261,24 @@ function szorgalmiFej() {
   document.querySelector('.topbar a[href="index.html"]').setAttribute('href', 'szorgalmi.html');
   document.getElementById('beadas-cim').textContent = 'Beadás – szorgalmi';
   document.getElementById('temam').innerHTML = `<span class="szorg-cimke"><i class="fas fa-star"></i> szorgalmi</span> A választott témád:<div class="nev">${esc(t[0])}</div>` +
-    `A táblázat oszlopai: <b>${esc(t[1])}</b><br>Rangsor: keresd meg ${esc(t[2])}!`;
+    `A táblázat oszlopai: <b>${esc(t[1])}</b><br>Rangsor: keresd meg ${esc(t[2])}!<br>A témaoldalad fájlneve: <code>${esc(SZ_FAJL)}</code>`;
+  // Külön „szorgalmi” mappa / repó, a téma saját fájlnevével (Réka, 2026-12-09) – a kötelező weboldal érintetlen marad.
+  document.getElementById('hol').innerHTML = '<b>Hol dolgozz?</b> A szorgalmi témaoldalaidat egy külön <code>szorgalmi</code> mappában készítsd, ' +
+    'és ezt töltsd fel GitHubra egy <code>szorgalmi</code> nevű repóba! A kötelező weboldaladhoz (és a <code>tema.html</code>-hez) ne nyúlj.';
+  document.getElementById('bevezeto').textContent = 'A szorgalmi mappádba készíts egy új oldalt a választott témádról.';
+  const lep = k => document.querySelector('#lepesek [data-k="' + k + '"]');
+  lep('fajl').innerHTML = `A szorgalmi mappádban hozz létre egy új fájlt <code>${esc(SZ_FAJL)}</code> néven! (Ugyanott, ahol az <code>index.html</code> van.)`;
+  lep('title').textContent = 'Az oldal lapfülön megjelenő címe: Szorgalmi feladataim';
+  lep('nav').innerHTML = `Tegyél az oldalra egy linket vissza az <code>index.html</code>-re, az <code>index.html</code> menüjébe pedig egy linket erre az oldalra!`;
+  lep('beadas').innerHTML = 'Mentsd el! A munkádat lent, a <b>Beadás</b> részben add be, kétféleképpen teheted:<ul class="masold">' +
+    `<li>Töltsd fel ide: <code>index.html</code>, <code>${esc(SZ_FAJL)}</code>, <code>style.css</code> és a témád képe!</li>` +
+    `<li>Vagy töltsd fel GitHubra a szorgalmi repódba, és másold be ide a témaoldalad github.io-s címét, pl.: <code>https://felhasznalonev.github.io/szorgalmi/${esc(SZ_FAJL)}</code> – a beadáskor elmentjük az oldalad mostani állapotát.</li></ul>`;
+  const elso = document.createElement('li');
+  elso.innerHTML = 'Ha még nincs: hozz létre egy <code>szorgalmi</code> mappát, benne egy <code>css</code> mappát <code>style.css</code> fájllal és egy <code>img</code> mappát! (Csak az első szorgalminál kell.)';
+  const masodik = document.createElement('li');
+  masodik.innerHTML = 'Ha még nincs: készíts egy <code>index.html</code> navigációs oldalt! A lapfül címe és a főcíme is: Szorgalmi feladataim. Legyen benne egy menü (<code>nav</code>), amelyben minden szorgalmi témaoldaladra van egy link.';
+  lep('fajl').before(elso, masodik);
+  document.getElementById('ghurl').placeholder = 'https://felhasznalonev.github.io/szorgalmi/' + SZ_FAJL;
 }
 
 // ── A sorsolt téma ──
@@ -330,6 +348,55 @@ function gombAllapot() {
   document.getElementById('beadom').disabled = valasztott.length === 0 && url === '';
 }
 
+// ── Pillanatkép (Réka, 2026-12-09): linkes beadásnál a github.io oldal mostani állapotát is elmentjük
+// (HTML-ek, style.css, képek), hogy a beadott változat később se változzon, akkor sem, ha a tanuló átírja a repót.
+const KEP_KIT = /\.(jpe?g|png|gif|webp)$/i;
+function ghAlap(url) {
+  try {
+    const u = new URL(url);
+    let p = u.pathname;
+    if (/\/[^/]+\.html?$/i.test(p)) p = p.replace(/[^/]+$/, '');
+    if (!p.endsWith('/')) p += '/';
+    return u.origin + p;
+  } catch (e) { return null; }
+}
+async function pillanatkep(url) {
+  const alap = ghAlap(url);
+  const oldalak = SZORG ? ['index.html', SZ_FAJL] : ['index.html', 'keplink.html', 'listak.html', 'orarend.html', 'tema.html'];
+  const temaF = oldalak[oldalak.length - 1];
+  const letolt = async ut => { try { const r = await fetch(new URL(ut, alap).href, { cache: 'no-store' }); return r.ok ? await r.blob() : null; } catch (e) { return null; } };
+  const helyi = s => s && !/^(https?:|data:|\/\/|\/|#)/i.test(s);
+  const fajlok = [], hiany = [], kihagyva = [], kepek = new Set();
+  for (const o of oldalak) {
+    const b = await letolt(o);
+    if (!b) { hiany.push(o); continue; }
+    fajlok.push(new File([b], o, { type: 'text/html' }));
+    new DOMParser().parseFromString(await b.text(), 'text/html').querySelectorAll('img[src]').forEach(i => {
+      const s = (i.getAttribute('src') || '').trim().replace(/^\.\//, '').split(/[?#]/)[0];
+      if (helyi(s) && KEP_KIT.test(s)) kepek.add(s);
+    });
+  }
+  const css = await letolt('css/style.css');
+  if (css) {
+    fajlok.push(new File([css], 'style.css', { type: 'text/css' }));
+    for (const m of (await css.text()).matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) {
+      const s = m[1].trim(), cel = helyi(s) && KEP_KIT.test(s) ? new URL(s, alap + 'css/').href : '';
+      if (cel.startsWith(alap)) kepek.add(cel.slice(alap.length));
+    }
+  } else hiany.push('css/style.css');
+  for (const ut of kepek) {
+    const nev = ut.split('/').pop();
+    if (fajlok.some(f => f.name.toLowerCase() === nev.toLowerCase())) continue;
+    if (fajlok.length >= 12) { kihagyva.push(nev + ' (legfeljebb 12 fájl)'); continue; }
+    const b = await letolt(ut);
+    if (!b) { hiany.push(ut); continue; }
+    if (b.size > 3 * 1024 * 1024) { kihagyva.push(nev + ' (3 MB-nál nagyobb)'); continue; }
+    if (!/^[\p{L}\p{M}\p{N} ._()\-]+$/u.test(nev)) { kihagyva.push(nev + ' (a fájlnévben nem megengedett karakter van)'); continue; }
+    fajlok.push(new File([b], nev, { type: b.type || '' }));
+  }
+  return { fajlok, hiany, kihagyva, temaMegvan: !hiany.includes(temaF), temaF };
+}
+
 async function bead() {
   const btn = document.getElementById('beadom');
   const url = document.getElementById('ghurl').value.trim();
@@ -339,6 +406,19 @@ async function bead() {
   if (url) fd.append('github_url', url);
   valasztott.forEach(f => fd.append('fajlok', f, f.name));
   btn.disabled = true;
+  let kepMegj = '';
+  if (url && !valasztott.length) {
+    uzen('Az oldalad mentése a github.io-ról…');
+    const k = await pillanatkep(url);
+    if (!k.temaMegvan) {
+      uzen(`Ezen a címen nem találom a témaoldaladat (${k.temaF}). Ellenőrizd a címet! Ha most töltötted fel, várj 1–2 percet, és próbáld újra.`, 'hiba');
+      gombAllapot();
+      return;
+    }
+    k.fajlok.forEach(f => fd.append('fajlok', f, f.name));
+    kepMegj = ` Elmentettük az oldalad mostani állapotát (${k.fajlok.length} fájl).` +
+      (k.hiany.length ? ' Nem található: ' + k.hiany.join(', ') + '.' : '') + (k.kihagyva.length ? ' Kimaradt: ' + k.kihagyva.join(', ') + '.' : '');
+  }
   uzen('Feltöltés…');
   try {
     const r = await fetch(API + '/api/ikt/beadas', { method: 'POST', headers: { 'Authorization': 'Bearer ' + TOKEN }, body: fd });
@@ -347,7 +427,7 @@ async function bead() {
     if (!r.ok) throw new Error((data && data.error) || ('Hiba történt (' + r.status + ').'));
     valasztott = [];
     listaRajz();
-    uzen('Sikeres beadás!', 'jo');
+    uzen('Sikeres beadás!' + kepMegj, 'jo');
     sajatRajz(data);
   } catch (e) {
     uzen(e.message, 'hiba');

@@ -64,8 +64,8 @@ table.sz td.p{white-space:nowrap;}
 </div>
 <div id="app"><div class="kozep">Betöltés…</div></div>
 
-<script src="temak.js?v=2"></script>
-<script src="ikt-ellenor.js?v=7"></script>
+<script src="temak.js?v=3"></script>
+<script src="ikt-ellenor.js?v=8"></script>
 <script>
 // IKT Projektmunka I. – Szorgalmi feladatok (9. évfolyam): a kötelező Témaoldal beadása után a többi 34 témából
 // bármennyit elkészíthet a tanuló. Itt látja a beadott szorgalmijait (tájékoztató gépi pont, a tanár végleges pontja,
@@ -94,7 +94,6 @@ const csoportNev = b => (b.osztaly || '') + (b.csoport ? ' / ' + b.csoport + '. 
 function temaNev(b) { const n = beadasTemaSorszam(b); return n && TEMAK[n - 1] ? TEMAK[n - 1][0] : ''; }
 
 let kapott = null;         // a kötelező téma sorszáma (szorgalmiként nem választható)
-let aktivTema = null;      // ami most a tanuló github.io-s témaoldalán van (felismerve) – „ezt már megcsináltad”
 let valasztott = null;     // az Új szorgalmi fülön kijelölt téma
 let aktivFul = 'beadott';
 
@@ -142,11 +141,12 @@ function beadottRajz() {
 
 function ujRajz() {
   const kesz = new Set(beadasok.map(beadasTemaSorszam));
-  // A saját téma a helyén marad, kiemelve, nem választható: ami most a témaoldalán van (aktív), és a kötelező téma.
-  const sajat = n => n === aktivTema || n === kapott;
+  // A kötelező téma a helyén marad, kiemelve, nem választható. (A szorgalmi 2026-12-09 óta külön „szorgalmi” repóban
+  // készül, a kötelező tema.html-hez nem nyúl, ezért a témaoldalon lévő téma felismerése már nem kell.)
+  const sajat = n => n === kapott;
   document.getElementById('racs').innerHTML = TEMAK.map((t, i) => i + 1).map(n => {
-    if (sajat(n)) return `<button class="tg aktiv-tema" disabled title="${n === aktivTema ? 'Ez van most a témaoldaladon – ezt már megcsináltad' : 'A kötelező témád – ezt már megcsináltad'}">
-      <span class="n"><i class="fas fa-check"></i></span><span>${esc(TEMAK[n - 1][0])}<small>${n === aktivTema ? 'Ez van most a témaoldaladon – ezt már megcsináltad' : 'A kötelező témád – ezt már megcsináltad'}</small></span></button>`;
+    if (sajat(n)) return `<button class="tg aktiv-tema" disabled title="A kötelező témád – ezt már megcsináltad">
+      <span class="n"><i class="fas fa-check"></i></span><span>${esc(TEMAK[n - 1][0])}<small>A kötelező témád – ezt már megcsináltad</small></span></button>`;
     return `<button class="tg${kesz.has(n) ? ' kesz' : ''}${valasztott === n ? ' valasztott' : ''}" data-n="${n}" title="${esc(TEMAK[n - 1][0])}">
       <span class="n">${kesz.has(n) ? '<i class="fas fa-star"></i>' : n}</span><span>${esc(TEMAK[n - 1][0])}${kesz.has(n) ? ' <span class="kesz-cimke">kész</span>' : ''}</span></button>`;
   }).join('');
@@ -154,7 +154,7 @@ function ujRajz() {
   const r = document.getElementById('reszlet');
   if (!valasztott) { r.innerHTML = '<span class="szoveg megj">Kattints egy témára! A csillagos témákat már beadtad.</span>'; return; }
   const t = TEMAK[valasztott - 1];
-  r.innerHTML = `<span class="szoveg"><b>${valasztott}. ${esc(t[0])}</b> · a táblázat oszlopai: ${esc(t[1])} · rangsor: keresd meg ${esc(t[2])}!</span>
+  r.innerHTML = `<span class="szoveg"><b>${valasztott}. ${esc(t[0])}</b> · fájl: <code>${esc(window.iktTemaFajl(valasztott))}</code> · a táblázat oszlopai: ${esc(t[1])} · rangsor: keresd meg ${esc(t[2])}!</span>
     <a class="btn" href="temaoldal.html?szorgalmi=${valasztott}"><i class="fas fa-pen"></i> ${kesz.has(valasztott) ? 'Újra beadom' : 'Elkészítem'}</a>`;
 }
 
@@ -187,12 +187,6 @@ async function indit() {
     const dt = rt.ok ? await rt.json() : null;
     if (dt && dt.temaSorszam) kapott = dt.temaSorszam;
   } catch (e) {}
-  // Ami most a github.io-s témaoldalán van (a Weboldalam-linkből vagy a Témaoldalnál megadott címből).
-  const ghUrl = (webLink && webLink.githubUrl) || (kot && kot.githubUrl);
-  if (ghUrl) {
-    const gt = await window.iktGithubTema(githubAlap(ghUrl));
-    if (gt && gt.sorszam) aktivTema = gt.sorszam;
-  }
   if (kapott && u.email) temak[u.email] = { temaSorszam: kapott };
   try {
     const r = await fetch(API + '/api/ikt/szorgalmi/sajat', { headers: AUTH });
@@ -201,7 +195,7 @@ async function indit() {
   beadasok.sort((a, b) => beadasTemaSorszam(a) - beadasTemaSorszam(b));
   app.innerHTML = `<div class="fej"><h1>Szorgalmi feladatok</h1><span class="db">${beadasok.length} szorgalmit adtál be</span>
       <div class="fulsor"><button data-ful="beadott"><i class="fas fa-list-check"></i> Beadott szorgalmijaim</button><button data-ful="uj"><i class="fas fa-plus"></i> Új szorgalmi</button></div></div>
-    <div class="alcim megj">Gyakorolj más témákkal is! Ugyanúgy készítsd el, mint a kötelező Témaoldalt. A tanárod külön, szorgalmiként látja és pontozza. A zöld pipás téma van most a témaoldaladon, a csillagosakat már beadtad szorgalmiként.</div>
+    <div class="alcim megj">Gyakorolj más témákkal is! A szorgalmi témaoldalakat egy külön <code>szorgalmi</code> repóban készítsd, mindegyiket a saját fájlnevén (pl.: <code>pingvinek.html</code>), egy navigációs <code>index.html</code>-lel. A tanárod külön, szorgalmiként látja és pontozza. A zöld pipás a kötelező témád, a csillagosakat már beadtad szorgalmiként.</div>
     <div class="panel" id="p-beadott"><div class="belso" id="beadott"></div></div>
     <div class="panel" id="p-uj" hidden><div class="belso"><div class="racs" id="racs"></div><div class="reszlet" id="reszlet"></div></div></div>`;
   document.querySelectorAll('.fulsor button').forEach(g => g.onclick = () => fulValt(g.dataset.ful));

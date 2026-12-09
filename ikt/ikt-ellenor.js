@@ -224,43 +224,60 @@ function szakasz(doc, cim) {
   return ki;
 }
 
+// A beadás szerkezete (Réka, 2026-12-09): az új szorgalmi külön „szorgalmi” repóban készül, a téma saját fájlnevével
+// (pl.: pingvinek.html) és egy navigációs index.html-lel. A régi szerkezetű (tema.html-es) szorgalmi beadás a régi
+// szempontokkal marad. A szempontok száma, sorrendje és pontja mindkettőben ugyanaz (a végleges pontok sorrend szerint tárolódnak).
+const SZ_TITLE = 'Szorgalmi feladataim';
+async function szerkezet(b, f) {
+  const regi = { uj: false, tema: 'tema.html', oldalak: OLDALAK, title: 'Weboldalam' };
+  if (!szorgalmiE(b) || !window.iktTemaFajl) return regi;
+  const temaF = window.iktTemaFajl(beadasTemaSorszam(b));
+  if (!temaF) return regi;
+  const uj = (await f.letezik(temaF)) || !(await f.letezik('tema.html'));
+  return uj ? { uj: true, tema: temaF, oldalak: ['index.html', temaF], title: SZ_TITLE } : regi;
+}
+
 async function ellenoriz(b, f) {
+  const sz = await szerkezet(b, f);
   const sorok = [];
   const add = (cim, max, allapot, megj) => sorok.push({ cim, max, allapot, megj });
-  const [temaSzoveg, cssNyers] = await Promise.all([f.szoveg('tema.html'), f.szoveg('css/style.css')]);
+  const [temaSzoveg, cssNyers] = await Promise.all([f.szoveg(sz.tema), f.szoveg('css/style.css')]);
   const cssSzoveg = cssNyers || '';
   const doc = temaSzoveg ? new DOMParser().parseFromString(temaSzoveg, 'text/html') : null;
   const head = doc ? doc.head : null;
   let kepMegvan = false;
 
-  add('A tema.html beadva', 1, temaSzoveg ? 'ok' : 'nem', temaSzoveg ? '' : f.hianyUzenet('tema.html'));
+  add(sz.uj ? 'A témaoldal (' + sz.tema + ') beadva' : 'A tema.html beadva', 1, temaSzoveg ? 'ok' : 'nem', temaSzoveg ? '' : f.hianyUzenet(sz.tema));
   if (!doc) {
-    ['Alap szerkezet és lang="hu"', 'title: Weboldalam', 'A css/style.css csatolva'].forEach(c => add(c, 1, 'nem', ''));
+    ['Alap szerkezet és lang="hu"', 'title: ' + sz.title, 'A css/style.css csatolva'].forEach(c => add(c, 1, 'nem', ''));
   } else {
     const szerk = /<!doctype html>/i.test(temaSzoveg) && /<head[\s>]/i.test(temaSzoveg) && /<body[\s>]/i.test(temaSzoveg);
     const lang = (doc.documentElement.getAttribute('lang') || '').toLowerCase() === 'hu';
     add('Alap szerkezet és lang="hu"', 1, szerk && lang ? 'ok' : 'nem', [!szerk && 'hiányos váz (doctype/head/body)', !lang && 'nincs lang="hu"'].filter(Boolean).join(', '));
     const title = szoveg(head.querySelector('title'));
-    add('title: Weboldalam', 1, title === 'Weboldalam' ? 'ok' : 'nem', title ? '„' + title + '”' : 'nincs title');
+    add('title: ' + sz.title, 1, title === sz.title ? 'ok' : 'nem', title ? '„' + title + '”' : 'nincs title');
     const link = [...head.querySelectorAll('link[rel~="stylesheet"]')].some(l => (l.getAttribute('href') || '').replace(/^\.\//, '') === 'css/style.css');
     add('A css/style.css csatolva', 1, link ? 'ok' : 'nem', link ? '' : 'nincs <link href="css/style.css"> a head-ben');
   }
 
-  // Menü: minden beadott oldalon legyen tema.html link, és a menü minden linkje létező fájlra mutasson.
+  // Menü: minden beadott oldalon legyen link a témaoldalra, és a menü minden linkje létező fájlra mutasson.
+  // Új szorgalmi: az index.html-ben a témaoldal linkje, a témaoldalon vissza az index.html.
   const hianyzik = [], nincsMeg = [], rosszLink = [];
-  const oldalSzoveg = await Promise.all(OLDALAK.map(o => o === 'tema.html' ? temaSzoveg : f.szoveg(o)));
-  for (let i = 0; i < OLDALAK.length; i++) {
-    const o = OLDALAK[i], t = oldalSzoveg[i];
+  const oldalSzoveg = await Promise.all(sz.oldalak.map(o => o === sz.tema ? temaSzoveg : f.szoveg(o)));
+  for (let i = 0; i < sz.oldalak.length; i++) {
+    const o = sz.oldalak[i], t = oldalSzoveg[i];
     if (t == null) { nincsMeg.push(o); continue; }
     const d = new DOMParser().parseFromString(t, 'text/html');
     const linkek = [...d.querySelectorAll('nav a, a')].map(a => a.getAttribute('href') || '');
-    if (!linkek.some(h => fajlnev(h) === 'tema.html')) hianyzik.push(o);
+    const kell = sz.uj && o === sz.tema ? 'index.html' : sz.tema;
+    if (!linkek.some(h => fajlnev(h) === kell)) hianyzik.push(o);
     for (const h of linkek.filter(h => /\.html?$/i.test(h.split(/[?#]/)[0]) && !/^https?:/i.test(h)))
       if (!(await f.letezik(h.split(/[?#]/)[0]))) rosszLink.push(o + ' → ' + h);
   }
-  add('A menüben ott a Témám, minden oldalon, és működik', 2, hianyzik.length || nincsMeg.length || rosszLink.length ? 'nem' : 'ok',
+  add(sz.uj ? 'Navigáció: az index.html-ről a témaoldalra és vissza, működik' : 'A menüben ott a Témám, minden oldalon, és működik', 2,
+    hianyzik.length || nincsMeg.length || rosszLink.length ? 'nem' : 'ok',
     [nincsMeg.length && (f.tipus === 'github' ? 'nem található a GitHubon: ' : 'nincs beadva: ') + nincsMeg.join(', '),
-     hianyzik.length && 'nincs tema.html link: ' + hianyzik.join(', '),
+     hianyzik.length && (sz.uj ? hianyzik.map(o => o === sz.tema ? 'nincs index.html link: ' + o : 'nincs ' + sz.tema + ' link: ' + o).join(', ') : 'nincs tema.html link: ' + hianyzik.join(', ')),
      rosszLink.length && 'nem létező oldal: ' + rosszLink.slice(0, 3).join(', ')].filter(Boolean).join(' · '));
 
   if (!doc) {
@@ -343,7 +360,7 @@ async function ellenoriz(b, f) {
   }
 
   const hianyFajl = [];
-  for (const n of [...OLDALAK, 'css/style.css']) if (!(await f.letezik(n))) hianyFajl.push(n);
+  for (const n of [...sz.oldalak, 'css/style.css']) if (!(await f.letezik(n))) hianyFajl.push(n);
   const kep = f.vanKep ? f.vanKep() : kepMegvan;
   const kapott = kapottTema(b);
   const h1Jo = b.weboldalbol || !!(doc && kapott && temaEgyezik(szoveg(doc.querySelector('h1')), kapott));
@@ -396,10 +413,12 @@ async function nzForras(mod) {
   nz.mod = mod;
   document.querySelectorAll('#nz-forras button').forEach(g => g.classList.toggle('aktiv', g.dataset.m === mod));
   const lista = document.getElementById('nz-fajlok');
+  let sz;
   if (mod === 'fajl') {
     nz.forras = forrasFajlok(b);
     nz.alap = API + b.elonezet;
-    const sorrend = n => { const i = [...OLDALAK, 'style.css'].indexOf(n.toLowerCase()); return i < 0 ? 99 : i; };
+    sz = await szerkezet(b, nz.forras);
+    const sorrend = n => { const i = [...sz.oldalak, 'style.css'].indexOf(n.toLowerCase()); return i < 0 ? 99 : i; };
     nz.fajlok = b.fajlok.map(f => ({ ut: /\.css$/i.test(f.fajlnev) ? 'css/' + f.fajlnev : KEP_RE.test(f.fajlnev) ? 'img/' + f.fajlnev : f.fajlnev, nev: f.fajlnev }))
       .sort((x, y) => sorrend(x.nev) - sorrend(y.nev) || x.nev.localeCompare(y.nev));
   } else {
@@ -407,11 +426,12 @@ async function nzForras(mod) {
     if (!alap) { lista.innerHTML = '<p class="hiba">Hibás github.io cím.</p>'; return; }
     nz.forras = forrasGithub(alap);
     nz.alap = alap;
-    nz.fajlok = [...OLDALAK, 'css/style.css'].map(ut => ({ ut, nev: ut.split('/').pop() }));
     lista.innerHTML = '<p class="megj">Letöltés a GitHubról…</p>';
+    sz = await szerkezet(b, nz.forras);
+    nz.fajlok = [...sz.oldalak, 'css/style.css'].map(ut => ({ ut, nev: ut.split('/').pop() }));
     // A képek a letöltött oldalakból (img src), relatív útvonallal.
     const kepek = new Set();
-    for (const o of OLDALAK) {
+    for (const o of sz.oldalak) {
       const t = await nz.forras.szoveg(o);
       if (!t) continue;
       new DOMParser().parseFromString(t, 'text/html').querySelectorAll('img[src]').forEach(i => {
@@ -425,7 +445,7 @@ async function nzForras(mod) {
   lista.innerHTML = nz.fajlok.map((f, i) => `<button data-i="${i}"><i class="far ${KEP_RE.test(f.nev) ? 'fa-image' : /\.css$/i.test(f.nev) ? 'fa-file-lines' : 'fa-file-code'}"></i> ${esc(f.nev)}</button>`).join('');
   lista.querySelectorAll('button').forEach(g => g.onclick = () => nzFajl(+g.dataset.i));
   nzPontozas();
-  const tema = nz.fajlok.findIndex(f => f.nev.toLowerCase() === 'tema.html');
+  const tema = nz.fajlok.findIndex(f => f.nev.toLowerCase() === sz.tema);
   nzFajl(tema >= 0 ? tema : 0);
 }
 
@@ -527,6 +547,8 @@ const VJ_MONDAT = {
   'A tema.html beadva': 'Hozd létre a tema.html fájlt a weboldal mappádban, és add be!',
   'Alap szerkezet és lang="hu"': 'Hozd létre az alap HTML szerkezetet, és állítsd a nyelvet magyarra!',
   'title: Weboldalam': 'A weboldal lapfülön megjelenő címe legyen: Weboldalam!',
+  'title: Szorgalmi feladataim': 'Az oldal lapfülön megjelenő címe legyen: Szorgalmi feladataim!',
+  'Navigáció: az index.html-ről a témaoldalra és vissza, működik': 'Az index.html-ben legyen link a témaoldaladra, a témaoldaladon pedig link vissza az index.html-re!',
   'A css/style.css csatolva': 'Csatold a css mappában lévő style.css-t!',
   'A menüben ott a Témám, minden oldalon, és működik': 'Készítsd el a navigációt! Ügyelj arra, hogy a többi oldaladról is elérhető legyen az új témaoldalad!',
   'h1: a téma neve': 'Főcímként írd ki a kapott témád nevét!',
@@ -542,7 +564,8 @@ const VJ_MONDAT = {
 function vjJavaslat(e) {
   const hibak = e.sorok.filter(s => s.allapot === 'nem');
   if (!hibak.length) return 'Szép munka, a kódod minden ellenőrzött pontja rendben van!';
-  return hibak.map((s, i) => `${i + 1}. ${VJ_MONDAT[s.cim] || s.cim}` + (s.megj ? ` (${s.megj})` : '')).join('\n');
+  const mondat = s => VJ_MONDAT[s.cim] || (/^A témaoldal \((.+)\) beadva$/.test(s.cim) ? 'Hozd létre a ' + RegExp.$1 + ' fájlt a szorgalmi mappádban, és add be!' : s.cim);
+  return hibak.map((s, i) => `${i + 1}. ${mondat(s)}` + (s.megj ? ` (${s.megj})` : '')).join('\n');
 }
 
 async function vjKuld() {
