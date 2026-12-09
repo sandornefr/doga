@@ -136,7 +136,7 @@ th, td {
   <div id="beadas-resz">
     <h2 id="beadas-cim">Beadás</h2>
     <div class="card">
-      <p>Válaszd ki a fájljaidat (több is lehet egyszerre), vagy húzd ide őket. Vagy csak a github.io-s webcímedet add meg: ilyenkor a beadás pillanatában elmentjük az oldalad mostani állapotát. Újra beadva a régi fájlok helyére az újak kerülnek.</p>
+      <p>Válaszd ki a fájljaidat (több is lehet egyszerre), vagy húzd ide őket. Vagy csak a github.io-s webcímedet add meg: ilyenkor a beadás pillanatában elmentjük az oldalad mostani állapotát. Ha fájlt is kiválasztasz és webcímet is megadsz, a kiválasztott fájlok kerülnek be, a webcímről ilyenkor nem mentünk. Újra beadva a régi fájlok helyére az újak kerülnek.</p>
       <div class="drop" id="drop" tabindex="0">
         <i class="fas fa-cloud-arrow-up"></i>
         Kattints ide, vagy húzd ide a fájlokat<br>
@@ -196,7 +196,7 @@ function mintaBetolt() {
     f.contentDocument.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', igazit); });
   });
   window.addEventListener('resize', igazit);
-  f.srcdoc = MINTA;
+  f.srcdoc = SZORG ? MINTA.replace(/<nav>[\s\S]*?<\/nav>/, '<nav><a href="#">Szorgalmi feladataim</a></nav>').replace('<title>Weboldalam</title>', '<title>Szorgalmi feladataim</title>') : MINTA;
 }
 const MINTA = `<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><title>Weboldalam</title>
 <style>body{font-family:Arial,sans-serif;margin:16px;color:#222}nav{margin-bottom:10px}
@@ -263,8 +263,10 @@ function szorgalmiFej() {
   document.getElementById('temam').innerHTML = `<span class="szorg-cimke"><i class="fas fa-star"></i> szorgalmi</span> A választott témád:<div class="nev">${esc(t[0])}</div>` +
     `A táblázat oszlopai: <b>${esc(t[1])}</b><br>Rangsor: keresd meg ${esc(t[2])}!<br>A témaoldalad fájlneve: <code>${esc(SZ_FAJL)}</code>`;
   // Külön „szorgalmi” mappa / repó, a téma saját fájlnevével (Réka, 2026-12-09) – a kötelező weboldal érintetlen marad.
-  document.getElementById('hol').innerHTML = '<b>Hol dolgozz?</b> A szorgalmi témaoldalaidat egy külön <code>szorgalmi</code> mappában készítsd, ' +
-    'és ezt töltsd fel GitHubra egy <code>szorgalmi</code> nevű repóba! A kötelező weboldaladhoz (és a <code>tema.html</code>-hez) ne nyúlj.';
+  document.getElementById('hol').innerHTML = '<b>Hol dolgozz?</b> A szorgalmi témaoldalaidat egy külön <code>szorgalmi</code> mappában készítsd! ' +
+    'Ha a webcímeddel adod be, ezt a mappát egy <code>szorgalmi</code> nevű repóba töltsd fel GitHubra. A kötelező weboldaladhoz (és a <code>tema.html</code>-hez) ne nyúlj.';
+  // A minta menüje a szorgalmiban egyetlen vissza-link (ChatGPT Diák-szem, 2026-12-09).
+  document.querySelector('.minta-cim').textContent = 'A minta témája a Lovak, ez nincs a témák között. Rangsor: a 3 legnagyobb lófajta. A menüben egy link van: vissza az index.html-re.';
   document.getElementById('bevezeto').textContent = 'A szorgalmi mappádba készíts egy új oldalt a választott témádról.';
   const lep = k => document.querySelector('#lepesek [data-k="' + k + '"]');
   lep('fajl').innerHTML = `A szorgalmi mappádban hozz létre egy új fájlt <code>${esc(SZ_FAJL)}</code> néven! (Ugyanott, ahol az <code>index.html</code> van.)`;
@@ -324,6 +326,8 @@ function hozzaad(lista) {
   for (const f of lista) {
     const ext = (f.name.split('.').pop() || '').toLowerCase();
     if (!KITERJ.includes(ext)) { hibak.push(f.name + ': ez a fájltípus nem tölthető fel'); continue; }
+    const nh = nevHiba(f.name);
+    if (nh) { hibak.push(f.name + ': ' + nh); continue; }
     if (f.size > MAX_MERET) { hibak.push(f.name + ': túl nagy (legfeljebb 3 MB)'); continue; }
     if (f.size === 0) { hibak.push(f.name + ': üres fájl'); continue; }
     valasztott = valasztott.filter(v => v.name.toLowerCase() !== f.name.toLowerCase());
@@ -351,6 +355,32 @@ function gombAllapot() {
 // ── Pillanatkép (Réka, 2026-12-09): linkes beadásnál a github.io oldal mostani állapotát is elmentjük
 // (HTML-ek, style.css, képek), hogy a beadott változat később se változzon, akkor sem, ha a tanuló átírja a repót.
 const KEP_KIT = /\.(jpe?g|png|gif|webp)$/i;
+// A szerver szabályai (backend/Program.cs: IktTisztaFajlnev, IktKepRendben, IktMaxMeret) – küldés előtt minden fájlra,
+// hogy egy rossz fájl ne buktassa el az egész beadást (ChatGPT kontroll, 2026-12-09).
+const NEV_RE = /^[\p{L}\p{M}\p{N} ._()\-]+$/u;
+function nevHiba(nev) {
+  if (!nev || nev.length > 100) return 'túl hosszú vagy üres fájlnév (legfeljebb 100 karakter)';
+  if (nev.startsWith('.')) return 'a fájlnév nem kezdődhet ponttal';
+  if (!NEV_RE.test(nev)) return 'a fájlnévben nem megengedett karakter van';
+  return null;
+}
+async function fajlHiba(nev, blob) {
+  const nh = nevHiba(nev);
+  if (nh) return nh;
+  const ext = nev.includes('.') ? nev.split('.').pop().toLowerCase() : '';
+  if (!KITERJ.includes(ext)) return 'ez a fájltípus nem tölthető fel';
+  if (blob.size === 0) return 'üres fájl';
+  if (blob.size > MAX_MERET) return 'nagyobb, mint 3 MB';
+  if (KEP_KIT.test(nev)) {
+    const f = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    const kezd = (...m) => m.every((x, i) => f[i] === x);
+    const jo = ext === 'png' ? kezd(0x89, 0x50, 0x4E, 0x47) : ext === 'gif' ? kezd(0x47, 0x49, 0x46, 0x38)
+      : ext === 'webp' ? kezd(0x52, 0x49, 0x46, 0x46) && f[8] === 0x57 && f[9] === 0x45 && f[10] === 0x42 && f[11] === 0x50
+      : kezd(0xFF, 0xD8, 0xFF);
+    if (!jo) return 'nem valódi kép, a tartalma nem illik a kiterjesztéshez';
+  }
+  return null;
+}
 function ghAlap(url) {
   try {
     const u = new URL(url);
@@ -361,40 +391,58 @@ function ghAlap(url) {
   } catch (e) { return null; }
 }
 async function pillanatkep(url) {
-  const alap = ghAlap(url);
+  const alap = ghAlap(url), origo = new URL(alap).origin;
   const oldalak = SZORG ? ['index.html', SZ_FAJL] : ['index.html', 'keplink.html', 'listak.html', 'orarend.html', 'tema.html'];
   const temaF = oldalak[oldalak.length - 1];
-  const letolt = async ut => { try { const r = await fetch(new URL(ut, alap).href, { cache: 'no-store' }); return r.ok ? await r.blob() : null; } catch (e) { return null; } };
-  const helyi = s => s && !/^(https?:|data:|\/\/|\/|#)/i.test(s);
-  const fajlok = [], hiany = [], kihagyva = [], kepek = new Set();
+  const letolt = async cim => { try { const r = await fetch(cim, { cache: 'no-store' }); return r.ok ? await r.blob() : null; } catch (e) { return null; } };
+  const fajlok = [], hiany = [], kihagyva = [], kepek = new Map();   // kép: útvonal a mappán belül → teljes cím
+  let temaHiba = null;
+  // Egy kép-hivatkozás (img src vagy CSS url()) feloldva, query és # nélkül. A más webhelyről jövő kép nem kerül be;
+  // a mappán kívülit (pl.: ../kep.png) jelezzük.
+  const kepHiv = (hiv, viszonyitas) => {
+    const s = String(hiv || '').trim();
+    if (!s || /^(data:|#|javascript:)/i.test(s)) return;
+    let u; try { u = new URL(s, viszonyitas); } catch (e) { return; }
+    u.search = ''; u.hash = '';
+    if (u.origin !== origo || !KEP_KIT.test(u.pathname)) return;
+    let ut; try { ut = decodeURIComponent(u.href.slice(alap.length)); } catch (e) { ut = u.href.slice(alap.length); }
+    if (!u.href.startsWith(alap)) { kihagyva.push(s + ' (a mappádon kívül van)'); return; }
+    if (!kepek.has(ut)) kepek.set(ut, u.href);
+  };
   for (const o of oldalak) {
-    const b = await letolt(o);
+    const cim = new URL(o, alap).href, b = await letolt(cim);
     if (!b) { hiany.push(o); continue; }
+    const h = await fajlHiba(o, b);
+    if (h) { kihagyva.push(o + ' (' + h + ')'); if (o === temaF) temaHiba = h; continue; }
     fajlok.push(new File([b], o, { type: 'text/html' }));
-    new DOMParser().parseFromString(await b.text(), 'text/html').querySelectorAll('img[src]').forEach(i => {
-      const s = (i.getAttribute('src') || '').trim().replace(/^\.\//, '').split(/[?#]/)[0];
-      if (helyi(s) && KEP_KIT.test(s)) kepek.add(s);
-    });
+    new DOMParser().parseFromString(await b.text(), 'text/html').querySelectorAll('img[src]').forEach(i => kepHiv(i.getAttribute('src'), cim));
   }
-  const css = await letolt('css/style.css');
-  if (css) {
-    fajlok.push(new File([css], 'style.css', { type: 'text/css' }));
-    for (const m of (await css.text()).matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) {
-      const s = m[1].trim(), cel = helyi(s) && KEP_KIT.test(s) ? new URL(s, alap + 'css/').href : '';
-      if (cel.startsWith(alap)) kepek.add(cel.slice(alap.length));
+  const cssCim = new URL('css/style.css', alap).href, css = await letolt(cssCim);
+  if (!css) hiany.push('css/style.css');
+  else {
+    const h = await fajlHiba('style.css', css);
+    if (h) kihagyva.push('style.css (' + h + ')');
+    else {
+      fajlok.push(new File([css], 'style.css', { type: 'text/css' }));
+      for (const m of (await css.text()).matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi)) kepHiv(m[2], cssCim);
     }
-  } else hiany.push('css/style.css');
-  for (const ut of kepek) {
-    const nev = ut.split('/').pop();
-    if (fajlok.some(f => f.name.toLowerCase() === nev.toLowerCase())) continue;
-    if (fajlok.length >= 12) { kihagyva.push(nev + ' (legfeljebb 12 fájl)'); continue; }
-    const b = await letolt(ut);
+  }
+  // A képek laposan, a nevükkel mentődnek (mint a kézi feltöltésnél); az ellenőrző név szerint keresi őket.
+  const nevek = new Map();   // kisbetűs név → az első kép útvonala
+  for (const [ut, cim] of kepek) {
+    const nev = ut.split('/').pop(), kulcs = nev.toLowerCase();
+    if (nevek.has(kulcs)) { kihagyva.push(ut + ' (ugyanilyen nevű kép már van: ' + nevek.get(kulcs) + ')'); continue; }
+    nevek.set(kulcs, ut);
+    const nh = nevHiba(nev);
+    if (nh) { kihagyva.push(nev + ' (' + nh + ')'); continue; }
+    if (fajlok.length >= MAX_FAJL) { kihagyva.push(nev + ' (legfeljebb 12 fájl)'); continue; }
+    const b = await letolt(cim);
     if (!b) { hiany.push(ut); continue; }
-    if (b.size > 3 * 1024 * 1024) { kihagyva.push(nev + ' (3 MB-nál nagyobb)'); continue; }
-    if (!/^[\p{L}\p{M}\p{N} ._()\-]+$/u.test(nev)) { kihagyva.push(nev + ' (a fájlnévben nem megengedett karakter van)'); continue; }
+    const h = await fajlHiba(nev, b);
+    if (h) { kihagyva.push(nev + ' (' + h + ')'); continue; }
     fajlok.push(new File([b], nev, { type: b.type || '' }));
   }
-  return { fajlok, hiany, kihagyva, temaMegvan: !hiany.includes(temaF), temaF };
+  return { fajlok, hiany, kihagyva, temaMegvan: fajlok.some(f => f.name === temaF), temaHiba, temaF };
 }
 
 async function bead() {
@@ -411,13 +459,15 @@ async function bead() {
     uzen('Az oldalad mentése a github.io-ról…');
     const k = await pillanatkep(url);
     if (!k.temaMegvan) {
-      uzen(`Ezen a címen nem találom a témaoldaladat (${k.temaF}). Ellenőrizd a címet! Ha most töltötted fel, várj 1–2 percet, és próbáld újra.`, 'hiba');
+      uzen(k.temaHiba ? `A témaoldalad (${k.temaF}) nem menthető: ${k.temaHiba}.`
+        : `Ezen a címen nem találom a témaoldaladat (${k.temaF}). Ellenőrizd a címet! Ha most töltötted fel, várj 1–2 percet, és próbáld újra.`, 'hiba');
       gombAllapot();
       return;
     }
     k.fajlok.forEach(f => fd.append('fajlok', f, f.name));
     kepMegj = ` Elmentettük az oldalad mostani állapotát (${k.fajlok.length} fájl).` +
-      (k.hiany.length ? ' Nem található: ' + k.hiany.join(', ') + '.' : '') + (k.kihagyva.length ? ' Kimaradt: ' + k.kihagyva.join(', ') + '.' : '');
+      (k.hiany.length || k.kihagyva.length ? ' Figyelj, ez hiányos:' + (k.hiany.length ? ' nem található: ' + k.hiany.join(', ') + '.' : '') +
+        (k.kihagyva.length ? ' Kimaradt: ' + k.kihagyva.join(', ') + '.' : '') + ' Javítsd, és add be újra!' : '');
   }
   uzen('Feltöltés…');
   try {

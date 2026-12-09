@@ -227,6 +227,9 @@ function szakasz(doc, cim) {
 // A beadás szerkezete (Réka, 2026-12-09): az új szorgalmi külön „szorgalmi” repóban készül, a téma saját fájlnevével
 // (pl.: pingvinek.html) és egy navigációs index.html-lel. A régi szerkezetű (tema.html-es) szorgalmi beadás a régi
 // szempontokkal marad. A szempontok száma, sorrendje és pontja mindkettőben ugyanaz (a végleges pontok sorrend szerint tárolódnak).
+// Elsőbbség (ChatGPT kontroll, 2026-12-09): ha a témaneves fájl megvan, az új szerkezet nyer, akkor is, ha mellette
+// tema.html is van. Pl.: a régi linkes szorgalmi (tema.html) repójába később pingvinek.html is kerül → új szempontok.
+// Ha csak tema.html van → régi; ha egyik sincs → új (a hiányt a „témaoldal beadva” sor jelzi).
 const SZ_TITLE = 'Szorgalmi feladataim';
 async function szerkezet(b, f) {
   const regi = { uj: false, tema: 'tema.html', oldalak: OLDALAK, title: 'Weboldalam' };
@@ -271,6 +274,9 @@ async function ellenoriz(b, f) {
     const linkek = [...d.querySelectorAll('nav a, a')].map(a => a.getAttribute('href') || '');
     const kell = sz.uj && o === sz.tema ? 'index.html' : sz.tema;
     if (!linkek.some(h => fajlnev(h) === kell)) hianyzik.push(o);
+    // Új szorgalmi: csak az index ↔ témaoldal út számít. A közös index a korábbi szorgalmikra is linkel, ezek nincsenek
+    // a beadásban (pillanatkép, kézi feltöltés) – nem hibák (ChatGPT kontroll, 2026-12-09, P2).
+    if (sz.uj) continue;
     for (const h of linkek.filter(h => /\.html?$/i.test(h.split(/[?#]/)[0]) && !/^https?:/i.test(h)))
       if (!(await f.letezik(h.split(/[?#]/)[0]))) rosszLink.push(o + ' → ' + h);
   }
@@ -445,6 +451,7 @@ async function nzForras(mod) {
   lista.innerHTML = nz.fajlok.map((f, i) => `<button data-i="${i}"><i class="far ${KEP_RE.test(f.nev) ? 'fa-image' : /\.css$/i.test(f.nev) ? 'fa-file-lines' : 'fa-file-code'}"></i> ${esc(f.nev)}</button>`).join('');
   lista.querySelectorAll('button').forEach(g => g.onclick = () => nzFajl(+g.dataset.i));
   nzPontozas();
+  nz.tema = sz.tema;   // a Kinézet a CSS-hez ezt mutatja (új szorgalmi: a témaneves fájl)
   const tema = nz.fajlok.findIndex(f => f.nev.toLowerCase() === sz.tema);
   nzFajl(tema >= 0 ? tema : 0);
 }
@@ -671,9 +678,10 @@ async function nzFajl(i) {
       const t = sor.trim();
       return `<span class="ks"><span class="ln">${k + 1}</span><span class="kt" style="padding-left:${beh + 2}ch;text-indent:-2ch">${t ? (css ? szinezCss(t) : szinezHtml(t)) : ' '}</span></span>`;
     }).join('') + `</pre>`;
-    // Kinézet: CSS-nél nincs önálló kinézet – a tema.html-t mutatja
-    const latvany = css ? new URL('tema.html', nz.alap).href : cel;
-    nzKinezetBetolt(css ? (nz.mod === 'fajl' ? 'tema.html' : 'tema.html') : (nz.mod === 'fajl' ? f.nev : f.ut), latvany);
+    // Kinézet: CSS-nél nincs önálló kinézet – a témaoldalt mutatja (régi: tema.html, új szorgalmi: a témaneves fájl)
+    const temaOldal = nz.tema || 'tema.html';
+    const latvany = css ? new URL(temaOldal, nz.alap).href : cel;
+    nzKinezetBetolt(css ? temaOldal : (nz.mod === 'fajl' ? f.nev : f.ut), latvany);
   }
   nzFul(nz.ful);
 }

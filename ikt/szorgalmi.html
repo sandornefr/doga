@@ -65,7 +65,7 @@ table.sz td.p{white-space:nowrap;}
 <div id="app"><div class="kozep">Betöltés…</div></div>
 
 <script src="temak.js?v=3"></script>
-<script src="ikt-ellenor.js?v=8"></script>
+<script src="ikt-ellenor.js?v=9"></script>
 <script>
 // IKT Projektmunka I. – Szorgalmi feladatok (9. évfolyam): a kötelező Témaoldal beadása után a többi 34 témából
 // bármennyit elkészíthet a tanuló. Itt látja a beadott szorgalmijait (tájékoztató gépi pont, a tanár végleges pontja,
@@ -150,7 +150,12 @@ function ujRajz() {
     return `<button class="tg${kesz.has(n) ? ' kesz' : ''}${valasztott === n ? ' valasztott' : ''}" data-n="${n}" title="${esc(TEMAK[n - 1][0])}">
       <span class="n">${kesz.has(n) ? '<i class="fas fa-star"></i>' : n}</span><span>${esc(TEMAK[n - 1][0])}${kesz.has(n) ? ' <span class="kesz-cimke">kész</span>' : ''}</span></button>`;
   }).join('');
-  document.querySelectorAll('#racs .tg:not(.aktiv-tema)').forEach(g => g.onclick = () => { valasztott = +g.dataset.n; ujRajz(); });
+  // Újrarajzolás után a fókusz a kiválasztott témagombon marad (billentyűvel is folytatható; ChatGPT Tesztelő, 2026-12-09).
+  document.querySelectorAll('#racs .tg:not(.aktiv-tema)').forEach(g => g.onclick = () => {
+    valasztott = +g.dataset.n; ujRajz();
+    const uj = document.querySelector('#racs .tg[data-n="' + valasztott + '"]');
+    if (uj) uj.focus({ preventScroll: true });
+  });
   const r = document.getElementById('reszlet');
   if (!valasztott) { r.innerHTML = '<span class="szoveg megj">Kattints egy témára! A csillagos témákat már beadtad.</span>'; return; }
   const t = TEMAK[valasztott - 1];
