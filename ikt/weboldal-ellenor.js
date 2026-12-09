@@ -32,7 +32,10 @@
 
   // Letöltés időkorláttal (15 mp) és egy újrapróbálással. A 404 végleges válasz (nincs fent); a hálózati hiba,
   // az időtúllépés és az 5xx után még egyszer próbálja, utána HalozatHiba – ilyenkor nem 0 pont, hanem „nem sikerült betölteni”.
-  // A böngésző normál gyorsítótárát használja (a GitHub Pages 10 percig engedi), így az újraellenőrzés gyors.
+  // Gyorsítótár (Réka, 2026-12-09: „30 perc is eltelik, mire látszik a javítás”): a GitHub Pages 10 percig
+  // engedi tárolni a fájlt, ezért a böngésző minden ellenőrzésnél rákérdez, változott-e (no-cache: ha nem, rövid
+  // „nem változott” válasz jön, így az újraellenőrzés gyors marad). A GitHub saját tárolóját (CDN) és a közzététel
+  // idejét a böngésző nem tudja megkerülni – ezért az eredmény mutatja, mikor frissült utoljára az oldal a GitHubon.
   const IDOKORLAT = 15000;
   class HalozatHiba extends Error {}
   async function kerFetch(cim, opciok) {
@@ -40,7 +43,7 @@
       const ac = new AbortController();
       const idozito = setTimeout(() => ac.abort(), IDOKORLAT);
       try {
-        const r = await fetch(cim, { ...(opciok || {}), signal: ac.signal });
+        const r = await fetch(cim, { cache: 'no-cache', ...(opciok || {}), signal: ac.signal });
         if (r.status >= 500 && probal === 0) continue;
         return r;
       } catch (e) {
@@ -49,10 +52,14 @@
     }
     throw new HalozatHiba('Nem sikerült letölteni: ' + cim);
   }
-  async function letolt(cim) {
+  // ido: ha megadjuk, ide kerül a fájl GitHubos módosítási ideje (Last-Modified, ms) – a GitHub minden
+  // közzétételkor újraírja a fájlokat, így a legkésőbbi = a fent lévő változat ideje.
+  async function letolt(cim, ido) {
     const r = await kerFetch(cim);
     if (r.status >= 500) throw new HalozatHiba('A GitHub nem válaszolt: ' + cim);
     if (!r.ok) return null;
+    const lm = Date.parse(r.headers.get('last-modified') || '');
+    if (ido && !isNaN(lm)) ido.push(lm);
     try { return await r.text(); } catch (e) { throw new HalozatHiba('Megszakadt a letöltés: ' + cim); }
   }
 
@@ -216,7 +223,8 @@
     const nev = opciok && opciok.nev;
     const a = alap(url);
     if (!a) return { hiba: 'A cím nem https://….github.io/… alakú.' };
-    const szovegek = await Promise.all(OLDALAK.map(o => letolt(a + o.fajl)));
+    const idok = [];
+    const szovegek = await Promise.all(OLDALAK.map(o => letolt(a + o.fajl, idok)));
     const vanTema = szovegek[OLDALAK.findIndex(o => o.fajl === 'tema.html')] != null;
     const oldalak = await Promise.all(OLDALAK.map(async (o, i) => {
       const t = szovegek[i];
@@ -237,7 +245,7 @@
     // A még el nem készült tema.html nem számít bele (később jön, nem hiba).
     const ossz = oldalak.reduce((s, o) => s + (o.kesobbJon ? 0 : o.db), 0);
     const ok = oldalak.reduce((s, o) => s + (o.van ? 1 + o.pontok.filter(x => x.ok).length : 0), 0);
-    return { el: oldalak[0].van, alap: a, oldalak, ok, ossz };
+    return { el: oldalak[0].van, alap: a, oldalak, ok, ossz, frissult: idok.length ? Math.max(...idok) : null, ellenorizve: Date.now() };
   }
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -260,7 +268,24 @@
           })()
         : o.kesobbJon
           ? '<span class="we-p kesobb"><i class="fas fa-hourglass-half"></i> még nincs fent – a Témaoldal feladatnál készíted el</span>'
-          : '<span class="we-p rossz"><i class="fas fa-xmark"></i> nincs fent a GitHubon</span>'}</td></tr>`).join('')}</tbody></table>`;
+          : '<span class="we-p rossz"><i class="fas fa-xmark"></i> nincs fent a GitHubon</span>'}</td></tr>`).join('')}</tbody></table>` + frissSor(e);
+  }
+  // „Ellenőrizve 10:55 · a GitHubon utoljára frissült: 10:42 (13 perce)” – ha a tanuló javítása ennél későbbi,
+  // a GitHub még nem tette közzé (pár perc, terheléskor több), nem a pontozó késik.
+  const IDO = { hour: '2-digit', minute: '2-digit' };
+  function idoSzoveg(ms) {
+    const d = new Date(ms), ma = new Date();
+    const nap = d.toDateString() === ma.toDateString() ? '' : d.toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' }) + ' ';
+    return nap + d.toLocaleTimeString('hu-HU', IDO);
+  }
+  function frissSor(e) {
+    if (!e.ellenorizve) return '';
+    let t = 'Ellenőrizve ' + new Date(e.ellenorizve).toLocaleTimeString('hu-HU', IDO);
+    if (e.frissult) {
+      const perc = Math.max(0, Math.round((e.ellenorizve - e.frissult) / 60000));
+      t += ' · a GitHubon utoljára frissült: ' + idoSzoveg(e.frissult) + (perc < 120 ? ` (${perc ? perc + ' perce' : 'most'})` : '');
+    }
+    return `<p class="we-friss" title="A GitHub a feltöltés után pár perccel (terheléskor később) teszi közzé az oldalt. Ha a tanuló ennél később javított, a GitHubon még a régi változat van fent."><i class="far fa-clock"></i> ${esc(t)}</p>`;
   }
 
   window.WebEllenor = { OLDALAK, alap, jo, ellenoriz, rajz, nevEgyezik, JEGYES };

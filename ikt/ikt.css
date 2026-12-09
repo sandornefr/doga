@@ -74,6 +74,7 @@ iframe.minta{border:1px solid var(--ikt-vonal);border-radius:14px;box-shadow:0 6
 .tema-reszlet summary a{margin-left:8px;font-size:.85rem;}
 .jegysor span{display:inline-block;min-width:2.4em;text-align:center;margin-right:3px;padding:1px 5px;border-radius:6px;font-weight:700;}
 .we-hiba{color:#b42318;}
+.we-friss{margin:6px 0 0;font-size:.8rem;color:#64748b;}
 
 /* ── Sötét téma (Réka kérése, 2026-11-17): a portál színeihez igazodik ──
    Portál: háttér #1a1a2e, kártya #16213e, keret #0f3460, szöveg #e0e0e0, halvány #94a3b8.
@@ -99,6 +100,7 @@ body .alcim,body .megj,body .minta-cim,body .szuro .db,body .fej .oszt,body .fej
 body .fajlok span,body .vj-all,body .tema,body table.tbl td.sz,body .fajllista li .meret{color:var(--d-halvany);}
 body a{color:#93c5fd;}
 body .hiba,body .nem,body .uzenet.hiba,body .temam .hiba,body .we-hiba{color:#fca5a5;}
+body .we-friss{color:var(--d-halvany);}
 body .ok,body .uzenet.jo{color:#86efac;}
 body .kezi,body .uzenet.sarga,body .fej .nincs{color:#fcd34d;}
 
