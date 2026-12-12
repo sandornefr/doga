@@ -4246,7 +4246,8 @@ public partial class Database
             {
                 if (v.ValueKind != JsonValueKind.Object ||
                     !v.TryGetProperty("pontszam", out var p) || p.ValueKind != JsonValueKind.Number ||
-                    !v.TryGetProperty("max_pont", out var m) || !m.TryGetInt32(out var mp) || mp <= 0 || mp > 100)
+                    !v.TryGetProperty("max_pont", out var m) || m.ValueKind != JsonValueKind.Number ||
+                    !m.TryGetInt32(out var mp) || mp <= 0 || mp > 100)
                     return (null, null);
                 szerzett += Math.Clamp(p.GetDouble(), 0, mp);
                 max += mp;
@@ -4254,7 +4255,8 @@ public partial class Database
             }
             return db == 0 ? (null, null) : (Math.Round(szerzett, 1), max);
         }
-        catch (JsonException) { return (null, null); }
+        // hibás/hiányos pontpár (pl.: null vagy szöveges max_pont) → a régi, pont nélküli nézet (ChatGPT 557/ec)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException) { return (null, null); }
     }
     // ── Ágazati leaderboard ─────────────────────────────────────────────────
     public List<AgazatiTaskRank> GetAgazatiLeaderboard(string myEmail, string? osztaly, string? csoport, string? evfolyam)
