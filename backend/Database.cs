@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using System.Text.Json;
 
 namespace KandoTest;
 
@@ -4192,6 +4193,9 @@ public partial class Database
         using var r = cmd.ExecuteReader();
         var list = new List<TavolkozlesResultItem>();
         while (r.Read())
+        {
+            var valaszokJson = r.IsDBNull(9) ? "[]" : r.GetString(9);
+            var (szerzett, maxPont) = TavolkozlesPontok(valaszokJson);
             list.Add(new TavolkozlesResultItem
             {
                 Id            = r.GetInt32(0),
@@ -4199,14 +4203,58 @@ public partial class Database
                 Datum         = r.GetString(2),
                 FelhasznaltIdo = r.IsDBNull(3) ? null : r.GetString(3),
                 Helyes        = r.GetInt32(4),
+                Reszleges     = TavolkozlesReszlegesDarab(valaszokJson),
                 Helytelen     = r.GetInt32(5),
                 Ures          = r.GetInt32(6),
                 Osszesen      = r.GetInt32(7),
                 Szazalek      = r.GetInt32(8),
-                ValaszokJson  = r.IsDBNull(9) ? "[]" : r.GetString(9),
+                SzerzettPont  = szerzett,
+                MaxPont       = maxPont,
+                ValaszokJson  = valaszokJson,
                 SubmittedAt   = r.GetString(10)
             });
+        }
         return list;
+    }
+
+    private static int TavolkozlesReszlegesDarab(string valaszokJson)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(valaszokJson);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return 0;
+            return doc.RootElement.EnumerateArray().Count(v =>
+                v.ValueKind == JsonValueKind.Object &&
+                ((v.TryGetProperty("eredmeny", out var eredmeny) && eredmeny.ValueKind != JsonValueKind.Null) ||
+                    v.TryGetProperty("Eredmeny", out eredmeny)) &&
+                eredmeny.ValueKind == JsonValueKind.String && eredmeny.GetString() == "részleges");
+        }
+        catch (JsonException) { return 0; }
+    }
+
+    // A kérdésenkénti pontok összege: tört érték, a kérdés pontértékével súlyozva (Réka, 2026-12-12).
+    // Ha bármelyik válaszból hiányzik a pont (régi beküldés), null – ilyenkor csak a százalék ismert.
+    private static (double? Szerzett, int? Max) TavolkozlesPontok(string valaszokJson)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(valaszokJson);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return (null, null);
+            double szerzett = 0;
+            int max = 0, db = 0;
+            foreach (var v in doc.RootElement.EnumerateArray())
+            {
+                if (v.ValueKind != JsonValueKind.Object ||
+                    !v.TryGetProperty("pontszam", out var p) || p.ValueKind != JsonValueKind.Number ||
+                    !v.TryGetProperty("max_pont", out var m) || !m.TryGetInt32(out var mp) || mp <= 0 || mp > 100)
+                    return (null, null);
+                szerzett += Math.Clamp(p.GetDouble(), 0, mp);
+                max += mp;
+                db++;
+            }
+            return db == 0 ? (null, null) : (Math.Round(szerzett, 1), max);
+        }
+        catch (JsonException) { return (null, null); }
     }
     // ── Ágazati leaderboard ─────────────────────────────────────────────────
     public List<AgazatiTaskRank> GetAgazatiLeaderboard(string myEmail, string? osztaly, string? csoport, string? evfolyam)

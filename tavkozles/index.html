@@ -137,6 +137,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .option.multi-sel .opt-letter{background:#1f6feb;color:#fff;}
 /* ── Képes kérdés ── */
 .q-image{width:100%;max-height:260px;object-fit:contain;border-radius:8px;border:1px solid #30363d;margin-bottom:14px;background:#0d1117;cursor:zoom-in;display:block;}
+.q-image-note{font-size:0.78rem;color:#8b949e;font-style:italic;margin:-8px 0 12px;line-height:1.4;}
 /* ── Pont jelvény ── */
 .pts-badge{display:inline-flex;align-items:center;gap:3px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:2px 7px;font-size:0.7rem;color:#fbbf24;margin-left:8px;vertical-align:middle;}
 /* ── Igaz/Hamis ── */
@@ -1363,6 +1364,7 @@ const QUESTION_BANK = [
     // 2026-12-12 lektori javítás (ChatGPT-csapat): az eredeti 2025-ös rajz nem áll rendelkezésre; a kapcsolás a 3 V-os kulcsból visszafejtett, önálló gyakorlófeladat
     id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT (a rajz a kulcsból rekonstruált)',
     img:'img/negypolus_letra.svg',
+    kepMegjegyzes:'A rajzot a megoldókulcs alapján rajzoltuk újra; az eredeti vizsgafeladat ábrája ettől eltérhet.',
     formula:'Feszültségosztó: U_ki = U_be · R_alsó / (R_felső + R_alsó); az első osztót terheli a mögötte lévő ág',
     q:'Az ábrán látható négypólus bemenetére u₁ = 27 V feszültséget adunk. Mekkora feszültség mérhető terheletlen esetben a kimenetén (u₂)? R₁ = 150 Ω, R₂ = 100 Ω, R₃ = R₄ = 200 Ω',
     opts:['3,86 V','5,4 V','3 V','9 V'],
@@ -2816,7 +2818,18 @@ function renderQuestion() {
     img.src = q.img;
     img.alt = 'Ábra a kérdéshez';
     link.appendChild(img);
-    document.getElementById('q-text').before(link);
+    let elem = link;
+    if (q.kepMegjegyzes) {
+      // Pl.: a kulcsból rekonstruált rajz – a tanuló lássa, hogy nem az eredeti vizsgaábra
+      elem = document.createElement('div');
+      elem.id = 'q-dyn-img';
+      link.removeAttribute('id');
+      const megj = document.createElement('div');
+      megj.className = 'q-image-note';
+      megj.textContent = q.kepMegjegyzes;
+      elem.append(link, megj);
+    }
+    document.getElementById('q-text').before(elem);
   }
 
   document.getElementById('q-text').textContent = q.q;
@@ -3038,7 +3051,7 @@ async function submitToBackend() {
         id: q.id, tema: q.topic, kerdes: q.q, tipus: q.type,
         valasz: fmtVal(answers[i]), helyes_valasz: fmtVal(q.ans),
         pontszam: pts, max_pont: q.points,
-        eredmeny: !answered ? 'üres' : pts > 0 ? 'helyes' : 'helytelen'
+        eredmeny: !answered ? 'üres' : pts === q.points ? 'helyes' : pts > 0 ? 'részleges' : 'helytelen'
       };
     });
     const earned = valaszok.reduce((s, v) => s + v.pontszam, 0);
@@ -3053,6 +3066,7 @@ async function submitToBackend() {
           szerzettPont: earned, maxPont: totalPts,
           szazalek: Math.round(earned / totalPts * 100),
           helyes: valaszok.filter(v => v.eredmeny === 'helyes').length,
+          reszleges: valaszok.filter(v => v.eredmeny === 'részleges').length,
           helytelen: valaszok.filter(v => v.eredmeny === 'helytelen').length,
           ures: valaszok.filter(v => v.eredmeny === 'üres').length,
           osszesen: shuffledQuestions.length
@@ -3167,7 +3181,7 @@ function downloadResult() {
     eredmeny: {
       szerzett_pont: earned, max_pont: totalPts,
       szazalek: Math.round(earned / totalPts * 100),
-      helyes: correct, helytelen: wrong, ures: empty,
+      helyes: correct, reszleges: partial, helytelen: wrong, ures: empty,
       osszesen: shuffledQuestions.length
     },
     valaszok

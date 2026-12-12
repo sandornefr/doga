@@ -81,11 +81,15 @@ tr:hover td{background:#161b22;}
 .answer-row:last-child{border-bottom:none;}
 .ans-num{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;margin-top:1px;}
 .ans-num.ok{background:#14532d;color:#22c55e;}
+.ans-num.partial{background:#78350f;color:#fbbf24;}
 .ans-num.bad{background:#7f1d1d;color:#ef4444;}
 .ans-num.empty{background:#21262d;color:#6b7280;}
 .ans-q{font-size:0.81rem;color:#c9d1d9;margin-bottom:3px;}
 .ans-a{font-size:0.76rem;color:#8b949e;}
 .ans-a .ok{color:#22c55e;}
+.ans-a .partial,.stat-chip.partial strong{color:#fbbf24;}
+.ans-pont{font-size:0.72rem;font-weight:700;margin-left:6px;white-space:nowrap;}
+.ans-pont.ok{color:#22c55e;}.ans-pont.partial{color:#fbbf24;}.ans-pont.bad{color:#ef4444;}.ans-pont.empty{color:#6b7280;}
 .ans-a .bad{color:#ef4444;}
 
 .stats-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
@@ -131,7 +135,10 @@ tr:hover td{background:#161b22;}
         <th onclick="sortBy('submittedAt')" id="th-date">Dátum <i class="fas fa-sort sort-icon"></i></th>
         <th onclick="sortBy('felhasznaltIdo')" id="th-ido">Idő <i class="fas fa-sort sort-icon"></i></th>
         <th onclick="sortBy('helyes')" id="th-helyes">Helyes <i class="fas fa-sort sort-icon"></i></th>
+        <th onclick="sortBy('reszleges')" id="th-reszleges">Részleges <i class="fas fa-sort sort-icon"></i></th>
         <th onclick="sortBy('helytelen')" id="th-wrong">Helytelen <i class="fas fa-sort sort-icon"></i></th>
+        <th onclick="sortBy('ures')" id="th-ures">Üres <i class="fas fa-sort sort-icon"></i></th>
+        <th onclick="sortBy('pont')" id="th-pont">Pont <i class="fas fa-sort sort-icon"></i></th>
         <th onclick="sortBy('szazalek')" id="th-pct" class="sorted">Eredmény <i class="fas fa-sort-down sort-icon"></i></th>
         <th></th>
       </tr></thead>
@@ -284,9 +291,40 @@ function renderSummary() {
     <div class="summary-stat ${pass===allResults.length?'green':'red'}"><strong>${pass}/${allResults.length}</strong><span>megfelelt (≥40%)</span></div>`;
 }
 
+function taroltValaszok(r) {
+  try {
+    const valaszok = JSON.parse(r.valaszokJson || '[]');
+    return Array.isArray(valaszok) ? valaszok.filter(v => v && typeof v === 'object') : [];
+  } catch { return []; }
+}
+
+function reszlegesDarab(r, valaszok) {
+  return r.reszleges ?? (valaszok ?? taroltValaszok(r))
+    .filter(v => (v.eredmeny ?? v.Eredmeny) === 'részleges').length;
+}
+
+// Részpont: tört érték, a kérdés pontértékével súlyozva (Réka, 2026-12-12).
+// Régi beadásnál nincs kérdésenkénti pont – ott csak a százalék ismert („—”).
+function szamVagyNull(x) { return typeof x === 'number' && isFinite(x) ? x : null; }
+function pontSzoveg(x) { return x.toLocaleString('hu-HU', { maximumFractionDigits: 1 }); }
+function pontok(r, valaszok) {
+  if (szamVagyNull(r.szerzettPont) !== null && szamVagyNull(r.maxPont)) return { sz: r.szerzettPont, max: r.maxPont };
+  const lista = (valaszok ?? taroltValaszok(r)).map(v => ({
+    p: szamVagyNull(v.pontszam ?? v.Pontszam), m: szamVagyNull(v.max_pont ?? v.Max_pont) }));
+  if (!lista.length || lista.some(x => x.p === null || !x.m)) return null;
+  const sz = lista.reduce((s, x) => s + Math.min(Math.max(x.p, 0), x.m), 0);
+  return { sz: Math.round(sz * 10) / 10, max: lista.reduce((s, x) => s + x.m, 0) };
+}
+function pontCella(r) {
+  const p = pontok(r);
+  return p ? `${pontSzoveg(p.sz)} / ${p.max}` : '—';
+}
+
 function renderTable() {
   const sorted = [...allResults].sort((a,b) => {
-    let av = a[sortKey] ?? '', bv = b[sortKey] ?? '';
+    const ertek = r => sortKey === 'reszleges' ? reszlegesDarab(r)
+      : sortKey === 'pont' ? (pontok(r)?.sz ?? -1) : (r[sortKey] ?? '');
+    const av = ertek(a), bv = ertek(b);
     if (typeof av === 'number') return sortAsc ? av-bv : bv-av;
     return sortAsc ? String(av).localeCompare(String(bv),'hu') : String(bv).localeCompare(String(av),'hu');
   });
@@ -304,7 +342,10 @@ function renderTable() {
       <td style="color:#8b949e;font-size:0.8rem">${esc(r.submittedAt)}</td>
       <td style="color:#8b949e">${esc(r.felhasznaltIdo??'—')}</td>
       <td style="color:#22c55e;font-weight:700">${r.helyes}</td>
+      <td style="color:#fbbf24;font-weight:700">${reszlegesDarab(r)}</td>
       <td style="color:#ef4444;font-weight:700">${r.helytelen}</td>
+      <td style="color:#8b949e;font-weight:700">${r.ures}</td>
+      <td style="color:#c9d1d9;font-weight:700;white-space:nowrap">${pontCella(r)}</td>
       <td><span class="pct-badge ${cls}">${pct}%</span> <span style="font-weight:800;font-size:1rem;color:${gradeColor(grade)};margin-left:4px">${grade}</span></td>
       <td><button class="btn-detail" onclick="toggleDetail(${r.id})"><i class="fas fa-eye"></i> Részletek</button></td>`;
     tbody.appendChild(tr);
@@ -326,24 +367,30 @@ function toggleDetail(id) {
   const r = allResults.find(x => x.id === id);
   if (!r) return;
 
-  let valaszok = [];
-  try { valaszok = JSON.parse(r.valaszokJson || '[]'); } catch {}
-
   // Régi DB rekordok PascalCase kulcsait is kezeli
-  valaszok = valaszok.map(v => ({
+  const valaszok = taroltValaszok(r).map(v => ({
     id:            v.id            ?? v.Id,
     tema:          v.tema          ?? v.Tema,
     kerdes:        v.kerdes        ?? v.Kerdes,
     valasz:        v.valasz        ?? v.Valasz,
     helyes_valasz: v.helyes_valasz ?? v.Helyes_valasz,
     eredmeny:      v.eredmeny      ?? v.Eredmeny,
+    pontszam:      szamVagyNull(v.pontszam ?? v.Pontszam),
+    max_pont:      szamVagyNull(v.max_pont ?? v.Max_pont),
   }));
 
+  // Témakörönként: ha minden válasznak van pontja, a súlyozott tört pont számít, különben a helyes darab
+  const vanPont = valaszok.length > 0 && valaszok.every(v => v.pontszam !== null && v.max_pont);
   const topicMap = {};
   valaszok.forEach(v => {
     if (!topicMap[v.tema]) topicMap[v.tema] = { ok:0, total:0 };
-    topicMap[v.tema].total++;
-    if (v.eredmeny === 'helyes') topicMap[v.tema].ok++;
+    if (vanPont) {
+      topicMap[v.tema].total += v.max_pont;
+      topicMap[v.tema].ok += Math.min(Math.max(v.pontszam, 0), v.max_pont);
+    } else {
+      topicMap[v.tema].total++;
+      if (v.eredmeny === 'helyes') topicMap[v.tema].ok++;
+    }
   });
 
   let topicHtml = '<div class="topic-bars"><h4>Teljesítmény témakörönként</h4>';
@@ -352,16 +399,16 @@ function toggleDetail(id) {
     topicHtml += `<div class="topic-line">
       <div class="topic-name" title="${esc(t)}">${esc(t)}</div>
       <div class="topic-track"><div class="topic-fill" style="width:${p}%"></div></div>
-      <div class="topic-score">${s.ok}/${s.total}</div>
+      <div class="topic-score">${vanPont ? pontSzoveg(Math.round(s.ok * 10) / 10) + ' / ' + s.total + ' p' : s.ok + '/' + s.total}</div>
     </div>`;
   });
   topicHtml += '</div>';
 
   const answersHtml = valaszok.map((v, i) => {
-    const ok = v.eredmeny === 'helyes', empty = v.eredmeny === 'üres';
-    const rowCls = ok ? 'ok' : empty ? 'empty' : 'bad';
-    const icon = ok ? 'fa-check' : empty ? 'fa-minus' : 'fa-times';
-    const optsMost = Q_OPTS[v.id] || [];
+    const ok = v.eredmeny === 'helyes', partial = v.eredmeny === 'részleges', empty = v.eredmeny === 'üres';
+    const rowCls = ok ? 'ok' : partial ? 'partial' : empty ? 'empty' : 'bad';
+    const icon = ok ? 'fa-check' : partial || empty ? 'fa-minus' : 'fa-times';
+    const optsMost = partial ? [] : (Q_OPTS[v.id] || []);
     // A mostani opciók csak akkor jelennek meg, ha a beadáskori kulcs és válasz is köztük van
     // (régebbi beadásnál a kérdés szövege azóta változhatott – ekkor a tárolt szöveg látszik)
     const opts = optsMost.includes(v.helyes_valasz) && (empty || optsMost.includes(v.valasz)) ? optsMost : [];
@@ -388,12 +435,13 @@ function toggleDetail(id) {
         empty
           ? `Nem válaszolt &nbsp;·&nbsp; Helyes: <span class="ok">${esc(v.helyes_valasz)}</span>`
           : ok ? `<span class="ok"><i class="fas fa-check"></i> ${esc(v.valasz)}</span>`
-               : `Válasza: <span class="bad">${esc(v.valasz)}</span> &nbsp;·&nbsp; Helyes: <span class="ok">${esc(v.helyes_valasz)}</span>`
+               : `${partial ? 'Részleges válasz' : 'Válasza'}: <span class="${rowCls}">${esc(v.valasz)}</span> &nbsp;·&nbsp; Helyes: <span class="ok">${esc(v.helyes_valasz)}</span>`
       }</div>`;
     return `<div class="answer-row">
       <div class="ans-num ${rowCls}"><i class="fas ${icon}"></i></div>
       <div style="flex:1;">
-        <div class="ans-q">${i+1}. ${esc(v.kerdes)}</div>
+        <div class="ans-q">${i+1}. ${esc(v.kerdes)}${v.pontszam !== null && v.max_pont
+          ? ` <span class="ans-pont ${rowCls}">${pontSzoveg(Math.min(Math.max(v.pontszam, 0), v.max_pont))} / ${v.max_pont} p</span>` : ''}</div>
         ${optsHtml}
       </div>
     </div>`;
@@ -418,8 +466,10 @@ function toggleDetail(id) {
     </div>
     <div class="stats-row">
       <div class="stat-chip ok"><strong>${r.helyes}</strong>Helyes</div>
+      <div class="stat-chip partial"><strong>${reszlegesDarab(r, valaszok)}</strong>Részleges</div>
       <div class="stat-chip bad"><strong>${r.helytelen}</strong>Helytelen</div>
       <div class="stat-chip empty"><strong>${r.ures}</strong>Üres</div>
+      ${(p => p ? `<div class="stat-chip"><strong>${pontSzoveg(p.sz)} / ${p.max}</strong>Pont</div>` : '')(pontok(r, valaszok))}
       <div class="stat-chip" style="border-color:${gColor}33;"><strong style="color:${gColor}">${grade}</strong>Érdemjegy</div>
     </div>
     <div style="font-size:0.72rem;color:#6b7280;margin-bottom:14px;padding:6px 10px;background:#0d1117;border-radius:6px;border:1px solid #21262d;">
@@ -450,8 +500,18 @@ function handleJSONFile(e) {
         kerdes:        v.kerdes        ?? v.Kerdes        ?? '',
         valasz:        Array.isArray(v.valasz)         ? v.valasz.join(', ')         : (v.valasz         ?? v.Valasz         ?? null),
         helyes_valasz: Array.isArray(v.helyes_valasz)  ? v.helyes_valasz.join(', ')  : (v.helyes_valasz  ?? v.Helyes_valasz  ?? ''),
-        eredmeny:      v.eredmeny      ?? v.Eredmeny      ?? 'helytelen'
+        eredmeny:      v.eredmeny      ?? v.Eredmeny      ?? '',
+        pontszam:      szamVagyNull(v.pontszam),
+        max_pont:      szamVagyNull(v.max_pont)
       }));
+      const osszesen = data.eredmeny.osszesen ?? valaszok.length;
+      const kategoriak = { helyes: 0, részleges: 0, helytelen: 0, üres: 0 };
+      valaszok.forEach(v => {
+        if (Object.hasOwn(kategoriak, v.eredmeny)) kategoriak[v.eredmeny]++;
+      });
+      // Teljes válaszlistánál a megadott kategóriák az irányadók.
+      const teljes = Object.values(kategoriak).reduce((sum, db) => sum + db, 0) === osszesen &&
+        valaszok.length === osszesen;
       const res = await fetch(`${API}/api/tavolkozles/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -460,10 +520,10 @@ function handleJSONFile(e) {
           datum: data.datum || new Date().toLocaleString('hu-HU'),
           felhasznaltIdo: data.felhasznalt_ido || data.felhasznaltIdo || null,
           eredmeny: {
-            helyes:   data.eredmeny.helyes   ?? 0,
-            helytelen:data.eredmeny.helytelen?? 0,
-            ures:     data.eredmeny.ures     ?? 0,
-            osszesen: data.eredmeny.osszesen ?? data.valaszok.length,
+            helyes:    teljes ? kategoriak.helyes : (data.eredmeny.helyes ?? 0),
+            helytelen: teljes ? kategoriak.helytelen : (data.eredmeny.helytelen ?? 0),
+            ures:      teljes ? kategoriak.üres : (data.eredmeny.ures ?? 0),
+            osszesen,
             szazalek: data.eredmeny.szazalek ?? 0
           },
           valaszok
