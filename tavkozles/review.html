@@ -306,11 +306,13 @@ function reszlegesDarab(r, valaszok) {
 // Részpont: tört érték, a kérdés pontértékével súlyozva (Réka, 2026-12-12).
 // Régi beadásnál nincs kérdésenkénti pont – ott csak a százalék ismert („—”).
 function szamVagyNull(x) { return typeof x === 'number' && isFinite(x) ? x : null; }
+// a kérdés pontértéke csak 1–100 közötti egész lehet (−1, 101, tört → nincs pont; ChatGPT b0d P2)
+function maxPontVagyNull(x) { return Number.isInteger(x) && x >= 1 && x <= 100 ? x : null; }
 function pontSzoveg(x) { return x.toLocaleString('hu-HU', { maximumFractionDigits: 1 }); }
 function pontok(r, valaszok) {
-  if (szamVagyNull(r.szerzettPont) !== null && szamVagyNull(r.maxPont)) return { sz: r.szerzettPont, max: r.maxPont };
+  if (szamVagyNull(r.szerzettPont) !== null && szamVagyNull(r.maxPont) > 0) return { sz: r.szerzettPont, max: r.maxPont };
   const lista = (valaszok ?? taroltValaszok(r)).map(v => ({
-    p: szamVagyNull(v.pontszam ?? v.Pontszam), m: szamVagyNull(v.max_pont ?? v.Max_pont) }));
+    p: szamVagyNull(v.pontszam ?? v.Pontszam), m: maxPontVagyNull(v.max_pont ?? v.Max_pont) }));
   if (!lista.length || lista.some(x => x.p === null || !x.m)) return null;
   const sz = lista.reduce((s, x) => s + Math.min(Math.max(x.p, 0), x.m), 0);
   return { sz: Math.round(sz * 10) / 10, max: lista.reduce((s, x) => s + x.m, 0) };
@@ -376,7 +378,7 @@ function toggleDetail(id) {
     helyes_valasz: v.helyes_valasz ?? v.Helyes_valasz,
     eredmeny:      v.eredmeny      ?? v.Eredmeny,
     pontszam:      szamVagyNull(v.pontszam ?? v.Pontszam),
-    max_pont:      szamVagyNull(v.max_pont ?? v.Max_pont),
+    max_pont:      maxPontVagyNull(v.max_pont ?? v.Max_pont),
   }));
 
   // Témakörönként: ha minden válasznak van pontja, a súlyozott tört pont számít, különben a helyes darab
@@ -501,8 +503,8 @@ function handleJSONFile(e) {
         valasz:        Array.isArray(v.valasz)         ? v.valasz.join(', ')         : (v.valasz         ?? v.Valasz         ?? null),
         helyes_valasz: Array.isArray(v.helyes_valasz)  ? v.helyes_valasz.join(', ')  : (v.helyes_valasz  ?? v.Helyes_valasz  ?? ''),
         eredmeny:      v.eredmeny      ?? v.Eredmeny      ?? '',
-        pontszam:      szamVagyNull(v.pontszam),
-        max_pont:      szamVagyNull(v.max_pont)
+        pontszam:      szamVagyNull(v.pontszam ?? v.Pontszam),
+        max_pont:      maxPontVagyNull(v.max_pont ?? v.Max_pont)
       }));
       const osszesen = data.eredmeny.osszesen ?? valaszok.length;
       const kategoriak = { helyes: 0, részleges: 0, helytelen: 0, üres: 0 };
