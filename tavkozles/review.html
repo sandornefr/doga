@@ -173,7 +173,7 @@ const Q_OPTS = {
   T9:  ['DNS névfeloldás gyorsítása','Privát IP-cím átfordítása nyilvános IP-címre (és vissza)','A hálózati forgalom titkosítása','IP-csomagok prioritásának beállítása'],
   T10: ['1G (NMT)','2G – GSM/GPRS','3G – UMTS','4G – LTE'],
   T11: ['450–470 MHz / 460–480 MHz','890–915 MHz / 935–960 MHz','1710–1785 MHz / 1805–1880 MHz','1920–1980 MHz / 2110–2170 MHz'],
-  T12: ['Egyetlen nagy antenna fedi le az egész területet','A területet kisebb cellákra osztják, minden cellának saját bázisállomása van, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók','A felhasználók műholdon keresztül kommunikálnak','Csak beltéri használatra tervezett rendszer'],
+  T12: ['Egyetlen nagy antenna fedi le az egész területet','A területet kisebb cellákra osztják, minden cellát egy bázisállomás antennája szolgál ki, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók','A felhasználók műholdon keresztül kommunikálnak','Csak beltéri használatra tervezett rendszer'],
   T13: ['Kisebb adóteljesítményt igényel','Teljesen más frekvenciasávban működik','Nagyobb adatátviteli kapacitás – HD és 4K tartalom is sugározható','Egyszerűbb vevőkészülék szükséges hozzá'],
   T14: ['FM rádió sáv (87,5–108 MHz)','VHF III. sáv (174–230 MHz)','UHF sáv (470–694 MHz)','L-sáv (1452–1492 MHz)'],
   T15: ['900 MHz','2,4 GHz','5 GHz','60 GHz'],
@@ -361,7 +361,10 @@ function toggleDetail(id) {
     const ok = v.eredmeny === 'helyes', empty = v.eredmeny === 'üres';
     const rowCls = ok ? 'ok' : empty ? 'empty' : 'bad';
     const icon = ok ? 'fa-check' : empty ? 'fa-minus' : 'fa-times';
-    const opts = Q_OPTS[v.id] || [];
+    const optsMost = Q_OPTS[v.id] || [];
+    // A mostani opciók csak akkor jelennek meg, ha a beadáskori kulcs és válasz is köztük van
+    // (régebbi beadásnál a kérdés szövege azóta változhatott – ekkor a tárolt szöveg látszik)
+    const opts = optsMost.includes(v.helyes_valasz) && (empty || optsMost.includes(v.valasz)) ? optsMost : [];
     const letters = ['A','B','C','D'];
     const optsHtml = opts.length ? `
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;">

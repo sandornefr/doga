@@ -136,7 +136,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .option.multi-sel{border-color:#1f6feb;background:#1c2c4a;}
 .option.multi-sel .opt-letter{background:#1f6feb;color:#fff;}
 /* ── Képes kérdés ── */
-.q-image{width:100%;max-height:260px;object-fit:contain;border-radius:8px;border:1px solid #30363d;margin-bottom:14px;background:#0d1117;}
+.q-image{width:100%;max-height:260px;object-fit:contain;border-radius:8px;border:1px solid #30363d;margin-bottom:14px;background:#0d1117;cursor:zoom-in;display:block;}
 /* ── Pont jelvény ── */
 .pts-badge{display:inline-flex;align-items:center;gap:3px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:2px 7px;font-size:0.7rem;color:#fbbf24;margin-left:8px;vertical-align:middle;}
 /* ── Igaz/Hamis ── */
@@ -444,10 +444,11 @@ const QUESTION_BANK = [
     ans:'890–915 MHz / 935–960 MHz'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a frekvencia-újrafelhasználás a klasszikus tervre igaz (LTE: reuse-1); egy bázisállomás több cellát is kiszolgálhat
     id:'T12', type:'single', topic:'Mobil távközlő rendszerek', points:2,
-    q:'Mit jelent a cellás felépítés a mobilhálózatokban?',
-    opts:['Egyetlen nagy antenna fedi le az egész területet','A területet kisebb cellákra osztják, minden cellának saját bázisállomása van, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók','A felhasználók műholdon keresztül kommunikálnak','Csak beltéri használatra tervezett rendszer'],
-    ans:'A területet kisebb cellákra osztják, minden cellának saját bázisállomása van, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók'
+    q:'Mit jelent a cellás felépítés a mobilhálózatokban a klasszikus (pl.: GSM) frekvenciatervezés szerint?',
+    opts:['Egyetlen nagy antenna fedi le az egész területet','A területet kisebb cellákra osztják, minden cellát egy bázisállomás antennája szolgál ki, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók','A felhasználók műholdon keresztül kommunikálnak','Csak beltéri használatra tervezett rendszer'],
+    ans:'A területet kisebb cellákra osztják, minden cellát egy bázisállomás antennája szolgál ki, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók'
   },
   {
     id:'T13', type:'single', topic:'Műsorszóró rendszerek', points:2,
@@ -770,10 +771,11 @@ const QUESTION_BANK = [
     ans:'Az analóg jel mintavételezése, kvantálása és bináris kódolása'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): pontosan 2·fmax-nál egy szinusz minden mintája lehet 0, ezért a feltétel fs > 2·fmax
     id:'T26', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mit jelent a Nyquist-tétel (mintavételi tétel) a jelfeldolgozásban?',
-    opts:['A jel maximális csillapítása optikai kábelen','Az analóg jel torzításmentes visszaállításához a mintavételi frekvenciának legalább a jelben előforduló legnagyobb frekvencia kétszerese kell legyen','A zaj és a jel egymástól való szétválasztásának módszere','A kvantálási lépések számának meghatározási módja'],
-    ans:'Az analóg jel torzításmentes visszaállításához a mintavételi frekvenciának legalább a jelben előforduló legnagyobb frekvencia kétszerese kell legyen'
+    opts:['A jel maximális csillapítása optikai kábelen','Egy sávkorlátozott analóg jel akkor állítható vissza torzításmentesen, ha a mintavételi frekvencia nagyobb a jelben előforduló legnagyobb frekvencia kétszeresénél (fs > 2·fmax)','A zaj és a jel egymástól való szétválasztásának módszere','A kvantálási lépések számának meghatározási módja'],
+    ans:'Egy sávkorlátozott analóg jel akkor állítható vissza torzításmentesen, ha a mintavételi frekvencia nagyobb a jelben előforduló legnagyobb frekvencia kétszeresénél (fs > 2·fmax)'
   },
   {
     id:'T27', type:'single', topic:'IP hálózatok', points:2,
@@ -1132,10 +1134,11 @@ const QUESTION_BANK = [
     ans:['Titkosított alagút nyilvános hálózaton keresztül','Lehetővé teszi a biztonságos távoli hozzáférést']
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): az 1 ms az URLLC rádiós célértéke, nem általános végponti késleltetés
     id:'M17', type:'multiple', topic:'Mobil távközlő rendszerek', points:4,
-    q:'Az 5G hálózat milyen új képességeket biztosít a 4G-hez képest? (3 helyes)',
-    opts:['Nagyon nagy csúcssebesség (akár 10–20 Gbit/s)','Nagyon kis késleltetés (kb. 1 ms)','Masszív IoT eszközkapcsolat','Kizárólag beltéri használatra tervezett'],
-    ans:['Nagyon nagy csúcssebesség (akár 10–20 Gbit/s)','Nagyon kis késleltetés (kb. 1 ms)','Masszív IoT eszközkapcsolat']
+    q:'Milyen új képességeket, célértékeket céloz meg az 5G a 4G-hez képest? (3 helyes)',
+    opts:['Nagyon nagy csúcssebesség (akár 10–20 Gbit/s)','Nagyon kis rádiós késleltetés (URLLC-célérték: kb. 1 ms)','Masszív IoT eszközkapcsolat','Kizárólag beltéri használatra tervezett'],
+    ans:['Nagyon nagy csúcssebesség (akár 10–20 Gbit/s)','Nagyon kis rádiós késleltetés (URLLC-célérték: kb. 1 ms)','Masszív IoT eszközkapcsolat']
   },
 
   // ── Kiegészítő RANGSOROLÁS ──────────────────────────────────────────────
@@ -1309,10 +1312,11 @@ const QUESTION_BANK = [
     ans:'Transport módban az eredeti IP-fejléc megmarad és csak az adatmező titkosítódik; Tunnel módban az egész IP-csomag titkosítódik és új IP-fejlécet kap – ez jellemző a VPN alagutakra'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): az utolsó előtti ugrásnál pop történhet, ezért nem „minden” LSR cserél
     id:'T71', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mit jelent az MPLS-ben a "push", "swap" és "pop" művelet?',
-    opts:['Push = csomag küldése; Swap = csomag másolása; Pop = csomag törlése','Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere minden közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)','Mindhárom az adattitkosítás egy-egy fázisa az MPLS hálózatban','Push = prioritás növelése; Swap = QoS frissítése; Pop = csomag ejtése'],
-    ans:'Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere minden közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)'
+    opts:['Push = csomag küldése; Swap = csomag másolása; Pop = csomag törlése','Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere egy közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)','Mindhárom az adattitkosítás egy-egy fázisa az MPLS hálózatban','Push = prioritás növelése; Swap = QoS frissítése; Pop = csomag ejtése'],
+    ans:'Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere egy közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)'
   },
   {
     id:'T72', type:'single', topic:'Távközlési ismeretek', points:2,
@@ -1321,10 +1325,11 @@ const QUESTION_BANK = [
     ans:'Az antenna iránynyeresége egy elméleti, minden irányban egyenletesen sugárzó (izotróp) antennához képest – minél nagyobb a dBi, annál irányítottabb a sugárzás'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): mintavételi határeset, mint a T26-nál
     id:'T74', type:'single', topic:'Távközlési elektronika', points:3,
-    q:'Mit mond ki a Nyquist–Shannon mintavételi tétel?',
-    opts:['A jel maximális frekvenciájánál 10-szer nagyobb mintavételezési frekvencia szükséges','A mintavételezési frekvenciának legalább kétszeresének kell lennie a jel legmagasabb frekvenciájánál – különben aliasing (torzítás) lép fel','A digitális jel mindig zajmentesebb, mint az analóg','A bitsebesség megegyezik a mintavételezési frekvenciával'],
-    ans:'A mintavételezési frekvenciának legalább kétszeresének kell lennie a jel legmagasabb frekvenciájánál – különben aliasing (torzítás) lép fel'
+    q:'Mit mond ki a Nyquist–Shannon mintavételi tétel egy alapsávi, sávkorlátozott jelre?',
+    opts:['A jel maximális frekvenciájánál 10-szer nagyobb mintavételezési frekvencia szükséges','A mintavételi frekvenciának nagyobbnak kell lennie a jel legmagasabb frekvenciájának kétszeresénél (fs > 2·fmax) – különben átlapolódás (aliasing) léphet fel','A digitális jel mindig zajmentesebb, mint az analóg','A bitsebesség megegyezik a mintavételezési frekvenciával'],
+    ans:'A mintavételi frekvenciának nagyobbnak kell lennie a jel legmagasabb frekvenciájának kétszeresénél (fs > 2·fmax) – különben átlapolódás (aliasing) léphet fel'
   },
   {
     id:'T73', type:'single', topic:'IP hálózatok', points:3,
@@ -1355,7 +1360,8 @@ const QUESTION_BANK = [
   // I. Elektrotechnika
   // 2026-12-12 szakmai javítás: kapcsolási rajz pótolva (R₃–R₁–R₄–R₂ létra, ebből jön ki a 3 V); a képletsúgó nem árulja el a megoldást
   {
-    id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): az eredeti 2025-ös rajz nem áll rendelkezésre; a kapcsolás a 3 V-os kulcsból visszafejtett, önálló gyakorlófeladat
+    id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT (a rajz a kulcsból rekonstruált)',
     img:'img/negypolus_letra.svg',
     formula:'Feszültségosztó: U_ki = U_be · R_alsó / (R_felső + R_alsó); az első osztót terheli a mögötte lévő ág',
     q:'Az ábrán látható négypólus bemenetére u₁ = 27 V feszültséget adunk. Mekkora feszültség mérhető terheletlen esetben a kimenetén (u₂)? R₁ = 150 Ω, R₂ = 100 Ω, R₃ = R₄ = 200 Ω',
@@ -1364,10 +1370,11 @@ const QUESTION_BANK = [
   },
   // 2026-12-12 szakmai javítás: kapcsolási rajz pótolva; a régi képletsúgó (R₂·U₂/(U₁−U₂)) 200 Ω-ot adott volna
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): pontosan −6 dB-hez 100,48 Ω kellene, a 100 Ω a felezés
     id:'O25_I2', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
     img:'img/negypolus_terheles.svg',
     formula:'−6 dB ⇒ U₂ / U₁ = 10^(−6/20) ≈ 0,5; a kimenet belső ellenállása (Thévenin): R_b = R₁ · R₂ / (R₁ + R₂)',
-    q:'Az ábrán látható négypólus kimenetére mekkora terhelő-ellenállást (R_t) kell kapcsolni, hogy a kimeneti feszültség (U_ki) 6 dB-lel csökkenjen az üresjárásihoz képest? R₁ = R₂ = 200 Ω',
+    q:'Az ábrán látható négypólus kimenetére mekkora terhelő-ellenállást (R_t) kell kapcsolni, hogy a kimeneti feszültség (U_ki) közelítőleg 6 dB-lel csökkenjen az üresjárásihoz képest? R₁ = R₂ = 200 Ω',
     opts:['100 Ω','200 Ω','50 Ω','33 Ω'],
     ans:'100 Ω'
   },
@@ -1407,8 +1414,9 @@ const QUESTION_BANK = [
   },
   // 2026-12-12 szakmai javítás: a képletsúgó nem árulja el a megoldást
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a régi súgó a pozitív gyökkel a rossz (+72 var) válaszhoz vezetett
     id:'O25_I8', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2025-TT',
-    formula:'Q = S · sin φ, ahol sin φ = √(1 − cos² φ)',
+    formula:'|Q| = S · √(1 − cos² φ); az előjelet a terhelés jellege adja',
     q:'Egy kapacitív jellegű fogyasztó látszólagos teljesítménye 120 VA, teljesítménytényezője 0,8. Mekkora meddő teljesítmény mérhető a fogyasztón?',
     opts:['96 VAr','−96 VAr','72 VAr','−72 VAr'],
     ans:'−72 VAr'
@@ -1443,17 +1451,19 @@ const QUESTION_BANK = [
   // III. Távközlési ismeretek
   // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 0,5 V csak 0 alapszintű négyszögimpulzusra igaz
     id:'O25_III1', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'U_eff = A · √(τ / T)',
-    q:'Egy jelsorozat paraméterei: periódusidő T=1 ms, impulzusszélesség τ=10 μs, amplitúdó 5 V. Mekkora a jel effektív értéke?',
+    q:'Egy négyszögimpulzus-sorozat 0 V-os alapszintről 5 V-ra ugrik. Periódusidő T = 1 ms, impulzusszélesség τ = 10 μs. Mekkora a jel effektív értéke?',
     opts:['5 V','0,5 V','25 mV','250 mV'],
     ans:'0,5 V'
   },
   // 2026-12-12 szakmai javítás: a képletsúgó nem adja meg a sávhatárt
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 3,4 kHz-es sávhatár eddig nem szerepelt a kérdésben; a gyakorlati érték (G.711) 8000 minta/s
     id:'O25_III3', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
-    formula:'Nyquist-tétel: f_s ≥ 2 · f_max',
-    q:'Legalább mekkora frekvenciával kell mintavételezni az alapsávjelet, ha telefonos átvitelre szeretnénk felhasználni?',
+    formula:'Nyquist-tétel: f_s > 2 · f_max',
+    q:'A telefonos beszédsáv felső határa 3400 Hz. Mekkora ennek az alapsávjelnek a mintavételi frekvenciájára vonatkozó elméleti alsó határ (Nyquist-ráta)?',
     opts:['300 Hz','600 Hz','3400 Hz','6800 Hz'],
     ans:'6800 Hz'
   },
@@ -1486,10 +1496,11 @@ const QUESTION_BANK = [
   // IV. IP-hálózatok
   // 2026-12-12 szakmai javítás: a fogadó portra nem küldi vissza
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): VLAN-ok esetén csak az adott VLAN portjaira áraszt
     id:'O25_IV1', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
     q:'Mit tesz egy kapcsoló (switch), ha a MAC/CAM táblában nem találja a célcímhez tartozó portot?',
-    opts:['Eldobja a keretet.','Visszaküldi a forrásporthoz.','Elküldi az összes többi portjára, a fogadó port kivételével (elárasztás, flooding).','A cél MAC-ot lekéri az OUI adatbázisból.'],
-    ans:'Elküldi az összes többi portjára, a fogadó port kivételével (elárasztás, flooding).'
+    opts:['Eldobja a keretet.','Visszaküldi a forrásporthoz.','Elküldi ugyanazon VLAN összes többi portjára, a fogadó port kivételével (elárasztás, flooding).','A cél MAC-ot lekéri az OUI adatbázisból.'],
+    ans:'Elküldi ugyanazon VLAN összes többi portjára, a fogadó port kivételével (elárasztás, flooding).'
   },
   {
     id:'O25_IV8', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
@@ -1527,10 +1538,11 @@ const QUESTION_BANK = [
   // V. Mobil távközlő rendszerek
   // 2026-12-12 szakmai javítás: a képletsúgó maga volt a helyes válasz – törölve
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): az Av jelölés feszültségarányt sugall, amelyre a 4πR/λ volna jó
     id:'O25_V1', type:'single', topic:'Mobil távközlő rendszerek', points:2, calc:true, source:'OSZTV-2025-TT',
-    q:'Válassza ki a szabadtéri csillapítást helyesen megadó formulát!',
-    opts:['Av = 4πR / λ','Av = 4πλ / R','Av = (4πR / λ)²','Av = (4πλ / R)²'],
-    ans:'Av = (4πR / λ)²'
+    q:'Válassza ki a szabadtéri csillapítást (a teljesítmények arányát, L_fs) helyesen megadó formulát!',
+    opts:['L_fs = 4πR / λ','L_fs = 4πλ / R','L_fs = (4πR / λ)²','L_fs = (4πλ / R)²'],
+    ans:'L_fs = (4πR / λ)²'
   },
   {
     id:'O25_V6', type:'truefalse', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
@@ -1636,10 +1648,11 @@ const QUESTION_BANK = [
   },
   // 2026-12-12 szakmai javítás: az OSPFv3 router ID-je is 32 bites (RFC 5340) – a régi kulcs egyik eleme hamis volt
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): virtuális linken globális cím kell (RFC 5340, 2.5)
     id:'O25_VIII2', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
     q:'Válassza ki az OSPFv2 és OSPFv3 közötti különbségeket tartalmazó igaz állításokat! (2 helyes)',
-    opts:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 nagyobb területekben (area) képes dolgozni, mint az OSPFv2.','Az OSPFv3 területek 64 bites router ID-t használnak, míg az OSPFv2-ben 32 bites.','Az OSPFv3 a szomszédaival link-local IPv6-címről kommunikál.'],
-    ans:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 a szomszédaival link-local IPv6-címről kommunikál.']
+    opts:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 nagyobb területekben (area) képes dolgozni, mint az OSPFv2.','Az OSPFv3 területek 64 bites router ID-t használnak, míg az OSPFv2-ben 32 bites.','Az OSPFv3 a szomszédaival (a virtuális linkek kivételével) link-local IPv6-címről kommunikál.'],
+    ans:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 a szomszédaival (a virtuális linkek kivételével) link-local IPv6-címről kommunikál.']
   },
   // 2026-12-12 szakmai javítás: a leírás a rétegenkénti módszerre is ráillett
   {
@@ -1742,8 +1755,9 @@ const QUESTION_BANK = [
   },
   // 2026-12-12 szakmai javítás: a PDH legfelső szintje kb. 565 Mbit/s (564,992)
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 565 Mbit/s az európai (E) hierarchia adata
     id:'O25_X4', type:'multiple', topic:'Távközlési architektúrák', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a PDH rendszerek jellemzőit! (2 helyes)',
+    q:'Válassza ki az európai PDH-hierarchia jellemzőit! (2 helyes)',
     opts:[
       'A legfelső (5.) szintjének kapacitása kb. 565 Mbit/s.',
       'A referencia órajelet az eszközök nem szinkronizálják.',
@@ -1758,8 +1772,9 @@ const QUESTION_BANK = [
   // I. Elektrotechnika
   // 2026-12-12 szakmai javítás: lineáris RLC-hálózat kimenetén f₁ és f₂ is megjelenik → 2 helyes
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): átviteli zérusnál egy összetevő el is tűnhet, ezért „jelenhetnek meg”
     id:'O25_I4', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2025-TT',
-    q:'Egy RLC elemeket tartalmazó négypólusra f₁ és f₂ frekvenciájú szinuszos jelek összegét kapcsoljuk. A kimenetén megjelenő feszültségben milyen frekvenciájú spektrumkomponensek jelennek meg? (2 helyes)',
+    q:'Egy lineáris RLC elemeket tartalmazó négypólusra f₁ és f₂ frekvenciájú szinuszos jelek összegét kapcsoljuk. Állandósult állapotban milyen frekvenciájú spektrumkomponensek jelenhetnek meg a kimeneti feszültségben? (2 helyes)',
     opts:['f₁','f₂','f₁+f₂','f₁−f₂'],
     ans:['f₁','f₂']
   },
@@ -1811,15 +1826,17 @@ const QUESTION_BANK = [
   // IV. IP-hálózatok
   // 2026-12-12 szakmai javítás: pontosítás: az interfészen beállított cím prefixhossza (a tartomány fe80::/10)
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a link-local tartomány FE80::/10, az automatikusan képzett cím prefixe /64
     id:'O25_IV2', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'A számítógéphez csatlakozó hálózati kártya az alábbi IPv6-címet kapta: fe80::b74c:31bf:feb5:3d1e. Mekkora az interfészen beállított link-local cím prefixhossza?',
+    q:'Egy számítógép Ethernet-kártyája automatikusan képezte az alábbi link-local IPv6-címet: fe80::b74c:31bf:feb5:3d1e. Mekkora az így képzett cím prefixhossza?',
     opts:['/18','/32','/128','/64'],
     ans:'/64'
   },
   // 2026-12-12 szakmai javítás: a „prefix és prefixhossz” is igaz lett volna (SLAAC az RA-ból állítja)
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a címet a SLAAC, az átjárót a Router Advertisement adja
     id:'O25_IV3', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Mely paramétereket állítja be a SLAAC (Stateless Address Autoconfiguration) a gazdagépen?',
+    q:'SLAAC (Stateless Address Autoconfiguration) használatakor mely beállításokat kapja meg a gazdagép a router hirdetései (Router Advertisement) alapján?',
     opts:[
       'IPv6-cím és alapértelmezett átjáró',
       'Statikus IPv4-cím és alhálózati maszk',
@@ -1876,10 +1893,11 @@ const QUESTION_BANK = [
 
   // V. Mobil távközlő rendszerek
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a kisebb összfogyasztás általánosan nem igazolható (az aktív egységek is fogyasztanak)
     id:'O25_V2', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Mi az előnye az elosztott antenna rendszereknek (DAS) az egy antennás rendszerekkel szemben?',
-    opts:['Alacsonyabb kiépítési költség','Könnyebb menedzselhetőség','Kisebb összfogyasztás','Egyik sem'],
-    ans:'Kisebb összfogyasztás'
+    q:'Mi az előnye egy nagy épületben az elosztott antennarendszernek (DAS) az egyetlen, nagy teljesítményű antennával szemben?',
+    opts:['Alacsonyabb kiépítési költség','Egyszerűbb, kevesebb eszközből álló rendszer','Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel','Egyik sem'],
+    ans:'Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel'
   },
 
   // VI. Műsorszóró rendszerek
@@ -1923,10 +1941,11 @@ const QUESTION_BANK = [
   },
   // 2026-12-12 szakmai javítás: az ábra skálával újrarajzolva, a jelölések egységesítve
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a görbe egyszerűsített modell, nem mérési eredmény
     id:'O25_II6', type:'image-q', topic:'Távközlési elektronika', points:2, calc:true, source:'OSZTV-2025-TT',
     img:'img/dioda_char.svg',
     formula:'r_d = ΔU / ΔI  (differenciális ellenállás a munkapontban)',
-    q:'Egy dióda mérése során az ábrán látható karakterisztikát kaptuk. Olvassa le a diagramból: mekkora a dióda differenciális ellenállása a munkapontban (U₀ = 0,9 V, I₀ = 17,5 mA)?',
+    q:'Az ábrán egy dióda szemléltető nyitóirányú jelleggörbéje látható. Olvassa le a diagramból: mekkora a dióda differenciális ellenállása a munkapontban (U₀ = 0,9 V, I₀ = 17,5 mA)?',
     opts:['13 mΩ','52 Ω','13 Ω','52 mΩ'],
     ans:'13 Ω'
   },
@@ -1955,11 +1974,12 @@ const QUESTION_BANK = [
     ans:'Single LNB'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): egyetlen routerfotóból a kapcsolat két vége nem dönthető el, ezért a kérdés kimondja
     id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_mimo_router.png',
-    q:'Milyen antenna technológia látható a képen?',
-    opts:['MISO','SISO','SIMO','Egyik sem'],
-    ans:'Egyik sem'
+    q:'A képen látható router egy szintén többantennás klienssel kommunikál; mindkét oldalon több antenna ad és vesz. Milyen antennatechnológiát valósítanak meg?',
+    opts:['MISO','SISO','SIMO','MIMO'],
+    ans:'MIMO'
   },
 
   // VI. Műsorszóró rendszerek – képes
@@ -2023,15 +2043,15 @@ const QUESTION_BANK = [
     ans:'Q = f₀ / Δf'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a súgó elárulta a választ
     id:'O26_I3', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    formula:'Xc = 1 / (2π · f · C)',
     q:'Mi a kapacitív reaktancia (Xc) és a frekvencia (f) közötti összefüggés?',
     opts:['Xc arányos f-fel: magasabb frekvencián nagyobb a reaktancia','Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia','Xc független a frekvenciától','Xc csak egyenáramra értelmezett'],
     ans:'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): a súgó elárulta a választ (a képlet a helyes válaszban is szerepel)
     id:'O26_I4', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    formula:'XL = 2π · f · L',
     q:'Mi az induktív reaktancia (XL) és a frekvencia (f) közötti összefüggés?',
     opts:['XL csökken a frekvencia növekedtével','XL független a frekvenciától','XL arányos a frekvenciával: XL = 2πfL','XL a frekvencia négyzetével arányos'],
     ans:'XL arányos a frekvenciával: XL = 2πfL'
@@ -2112,9 +2132,10 @@ const QUESTION_BANK = [
     ans:'A kiürített réteg szűkül, a potenciálgát csökken és áram tud folyni.'
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): angol szó magyarul
     id:'O26_II3', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
     formula:'Av = −Rf / Rin (invertáló erősítő)',
-    q:'Mekkora egy inverting erősítő kapcsolás feszültségerősítése (Av), ha a visszacsatoló ellenállás (Rf) egyenlő a bemeneti ellenállással (Rin)?',
+    q:'Mekkora egy invertáló erősítő kapcsolás feszültségerősítése (Av), ha a visszacsatoló ellenállás (Rf) egyenlő a bemeneti ellenállással (Rin)?',
     opts:['3','-3','-1','0,5'],
     ans:'-1'
   },
@@ -2132,15 +2153,16 @@ const QUESTION_BANK = [
     ans:['Egy periódikus jel frekvenciakomponensei a Fourier-transzformáció segítségével meghatározhatók.','A frekvenciakomponensek amplitúdói és fázisai teljes mértékben meghatározzák a jel időbeli alakját.']
   },
   {
+    // 2026-12-12 lektori javítás (ChatGPT-csapat): mintavételi határeset, mint a T26-nál (egységes megfogalmazás)
     id:'O26_III2', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a Nyquist-féle mintavételezési tétel alapvető feltétele a torzításmentes jel-visszaállításhoz?',
+    q:'Mi a Nyquist-féle mintavételezési tétel alapvető feltétele egy alapsávi, sávkorlátozott jel torzításmentes visszaállításához?',
     opts:[
       'A mintavételezési frekvencia legalább a jel sávszélességének tízszerese.',
-      'A mintavételezési frekvencia legalább a legmagasabb jelfrekvencia kétszerese (fs ≥ 2·fmax).',
+      'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).',
       'A mintavételezési frekvencia egyenlő a jelfrekvenciával.',
       'A mintavételezési frekvenciát a jel amplitúdója határozza meg.'
     ],
-    ans:'A mintavételezési frekvencia legalább a legmagasabb jelfrekvencia kétszerese (fs ≥ 2·fmax).'
+    ans:'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).'
   },
   {
     id:'O26_III3', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
@@ -2624,13 +2646,23 @@ function rokonSzuro() {
   };
 }
 
+// Sorban halad, és csak a ténylegesen kiválasztott kérdés foglalja le a rokon csoportját
+function valogat(lista, db, mehet) {
+  const ki = [];
+  for (const q of lista) {
+    if (ki.length >= db) break;
+    if (mehet(q)) ki.push(q);
+  }
+  return ki;
+}
+
 function selectQuestions() {
   const mehet = rokonSzuro();
-  const calcPool    = shuffle(QUESTION_BANK.filter(q => q.calc)).filter(mehet);
+  const calcPool    = shuffle(QUESTION_BANK.filter(q => q.calc));
   const nonCalcPool = QUESTION_BANK.filter(q => !q.calc);
 
   // 10 számolási feladat véletlenszerűen
-  const selected = calcPool.slice(0, CALC_COUNT);
+  const selected = valogat(calcPool, CALC_COUNT, mehet);
 
   // 20 elméleti feladat témaköri arányban
   const byTopic = {};
@@ -2641,14 +2673,13 @@ function selectQuestions() {
   Object.keys(byTopic).forEach(t => { byTopic[t] = shuffle(byTopic[t]); });
 
   Object.entries(TOPIC_QUOTAS).forEach(([topic, count]) => {
-    (byTopic[topic] || []).filter(mehet).slice(0, count).forEach(q => selected.push(q));
+    valogat(byTopic[topic] || [], count, mehet).forEach(q => selected.push(q));
   });
 
   // Ha valamiből kevesebb van, a maradék poolból pótlás
   if (selected.length < QUIZ_SIZE) {
     const usedIds = new Set(selected.map(q => q.id));
-    shuffle(nonCalcPool.filter(q => !usedIds.has(q.id))).filter(mehet)
-      .slice(0, QUIZ_SIZE - selected.length)
+    valogat(shuffle(nonCalcPool.filter(q => !usedIds.has(q.id))), QUIZ_SIZE - selected.length, mehet)
       .forEach(q => selected.push(q));
   }
 
@@ -2773,12 +2804,19 @@ function renderQuestion() {
   const existingImg = document.getElementById('q-dyn-img');
   if (existingImg) existingImg.remove();
   if (q.type === 'image-q' && q.img) {
+    // Kattintásra új lapon, teljes méretben nyílik (telefonon a kis feliratok miatt)
+    const link = document.createElement('a');
+    link.id = 'q-dyn-img';
+    link.href = q.img;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = 'Nagyítás: kattints a képre';
     const img = document.createElement('img');
-    img.id = 'q-dyn-img';
     img.className = 'q-image';
     img.src = q.img;
-    img.alt = 'Kapcsolási rajz';
-    document.getElementById('q-text').before(img);
+    img.alt = 'Ábra a kérdéshez';
+    link.appendChild(img);
+    document.getElementById('q-text').before(link);
   }
 
   document.getElementById('q-text').textContent = q.q;
