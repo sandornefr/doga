@@ -1,42 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" width="260" height="280" font-family="Arial" font-size="11">
-  <text x="130" y="18" text-anchor="middle" font-size="13" font-weight="bold">JPEG Zig-Zag bejárás (8×8 DCT blokk)</text>
-
-  <!-- 8x8 grid -->
-  <g transform="translate(20,30)">
-    <!-- Grid lines -->
-    <rect x="0" y="0" width="220" height="220" fill="#f8f8f8" stroke="#ccc" stroke-width="1"/>
-    <!-- Vertical lines -->
-    <line x1="27.5" y1="0" x2="27.5" y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="55"   y1="0" x2="55"   y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="82.5" y1="0" x2="82.5" y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="110"  y1="0" x2="110"  y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="137.5" y1="0" x2="137.5" y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="165"  y1="0" x2="165"  y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="192.5" y1="0" x2="192.5" y2="220" stroke="#ccc" stroke-width="0.8"/>
-    <!-- Horizontal lines -->
-    <line x1="0" y1="27.5" x2="220" y2="27.5" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="55"   x2="220" y2="55"   stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="82.5" x2="220" y2="82.5" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="110"  x2="220" y2="110"  stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="137.5" x2="220" y2="137.5" stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="165"  x2="220" y2="165"  stroke="#ccc" stroke-width="0.8"/>
-    <line x1="0" y1="192.5" x2="220" y2="192.5" stroke="#ccc" stroke-width="0.8"/>
-
-    <!-- Zig-zag path (approximate key waypoints) -->
-    <polyline
-      points="14,14  41,14  14,41  14,69  41,41  69,14  96,14  69,41  41,69  14,96
-              14,124 41,96  69,69  96,41  124,14 151,14 124,41 96,69  69,96  41,124
-              14,151 14,179 41,151 69,124 96,96  124,69 151,41 179,14 206,14 179,41
-              151,69 124,96 96,124 69,151 41,179 14,206 41,206 69,179 96,151 124,124
-              151,96 179,69 206,41 206,69 179,96 151,124 124,151 96,179 69,206 96,206
-              124,179 151,151 179,124 206,96 206,124 179,151 151,179 124,206 151,206
-              179,179 206,151 206,179 179,206 206,206"
-      fill="none" stroke="#e63946" stroke-width="2" stroke-linejoin="round"/>
-
-    <!-- Start dot -->
-    <circle cx="14" cy="14" r="5" fill="#22c55e"/>
-    <text x="18" y="12" font-size="10" fill="#22c55e">DC</text>
-  </g>
-
-  <text x="130" y="268" text-anchor="middle" font-size="11" fill="#555">Alacsony frekvenciától a magas felé haladó bejárás</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="326" viewBox="0 0 320 326">
+  <rect width="320" height="326" fill="#0d1117" rx="8"/>
+  <line x1="40.0" y1="40.0" x2="40.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="40.0" x2="280.0" y2="40.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="70.0" y1="40.0" x2="70.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="70.0" x2="280.0" y2="70.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="100.0" y1="40.0" x2="100.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="100.0" x2="280.0" y2="100.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="130.0" y1="40.0" x2="130.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="130.0" x2="280.0" y2="130.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="160.0" y1="40.0" x2="160.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="160.0" x2="280.0" y2="160.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="190.0" y1="40.0" x2="190.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="190.0" x2="280.0" y2="190.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="220.0" y1="40.0" x2="220.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="220.0" x2="280.0" y2="220.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="250.0" y1="40.0" x2="250.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="250.0" x2="280.0" y2="250.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="280.0" y1="40.0" x2="280.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <line x1="40.0" y1="280.0" x2="280.0" y2="280.0" stroke="#30363d" stroke-width="1"/>
+  <defs><marker id="ny" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker></defs>
+  <polyline points="55.0,55.0 85.0,55.0 55.0,85.0 55.0,115.0 85.0,85.0 115.0,55.0 145.0,55.0 115.0,85.0 85.0,115.0 55.0,145.0 55.0,175.0 85.0,145.0 115.0,115.0 145.0,85.0 175.0,55.0 205.0,55.0 175.0,85.0 145.0,115.0 115.0,145.0 85.0,175.0 55.0,205.0 55.0,235.0 85.0,205.0 115.0,175.0 145.0,145.0 175.0,115.0 205.0,85.0 235.0,55.0 265.0,55.0 235.0,85.0 205.0,115.0 175.0,145.0 145.0,175.0 115.0,205.0 85.0,235.0 55.0,265.0 85.0,265.0 115.0,235.0 145.0,205.0 175.0,175.0 205.0,145.0 235.0,115.0 265.0,85.0 265.0,115.0 235.0,145.0 205.0,175.0 175.0,205.0 145.0,235.0 115.0,265.0 145.0,265.0 175.0,235.0 205.0,205.0 235.0,175.0 265.0,145.0 265.0,175.0 235.0,205.0 205.0,235.0 175.0,265.0 205.0,265.0 235.0,235.0 265.0,205.0 265.0,235.0 235.0,265.0 265.0,265.0" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="55.0" y1="55.0" x2="73.0" y2="55.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <line x1="85.0" y1="55.0" x2="67.0" y2="73.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <line x1="55.0" y1="85.0" x2="55.0" y2="103.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <line x1="55.0" y1="115.0" x2="73.0" y2="97.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <line x1="115.0" y1="55.0" x2="133.0" y2="55.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <line x1="55.0" y1="145.0" x2="55.0" y2="163.0" stroke="#fbbf24" stroke-width="2" marker-end="url(#ny)"/>
+  <circle cx="55.0" cy="55.0" r="5" fill="#22c55e"/>
+  <circle cx="265.0" cy="265.0" r="5" fill="#ef4444"/>
+  <text x="34.0" y="59.0" fill="#22c55e" font-size="11" font-family="monospace" text-anchor="end">DC</text>
+  <text x="160.0" y="312.0" fill="#8b949e" font-size="11" font-family="sans-serif" text-anchor="middle">8×8-as DCT-együtthatóblokk bejárási sorrendje</text>
 </svg>

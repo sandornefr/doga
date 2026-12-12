@@ -1,37 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340">
-  <rect width="400" height="340" fill="#0d1117" rx="8"/>
-  <!-- Hexagonok (lapos oldal felfelé) – 7 cella -->
-  <!-- Középső cella -->
-  <polygon points="200,110 240,88 240,44 200,22 160,44 160,88" fill="#1c2128" stroke="#1f6feb" stroke-width="2"/>
-  <circle cx="200" cy="66" r="5" fill="#fbbf24"/>
-  <text x="200" y="70" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">BS</text>
-  <text x="200" y="86" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">A</text>
-  <!-- Bal felső -->
-  <polygon points="120,110 160,88 160,44 120,22 80,44 80,88" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="120" cy="66" r="4" fill="#8b949e"/>
-  <text x="120" y="86" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">B</text>
-  <!-- Jobb felső -->
-  <polygon points="280,110 320,88 320,44 280,22 240,44 240,88" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="280" cy="66" r="4" fill="#8b949e"/>
-  <text x="280" y="86" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">C</text>
-  <!-- Bal középső -->
-  <polygon points="120,198 160,176 160,132 120,110 80,132 80,176" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="120" cy="154" r="4" fill="#8b949e"/>
-  <text x="120" y="174" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">D</text>
-  <!-- Jobb középső -->
-  <polygon points="280,198 320,176 320,132 280,110 240,132 240,176" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="280" cy="154" r="4" fill="#8b949e"/>
-  <text x="280" y="174" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">E</text>
-  <!-- Bal alsó -->
-  <polygon points="120,286 160,264 160,220 120,198 80,220 80,264" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="120" cy="242" r="4" fill="#8b949e"/>
-  <text x="120" y="262" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">F</text>
-  <!-- Jobb alsó -->
-  <polygon points="280,286 320,264 320,220 280,198 240,220 240,264" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <circle cx="280" cy="242" r="4" fill="#8b949e"/>
-  <text x="280" y="262" fill="#8b949e" font-size="8" font-family="monospace" text-anchor="middle">G</text>
-  <!-- Jelmagyarázat -->
-  <circle cx="32" cy="306" r="5" fill="#fbbf24"/>
-  <text x="44" y="310" fill="#fbbf24" font-size="10" font-family="sans-serif">BS = bázisállomás</text>
-  <text x="8" y="14" fill="#8b949e" font-size="10" font-family="sans-serif">Cellás hálózati elrendezés (mobiltelefónia)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="306" viewBox="0 0 480 306">
+  <rect width="480" height="306" fill="#0d1117" rx="8"/>
+  <text x="10" y="17" fill="#8b949e" font-size="11" font-family="sans-serif">Cellás hálózati elrendezés (mobiltelefónia)</text>
+  <polygon points="151.7,139.0 151.7,173.0 122.2,190.0 92.8,173.0 92.8,139.0 122.2,122.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="122.2" cy="156.0" r="3" fill="#6e7681"/>
+  <polygon points="181.1,190.0 181.1,224.0 151.7,241.0 122.2,224.0 122.2,190.0 151.7,173.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="151.7" cy="207.0" r="3" fill="#6e7681"/>
+  <polygon points="210.6,241.0 210.6,275.0 181.1,292.0 151.7,275.0 151.7,241.0 181.1,224.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="181.1" cy="258.0" r="3" fill="#6e7681"/>
+  <polygon points="181.1,88.0 181.1,122.0 151.7,139.0 122.2,122.0 122.2,88.0 151.7,71.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="151.7" cy="105.0" r="3" fill="#6e7681"/>
+  <polygon points="269.4,241.0 269.4,275.0 240.0,292.0 210.6,275.0 210.6,241.0 240.0,224.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="240.0" cy="258.0" r="3" fill="#6e7681"/>
+  <polygon points="210.6,37.0 210.6,71.0 181.1,88.0 151.7,71.0 151.7,37.0 181.1,20.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="181.1" cy="54.0" r="3" fill="#6e7681"/>
+  <polygon points="328.3,241.0 328.3,275.0 298.9,292.0 269.4,275.0 269.4,241.0 298.9,224.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="298.9" cy="258.0" r="3" fill="#6e7681"/>
+  <polygon points="269.4,37.0 269.4,71.0 240.0,88.0 210.6,71.0 210.6,37.0 240.0,20.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="240.0" cy="54.0" r="3" fill="#6e7681"/>
+  <polygon points="357.8,190.0 357.8,224.0 328.3,241.0 298.9,224.0 298.9,190.0 328.3,173.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="328.3" cy="207.0" r="3" fill="#6e7681"/>
+  <polygon points="328.3,37.0 328.3,71.0 298.9,88.0 269.4,71.0 269.4,37.0 298.9,20.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="298.9" cy="54.0" r="3" fill="#6e7681"/>
+  <polygon points="357.8,88.0 357.8,122.0 328.3,139.0 298.9,122.0 298.9,88.0 328.3,71.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="328.3" cy="105.0" r="3" fill="#6e7681"/>
+  <polygon points="387.2,139.0 387.2,173.0 357.8,190.0 328.3,173.0 328.3,139.0 357.8,122.0" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <circle cx="357.8" cy="156.0" r="3" fill="#6e7681"/>
+  <polygon points="210.6,139.0 210.6,173.0 181.1,190.0 151.7,173.0 151.7,139.0 181.1,122.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="181.1" cy="156.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="240.0,190.0 240.0,224.0 210.6,241.0 181.1,224.0 181.1,190.0 210.6,173.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="210.6" cy="207.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="240.0,88.0 240.0,122.0 210.6,139.0 181.1,122.0 181.1,88.0 210.6,71.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="210.6" cy="105.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="298.9,190.0 298.9,224.0 269.4,241.0 240.0,224.0 240.0,190.0 269.4,173.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="269.4" cy="207.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="298.9,88.0 298.9,122.0 269.4,139.0 240.0,122.0 240.0,88.0 269.4,71.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="269.4" cy="105.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="328.3,139.0 328.3,173.0 298.9,190.0 269.4,173.0 269.4,139.0 298.9,122.0" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="298.9" cy="156.0" r="4.5" fill="#fbbf24"/>
+  <polygon points="269.4,139.0 269.4,173.0 240.0,190.0 210.6,173.0 210.6,139.0 240.0,122.0" fill="#1f2a37" stroke="#fbbf24" stroke-width="2"/>
+  <circle cx="240.0" cy="156.0" r="4.5" fill="#fbbf24"/>
+  <circle cx="18.0" cy="291.0" r="4.5" fill="#fbbf24"/>
+  <text x="28.0" y="295.0" fill="#fbbf24" font-size="10" font-family="sans-serif" text-anchor="start">BS = bázisállomás</text>
 </svg>
