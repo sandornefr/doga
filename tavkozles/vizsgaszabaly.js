@@ -195,7 +195,20 @@
     };
   }
 
-  const api = { SZABALYOK, osszeallit, osszegzes, pontKiosztas, nehezseg, aranyosElosztas };
+  /** A kiválasztott témakörökből legfeljebb ennyi kérdés sorsolható: a rokon csoport (egymás válaszát elárulók) egynek számít. */
+  function elerheto(bank, szakma, temak, rokonCsoport) {
+    const sz = SZABALYOK[szakma], be = new Set(temak && temak.length ? temak : sz.temak), csop = new Set();
+    let db = 0;
+    bank.forEach(q => {
+      if (!be.has(q.topic)) return;
+      const c = rokonCsoport && rokonCsoport[q.id];
+      if (c === undefined) db++;
+      else if (!csop.has(c)) { csop.add(c); db++; }
+    });
+    return db;
+  }
+
+  const api = { SZABALYOK, osszeallit, osszegzes, pontKiosztas, nehezseg, aranyosElosztas, elerheto };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else gyoker.Vizsgaszabaly = api;
 })(typeof window !== 'undefined' ? window : globalThis);

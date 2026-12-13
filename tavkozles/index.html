@@ -159,6 +159,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .db-valaszto{display:flex;gap:8px;margin-bottom:14px;}
 .db-gomb{flex:1;padding:8px;background:#0d1117;border:2px solid #30363d;border-radius:8px;color:#c9d1d9;font:inherit;font-weight:700;cursor:pointer;}
 .db-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.db-figy{font-size:0.8rem;color:#fbbf24;margin:-6px 0 14px;line-height:1.4;}
+.gyak-pont{display:block;margin-top:4px;font-size:0.8rem;color:#8b949e;}
 .tema-gomb{text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px;}
 .tema-gomb i{color:#30363d;}
 .tema-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
@@ -207,6 +209,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
     <div id="gyak-beallitas" hidden>
       <div class="mod-label">Kérdések száma</div>
       <div class="db-valaszto" id="db-valaszto"></div>
+      <div class="db-figy" id="db-figy" hidden></div>
       <div class="mod-label">Témakörök <button type="button" class="link-gomb" id="tema-mind">mind</button></div>
       <div class="topic-grid tema-valaszto" id="tema-valaszto"></div>
       <div class="name-error" id="tema-error">Válassz legalább egy témakört.</div>
@@ -1921,10 +1924,10 @@ const QUESTION_BANK = [
   },
   {
     // OSZTV 2025 V.5 · a négy antenna önmagában nem bizonyít MIMO-t; mindkét oldalon több aktív adó- és vevőág = MIMO → Egyik sem
-    // [SZ] kérdés „látható a képen?” → „látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több antennával egyszerre ad és vesz?”
+    // [SZ] kérdés „látható a képen?” → „látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több külön adó- és vevőjelággal (antennával) egyszerre ad és vesz?”
     id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_mimo_router.png',
-    q:'Milyen antenna technológia látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több antennával egyszerre ad és vesz?',
+    q:'Milyen antenna technológia látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több külön adó- és vevőjelággal (antennával) egyszerre ad és vesz?',
     opts:[
       'MISO',
       'SISO',
@@ -2357,17 +2360,17 @@ const QUESTION_BANK = [
   },
   {
     // OSZTV 2025 X.4 · 564,992 Mbit/s = 4 × 139 264 kbit/s vonali rendszer (ITU-T G.954); pleziokron = közel azonos, nem szinkronizált órajelek
-    // [SZ] a) „A maximum kapacitása 566 Mbit/s.” → „Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.”
+    // [SZ] a) „A maximum kapacitása 566 Mbit/s.” → „A legnagyobb, 4 × 139 264 kbit/s-os (ITU-T G.954) vonali rendszer sebessége kb. 565 Mbit/s.”
     // [SZ] b) „A referencia órajelet az eszközök nem szinkronizálják.” → „A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.”
     id:'O25_X4', type:'multiple', topic:'Távközlési architektúrák', points:4, source:'OSZTV-2025-TT',
     q:'Válassza ki a PDH rendszerek jellemzőit!',
     opts:[
-      'Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.',
+      'A legnagyobb, 4 × 139 264 kbit/s-os (ITU-T G.954) vonali rendszer sebessége kb. 565 Mbit/s.',
       'A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.',
       'Fázishasításon alapuló nyalábolási technika.',
       'Előfizetői szinten is képes a Gbit/s-os sebességet biztosítani.'
     ],
-    ans:['Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.','A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.']
+    ans:['A legnagyobb, 4 × 139 264 kbit/s-os (ITU-T G.954) vonali rendszer sebessége kb. 565 Mbit/s.','A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.']
   },
 
   // ── OSZTV 2025 alapján, nem hivatalos (a régi bank helyes, a hivatalos sorban nem szereplő kérdései) ──
@@ -2420,13 +2423,13 @@ const QUESTION_BANK = [
 
   // ── I. Elektrotechnika ───────────────────────────────────────────────────
   {
-    // OSZTV 2026 I.1 · szövegpontosítás: „Ha a hálózatrész kimenetére csatlakozó terhelés értékét nem ismerjük.” → „Ha a hálózatrészre egyetlen, ismert és állandó értékű terhelés csatlakozik.” · a hivatalos kulcs: b, d; a hivatalos a) („terhelés értékét nem ismerjük”) paraméteres terheléssel védhető volt – egyértelmű tévesztőre cserélve
+    // OSZTV 2026 I.1 · szövegpontosítás: „Ha a hálózatrész kimenetére csatlakozó terhelés értékét nem ismerjük.” → „Ha a hálózatrészre egyetlen, ismert és állandó értékű terhelés csatlakozik.”; „Ha a hálózat nemlineáris elemeket, például diódákat tartalmaz.” → „Ha a helyettesítendő hálózatrész maga is nemlineáris elemeket, például diódákat tartalmaz, és ezeket is a helyettesítő képbe akarjuk foglalni.” · a hivatalos kulcs: b, d; a hivatalos a) („terhelés értékét nem ismerjük”) paraméteres terheléssel védhető volt – egyértelmű tévesztőre cserélve; c) a helyettesítendő részre szűkítve (külső diódás terhelésre a Thevenin-kép jó)
     id:'O26_I1', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
     q:'Milyen esetekben a leghasznosabb egy bonyolult, lineáris hálózatrész Thevenin-féle helyettesítő képét meghatározni?',
     opts:[
       'Ha a hálózatrészre egyetlen, ismert és állandó értékű terhelés csatlakozik.',
       'Ha azt szeretnénk vizsgálni, hogyan viselkedik a hálózat egy változó értékű terhelőellenállással.',
-      'Ha a hálózat nemlineáris elemeket, például diódákat tartalmaz.',
+      'Ha a helyettesítendő hálózatrész maga is nemlineáris elemeket, például diódákat tartalmaz, és ezeket is a helyettesítő képbe akarjuk foglalni.',
       'Amikor a cél a terhelésen leadott maximális teljesítmény feltételének meghatározása.'
     ],
     ans:['Ha azt szeretnénk vizsgálni, hogyan viselkedik a hálózat egy változó értékű terhelőellenállással.','Amikor a cél a terhelésen leadott maximális teljesítmény feltételének meghatározása.']
@@ -2482,9 +2485,9 @@ const QUESTION_BANK = [
 
   // ── II. Távközlési elektronika ───────────────────────────────────────────
   {
-    // OSZTV 2026 II.1 · szövegpontosítás: „művelet megvalósításához,” → „művelet szorzatok összegeként (diszjunktív normálalakban) történő megvalósításához,” · a NAND vagy a NOR önmagában is megvalósítja – a szorzatok összege alakhoz kötve az AND és az OR a kulcs
+    // OSZTV 2026 II.1 · szövegpontosítás: „művelet megvalósításához,” → „művelet A·B̄ + Ā·B alakjában a · és a + művelet közvetlen megvalósításához,” · NOR-ral és bemeneti NOT-tal is megvalósítható (NOR(A,¬B) + NOR(¬A,B)) – a · és a + közvetlen kapuja az AND és az OR
     id:'O26_II1', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két alapvető logikai kapu szükséges egy XOR (kizáró VAGY) művelet szorzatok összegeként (diszjunktív normálalakban) történő megvalósításához, ha a bemenetek negálására (NOT) is van lehetőség?',
+    q:'Melyik két alapvető logikai kapu szükséges egy XOR (kizáró VAGY) művelet A·B̄ + Ā·B alakjában a · és a + művelet közvetlen megvalósításához, ha a bemenetek negálására (NOT) is van lehetőség?',
     opts:[
       'NAND',
       'AND',
@@ -3281,9 +3284,9 @@ const QUESTION_BANK = [
     ans:'Csökkenti a szomszédos adóktól és visszavert utakon érkező (multipath) interferenciát.'
   },
   {
-    // korábban O26_VII2b · pontosítás: „Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?” → „A vevő egy épület takarásában van, és a jelnek falakon is át kell haladnia. Melyik két terjedési jelenség okozza ekkor a legnagyobb terjedési veszteséget?”
+    // korábban O26_VII2b · pontosítás: „Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?” → „Melyik két terjedési jelenség felel azért, hogy a rádióhullám egy épület éle mögé, az árnyékba is eljut, illetve hogy a falon áthaladva energiájának egy része hővé alakul?”
     id:'K26_12', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'A vevő egy épület takarásában van, és a jelnek falakon is át kell haladnia. Melyik két terjedési jelenség okozza ekkor a legnagyobb terjedési veszteséget?',
+    q:'Melyik két terjedési jelenség felel azért, hogy a rádióhullám egy épület éle mögé, az árnyékba is eljut, illetve hogy a falon áthaladva energiájának egy része hővé alakul?',
     opts:[
       'Doppler-jelenség (frekvenciaeltolódás)',
       'Törés (refrakció)',
@@ -3412,6 +3415,10 @@ function renderIntro() {
   if (gy) {
     document.getElementById('db-valaszto').innerHTML = m.dbValasztek.map(n =>
       `<button type="button" class="db-gomb${n === gyakDb ? ' aktiv' : ''}" data-db="${n}" aria-pressed="${n === gyakDb}">${n} kérdés</button>`).join('');
+    const max = Vizsgaszabaly.elerheto(QUESTION_BANK, SZAKMA, gyakTemak, ROKON_CSOPORT);
+    const figy = document.getElementById('db-figy');
+    figy.hidden = !gyakTemak.length || max >= gyakDb;
+    figy.textContent = `A kiválasztott témakörökben ${max} különböző kérdés van, ezért a gyakorlás ${max} kérdéssel indul.`;
     document.getElementById('tema-valaszto').innerHTML = SZABALY.temak.map((tm, i) => {
       const be = gyakTemak.includes(tm);
       return `<button type="button" class="topic-tag tema-gomb${be ? ' aktiv' : ''}" data-tema="${i}" aria-pressed="${be}"><i class="fas ${be ? 'fa-square-check' : 'fa-square'}"></i><strong>${tm}</strong></button>`;
@@ -3719,8 +3726,28 @@ function gyakVisszajelzes(q, container) {
       ? `<i class="fas fa-check"></i> Helyes! +${pts} pont`
       : `<i class="fas ${pts > 0 ? 'fa-circle-half-stroke' : 'fa-xmark'}"></i> ${pts > 0 ? `Részben jó: +${pts} pont.` : 'Nem jó.'} A helyes válasz: <strong></strong>`;
     if (!teljes) doboz.querySelector('strong').textContent = helyes;
+    const pm = document.createElement('span');
+    pm.className = 'gyak-pont';
+    pm.textContent = pontMagyarazat(q, answers[current], pts);
+    doboz.appendChild(pm);
   }
   container.appendChild(doboz);
+}
+
+// Szabad gyakorlás: a tanuló lássa, hogyan jött ki a pont (Réka, 2026-12-13)
+function pontMagyarazat(q, ans, pts) {
+  const ossz = `${huSzam(pts)} / ${q.points} pont`;
+  if (q.type === 'multiple') {
+    const resz = huSzam(q.points / q.ans.length);
+    const jo = (ans || []).filter(a => q.ans.includes(a)).length, rossz = (ans || []).length - jo;
+    return `A kérdés ${q.points} pontos, ${q.ans.length} helyes válasszal: jó jelölésenként +${resz}, rossz jelölésenként −${resz} pont `
+      + `(a kérdés pontja nem lehet negatív). Most ${jo} jó és ${rossz} rossz jelölés: ${ossz}.`;
+  }
+  if (q.type === 'ranking') {
+    const jo = (ans || []).filter((x, i) => x === q.ans[i]).length;
+    return `A kérdés ${q.points} pontos, a pont a jó helyre tett elemek arányában jár. Most ${jo} / ${q.ans.length} jó helyen: ${ossz}.`;
+  }
+  return `A kérdés ${q.points} pontos (az összetettsége szerint); csak a helyes válasz ér pontot: ${ossz}.`;
 }
 
 function navigate(dir) {
@@ -3745,6 +3772,12 @@ function isAnswered(i) {
   if (q.type === 'multiple') return a && a.length > 0;
   return a !== null;
 }
+
+// Pontösszeg egész tizedpontokban: 0,8 + 38 + 0,4 + 0,8 pontosan 40 (lebegőpontosan 39,999…)
+function pontOsszeg(pontok) { return pontok.reduce((s, p) => s + Math.round(p * 10), 0) / 10; }
+// Mentett százalék: lefelé kerekített egész, így sosem lépi át a valódi határt (39,7% → 39); a tanári nézet ebből minősít
+function szazalekLe(earned, total) { return Math.floor(Math.round(earned * 10) * 10 / total); }
+const huSzam = x => x.toLocaleString('hu-HU', { maximumFractionDigits: 1 });
 
 function calcPoints(q, ans) {
   if (q.type === 'single' || q.type === 'truefalse' || q.type === 'image-q') {
@@ -3841,7 +3874,7 @@ async function submitToBackend() {
         eredmeny: !answered ? 'üres' : pts === q.points ? 'helyes' : pts > 0 ? 'részleges' : 'helytelen'
       };
     });
-    const earned = valaszok.reduce((s, v) => s + v.pontszam, 0);
+    const earned = pontOsszeg(valaszok.map(v => v.pontszam));
     await fetch(`${BACKEND}/api/tavolkozles/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -3852,7 +3885,7 @@ async function submitToBackend() {
         felhasznaltIdo: `${Math.round(secondsUsed / 60)} perc`,
         eredmeny: {
           szerzettPont: earned, maxPont: totalPts,
-          szazalek: Math.round(earned / totalPts * 100),
+          szazalek: szazalekLe(earned, totalPts),
           helyes: valaszok.filter(v => v.eredmeny === 'helyes').length,
           reszleges: valaszok.filter(v => v.eredmeny === 'részleges').length,
           helytelen: valaszok.filter(v => v.eredmeny === 'helytelen').length,
@@ -3874,28 +3907,30 @@ function showResult() {
   sr.style.flexDirection = 'column';
   sr.style.alignItems = 'center';
 
-  let correct = 0, partial = 0, wrong = 0, empty = 0, earned = 0;
+  let correct = 0, partial = 0, wrong = 0, empty = 0;
+  const pontok = [];
   const totalPts = shuffledQuestions.reduce((s, q) => s + q.points, 0);
 
   shuffledQuestions.forEach((q, i) => {
     if (!isAnswered(i)) { empty++; return; }
     const pts = calcPoints(q, answers[i]);
-    earned += pts;
+    pontok.push(pts);
     if (pts === q.points) correct++;
     else if (pts > 0)     partial++;
     else                  wrong++;
   });
 
-  const pct = Math.round(earned / totalPts * 100);
+  const earned = pontOsszeg(pontok);
+  const pctT = Math.floor(Math.round(earned * 10) * 100 / totalPts);
   const kuszob = SZABALY.modok[MOD].kuszob;
-  const pass = MOD !== 'vizsga' || earned * 100 >= kuszob * totalPts;   // kerekítés előtt: 39,7% nem eredményes
+  const pass = MOD !== 'vizsga' || Math.round(earned * 10) * 10 >= kuszob * totalPts;   // pontos határ: 40,0 igen, 39,7 nem
 
   document.getElementById('result-name').textContent = studentName;
   const pctEl = document.getElementById('result-pct');
-  pctEl.textContent = `${pct}%`;
+  pctEl.textContent = `${huSzam(pctT / 10)}%`;
   pctEl.className = 'result-pct ' + (pass ? 'pass' : 'fail');
   document.getElementById('result-label').textContent =
-    `${earned} / ${totalPts} pont · ` + (MOD === 'vizsga'
+    `${huSzam(earned)} / ${totalPts} pont · ` + (MOD === 'vizsga'
       ? (pass ? '✓ Megfelelt' : `✗ Nem felelt meg (min. ${kuszob}%)`)
       : MOD === 'osztv' ? 'OSZTV-próba' : `Szabad gyakorlás · a szakmai vizsgán ${kuszob}%-tól eredményes`);
 
@@ -3903,7 +3938,7 @@ function showResult() {
   document.getElementById('stat-partial').textContent = partial;
   document.getElementById('stat-wrong').textContent = wrong;
   document.getElementById('stat-empty').textContent = empty;
-  document.getElementById('stat-points').textContent = `${earned}/${totalPts}`;
+  document.getElementById('stat-points').textContent = `${huSzam(earned)}/${totalPts}`;
 
   const list = document.getElementById('review-list');
   list.innerHTML = '';
@@ -3964,7 +3999,7 @@ function downloadResult() {
       eredmeny: !answered ? 'üres' : full ? 'helyes' : part ? 'részleges' : 'helytelen'
     };
   });
-  const earned = valaszok.reduce((s, v) => s + v.pontszam, 0);
+  const earned = pontOsszeg(valaszok.map(v => v.pontszam));
   const data = {
     nev: studentName,
     mod: MOD,
@@ -3972,7 +4007,7 @@ function downloadResult() {
     felhasznalt_ido: `${Math.round(secondsUsed / 60)} perc`,
     eredmeny: {
       szerzett_pont: earned, max_pont: totalPts,
-      szazalek: Math.round(earned / totalPts * 100),
+      szazalek: szazalekLe(earned, totalPts),
       helyes: correct, reszleges: partial, helytelen: wrong, ures: empty,
       osszesen: shuffledQuestions.length
     },
