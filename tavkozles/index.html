@@ -337,7 +337,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 'use strict';
 
 // ════════════════════════════════════════════════════════════════════════════
-// KÉRDÉSBANK – 150 kérdés (egyes, igaz/hamis, több helyes, rangsorolásos, képes)
+// KÉRDÉSBANK – egy bank minden módhoz (egyes, igaz/hamis, több helyes, rangsorolásos, képes); a kérdéssort a vizsgaszabaly.js állítja össze
 // Típusok: 'single' | 'truefalse' | 'multiple' | 'ranking' | 'image-q'
 // ════════════════════════════════════════════════════════════════════════════
 const QUESTION_BANK = [
@@ -1445,9 +1445,10 @@ const QUESTION_BANK = [
   },
   {
     // OSZTV 2025 I.4 · lineáris hálózat új frekvenciát nem kelt; egy komponens el is tűnhet (pl.: rezgőkör zérushelye)
-    // [SZ] kérdés „spektrumkomponensek jelennek meg?” → „spektrumkomponensek jelenhetnek meg?”
+    // [SZ] kérdés „Egy RLC elemeket” → „Egy lineáris RLC elemeket”
+    // [SZ] kérdés „spektrumkomponensek jelennek meg?” → „spektrumkomponensek jelenhetnek meg állandósult állapotban?”
     id:'O25_I4', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2025-TT',
-    q:'Egy RLC elemeket tartalmazó négypólusra f1 és f2 frekvenciájú szinuszos jelek összegét kapcsoljuk. A kimenetén megjelenő feszültségben milyen frekvenciájú spektrumkomponensek jelenhetnek meg?',
+    q:'Egy lineáris RLC elemeket tartalmazó négypólusra f1 és f2 frekvenciájú szinuszos jelek összegét kapcsoljuk. A kimenetén megjelenő feszültségben milyen frekvenciájú spektrumkomponensek jelenhetnek meg állandósult állapotban?',
     opts:[
       'f1',
       'f2',
@@ -1668,10 +1669,12 @@ const QUESTION_BANK = [
     ans:['A fázisspektrum a jel időbeli elhelyezkedéséről ad információt.','Periodikus jelek spektruma diszkrét.']
   },
   {
-    // OSZTV 2025 III.3
+    // OSZTV 2025 III.3 · a hivatalos kulcs 6800 Hz = 2 · 3400 Hz, az elméleti alsó határ; a gyakorlatban 8 kHz
+    // [SZ] kérdés „Legalább mekkora” → „Elméletileg legalább mekkora”
+    // [SZ] kérdés „ha telefonvonalon szeretnénk” → „ha telefonvonalon (300–3400 Hz) szeretnénk”
     id:'O25_III3', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
-    formula:'Nyquist-tétel: f_s > 2 · f_max',
-    q:'Legalább mekkora frekvenciával kell mintavételezni az alapsávi beszédet, ha telefonvonalon szeretnénk átvinni?',
+    formula:'Elméleti alsó határ (Nyquist-ráta): f_N = 2 · f_max; a gyakorlatban f_s > 2 · f_max',
+    q:'Elméletileg legalább mekkora frekvenciával kell mintavételezni az alapsávi beszédet, ha telefonvonalon (300–3400 Hz) szeretnénk átvinni?',
     opts:[
       '300 Hz',
       '600 Hz',
@@ -1807,20 +1810,21 @@ const QUESTION_BANK = [
     ans:['A DTP protokoll segítségével a kapcsolók (switch-ek) képesek megegyezni egymással a trönk kialakításáról.','A VTP protokoll segítségével a kapcsolók (switch-ek) képesek szinkronizálni a VLAN adatbázisukat.']
   },
   {
-    // OSZTV 2025 IV.7 · PortFast: a figyelési és a tanulási állapot is kimarad
+    // OSZTV 2025 IV.7 · PortFast: a figyelési és a tanulási állapot is kimarad; b) a „csak” túl erős volt (hibás végpont is kelthet vihart)
     // [P] a) „A BDPU guard” → „A BPDU guard”
     // [P] a) „a BDPU üzeneteket” → „a BPDU üzeneteket”
+    // [SZ] b) „A szórási vihar csak a kialakult hurok megszüntetésével szüntethető meg.” → „A hurok miatt kialakult szórási vihar a hurok megszüntetésével megszüntethető.”
     // [P] c) „hatja végre” → „hajtja végre”
     // [SZ] d) „felgyorsíthatjuk az STP algoritmust, a tanulási fázis kihagyásával.” → „felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.”
     id:'O25_IV7', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
     q:'Válassza ki a helyes állításokat!',
     opts:[
       'A BPDU guard segítségével megakadályozhatjuk, hogy a hálózati eszközök elolvassák a BPDU üzeneteket.',
-      'A szórási vihar csak a kialakult hurok megszüntetésével szüntethető meg.',
+      'A hurok miatt kialakult szórási vihar a hurok megszüntetésével megszüntethető.',
       'A PortFast beállítás segítségével a switch gyorsabban hajtja végre az STP algoritmus elemeit.',
       'A PortFast segítségével felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.'
     ],
-    ans:['A szórási vihar csak a kialakult hurok megszüntetésével szüntethető meg.','A PortFast segítségével felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.']
+    ans:['A hurok miatt kialakult szórási vihar a hurok megszüntetésével megszüntethető.','A PortFast segítségével felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.']
   },
   {
     // OSZTV 2025 IV.8
@@ -1835,10 +1839,10 @@ const QUESTION_BANK = [
     ans:'DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK'
   },
   {
-    // OSZTV 2025 IV.9 · a hivatalos állítás általánosan (pl.: Linux, kulcsos belépés) nem igaz – hálózati eszközre szűkítve
-    // [SZ] kérdés „SSH kapcsolat létesítéséhez” → „Hálózati eszközön (pl.: Cisco) az SSH kapcsolat létesítéséhez”
+    // OSZTV 2025 IV.9 · általánosan (pl.: Linux, kulcsos belépés, külső AAA/TACACS+) nem igaz – a helyi adatbázisos hitelesítésre szűkítve
+    // [SZ] kérdés „SSH kapcsolat létesítéséhez minden esetben szükséges felhasználót létrehozni.” → „Cisco hálózati eszközön, ha a hitelesítés a helyi felhasználói adatbázissal történik (login local), az SSH kapcsolat létesítéséhez szükséges legalább egy helyi felhasználót létrehozni.”
     id:'O25_IV9', type:'truefalse', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Hálózati eszközön (pl.: Cisco) az SSH kapcsolat létesítéséhez minden esetben szükséges felhasználót létrehozni.',
+    q:'Cisco hálózati eszközön, ha a hitelesítés a helyi felhasználói adatbázissal történik (login local), az SSH kapcsolat létesítéséhez szükséges legalább egy helyi felhasználót létrehozni.',
     ans:'Igaz'
   },
   {
@@ -1865,7 +1869,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 V.1 · a hivatalos kulcs c; a megoldás PDF-ben a törtvonalak aláhúzásnak látszanak
     // adat: a képletek törtvonalai aláhúzásnak látszottak (a, b, c); a valódi kulcs csak c (félkövér + kirajzolt oldalkép); kérdés/opciók: a tört számlálója a PDF-szövegben az előző sorba került – olvasható jelöléssel
     // [SZ] kérdés „csillapítást helyesen” → „csillapítást (teljesítményarányként) helyesen”
-    id:'O25_V1', type:'single', topic:'Mobil távközlő rendszerek', points:2, calc:true, source:'OSZTV-2025-TT',
+    id:'O25_V1', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     q:'Válassza ki a szabadtéri csillapítást (teljesítményarányként) helyesen megadó formulát!',
     opts:[
       'A_V = 4πR / λ',
@@ -1916,11 +1920,11 @@ const QUESTION_BANK = [
     ans:'Single LNB'
   },
   {
-    // OSZTV 2025 V.5 · a kép alapján a kliens oldala nem látszik; a kulcs (Egyik sem) a MIMO miatt
-    // [SZ] kérdés „látható a képen?” → „látható a képen, ha a router egy szintén többantennás klienssel kommunikál?”
+    // OSZTV 2025 V.5 · a négy antenna önmagában nem bizonyít MIMO-t; mindkét oldalon több aktív adó- és vevőág = MIMO → Egyik sem
+    // [SZ] kérdés „látható a képen?” → „látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több antennával egyszerre ad és vesz?”
     id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_mimo_router.png',
-    q:'Milyen antenna technológia látható a képen, ha a router egy szintén többantennás klienssel kommunikál?',
+    q:'Milyen antenna technológia látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több antennával egyszerre ad és vesz?',
     opts:[
       'MISO',
       'SISO',
@@ -1937,9 +1941,9 @@ const QUESTION_BANK = [
   },
   {
     // OSZTV 2025 V.7 · a TDD/FDD duplexelési mód, nem multiplexálás
-    // [SZ] kérdés „Az időosztásos multiplexálás (TDD) és frekvencia-osztásos multiplexálás (FDD)” → „Az időosztásos duplex (TDD) és frekvencia-osztásos duplex (FDD)”
+    // [SZ] kérdés „Az időosztásos multiplexálás (TDD) és frekvencia-osztásos multiplexálás (FDD) együtt” → „Az időosztásos duplex (TDD) és a frekvencia-osztásos duplex (FDD) ugyanabban a mobilhálózatban (külön vivőkön) együtt”
     id:'O25_V7', type:'truefalse', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Az időosztásos duplex (TDD) és frekvencia-osztásos duplex (FDD) együtt nem használható.',
+    q:'Az időosztásos duplex (TDD) és a frekvencia-osztásos duplex (FDD) ugyanabban a mobilhálózatban (külön vivőkön) együtt nem használható.',
     ans:'Hamis'
   },
   {
@@ -1958,15 +1962,16 @@ const QUESTION_BANK = [
   // ── VI. Műsorszóró rendszerek ────────────────────────────────────────────
   {
     // OSZTV 2025 VI.1 · a „Lépcsőzetes” (lépcsőfeszültséges, számlálós) módszer létezik – egyértelmű tévesztőre cserélve
-    // [SZ] kérdés „a helyes kvantálási technikákat!” → „a helyes A/D-átalakítási (kvantálási) technikákat!”
+    // [SZ] kérdés „a helyes kvantálási technikákat!” → „a helyes A/D-átalakítási technikákat!”
     // [SZ] c) „Lépcsőzetes” → „Fáziseltolásos”
+    // [P] d) „Billineáris” → „Bilineáris”
     id:'O25_VI1', type:'multiple', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a helyes A/D-átalakítási (kvantálási) technikákat!',
+    q:'Válassza ki a helyes A/D-átalakítási technikákat!',
     opts:[
       'Számlálót alkalmazó módszer',
       'Szukcesszív approximáció',
       'Fáziseltolásos',
-      'Billineáris'
+      'Bilineáris'
     ],
     ans:['Számlálót alkalmazó módszer','Szukcesszív approximáció']
   },
@@ -2088,9 +2093,10 @@ const QUESTION_BANK = [
     ans:'izotróp'
   },
   {
-    // OSZTV 2025 VII.7 · hivatalos kulcs: c; az a) és d) „a naprendszerben állónak” megfogalmazása hibás, ezért helytelen
+    // OSZTV 2025 VII.7 · hivatalos kulcs: c; a c) szükséges, de nem teljes definíció (kör alakú, egyenlítői, a Föld forgásával egyirányú pálya is kell), ezért igaz állítást kérdezünk
+    // [SZ] kérdés „Mit értünk geostacionárius műhold pálya alatt?” → „Melyik állítás igaz a geostacionárius műholdpályára?”
     id:'O25_VII7', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    q:'Mit értünk geostacionárius műhold pálya alatt?',
+    q:'Melyik állítás igaz a geostacionárius műholdpályára?',
     opts:[
       'Amelyen a műhold a Föld forgásirányával ellentétes irányban haladva állónak tekinthető a naprendszerben.',
       'Amelynek a keringési ideje megegyezik a Föld keringési idejével.',
@@ -2169,18 +2175,20 @@ const QUESTION_BANK = [
     ans:['RIP','IGRP']
   },
   {
-    // OSZTV 2025 VIII.2
+    // OSZTV 2025 VIII.2 · OSPFv3: natív IPv6 (IPv4 címcsalád is, RFC 5838); hitelesítés IPsec-kel (RFC 4552) vagy hitelesítési trailerrel (RFC 7166)
     // [P] kérdés „közöti” → „közötti”
     // [P] d) „OSPFv4” → „OSPFv2”
+    // [SZ] a) „már IPv6-os címzést használ.” → „natívan támogatja az IPv6-ot.”
+    // [SZ] c) „már IPsec-et használ azonosításra.” → „a hitelesítéshez az IPsec-et használhatja.”
     id:'O25_VIII2', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
     q:'Válassza ki az OSPFv2 és OSPFv3 közötti különbségre igaz állításokat!',
     opts:[
-      'Az OSPFv3 az OSPFv2-vel ellentétben már IPv6-os címzést használ.',
+      'Az OSPFv3 az OSPFv2-vel ellentétben natívan támogatja az IPv6-ot.',
       'Az OSPFv3 nagyobb környezetet (area) képes kezelni, mint az OSPFv2.',
-      'Az OSPFv3 az OSPFv2-vel ellentétben már IPsec-et használ azonosításra.',
+      'Az OSPFv3 az OSPFv2-vel ellentétben a hitelesítéshez az IPsec-et használhatja.',
       'Az OSPFv3 esetén a router ID 64 bit, míg az OSPFv2 esetén csak 32 bit.'
     ],
-    ans:['Az OSPFv3 az OSPFv2-vel ellentétben már IPv6-os címzést használ.','Az OSPFv3 az OSPFv2-vel ellentétben már IPsec-et használ azonosításra.']
+    ans:['Az OSPFv3 az OSPFv2-vel ellentétben natívan támogatja az IPv6-ot.','Az OSPFv3 az OSPFv2-vel ellentétben a hitelesítéshez az IPsec-et használhatja.']
   },
   {
     // OSZTV 2025 VIII.3 · a hivatalos leírás az alulról felfelé módszerre is illett
@@ -2348,36 +2356,40 @@ const QUESTION_BANK = [
     ans:'Passive Optical Network'
   },
   {
-    // OSZTV 2025 X.4 · az európai PDH legfelső (5.) szintje 564,992 Mbit/s
-    // [SZ] a) „A maximum kapacitása 566 Mbit/s.” → „A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).”
+    // OSZTV 2025 X.4 · 564,992 Mbit/s = 4 × 139 264 kbit/s vonali rendszer (ITU-T G.954); pleziokron = közel azonos, nem szinkronizált órajelek
+    // [SZ] a) „A maximum kapacitása 566 Mbit/s.” → „Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.”
+    // [SZ] b) „A referencia órajelet az eszközök nem szinkronizálják.” → „A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.”
     id:'O25_X4', type:'multiple', topic:'Távközlési architektúrák', points:4, source:'OSZTV-2025-TT',
     q:'Válassza ki a PDH rendszerek jellemzőit!',
     opts:[
-      'A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).',
-      'A referencia órajelet az eszközök nem szinkronizálják.',
+      'Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.',
+      'A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.',
       'Fázishasításon alapuló nyalábolási technika.',
       'Előfizetői szinten is képes a Gbit/s-os sebességet biztosítani.'
     ],
-    ans:['A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).','A referencia órajelet az eszközök nem szinkronizálják.']
+    ans:['Az európai hierarchia legfelső szintje (4 × 139 264 kbit/s) kb. 565 Mbit/s.','A mellékágak órajelei közel azonosak, de nincsenek egy közös órajelhez szinkronizálva.']
   },
 
   // ── OSZTV 2025 alapján, nem hivatalos (a régi bank helyes, a hivatalos sorban nem szereplő kérdései) ──
   {
     // korábban O25_IV4
+    // pontosítás: „Miről szól az ARP (Address Resolution Protocol) tábla?” → „Milyen leképezést tárol az ARP (Address Resolution Protocol) tábla a helyi hálózat eszközeiről?”
+    // pontosítás: „Több IP-cím → egy MAC-cím leképezés” → „MAC-cím → kapcsolóport leképezés”
     id:'K25_1', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025 alapján (nem hivatalos)',
-    q:'Miről szól az ARP (Address Resolution Protocol) tábla?',
+    q:'Milyen leképezést tárol az ARP (Address Resolution Protocol) tábla a helyi hálózat eszközeiről?',
     opts:[
       'IP-cím → több MAC-cím leképezés',
       'MAC-cím → IP-cím leképezés',
       'IP-cím → MAC-cím leképezés',
-      'Több IP-cím → egy MAC-cím leképezés'
+      'MAC-cím → kapcsolóport leképezés'
     ],
     ans:'IP-cím → MAC-cím leképezés'
   },
   {
     // korábban O25_VI1
+    // pontosítás: „Válassza ki a két leggyorsabb analóg-digitális átalakítási módszert!” → „Azonos felbontás mellett melyik két analóg-digitális átalakítási módszer adja a legrövidebb átalakítási időt?”
     id:'K25_2', type:'multiple', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025 alapján (nem hivatalos)',
-    q:'Válassza ki a két leggyorsabb analóg-digitális átalakítási módszert!',
+    q:'Azonos felbontás mellett melyik két analóg-digitális átalakítási módszer adja a legrövidebb átalakítási időt?',
     opts:[
       'Számlálós (counter-ramp) módszer',
       'Szukcesszív approximáció (SAR)',
@@ -2408,11 +2420,11 @@ const QUESTION_BANK = [
 
   // ── I. Elektrotechnika ───────────────────────────────────────────────────
   {
-    // OSZTV 2026 I.1 · a hivatalos kulcs: b, d (az a) „terhelés értékét nem ismerjük” is védhető – lektori kérdés)
+    // OSZTV 2026 I.1 · szövegpontosítás: „Ha a hálózatrész kimenetére csatlakozó terhelés értékét nem ismerjük.” → „Ha a hálózatrészre egyetlen, ismert és állandó értékű terhelés csatlakozik.” · a hivatalos kulcs: b, d; a hivatalos a) („terhelés értékét nem ismerjük”) paraméteres terheléssel védhető volt – egyértelmű tévesztőre cserélve
     id:'O26_I1', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
     q:'Milyen esetekben a leghasznosabb egy bonyolult, lineáris hálózatrész Thevenin-féle helyettesítő képét meghatározni?',
     opts:[
-      'Ha a hálózatrész kimenetére csatlakozó terhelés értékét nem ismerjük.',
+      'Ha a hálózatrészre egyetlen, ismert és állandó értékű terhelés csatlakozik.',
       'Ha azt szeretnénk vizsgálni, hogyan viselkedik a hálózat egy változó értékű terhelőellenállással.',
       'Ha a hálózat nemlineáris elemeket, például diódákat tartalmaz.',
       'Amikor a cél a terhelésen leadott maximális teljesítmény feltételének meghatározása.'
@@ -2470,9 +2482,9 @@ const QUESTION_BANK = [
 
   // ── II. Távközlési elektronika ───────────────────────────────────────────
   {
-    // OSZTV 2026 II.1
+    // OSZTV 2026 II.1 · szövegpontosítás: „művelet megvalósításához,” → „művelet szorzatok összegeként (diszjunktív normálalakban) történő megvalósításához,” · a NAND vagy a NOR önmagában is megvalósítja – a szorzatok összege alakhoz kötve az AND és az OR a kulcs
     id:'O26_II1', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két alapvető logikai kapu szükséges egy XOR (kizáró VAGY) művelet megvalósításához, ha a bemenetek negálására (NOT) is van lehetőség?',
+    q:'Melyik két alapvető logikai kapu szükséges egy XOR (kizáró VAGY) művelet szorzatok összegeként (diszjunktív normálalakban) történő megvalósításához, ha a bemenetek negálására (NOT) is van lehetőség?',
     opts:[
       'NAND',
       'AND',
@@ -2482,16 +2494,16 @@ const QUESTION_BANK = [
     ans:['AND','OR']
   },
   {
-    // OSZTV 2026 II.2
+    // OSZTV 2026 II.2 · szövegpontosítás: „Ideális esetben csak” → „Valós diódán (a letörési feszültség alatt) csak” · ideális kapcsolómodellben a záróáram nulla – a d) a valós diódára igaz
     id:'O26_II2', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
     q:'Mi történik egy p-n átmenettel (dióda), ha záróirányban feszítjük elő?',
     opts:[
       'A kiürített tartomány szélessége csökken, és jelentős áram folyik.',
       'A kiürített tartomány szélessége megnő.',
       'A p és n rétegek töltéshordozói az átmenet felé áramlanak.',
-      'Ideális esetben csak egy nagyon kicsi áram folyik.'
+      'Valós diódán (a letörési feszültség alatt) csak egy nagyon kicsi áram folyik.'
     ],
-    ans:['A kiürített tartomány szélessége megnő.','Ideális esetben csak egy nagyon kicsi áram folyik.']
+    ans:['A kiürített tartomány szélessége megnő.','Valós diódán (a letörési feszültség alatt) csak egy nagyon kicsi áram folyik.']
   },
   {
     // OSZTV 2026 II.3
@@ -2628,16 +2640,16 @@ const QUESTION_BANK = [
     ans:'PPM'
   },
   {
-    // OSZTV 2026 III.5
+    // OSZTV 2026 III.5 · szövegpontosítás: „A jelben minden frekvenciakomponens azonos energiával van jelen.” → „Egyforma szélességű frekvenciasávokban átlagosan azonos teljesítménnyel van jelen.” · a b) eredetileg csak közelítés volt (egy megvalósulásra nem igaz) – az átlagos sávteljesítményre pontosítva
     id:'O26_III5', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
     q:'Melyik két állítás jellemzi helyesen a fehér zajt egy kommunikációs csatornában?',
     opts:[
       'Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.',
-      'A jelben minden frekvenciakomponens azonos energiával van jelen.',
+      'Egyforma szélességű frekvenciasávokban átlagosan azonos teljesítménnyel van jelen.',
       'Csak a magas frekvenciákon jelentkezik.',
       'Hatása megfelelő szűréssel teljesen megszüntethető.'
     ],
-    ans:['Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.','A jelben minden frekvenciakomponens azonos energiával van jelen.']
+    ans:['Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.','Egyforma szélességű frekvenciasávokban átlagosan azonos teljesítménnyel van jelen.']
   },
   {
     // OSZTV 2026 III.6
@@ -2948,9 +2960,9 @@ const QUESTION_BANK = [
     ans:'20 dBm'
   },
   {
-    // OSZTV 2026 VII.7
+    // OSZTV 2026 VII.7 · szövegpontosítás: „hullámok polarizációja?” → „hullámok lineáris polarizációja?” · a c) a lineáris polarizációra illik (kör- és elliptikus polarizációnál a térvektor időben forog)
     id:'O26_VII7', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Mi az elektromágneses hullámok polarizációja?',
+    q:'Mi az elektromágneses hullámok lineáris polarizációja?',
     opts:[
       'A hullám terjedési sebessége.',
       'A hullám frekvenciája.',
@@ -3060,11 +3072,11 @@ const QUESTION_BANK = [
 
   // ── IX. Digitális távközlési rendszerek üzemeltetése ─────────────────────
   {
-    // OSZTV 2026 IX.1
+    // OSZTV 2026 IX.1 · szövegpontosítás: „Felhasználói jogosultságok kiosztása.” → „A felhasználók irodai programhasználatának oktatása.” · FCAPS: a b) konfiguráció-, a c) hibamenedzsment; a hivatalos a) („jogosultságok kiosztása”) a biztonságmenedzsment része lehetett – tévesztő cserélve
     id:'O26_IX1', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:2, source:'OSZTV-2026-TT',
     q:'Melyik két funkció tartozik a hálózatmenedzsment öt alapvető funkcionális területe közé?',
     opts:[
-      'Felhasználói jogosultságok kiosztása.',
+      'A felhasználók irodai programhasználatának oktatása.',
       'A hálózati eszközök beállításainak központi kezelése, nyomon követése és módosítása.',
       'A hálózati hibák detektálása, naplózása és elhárítása.',
       'Hardveres alkatrészek beszerzése.'
@@ -3172,9 +3184,9 @@ const QUESTION_BANK = [
     ans:'XL arányos a frekvenciával: XL = 2πfL'
   },
   {
-    // korábban O26_I5 · calc: –
+    // korábban O26_I5 · calc: – · pontosítás: „jóság faktor” → „jósági tényező”
     id:'K26_4', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'Hogyan függ össze a jóság faktor (Q) a soros rezonáns kör rezonanciafrekvenciája (f₀) és sávszélessége (Δf) között?',
+    q:'Hogyan függ össze a jósági tényező (Q) a soros rezonáns kör rezonanciafrekvenciája (f₀) és sávszélessége (Δf) között?',
     opts:[
       'Q = Δf / f₀',
       'Q = f₀ · Δf',
@@ -3221,9 +3233,9 @@ const QUESTION_BANK = [
     ans:'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.'
   },
   {
-    // korábban O26_III2
+    // korábban O26_III2 · pontosítás: „tétel alapvető feltétele” → „tétel által megadott feltétel”
     id:'K26_8', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'Mi a Nyquist-féle mintavételezési tétel alapvető feltétele egy alapsávi, sávkorlátozott jel torzításmentes visszaállításához?',
+    q:'Mi a Nyquist-féle mintavételezési tétel által megadott feltétel egy alapsávi, sávkorlátozott jel torzításmentes visszaállításához?',
     opts:[
       'A mintavételezési frekvencia legalább a jel sávszélességének tízszerese.',
       'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).',
@@ -3233,9 +3245,9 @@ const QUESTION_BANK = [
     ans:'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).'
   },
   {
-    // korábban O26_IV3
+    // korábban O26_IV3 · pontosítás: „Mi az OSPF routing protokoll alapértelmezett elsőbbségi távolsága (administrative distance)?” → „Cisco eszközön mekkora az OSPF routing protokoll alapértelmezett adminisztratív távolsága (administrative distance)?”
     id:'K26_9', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'Mi az OSPF routing protokoll alapértelmezett elsőbbségi távolsága (administrative distance)?',
+    q:'Cisco eszközön mekkora az OSPF routing protokoll alapértelmezett adminisztratív távolsága (administrative distance)?',
     opts:[
       '90',
       '110',
@@ -3269,9 +3281,9 @@ const QUESTION_BANK = [
     ans:'Csökkenti a szomszédos adóktól és visszavert utakon érkező (multipath) interferenciát.'
   },
   {
-    // korábban O26_VII2b
+    // korábban O26_VII2b · pontosítás: „Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?” → „A vevő egy épület takarásában van, és a jelnek falakon is át kell haladnia. Melyik két terjedési jelenség okozza ekkor a legnagyobb terjedési veszteséget?”
     id:'K26_12', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?',
+    q:'A vevő egy épület takarásában van, és a jelnek falakon is át kell haladnia. Melyik két terjedési jelenség okozza ekkor a legnagyobb terjedési veszteséget?',
     opts:[
       'Doppler-jelenség (frekvenciaeltolódás)',
       'Törés (refrakció)',
@@ -3281,14 +3293,14 @@ const QUESTION_BANK = [
     ans:['Diffrakció (elhajlás)','Abszorpció (elnyelés)']
   },
   {
-    // korábban O26_VII5
+    // korábban O26_VII5 · pontosítás: „a Föld nagy részének (a sarkvidékek kivételével) lefedéséhez?” → „a Föld (a sarkvidékek kivételével) folyamatos lefedéséhez?”; „Poláris pálya” → „Mindegyik pályatípusnál ugyanannyi műhold kell.”
     id:'K26_13', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
-    q:'Melyik műholdpálya-típusnál elég a legkevesebb műhold a Föld nagy részének (a sarkvidékek kivételével) lefedéséhez?',
+    q:'Melyik műholdpálya-típusnál elég a legkevesebb műhold a Föld (a sarkvidékek kivételével) folyamatos lefedéséhez?',
     opts:[
       'Alacsony Föld körüli pálya (LEO)',
       'Közép Föld körüli pálya (MEO)',
       'Geostacionárius pálya (GEO)',
-      'Poláris pálya'
+      'Mindegyik pályatípusnál ugyanannyi műhold kell.'
     ],
     ans:'Geostacionárius pálya (GEO)'
   },
@@ -3318,16 +3330,16 @@ const QUESTION_BANK = [
     ans:'Közepes Föld körüli pálya (MEO, ~20 200 km)'
   },
   {
-    // korábban O26_X1 · topic: Vezeték nélküli adatátvitel
+    // korábban O26_X1 · topic: Vezeték nélküli adatátvitel · pontosítás: „Nagy egyirányú terjedési késleltetést okoz (~270 ms)” → „Nagy terjedési késleltetést okoz (földi állomás → műhold → földi állomás: kb. 250–280 ms)”
     id:'K26_16', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik két állítás jellemzi a geostacionárius (GEO) műholdas pályát?',
     opts:[
       'Nagyon kis késleltetéssel (~5 ms) alkalmas valós idejű kommunikációra.',
-      'Nagy egyirányú terjedési késleltetést okoz (~270 ms), ami befolyásolja a valós idejű alkalmazásokat.',
+      'Nagy terjedési késleltetést okoz (földi állomás → műhold → földi állomás: kb. 250–280 ms), ami befolyásolja a valós idejű alkalmazásokat.',
       'A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.',
       'Alacsony (~1 000 km) magasságon kering.'
     ],
-    ans:['Nagy egyirányú terjedési késleltetést okoz (~270 ms), ami befolyásolja a valós idejű alkalmazásokat.','A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.']
+    ans:['Nagy terjedési késleltetést okoz (földi állomás → műhold → földi állomás: kb. 250–280 ms), ami befolyásolja a valós idejű alkalmazásokat.','A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.']
   },
 ];
 
@@ -3344,12 +3356,13 @@ let gyakTemak = [...SZABALY.temak];
 
 // Azonos vagy nagyon hasonló kérdések: egy tesztbe legfeljebb egy kerülhet közülük
 const ROKON_KERDESEK = [
-  ['T26', 'T74', 'K26_8'], ['T23', 'T65'], ['O25_II2', 'K26_7'], ['T5', 'TF5', 'TF27'],
-  ['O26_I1', 'K26_1'], ['K26_2', 'K26_3'], ['O26_I5', 'K26_4'], ['O26_II2', 'K26_5'],
-  ['O26_II3', 'K26_6'], ['O26_VII2', 'K26_12'], ['O26_VII5', 'K26_13', 'K26_16', 'O25_VII7'], ['O26_VIII6', 'K26_14'],
+  ['T26', 'T74', 'K26_8'], ['T23', 'T65', 'O25_VII9'], ['O25_II2', 'K26_7'], ['T5', 'TF5', 'TF27'],
+  ['O26_I1', 'K26_1'], ['K26_2', 'K26_3', 'S26'], ['O26_I5', 'K26_4'], ['O26_II2', 'K26_5'],
+  ['O26_II3', 'K26_6'], ['O26_VII2', 'K26_12'], ['O26_VII5', 'K26_13', 'K26_16', 'O25_VII7', 'T68'], ['O26_VIII6', 'K26_14'],
   ['O26_VIII2', 'T39'], ['O26_IX1', 'O25_IX3'], ['O26_IV8', 'S9'], ['O26_V6', 'S6'],
-  ['O26_III6', 'S17'],
-  ['O25_IV4', 'K25_1'], ['O25_VI1', 'K25_2'], ['O25_IV2', 'K25_3']
+  ['O26_III6', 'S17'], ['T9', 'O25_VIII4'], ['T66', 'K26_15'], ['T53', 'O26_V2'],
+  ['K26_10', 'T29'],
+  ['O25_IV4', 'K25_1', 'T50'], ['O25_VI1', 'K25_2'], ['O25_IV2', 'K25_3']
 ];
 const ROKON_CSOPORT = {};
 ROKON_KERDESEK.forEach((cs, i) => cs.forEach(id => { ROKON_CSOPORT[id] = i; }));
@@ -3741,8 +3754,8 @@ function calcPoints(q, ans) {
     if (!ans || ans.length === 0) return 0;
     const correctSel = ans.filter(a => q.ans.includes(a)).length;
     const wrongSel   = ans.filter(a => !q.ans.includes(a)).length;
-    // Minden helyes jelölés 1 "kvótát" ér, minden hibás töröl 1 kvótát
-    const effective = Math.min(correctSel, q.ans.length - wrongSel);
+    // Minden helyes jelölés 1 részt ér, minden hibás jelölés levon 1 részt (OSZTV 7. pont); a kérdés pontja nem negatív
+    const effective = Math.max(0, correctSel - wrongSel);
     const raw = effective / q.ans.length * q.points;
     return Math.max(0, Math.round(raw * 10) / 10);
   }
@@ -3875,7 +3888,7 @@ function showResult() {
 
   const pct = Math.round(earned / totalPts * 100);
   const kuszob = SZABALY.modok[MOD].kuszob;
-  const pass = MOD !== 'vizsga' || pct >= kuszob;
+  const pass = MOD !== 'vizsga' || earned * 100 >= kuszob * totalPts;   // kerekítés előtt: 39,7% nem eredményes
 
   document.getElementById('result-name').textContent = studentName;
   const pctEl = document.getElementById('result-pct');
