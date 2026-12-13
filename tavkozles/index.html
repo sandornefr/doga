@@ -11,7 +11,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 
 /* ── INTRO ── */
 #screen-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
-.intro-card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:40px 36px;max-width:620px;width:100%;}
+.intro-card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:40px 36px;max-width:680px;width:100%;}
 .intro-title{font-size:1.5rem;font-weight:800;color:#e0e0e0;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
 .intro-subtitle{font-size:0.9rem;color:#8b949e;margin-bottom:28px;}
 .intro-rules{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
@@ -143,8 +143,44 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 /* ── Igaz/Hamis ── */
 .tf-hint{font-size:0.76rem;color:#58a6ff;background:rgba(88,166,255,0.08);border:1px solid rgba(88,166,255,0.2);border-radius:6px;padding:5px 10px;margin-bottom:12px;}
 
+/* ── Módválasztó (D12-66) ── */
+[hidden]{display:none!important;}
+.mod-label{font-size:0.78rem;color:#8b949e;margin:0 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.mod-valaszto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.mod-gomb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;background:#0d1117;border:2px solid #30363d;border-radius:10px;color:#c9d1d9;cursor:pointer;font:inherit;text-align:center;transition:border-color .15s,background .15s;}
+.mod-gomb i{font-size:1.2rem;color:#58a6ff;}
+.mod-gomb strong{font-size:0.92rem;}
+.mod-gomb span{font-size:0.72rem;color:#8b949e;}
+.mod-gomb:hover{border-color:#58a6ff;}
+.mod-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.mod-gomb:focus-visible,.db-gomb:focus-visible,.tema-gomb:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
+#intro-rules{margin-bottom:16px;}
+.intro-forras{font-size:0.74rem;color:#8b949e;margin:-8px 0 16px;line-height:1.4;}
+.db-valaszto{display:flex;gap:8px;margin-bottom:14px;}
+.db-gomb{flex:1;padding:8px;background:#0d1117;border:2px solid #30363d;border-radius:8px;color:#c9d1d9;font:inherit;font-weight:700;cursor:pointer;}
+.db-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.tema-gomb{text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px;}
+.tema-gomb i{color:#30363d;}
+.tema-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.tema-gomb.aktiv i{color:#58a6ff;}
+.link-gomb{background:none;border:none;color:#58a6ff;font:inherit;font-size:0.75rem;text-transform:none;letter-spacing:0;cursor:pointer;padding:0;text-decoration:underline;}
+#tema-pontok,.tema-valaszto{margin-bottom:18px;}
+/* ── Szabad gyakorlás: kérdésenkénti visszajelzés ── */
+.option.zarva{cursor:default;}
+.option.zarva:hover{border-color:#30363d;background:transparent;}
+.option.zarva.correct:hover{border-color:#22c55e;background:#14532d33;}
+.option.zarva.wrong:hover{border-color:#ef4444;background:#7f1d1d33;}
+.gyak-visszajelzes{margin-top:12px;font-size:0.88rem;line-height:1.5;}
+.gyak-visszajelzes.jo{color:#22c55e;}
+.gyak-visszajelzes.resz{color:#fbbf24;}
+.gyak-visszajelzes.rossz{color:#ef4444;}
+.gyak-visszajelzes strong{color:#e0e0e0;}
+.btn-ellenoriz{padding:9px 16px;background:#0d1117;border:2px solid #1f6feb;border-radius:8px;color:#58a6ff;font:inherit;font-weight:700;cursor:pointer;}
+.btn-ellenoriz:disabled{border-color:#30363d;color:#484f58;cursor:not-allowed;}
+
 @media(max-width:500px){
   .topic-grid{grid-template-columns:1fr;}
+  .mod-valaszto{grid-template-columns:1fr;}
   .result-stats{grid-template-columns:1fr 1fr;}
   .intro-card{padding:24px 18px;}
 }
@@ -156,38 +192,38 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 <div id="screen-intro">
   <div class="intro-card">
     <div class="intro-title"><i class="fas fa-tower-broadcast" style="color:#58a6ff"></i> Távközlési technikus</div>
-    <div class="intro-subtitle">Szakmai ismeret – Vizsga &nbsp;|&nbsp; <span id="intro-qcount">30</span> kérdés &nbsp;|&nbsp; <span id="intro-pts">0</span> pont</div>
+    <div class="intro-subtitle">Szakmai ismeret – gyakorló teszt</div>
 
-    <ul class="intro-rules">
-      <li><i class="fas fa-clock"></i> <span><strong>60 perces</strong> visszaszámláló – a teszt automatikusan befejeződik lejártakor</span></li>
-      <li><i class="fas fa-layer-group" style="color:#a78bfa"></i> <span>Kérdéstípusok: <strong>egyes választós</strong>, <strong>igaz/hamis</strong>, <strong>több helyes</strong>, <strong>rangsorolásos</strong>, <strong>kapcsolási rajzos</strong></span></li>
-      <li><i class="fas fa-star" style="color:#fbbf24"></i> <span>A kérdések <strong>1–5 pontot</strong> érnek – a pontszám tükrözi az összetettséget</span></li>
-      <li><i class="fas fa-calculator" style="color:#f59e0b"></i> <span>Számolási feladatoknál érdemes ceruzát és papírt előkészíteni</span></li>
-      <li><i class="fas fa-flag-checkered"></i> <span>Az utolsó kérdésnél jelenik meg a "Befejezés" gomb</span></li>
-    </ul>
+    <div class="mod-label">Mire készülsz?</div>
+    <div class="mod-valaszto" role="radiogroup" aria-label="Mire készülsz?">
+      <button type="button" class="mod-gomb" data-mod="osztv" role="radio"><i class="fas fa-trophy"></i><strong>OSZTV</strong><span>Területi előválogató</span></button>
+      <button type="button" class="mod-gomb" data-mod="vizsga" role="radio"><i class="fas fa-graduation-cap"></i><strong>Szakmai vizsga</strong><span>Központi interaktív vizsga</span></button>
+      <button type="button" class="mod-gomb" data-mod="gyakorlas" role="radio"><i class="fas fa-dumbbell"></i><strong>Szabad gyakorlás</strong><span>Te választasz</span></button>
+    </div>
+
+    <ul class="intro-rules" id="intro-rules"></ul>
+    <div class="intro-forras" id="intro-forras"></div>
+
+    <div id="gyak-beallitas" hidden>
+      <div class="mod-label">Kérdések száma</div>
+      <div class="db-valaszto" id="db-valaszto"></div>
+      <div class="mod-label">Témakörök <button type="button" class="link-gomb" id="tema-mind">mind</button></div>
+      <div class="topic-grid tema-valaszto" id="tema-valaszto"></div>
+      <div class="name-error" id="tema-error">Válassz legalább egy témakört.</div>
+    </div>
+    <div id="tema-pontok-wrap">
+      <div class="mod-label">Témakörök – kérdés és pont</div>
+      <div class="topic-grid" id="tema-pontok"></div>
+    </div>
 
     <div class="name-wrap">
       <div class="name-wrap-heading"><i class="fas fa-circle-exclamation"></i> A teszt kezdéséhez add meg a nevedet!</div>
       <label for="student-name"><i class="fas fa-user" style="margin-right:5px"></i>Teljes neved</label>
-      <input type="text" id="student-name" class="name-input" placeholder="pl. Kovács János" autocomplete="name">
+      <input type="text" id="student-name" class="name-input" placeholder="pl.: Kovács János" autocomplete="name">
       <div class="name-error" id="name-error">Kérjük, add meg a nevedet a teszt indítása előtt.</div>
     </div>
 
-    <div style="font-size:0.78rem;color:#8b949e;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Témakörok</div>
-    <div class="topic-grid">
-      <div class="topic-tag"><strong>Elektrotechnika</strong>10%</div>
-      <div class="topic-tag"><strong>Távközlési elektronika</strong>15%</div>
-      <div class="topic-tag"><strong>Távközlési ismeretek</strong>15%</div>
-      <div class="topic-tag"><strong>IP hálózatok</strong>10%</div>
-      <div class="topic-tag"><strong>Mobil távközlő rendszerek</strong>15%</div>
-      <div class="topic-tag"><strong>Műsorszóró rendszerek</strong>5%</div>
-      <div class="topic-tag"><strong>Vez. nélküli adatátvitel</strong>5%</div>
-      <div class="topic-tag"><strong>Nagytávolságú IP hálózatok</strong>10%</div>
-      <div class="topic-tag"><strong>Digit. rendszerek üzemeltetése</strong>10%</div>
-      <div class="topic-tag"><strong>Távközlési architektúrák</strong>5%</div>
-    </div>
-
-    <button class="btn-start" onclick="startQuiz()"><i class="fas fa-play" style="margin-right:8px"></i>Teszt indítása</button>
+    <button class="btn-start" onclick="startQuiz()"><i class="fas fa-play" style="margin-right:8px"></i><span id="btn-start-szoveg">Teszt indítása</span></button>
   </div>
 </div>
 
@@ -195,7 +231,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 <div id="screen-quiz">
   <div class="quiz-header">
     <div class="quiz-header-title">
-      <strong>Távközlési technikus – Gyakorló vizsga</strong>
+      <strong id="quiz-title">Távközlési technikus – Gyakorló vizsga</strong>
       <span id="header-topic"></span>
     </div>
     <div class="timer" id="timer"><i class="fas fa-clock" style="font-size:.85rem"></i> <span id="timer-text">60:00</span></div>
@@ -296,6 +332,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
   </div>
 </div>
 
+<script src="vizsgaszabaly.js?v=1"></script>
 <script>
 'use strict';
 
@@ -3298,23 +3335,12 @@ const QUESTION_BANK = [
 // ÁLLAPOT
 // ════════════════════════════════════════════════════════════════════════════
 const BACKEND = 'https://agazati.up.railway.app';
-const CALC_COUNT     = 10;
-const NON_CALC_COUNT = 20;
-const QUIZ_SIZE      = CALC_COUNT + NON_CALC_COUNT; // 30
-
-// Témaköri kiosztás a 20 elméleti kérdésre (arányok: 10/15/15/10/15/5/5/10/10/5%)
-const TOPIC_QUOTAS = {
-  'Elektrotechnika':                   2,
-  'Távközlési elektronika':            3,
-  'Távközlési ismeretek':              3,
-  'IP hálózatok':                      2,
-  'Mobil távközlő rendszerek':         3,
-  'Műsorszóró rendszerek':             1,
-  'Vezeték nélküli adatátvitel':       1,
-  'Nagytávolságú IP hálózatok':        2,
-  'Digitális rendszerek üzemeltetése': 2,
-  'Távközlési architektúrák':          1,
-};
+// Vizsgaszabályok (D12-66): vizsgaszabaly.js – egy bank; a mód szabja a kérdéssort, a pontozást és az időt
+const SZAKMA  = 'tavkozles';
+const SZABALY = Vizsgaszabaly.SZABALYOK[SZAKMA];
+let MOD = 'vizsga';
+let gyakDb = SZABALY.modok.gyakorlas.dbAlap;
+let gyakTemak = [...SZABALY.temak];
 
 // Azonos vagy nagyon hasonló kérdések: egy tesztbe legfeljebb egy kerülhet közülük
 const ROKON_KERDESEK = [
@@ -3328,55 +3354,11 @@ const ROKON_KERDESEK = [
 const ROKON_CSOPORT = {};
 ROKON_KERDESEK.forEach((cs, i) => cs.forEach(id => { ROKON_CSOPORT[id] = i; }));
 
-function rokonSzuro() {
-  const foglalt = new Set();
-  return q => {
-    const cs = ROKON_CSOPORT[q.id];
-    if (cs === undefined) return true;
-    if (foglalt.has(cs)) return false;
-    foglalt.add(cs);
-    return true;
-  };
-}
-
-// Sorban halad, és csak a ténylegesen kiválasztott kérdés foglalja le a rokon csoportját
-function valogat(lista, db, mehet) {
-  const ki = [];
-  for (const q of lista) {
-    if (ki.length >= db) break;
-    if (mehet(q)) ki.push(q);
-  }
-  return ki;
-}
-
 function selectQuestions() {
-  const mehet = rokonSzuro();
-  const calcPool    = shuffle(QUESTION_BANK.filter(q => q.calc));
-  const nonCalcPool = QUESTION_BANK.filter(q => !q.calc);
-
-  // 10 számolási feladat véletlenszerűen
-  const selected = valogat(calcPool, CALC_COUNT, mehet);
-
-  // 20 elméleti feladat témaköri arányban
-  const byTopic = {};
-  nonCalcPool.forEach(q => {
-    if (!byTopic[q.topic]) byTopic[q.topic] = [];
-    byTopic[q.topic].push(q);
-  });
-  Object.keys(byTopic).forEach(t => { byTopic[t] = shuffle(byTopic[t]); });
-
-  Object.entries(TOPIC_QUOTAS).forEach(([topic, count]) => {
-    valogat(byTopic[topic] || [], count, mehet).forEach(q => selected.push(q));
-  });
-
-  // Ha valamiből kevesebb van, a maradék poolból pótlás
-  if (selected.length < QUIZ_SIZE) {
-    const usedIds = new Set(selected.map(q => q.id));
-    valogat(shuffle(nonCalcPool.filter(q => !usedIds.has(q.id))), QUIZ_SIZE - selected.length, mehet)
-      .forEach(q => selected.push(q));
-  }
-
-  return shuffle(selected);
+  const e = Vizsgaszabaly.osszeallit(QUESTION_BANK, SZAKMA, MOD,
+    { rokonCsoport: ROKON_CSOPORT, temak: gyakTemak, db: gyakDb });
+  if (e.figyelmeztetes.length) console.warn('Kérdéssor:', e.figyelmeztetes.join('; '));
+  return e.kerdesek;
 }
 
 let current = 0;
@@ -3385,13 +3367,65 @@ let answers = [];
 let timerInterval = null;
 let secondsLeft = 60 * 60;
 let studentName = '';
+let ellenorizve = [];
 let secondsUsed = 0;
 
-// intro frissítése (script a body végén, DOM már elérhető)
-document.getElementById('intro-qcount').textContent = QUIZ_SIZE;
-document.getElementById('intro-pts').textContent = '~' + Math.round(
-  QUESTION_BANK.reduce((s,q)=>s+q.points,0) / QUESTION_BANK.length * QUIZ_SIZE
-);
+// ════════════════════════════════════════════════════════════════════════════
+// KEZDŐKÉPERNYŐ: módválasztó (script a body végén, a DOM már elérhető)
+// ════════════════════════════════════════════════════════════════════════════
+function renderIntro() {
+  const m = SZABALY.modok[MOD], o = Vizsgaszabaly.osszegzes(SZAKMA, MOD), gy = MOD === 'gyakorlas';
+  document.querySelectorAll('.mod-gomb').forEach(b => {
+    b.classList.toggle('aktiv', b.dataset.mod === MOD);
+    b.setAttribute('aria-checked', String(b.dataset.mod === MOD));
+  });
+  const sor = (ikon, szin, html) => `<li><i class="fas ${ikon}"${szin ? ` style="color:${szin}"` : ''}></i> <span>${html}</span></li>`;
+  const r = [];
+  if (o.perc) r.push(sor('fa-clock', '', `<strong>${o.perc} perc</strong> – lejártakor a teszt magától befejeződik`));
+  else r.push(sor('fa-clock', '', '<strong>Nincs időkorlát</strong> – minden kérdés után megnézheted a helyes választ'));
+  if (o.kerdes) r.push(sor('fa-list-ol', '#a78bfa', `<strong>${o.kerdes} kérdés, ${o.pont} pont</strong>, köztük ${o.szamolos} számolós`));
+  r.push(m.pontozas === 'c'
+    ? sor('fa-star', '#fbbf24', 'A kérdés <strong>1–5 pontot</strong> ér: a témakörön belül a nehezebb kérdés kap többet')
+    : sor('fa-star', '#fbbf24', 'A kérdés a saját pontját éri (1–5), az összetettsége szerint'));
+  r.push(sor('fa-check-double', '#f59e0b', 'Több helyes válasznál a rossz jelölés pontot von le, de egy kérdés pontja nem lesz negatív'));
+  if (MOD === 'vizsga') r.push(sor('fa-flag-checkered', '#22c55e', `<strong>${o.kuszob}%-tól</strong> eredményes`));
+  if (MOD === 'osztv') r.push(sor('fa-flag-checkered', '#22c55e', 'Versenyfeladat: a pontszámodat és a százalékot látod'));
+  r.push(sor('fa-calculator', '#f59e0b', 'Számolásnál érdemes ceruzát, papírt és számológépet előkészíteni'));
+  document.getElementById('intro-rules').innerHTML = r.join('');
+  document.getElementById('intro-forras').textContent = 'Forrás: ' + m.forras + '.';
+  document.getElementById('gyak-beallitas').hidden = !gy;
+  document.getElementById('tema-pontok-wrap').hidden = gy;
+  document.getElementById('btn-start-szoveg').textContent = gy ? 'Gyakorlás indítása' : 'Teszt indítása';
+  if (gy) {
+    document.getElementById('db-valaszto').innerHTML = m.dbValasztek.map(n =>
+      `<button type="button" class="db-gomb${n === gyakDb ? ' aktiv' : ''}" data-db="${n}" aria-pressed="${n === gyakDb}">${n} kérdés</button>`).join('');
+    document.getElementById('tema-valaszto').innerHTML = SZABALY.temak.map((tm, i) => {
+      const be = gyakTemak.includes(tm);
+      return `<button type="button" class="topic-tag tema-gomb${be ? ' aktiv' : ''}" data-tema="${i}" aria-pressed="${be}"><i class="fas ${be ? 'fa-square-check' : 'fa-square'}"></i><strong>${tm}</strong></button>`;
+    }).join('');
+  } else {
+    document.getElementById('tema-pontok').innerHTML = SZABALY.temak.map(tm =>
+      `<div class="topic-tag"><strong>${tm}</strong>${m.temak[tm][0]} kérdés · ${m.temak[tm][1]} pont</div>`).join('');
+  }
+}
+
+document.querySelectorAll('.mod-gomb').forEach(b => b.addEventListener('click', () => { MOD = b.dataset.mod; renderIntro(); }));
+document.getElementById('db-valaszto').addEventListener('click', e => {
+  const b = e.target.closest('.db-gomb'); if (!b) return;
+  gyakDb = Number(b.dataset.db); renderIntro();
+});
+document.getElementById('tema-valaszto').addEventListener('click', e => {
+  const b = e.target.closest('.tema-gomb'); if (!b) return;
+  const tm = SZABALY.temak[Number(b.dataset.tema)];
+  gyakTemak = gyakTemak.includes(tm) ? gyakTemak.filter(x => x !== tm) : [...gyakTemak, tm];
+  document.getElementById('tema-error').classList.remove('show');
+  renderIntro();
+});
+document.getElementById('tema-mind').addEventListener('click', () => {
+  gyakTemak = gyakTemak.length === SZABALY.temak.length ? [] : [...SZABALY.temak];
+  renderIntro();
+});
+renderIntro();
 
 function shuffle(arr) {
   const a = [...arr];
@@ -3417,12 +3451,20 @@ function startQuiz() {
   }
   inp.classList.remove('error');
   err.classList.remove('show');
+  if (MOD === 'gyakorlas' && !gyakTemak.length) {
+    document.getElementById('tema-error').classList.add('show');
+    return;
+  }
   document.getElementById('screen-intro').style.display = 'none';
   const sq = document.getElementById('screen-quiz');
   sq.style.display = 'flex';
   current = 0;
-  secondsLeft = 60 * 60;
+  const perc = SZABALY.modok[MOD].perc;
+  secondsLeft = perc ? perc * 60 : 0;
   secondsUsed = 0;
+  document.getElementById('timer-text').textContent = perc ? `${String(perc).padStart(2, '0')}:00` : '00:00';
+  document.getElementById('timer').className = 'timer';
+  document.getElementById('quiz-title').textContent = `${SZABALY.nev} – ${SZABALY.modok[MOD].nev}`;
 
   const pool = selectQuestions();
   shuffledQuestions = pool.map(q => {
@@ -3438,6 +3480,8 @@ function startQuiz() {
     if (q.type === 'multiple') return [];
     return null;
   });
+  ellenorizve = shuffledQuestions.map(() => false);
+  document.getElementById('q-total').textContent = shuffledQuestions.length;
 
   buildQmap();
   renderQuestion();
@@ -3455,13 +3499,16 @@ function restartQuiz() {
 function startTimer() {
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
-    secondsLeft--;
+    const korlat = !!SZABALY.modok[MOD].perc;
+    if (korlat) secondsLeft--;
     secondsUsed++;
-    const m = Math.floor(secondsLeft / 60).toString().padStart(2,'0');
-    const s = (secondsLeft % 60).toString().padStart(2,'0');
+    const kijelzo = korlat ? secondsLeft : secondsUsed;
+    const m = Math.floor(kijelzo / 60).toString().padStart(2,'0');
+    const s = (kijelzo % 60).toString().padStart(2,'0');
     document.getElementById('timer-text').textContent = `${m}:${s}`;
     const el = document.getElementById('timer');
     el.className = 'timer';
+    if (!korlat) return;
     if (secondsLeft <= 300) el.classList.add('warning');
     if (secondsLeft <= 60)  { el.classList.remove('warning'); el.classList.add('danger'); }
     if (secondsLeft <= 0)   { clearInterval(timerInterval); finishQuiz(); }
@@ -3551,6 +3598,7 @@ function renderQuestion() {
   } else {
     renderSingleOpts(q, q.opts, container);
   }
+  if (MOD === 'gyakorlas') gyakVisszajelzes(q, container);
 
   document.getElementById('btn-prev').disabled = current === 0;
   const btnNext = document.getElementById('btn-next');
@@ -3573,22 +3621,28 @@ function renderQuestion() {
 
 function renderSingleOpts(q, opts, container) {
   const letters = ['A','B','C','D','E'];
+  const zar = ellenorizve[current];
   opts.forEach((opt, i) => {
     const div = document.createElement('div');
-    div.className = 'option' + (answers[current] === opt ? ' selected' : '');
+    div.className = zar
+      ? 'option zarva' + (opt === q.ans ? ' correct' : answers[current] === opt ? ' wrong' : '')
+      : 'option' + (answers[current] === opt ? ' selected' : '');
     div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${opt}</div>`;
-    div.addEventListener('click', () => { answers[current] = opt; renderQuestion(); });
+    if (!zar) div.addEventListener('click', () => { answers[current] = opt; renderQuestion(); });
     container.appendChild(div);
   });
 }
 
 function renderMultiOpts(q, letters, container) {
   const sel = answers[current] || [];
+  const zar = ellenorizve[current];
   q.opts.forEach((opt, i) => {
     const div = document.createElement('div');
-    div.className = 'option' + (sel.includes(opt) ? ' multi-sel' : '');
+    div.className = zar
+      ? 'option zarva' + (q.ans.includes(opt) ? ' correct' : sel.includes(opt) ? ' wrong' : '')
+      : 'option' + (sel.includes(opt) ? ' multi-sel' : '');
     div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${opt}</div>`;
-    div.addEventListener('click', () => {
+    if (!zar) div.addEventListener('click', () => {
       const arr = [...(answers[current] || [])];
       const idx = arr.indexOf(opt);
       if (idx === -1) arr.push(opt); else arr.splice(idx, 1);
@@ -3616,6 +3670,7 @@ function renderRankingOpts(container) {
 }
 
 function moveRank(idx, dir) {
+  if (ellenorizve[current]) return;
   const arr = [...(answers[current] || shuffledQuestions[current]._display || [])];
   const ni = idx + dir;
   if (ni < 0 || ni >= arr.length) return;
@@ -3627,6 +3682,34 @@ function moveRank(idx, dir) {
 // ════════════════════════════════════════════════════════════════════════════
 // NAVIGÁCIÓ
 // ════════════════════════════════════════════════════════════════════════════
+// Szabad gyakorlás: „Ellenőrzés” gomb, utána a kérdés zárolva, látszik a helyes válasz
+function gyakVisszajelzes(q, container) {
+  const doboz = document.createElement('div');
+  doboz.className = 'gyak-visszajelzes';
+  if (!ellenorizve[current]) {
+    const b = document.createElement('button');
+    b.className = 'btn-ellenoriz';
+    b.innerHTML = '<i class="fas fa-circle-check"></i> Ellenőrzés';
+    b.disabled = q.type !== 'ranking' && !isAnswered(current);
+    b.addEventListener('click', () => {
+      if (q.type === 'ranking' && !answers[current]) answers[current] = [...q._display];
+      ellenorizve[current] = true;
+      renderQuestion();
+    });
+    doboz.appendChild(b);
+  } else {
+    const pts = calcPoints(q, answers[current]);
+    const teljes = pts === q.points;
+    const helyes = q.type === 'multiple' ? q.ans.join(', ') : q.type === 'ranking' ? q.ans.join(' → ') : q.ans;
+    doboz.classList.add(teljes ? 'jo' : pts > 0 ? 'resz' : 'rossz');
+    doboz.innerHTML = teljes
+      ? `<i class="fas fa-check"></i> Helyes! +${pts} pont`
+      : `<i class="fas ${pts > 0 ? 'fa-circle-half-stroke' : 'fa-xmark'}"></i> ${pts > 0 ? `Részben jó: +${pts} pont.` : 'Nem jó.'} A helyes válasz: <strong></strong>`;
+    if (!teljes) doboz.querySelector('strong').textContent = helyes;
+  }
+  container.appendChild(doboz);
+}
+
 function navigate(dir) {
   const next = current + dir;
   if (next >= 0 && next < shuffledQuestions.length) {
@@ -3751,6 +3834,7 @@ async function submitToBackend() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         nev: studentName,
+        mod: MOD,
         datum: new Date().toLocaleString('hu-HU'),
         felhasznaltIdo: `${Math.round(secondsUsed / 60)} perc`,
         eredmeny: {
@@ -3790,14 +3874,17 @@ function showResult() {
   });
 
   const pct = Math.round(earned / totalPts * 100);
-  const pass = pct >= 40;
+  const kuszob = SZABALY.modok[MOD].kuszob;
+  const pass = MOD !== 'vizsga' || pct >= kuszob;
 
   document.getElementById('result-name').textContent = studentName;
   const pctEl = document.getElementById('result-pct');
   pctEl.textContent = `${pct}%`;
   pctEl.className = 'result-pct ' + (pass ? 'pass' : 'fail');
   document.getElementById('result-label').textContent =
-    `${earned} / ${totalPts} pont · ${pass ? '✓ Megfelelt' : '✗ Nem felelt meg (min. 40%)'}`;
+    `${earned} / ${totalPts} pont · ` + (MOD === 'vizsga'
+      ? (pass ? '✓ Megfelelt' : `✗ Nem felelt meg (min. ${kuszob}%)`)
+      : MOD === 'osztv' ? 'OSZTV-próba' : `Szabad gyakorlás · a szakmai vizsgán ${kuszob}%-tól eredményes`);
 
   document.getElementById('stat-correct').textContent = correct;
   document.getElementById('stat-partial').textContent = partial;
@@ -3867,6 +3954,7 @@ function downloadResult() {
   const earned = valaszok.reduce((s, v) => s + v.pontszam, 0);
   const data = {
     nev: studentName,
+    mod: MOD,
     datum: new Date().toLocaleString('hu-HU'),
     felhasznalt_ido: `${Math.round(secondsUsed / 60)} perc`,
     eredmeny: {
