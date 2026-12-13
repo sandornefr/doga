@@ -2017,113 +2017,790 @@ const QUESTION_BANK = [
   // ══════════════════════════════════════════════════════════════════════════
   // OSZTV 2026 – Területi előválogató  (source:'OSZTV-2026-TT')
   // Szakma: 5 0714 12 04 Távközlési technikus | 100 pont | 120 perc
+  // 2026-12-13: hű újraátírás a hivatalos feladatsorból (szakmasztar.hu), a kulcs a hivatalos
+  // megoldás aláhúzásaiból (D12-65). Generálva: AI_KOZOS/eszkozok/tavkozles_osztv/osztv2026_gen.py
   // ══════════════════════════════════════════════════════════════════════════
 
   // ── I. Elektrotechnika ───────────────────────────────────────────────────
   {
-    id:'O26_I1', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    q:'Milyen ekvivalens hálózattal helyettesíthető bármely lineáris egyenáramú kétpólus a Thévenin-tétel alapján?',
-    opts:['Áramforrás párhuzamos ellenállással (Norton-ekvivalens)','Feszültségforrás soros ellenállással','Párhuzamos LC-rezgőkör','Soros RC kapcsolás'],
-    ans:'Feszültségforrás soros ellenállással'
-  },
-  {
-    id:'O26_I2', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás jellemzi helyesen a soros RLC áramkörben fellépő rezonancia állapotát? (2 helyes)',
+    // OSZTV 2026 I.1 · a hivatalos kulcs: b, d (az a) „terhelés értékét nem ismerjük” is védhető – lektori kérdés)
+    id:'O26_I1', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen esetekben a leghasznosabb egy bonyolult, lineáris hálózatrész Thevenin-féle helyettesítő képét meghatározni?',
     opts:[
-      'Az induktív reaktancia (XL) kétszerese a kapacitív reaktanciának (XC).',
-      'Az áramkör impedanciája minimális és tisztán ohmos jellegű.',
-      'Az áramkör által a terhelésen felvett áram maximális értéket ér el.',
-      'Az áramkör teljesítményfaktora nulla.'
+      'Ha a hálózatrész kimenetére csatlakozó terhelés értékét nem ismerjük.',
+      'Ha azt szeretnénk vizsgálni, hogyan viselkedik a hálózat egy változó értékű terhelőellenállással.',
+      'Ha a hálózat nemlineáris elemeket, például diódákat tartalmaz.',
+      'Amikor a cél a terhelésen leadott maximális teljesítmény feltételének meghatározása.'
     ],
-    ans:['Az áramkör impedanciája minimális és tisztán ohmos jellegű.','Az áramkör által a terhelésen felvett áram maximális értéket ér el.']
-  },
-  // 2026-12-12 szakmai javítás: a képletsúgó maga volt a helyes válasz – törölve
-  {
-    id:'O26_I5', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2026-TT',
-    q:'Hogyan függ össze a jóság faktor (Q) a soros rezonáns kör rezonanciafrekvenciája (f₀) és sávszélessége (Δf) között?',
-    opts:['Q = Δf / f₀','Q = f₀ · Δf','Q = f₀ / Δf','Q = (f₀ + Δf) / 2'],
-    ans:'Q = f₀ / Δf'
+    ans:['Ha azt szeretnénk vizsgálni, hogyan viselkedik a hálózat egy változó értékű terhelőellenállással.','Amikor a cél a terhelésen leadott maximális teljesítmény feltételének meghatározása.']
   },
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a súgó elárulta a választ
-    id:'O26_I3', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a kapacitív reaktancia (Xc) és a frekvencia (f) közötti összefüggés?',
-    opts:['Xc arányos f-fel: magasabb frekvencián nagyobb a reaktancia','Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia','Xc független a frekvenciától','Xc csak egyenáramra értelmezett'],
-    ans:'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia'
+    // OSZTV 2026 I.2
+    id:'O26_I2', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
+    q:'Mi jellemzi a soros RLC áramkör viselkedését pontosan a rezonanciafrekvencián?',
+    opts:[
+      'Az áramkör impedanciája minimális és tisztán ohmos jellegű.',
+      'A tekercsen és a kondenzátoron eső feszültség is nulla.',
+      'Az áramkör által a forrásból felvett áram maximális.',
+      'Az áramkör teljesítménytényezője nulla.'
+    ],
+    ans:['Az áramkör impedanciája minimális és tisztán ohmos jellegű.','Az áramkör által a forrásból felvett áram maximális.']
   },
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a súgó elárulta a választ (a képlet a helyes válaszban is szerepel)
-    id:'O26_I4', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
-    q:'Mi az induktív reaktancia (XL) és a frekvencia (f) közötti összefüggés?',
-    opts:['XL csökken a frekvencia növekedtével','XL független a frekvenciától','XL arányos a frekvenciával: XL = 2πfL','XL a frekvencia négyzetével arányos'],
-    ans:'XL arányos a frekvenciával: XL = 2πfL'
+    // OSZTV 2026 I.3
+    id:'O26_I3', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
+    q:'Egy soros RC körre kapcsolt szinuszos U feszültség frekvenciáját nulláról lassan növeljük. Hogyan változik az áramkör árama és a feszültséghez képesti fázisszöge?',
+    opts:[
+      'Az áramkör árama folyamatosan növekszik, és elméletileg az U/R értékhez tart.',
+      'Az áramkör árama folyamatosan csökken.',
+      'Az áram siet a feszültséghez képest, de a fázisszög 90°-ról csökken 0° felé.',
+      'Az áram késik a feszültséghez képest.'
+    ],
+    ans:['Az áramkör árama folyamatosan növekszik, és elméletileg az U/R értékhez tart.','Az áram siet a feszültséghez képest, de a fázisszög 90°-ról csökken 0° felé.']
+  },
+  {
+    // OSZTV 2026 I.4
+    id:'O26_I4', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
+    q:'Egy kiegyenlített Wheatstone-hídban, amelyet nyúlásmérő bélyegek ellenállás-változásának mérésére használnak, az egyik bélyeg ellenállása a terhelés hatására megnő. Mi történik a hídban?',
+    opts:[
+      'A híd egyensúlya megbomlik, és a kimenetén a változással arányos feszültség jelenik meg.',
+      'A híd tápfeszültsége automatikusan lekapcsol a változás miatt.',
+      'A többi ellenállás értéke is megváltozik, hogy a híd egyensúlyban maradjon.',
+      'A kimeneten megjelenő feszültség polaritása függ attól, hogy melyik ágban történt az ellenállás-növekedés.'
+    ],
+    ans:['A híd egyensúlya megbomlik, és a kimenetén a változással arányos feszültség jelenik meg.','A kimeneten megjelenő feszültség polaritása függ attól, hogy melyik ágban történt az ellenállás-növekedés.']
+  },
+  {
+    // OSZTV 2026 I.5
+    id:'O26_I5', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2026-TT',
+    q:'Hogyan függ össze egy párhuzamos rezgőkör jósági tényezője és a sávszélessége?',
+    opts:[
+      'Minél nagyobb a jósági tényező, annál keskenyebb a sávszélesség, azaz annál „élesebb” a rezonancia.',
+      'A jósági tényező és a sávszélesség egyenesen arányos egymással.',
+      'Egy nagy jósági tényezőjű rezgőkör a rezonanciafrekvencia körüli szűk tartományban mutat nagy impedanciát.',
+      'A jósági tényező csak a tekercs ohmos ellenállásától függ, a kapacitástól nem.'
+    ],
+    ans:['Minél nagyobb a jósági tényező, annál keskenyebb a sávszélesség, azaz annál „élesebb” a rezonancia.','Egy nagy jósági tényezőjű rezgőkör a rezonanciafrekvencia körüli szűk tartományban mutat nagy impedanciát.']
   },
 
-  // ── II. Távközlési elektronika ────────────────────────────────────────────
-  // 2026-12-12 szakmai javítás: csak ÉS + VAGY kapuból XOR nem építhető (inverter is kell)
+  // ── II. Távközlési elektronika ───────────────────────────────────────────
   {
+    // OSZTV 2026 II.1
     id:'O26_II1', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Az XOR (kizáró VAGY) függvény Y = A·B̄ + Ā·B alakú megvalósításában mely alapkapuk szerepelnek? (3 helyes)',
-    opts:['ÉS (AND)','VAGY (OR)','NEM (NOT, inverter)','Flip-flop (tároló)'],
-    ans:['ÉS (AND)','VAGY (OR)','NEM (NOT, inverter)']
-  },
-  {
-    id:'O26_II4', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a legfontosabb különbség a kombinációs és a szekvenciális logikai hálózatok között?',
+    q:'Melyik két alapvető logikai kapu szükséges egy XOR (kizáró VAGY) művelet megvalósításához, ha a bemenetek negálására (NOT) is van lehetőség?',
     opts:[
-      'A kombinációs hálózatok kimenetét kizárólag a bemenetek pillanatnyi értéke határozza meg.',
-      'A szekvenciális hálózatok kimenetét csak az aktuális állapot (memória) határozza meg.',
-      'A kombinációs hálózatok mindig gyorsabbak a szekvenciálisnál.',
-      'A szekvenciális hálózatok nem tartalmazhatnak AND és OR kapukat.'
+      'NAND',
+      'AND',
+      'NOR',
+      'OR'
     ],
-    ans:'A kombinációs hálózatok kimenetét kizárólag a bemenetek pillanatnyi értéke határozza meg.'
+    ans:['AND','OR']
   },
   {
+    // OSZTV 2026 II.2
+    id:'O26_II2', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
+    q:'Mi történik egy p-n átmenettel (dióda), ha záróirányban feszítjük elő?',
+    opts:[
+      'A kiürített tartomány szélessége csökken, és jelentős áram folyik.',
+      'A kiürített tartomány szélessége megnő.',
+      'A p és n rétegek töltéshordozói az átmenet felé áramlanak.',
+      'Ideális esetben csak egy nagyon kicsi áram folyik.'
+    ],
+    ans:['A kiürített tartomány szélessége megnő.','Ideális esetben csak egy nagyon kicsi áram folyik.']
+  },
+  {
+    // OSZTV 2026 II.3
+    id:'O26_II3', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy nem-invertáló műveleti erősítő visszacsatoló ellenállása 30 kΩ, a föld felé vezető ellenállása 10 kΩ. Mekkora a feszültségerősítése?',
+    opts:[
+      '3',
+      '-3',
+      '4',
+      '-4'
+    ],
+    ans:'4'
+  },
+  {
+    // OSZTV 2026 II.4
+    id:'O26_II4', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a legalapvetőbb különbség a kombinációs és a szekvenciális logikai hálózatok között?',
+    opts:[
+      'A kombinációs hálózatok kimenete csak a bemenetek pillanatnyi állapotától függ.',
+      'A szekvenciális hálózatok kimenete a korábbi állapotoktól is függ.',
+      'A szekvenciális hálózatoknak soha nincs szükségük órajelre.',
+      'A kombinációs hálózatok mindig gyorsabbak.'
+    ],
+    ans:['A kombinációs hálózatok kimenete csak a bemenetek pillanatnyi állapotától függ.','A szekvenciális hálózatok kimenete a korábbi állapotoktól is függ.']
+  },
+  {
+    // OSZTV 2026 II.5 · a hivatalos szöveg „instabil” állapotot ír (pontosabban: kvázistabil) – szó szerint hagyva
     id:'O26_II5', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik multivibrátor típus vált instabil állapotba egyetlen bemeneti impulzus hatására, majd meghatározott idő elteltével önállóan visszatér stabil állapotába?',
-    opts:['Astabil multivibrátor','Bisztabil multivibrátor','Monostabil multivibrátor','Schmitt-trigger'],
+    q:'Melyik multivibrátor típus viselkedik úgy, hogy egy bemeneti impulzus (trigger) hatására egy előre meghatározott ideig az instabil állapotba billen, mielőtt visszatérne a stabilba?',
+    opts:[
+      'Astabil multivibrátor',
+      'Bistabil multivibrátor',
+      'Monostabil multivibrátor',
+      'Schmitt-trigger'
+    ],
     ans:'Monostabil multivibrátor'
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó a teljes megoldást kiírta
   {
+    // OSZTV 2026 II.6
     id:'O26_II6', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
-    formula:'Helyiértékek: 128, 64, 32, 16, 8, 4, 2, 1',
     q:'Mennyi a 150-es decimális szám bináris megfelelője?',
-    opts:['10010110','10110100','10011010','10001110'],
+    opts:[
+      '10010110',
+      '10110100',
+      '10011010',
+      '11110000'
+    ],
     ans:'10010110'
   },
   {
-    id:'O26_II7', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a Graetz-híd (négydióda-egyenirányító) elsődleges feladata az egyenirányítási áramkörökben?',
+    // OSZTV 2026 II.7
+    id:'O26_II7', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
+    q:'Egy egyszerű, hálózatról működő, lineáris egyenáramú tápegységben mi a Graetz-híd és a pufferkondenzátor közvetlen szerepe?',
     opts:[
-      'Egyenáramú feszültségosztás megvalósítása.',
-      'Teljes hullámú egyenirányítás – az AC mindkét félperiódusát hasznosítja.',
-      'Áramerősítés biztosítása a terhelő számára.',
-      'Frekvencia megduplázása.'
+      'A Graetz-híd a szinuszos váltakozó feszültséget lüktető egyenfeszültséggé alakítja.',
+      'A pufferkondenzátor a lüktető egyenfeszültséget simítja, csökkentve a feszültségingadozást.',
+      'A Graetz-híd stabilizálja a kimeneti feszültséget.',
+      'A pufferkondenzátor alakítja át a váltakozó áramot egyenárammá.'
     ],
-    ans:'Teljes hullámú egyenirányítás – az AC mindkét félperiódusát hasznosítja.'
+    ans:['A Graetz-híd a szinuszos váltakozó feszültséget lüktető egyenfeszültséggé alakítja.','A pufferkondenzátor a lüktető egyenfeszültséget simítja, csökkentve a feszültségingadozást.']
   },
   {
-    id:'O26_II8', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik optoelektronikai eszköz alakítja a fény energiáját elektromos árammá (fotodetektor)?',
-    opts:['LED','Fotodioda','Zener-dióda','NTC termisztor'],
-    ans:'Fotodioda'
+    // OSZTV 2026 II.8
+    id:'O26_II8', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két optoelektronikai eszköz működik a fény és az elektromosság kölcsönhatásán, de egymással ellentétes elven?',
+    opts:[
+      'LED',
+      'Fotodióda',
+      'Zener-dióda',
+      'NTC termisztor'
+    ],
+    ans:['LED','Fotodióda']
   },
   {
+    // OSZTV 2026 II.9
     id:'O26_II9', type:'single', topic:'Távközlési elektronika', points:1, source:'OSZTV-2026-TT',
-    q:'Melyik állítás igaz az ideális műveleti erősítő (op-amp) bemeneti impedanciájára?',
+    q:'Mely állítás igaz az ideális műveleti erősítővel megvalósított feszültségkövető kapcsolásra?',
     opts:[
-      'Bemeneti impedanciája nulla.',
-      'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.',
-      'Bemeneti impedanciája egyenlő a kimeneti impedanciával.',
-      'Bemeneti impedanciája frekvenciától függ.'
+      'A kimeneti feszültség a bemeneti feszültség invertáltja.',
+      'Nagymértékű feszültségerősítést valósít meg.',
+      'A kimeneti feszültsége megegyezik a bemeneti feszültséggel, de nagy bemeneti és kis kimeneti impedanciát biztosít.',
+      'A bemeneti jelet integrálja.'
     ],
-    ans:'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.'
+    ans:'A kimeneti feszültsége megegyezik a bemeneti feszültséggel, de nagy bemeneti és kis kimeneti impedanciát biztosít.'
   },
 
-  // 2026-12-12 szakmai javítás: „tiltott réteg” helyett kiürített (záró) réteg; a potenciálgát csökken
+  // ── III. Távközlési ismeretek ────────────────────────────────────────────
   {
-    id:'O26_II2', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026-TT',
+    // OSZTV 2026 III.1
+    id:'O26_III1', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen alapvető összefüggés van egy jel időtartománybeli viselkedése és a frekvenciaspektruma között a Fourier-analízis elvei alapján?',
+    opts:[
+      'Minél lassabban változik egy jel az időben, annál keskenyebb a frekvenciaspektruma.',
+      'Egy hirtelen, impulzusszerű változás az időtartományban széles frekvenciaspektrumot eredményez.',
+      'Egy jel sávszélessége független a jel változásának sebességétől.',
+      'A szinuszos jeleknek van a legszélesebb spektrumuk.'
+    ],
+    ans:['Minél lassabban változik egy jel az időben, annál keskenyebb a frekvenciaspektruma.','Egy hirtelen, impulzusszerű változás az időtartományban széles frekvenciaspektrumot eredményez.']
+  },
+  {
+    // OSZTV 2026 III.2
+    id:'O26_III2', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a fő különbség a forráskódolás és a csatornakódolás között?',
+    opts:[
+      'A forráskódolás célja az adatban lévő redundancia csökkentése a hatékonyabb tárolás vagy továbbítás érdekében.',
+      'A csatornakódolás célja, hogy kontrollált redundanciát adjon az adathoz a zajos csatornán való átvitel közbeni hibák detektálása vagy javítása céljából.',
+      'A forráskódolás mindig növeli a továbbítandó adatmennyiséget.',
+      'A csatornakódolás mindig csökkenti a továbbítandó adatmennyiséget.'
+    ],
+    ans:['A forráskódolás célja az adatban lévő redundancia csökkentése a hatékonyabb tárolás vagy továbbítás érdekében.','A csatornakódolás célja, hogy kontrollált redundanciát adjon az adathoz a zajos csatornán való átvitel közbeni hibák detektálása vagy javítása céljából.']
+  },
+  {
+    // OSZTV 2026 III.3
+    id:'O26_III3', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy 75 Ω-os hullámimpedanciájú koaxiális kábelt rövidzárral zárunk le. Mekkora a reflexiós tényező (Γ) értéke a lezárásnál?',
+    opts:[
+      '+1',
+      '0',
+      '-1',
+      '0,5'
+    ],
+    ans:'-1'
+  },
+  {
+    // OSZTV 2026 III.4
+    id:'O26_III4', type:'single', topic:'Távközlési ismeretek', points:1, source:'OSZTV-2026-TT',
+    q:'Melyik impulzusmodulációs eljárásnál változtatjuk az impulzusok pozícióját (időbeli helyzetét) a mintavételezett analóg jel amplitúdójának arányában?',
+    opts:[
+      'PAM',
+      'PWM',
+      'PPM',
+      'PCM'
+    ],
+    ans:'PPM'
+  },
+  {
+    // OSZTV 2026 III.5
+    id:'O26_III5', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás jellemzi helyesen a fehér zajt egy kommunikációs csatornában?',
+    opts:[
+      'Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.',
+      'A jelben minden frekvenciakomponens azonos energiával van jelen.',
+      'Csak a magas frekvenciákon jelentkezik.',
+      'Hatása megfelelő szűréssel teljesen megszüntethető.'
+    ],
+    ans:['Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.','A jelben minden frekvenciakomponens azonos energiával van jelen.']
+  },
+  {
+    // OSZTV 2026 III.6
+    id:'O26_III6', type:'single', topic:'Távközlési ismeretek', points:1, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy adatátviteli vonalon 100 millió (10⁸) bit átvitele során 10 hibás bitet detektáltunk. Mekkora a mért bithibaarány?',
+    opts:[
+      '10⁻⁶',
+      '10⁻⁷',
+      '10⁻⁸',
+      '10⁻⁹'
+    ],
+    ans:'10⁻⁷'
+  },
+
+  // ── IV. IP-hálózatok ─────────────────────────────────────────────────────
+  {
+    // OSZTV 2026 IV.1
+    id:'O26_IV1', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás igaz a 802.1q trönk protokoll működésére egy hálózati switch-en?',
+    opts:[
+      'A protokoll egy 4 bájtos címkét szúr be az Ethernet keretbe, ami tartalmazza a VLAN azonosítót.',
+      'Az úgynevezett natív VLAN-hoz tartozó keretek alapértelmezés szerint címkézetlenül haladnak át a trönk porton.',
+      'A 802.1q kizárólag a Cisco eszközein használatos protokoll.',
+      'Egy trönk porton egyszerre csak egyetlen VLAN forgalma haladhat át.'
+    ],
+    ans:['A protokoll egy 4 bájtos címkét szúr be az Ethernet keretbe, ami tartalmazza a VLAN azonosítót.','Az úgynevezett natív VLAN-hoz tartozó keretek alapértelmezés szerint címkézetlenül haladnak át a trönk porton.']
+  },
+  {
+    // OSZTV 2026 IV.2 · szövegpontosítás: „pl.” → „pl.:”
+    id:'O26_IV2', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás írja le helyesen a Rapid Spanning Tree Protocol (RSTP, 802.1w) legfontosabb előnyeit a hagyományos STP-vel (802.1D) szemben?',
+    opts:[
+      'Lényegesen gyorsabb konvergenciát biztosít hálózati topológia változás esetén, másodpercekre csökkentve a kiesési időt.',
+      'Új port szerepeket (pl.: alternate, backup) és állapotokat vezet be a gyorsabb átállás érdekében.',
+      'Megszünteti a gyökérhíd (root bridge) szükségességét a hálózatban.',
+      'Kompatibilis a routerek által használt OSPF protokollal.'
+    ],
+    ans:['Lényegesen gyorsabb konvergenciát biztosít hálózati topológia változás esetén, másodpercekre csökkentve a kiesési időt.','Új port szerepeket (pl.: alternate, backup) és állapotokat vezet be a gyorsabb átállás érdekében.']
+  },
+  {
+    // OSZTV 2026 IV.3
+    id:'O26_IV3', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    q:'Mi a Link-Local IPv6 címek szerepe?',
+    opts:[
+      'Globálisan egyedi azonosítást biztosítanak az interneten.',
+      'Lehetővé teszik az eszközök számára, hogy egyetlen fizikai hálózaton (linken) belül kommunikáljanak anélkül, hogy globális címmel vagy routerrel rendelkeznének.',
+      'A hálózat tesztelésére szolgáló visszacsatolási (loopback) címek.',
+      'A DHCPv6 szerverek által kiosztott ideiglenes címek.'
+    ],
+    ans:'Lehetővé teszik az eszközök számára, hogy egyetlen fizikai hálózaton (linken) belül kommunikáljanak anélkül, hogy globális címmel vagy routerrel rendelkeznének.'
+  },
+  {
+    // OSZTV 2026 IV.4
+    id:'O26_IV4', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    q:'Milyen célt szolgál a „DHCP relay agent” szerepe egy hálózatban?',
+    opts:[
+      'Egy kliens számára manuálisan fenntart egy IP-címet a MAC-címe alapján.',
+      'Lehetővé teszi, hogy egy alhálózatban lévő kliens DHCP kérése eljusson egy másik alhálózatban lévő DHCP szerverhez.',
+      'Megakadályozza, hogy illetéktelen DHCP szerverek működjenek a hálózatban.',
+      'Titkosítja a DHCP kommunikációt.'
+    ],
+    ans:'Lehetővé teszi, hogy egy alhálózatban lévő kliens DHCP kérése eljusson egy másik alhálózatban lévő DHCP szerverhez.'
+  },
+  {
+    // OSZTV 2026 IV.5
+    id:'O26_IV5', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két biztonsági funkció segít megelőzni a MAC-cím elárasztásos (MAC flooding) és a hamisított ARP válaszokon alapuló (ARP spoofing) támadásokat?',
+    opts:[
+      'Port Security',
+      'Dynamic ARP Inspection (DAI)',
+      'Spanning Tree Protocol (STP)',
+      'Access Control List (ACL)'
+    ],
+    ans:['Port Security','Dynamic ARP Inspection (DAI)']
+  },
+  {
+    // OSZTV 2026 IV.6
+    id:'O26_IV6', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Egy routeren beállították a 10.0.0.0/8 hálózat felé a 192.168.1.1 és a 192.168.2.1 (az utóbbit 200-as adminisztratív távolsággal) átjárókat is. Milyen szerepet tölt be a konfigurációban a 192.168.2.1 átjáróhoz tartozó útvonal?',
+    opts:[
+      'Terheléselosztást valósít meg a 192.168.1.1 útvonallal.',
+      'Lebegő statikus útvonal (floating static route), amely csak akkor kerül be a routing táblába és válik aktívvá, ha az elsődleges (192.168.1.1) útvonal kiesik.',
+      'Hibás konfiguráció, mivel egy célhoz csak egy statikus útvonal tartozhat.',
+      'Ez az elsődleges útvonal, mert a magasabb adminisztratív távolság prioritást élvez.'
+    ],
+    ans:'Lebegő statikus útvonal (floating static route), amely csak akkor kerül be a routing táblába és válik aktívvá, ha az elsődleges (192.168.1.1) útvonal kiesik.'
+  },
+  {
+    // OSZTV 2026 IV.7
+    id:'O26_IV7', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a virtuális MAC-cím szerepe a HSRP/VRRP protokolloknál?',
+    opts:[
+      'Lehetővé teszi, hogy az aktív és a tartalék router egyedi fizikai MAC-címüket használják.',
+      'A virtuális IP-címhez egy állandó, megosztott MAC-címet rendel, így a kliensek ARP tábláját nem kell frissíteni, amikor az aktív router szerepét egy másik veszi át.',
+      'Dinamikusan generálódik minden egyes csomaghoz.',
+      'A hálózat biztonságát növeli a MAC-címek elrejtésével.'
+    ],
+    ans:'A virtuális IP-címhez egy állandó, megosztott MAC-címet rendel, így a kliensek ARP tábláját nem kell frissíteni, amikor az aktív router szerepét egy másik veszi át.'
+  },
+  {
+    // OSZTV 2026 IV.8
+    id:'O26_IV8', type:'single', topic:'IP hálózatok', points:1, calc:true, source:'OSZTV-2026-TT',
+    q:'Melyik a 172.20.15.70/28 IP címhez tartozó hálózati cím?',
+    opts:[
+      '172.20.15.0',
+      '172.20.15.32',
+      '172.20.15.64',
+      '172.20.15.79'
+    ],
+    ans:'172.20.15.64'
+  },
+  {
+    // OSZTV 2026 IV.9
+    id:'O26_IV9', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a WLC (Wireless LAN Controller) két legfontosabb feladata egy nagyvállalati vezeték nélküli hálózatban?',
+    opts:[
+      'Közvetlen internetkapcsolat biztosítása a kliensek számára.',
+      'A hálózathoz csatlakozó összes hozzáférési pont (Access Point) központi menedzselése és konfigurálása.',
+      'A kliensek közötti roaming (zökkenőmentes átjárás a hozzáférési pontok között) és a hitelesítési folyamatok kezelése.',
+      'A kliensek szoftveres frissítéseinek telepítése.'
+    ],
+    ans:['A hálózathoz csatlakozó összes hozzáférési pont (Access Point) központi menedzselése és konfigurálása.','A kliensek közötti roaming (zökkenőmentes átjárás a hozzáférési pontok között) és a hitelesítési folyamatok kezelése.']
+  },
+
+  // ── V. Mobil távközlő rendszerek ─────────────────────────────────────────
+  {
+    // OSZTV 2026 V.1
+    id:'O26_V1', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen célt szolgálnak a pikocella és femtocella típusú bázisállomások egy modern mobilhálózatban?',
+    opts:[
+      'Nagy, országos lefedettséget biztosítanak vidéki területeken.',
+      'Hosszú távú, pont-pont mikrohullámú kapcsolatokat hoznak létre.',
+      'Kisméretű, célzott lefedettséget nyújtanak sűrűn lakott helyeken a kapacitás növelése és a beltéri jelerősség javítása érdekében.',
+      'Kizárólag a műholdas kommunikációban használatosak.'
+    ],
+    ans:'Kisméretű, célzott lefedettséget nyújtanak sűrűn lakott helyeken a kapacitás növelése és a beltéri jelerősség javítása érdekében.'
+  },
+  {
+    // OSZTV 2026 V.2
+    id:'O26_V2', type:'multiple', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Mely állítások igazak a TDD (Time Division Duplex) és az FDD (Frequency Division Duplex) eljárásokra mobilhálózatokban?',
+    opts:[
+      'Az FDD külön frekvenciasávot használ a letöltési (downlink) és a feltöltési (uplink) irány számára.',
+      'A TDD ugyanazt a frekvenciasávot használja mindkét irányba, de különböző időszeletekre osztja a fel- és letöltést.',
+      'A TDD mindig nagyobb hatótávolságot biztosít, mint az FDD.',
+      'Az FDD eljárás nem igényel párosított frekvenciasávokat.'
+    ],
+    ans:['Az FDD külön frekvenciasávot használ a letöltési (downlink) és a feltöltési (uplink) irány számára.','A TDD ugyanazt a frekvenciasávot használja mindkét irányba, de különböző időszeletekre osztja a fel- és letöltést.']
+  },
+  {
+    // OSZTV 2026 V.3
+    id:'O26_V3', type:'multiple', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen céllal alkalmazzák a bázisállomási antennák mechanikus vagy elektronikus „tilt”-jét és milyen hatással van ez a cella lefedettségére?',
+    opts:[
+      'Az antenna döntésének célja a cella lefedettségi területének optimalizálása és a szomszédos cellákkal való interferencia csökkentése.',
+      'Az antenna lefelé döntése jellemzően csökkenti a cella hatótávolságát, de javíthatja a jelerősséget a cellán belül.',
+      'Az antenna döntése növeli az adóteljesítményt.',
+      'A tilt beállítása csak az antenna fizikai rögzítését befolyásolja, az elektromos tulajdonságait nem.'
+    ],
+    ans:['Az antenna döntésének célja a cella lefedettségi területének optimalizálása és a szomszédos cellákkal való interferencia csökkentése.','Az antenna lefelé döntése jellemzően csökkenti a cella hatótávolságát, de javíthatja a jelerősséget a cellán belül.']
+  },
+  {
+    // OSZTV 2026 V.4
+    id:'O26_V4', type:'single', topic:'Mobil távközlő rendszerek', points:1, source:'OSZTV-2026-TT',
+    q:'A mobilhálózatok architektúrájában melyik alrendszer felelős a rádiós kapcsolatért a végfelhasználói eszköz és a core network között?',
+    opts:[
+      'Core Network',
+      'Radio Access Network',
+      'Transport Network',
+      'Public Switched Telephone Network'
+    ],
+    ans:'Radio Access Network'
+  },
+  {
+    // OSZTV 2026 V.5
+    id:'O26_V5', type:'multiple', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás jellemzi a 4G/LTE hálózatok adatkezelését a korábbi generációkhoz (2G/3G) képest?',
+    opts:[
+      'Egy teljesen IP-alapú, csak csomagkapcsolt architektúrát használ, megszüntetve a hagyományos vonalkapcsolt hanghívásokat.',
+      'Bevezette az OFDM technológiát, ami jelentősen javította a spektrális hatékonyságot és a többutas terjedéssel szembeni ellenállást.',
+      'A 3G-hez képest lényegesen magasabb késleltetéssel (latency) működik.',
+      'Elsődlegesen az analóg hangátvitelre fókuszált.'
+    ],
+    ans:['Egy teljesen IP-alapú, csak csomagkapcsolt architektúrát használ, megszüntetve a hagyományos vonalkapcsolt hanghívásokat.','Bevezette az OFDM technológiát, ami jelentősen javította a spektrális hatékonyságot és a többutas terjedéssel szembeni ellenállást.']
+  },
+  {
+    // OSZTV 2026 V.6
+    id:'O26_V6', type:'single', topic:'Mobil távközlő rendszerek', points:1, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy bázisállomás adóegysége 40 W teljesítményt ad le. A hozzá csatlakozó tápvonal (feeder) csillapítása 3 dB. Mekkora a teljesítmény az antenna bemenetén?',
+    opts:[
+      '10 W',
+      '20 W',
+      '37 W',
+      '40 W'
+    ],
+    ans:'20 W'
+  },
+
+  // ── VI. Műsorszóró rendszerek ────────────────────────────────────────────
+  {
+    // OSZTV 2026 VI.1 · szövegpontosítás: „EPG - elektronikus” → „EPG – elektronikus”; „pl.” → „pl.:”
+    id:'O26_VI1', type:'multiple', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás igaz a modern digitális televíziós műsorszórásra?',
+    opts:[
+      'A kép- és hangfolyamokat hatékony tömörítési eljárásokkal (pl.: MPEG) kezelik, hogy egyetlen frekvenciacsatornán több műsor is elférjen.',
+      'A digitális jelátvitel érzéketlen a vételi jelerősségre; a képminőség soha nem romlik „kockásodással”.',
+      'Lehetőséget biztosítanak interaktív (pl.: HbbTV) és járulékos (pl.: EPG – elektronikus műsorújság) szolgáltatások továbbítására is.',
+      'A DVB-T2 szabvány kizárólag a műholdas műsorszórásban használatos.'
+    ],
+    ans:['A kép- és hangfolyamokat hatékony tömörítési eljárásokkal (pl.: MPEG) kezelik, hogy egyetlen frekvenciacsatornán több műsor is elférjen.','Lehetőséget biztosítanak interaktív (pl.: HbbTV) és járulékos (pl.: EPG – elektronikus műsorújság) szolgáltatások továbbítására is.']
+  },
+  {
+    // OSZTV 2026 VI.2
+    id:'O26_VI2', type:'single', topic:'Műsorszóró rendszerek', points:1, source:'OSZTV-2026-TT',
+    q:'Mi a HFC, azaz a hibrid optikai-koaxiális hálózatok legfőbb architekturális jellemzője?',
+    opts:[
+      'A teljes hálózat az adótoronytól az előfizetőig kizárólag koaxiális kábelből épül fel.',
+      'A fejállomástól a körzeti elosztópontokig nagy kapacitású optikai kábelen, onnan az előfizetőkig pedig koaxiális kábelen jut el a jel.',
+      'A gerinchálózat réz alapú, de az előfizetői bekötés már optikai szálon történik.',
+      'Ez egy teljesen vezeték nélküli, mikrohullámú műsorelosztó rendszer.'
+    ],
+    ans:'A fejállomástól a körzeti elosztópontokig nagy kapacitású optikai kábelen, onnan az előfizetőkig pedig koaxiális kábelen jut el a jel.'
+  },
+  {
+    // OSZTV 2026 VI.3
+    id:'O26_VI3', type:'multiple', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két tényező befolyásolja kritikusan a műholdas vétel minőségét egy adott földi helyen?',
+    opts:[
+      'A vevőantenna mérete és a vevőfej minősége.',
+      'A felhasználó távolsága a legközelebbi földfelszíni adótoronytól.',
+      'A helyi internetszolgáltató sávszélessége.',
+      'A közvetlen, fizikai rálátás a műholdra, akadályok (épületek, fák) nélkül.'
+    ],
+    ans:['A vevőantenna mérete és a vevőfej minősége.','A közvetlen, fizikai rálátás a műholdra, akadályok (épületek, fák) nélkül.']
+  },
+
+  // ── VII. Vezeték nélküli adatátviteli rendszerek ─────────────────────────
+  {
+    // OSZTV 2026 VII.1
+    id:'O26_VII1', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás igaz a Yagi-Uda antennákra?',
+    opts:[
+      'Erősen irányított antenna, amely egy meghatározott irányban sugároz, illetve vesz nagy nyereséggel.',
+      'Jellemzően egy sugárzó dipólból, egy annál hosszabb reflexiós elemből és egy vagy több rövidebb direktor elemből áll.',
+      'Körsugárzó, azaz minden irányban egyformán sugároz.',
+      'Elsősorban műholdas kommunikációra használják a nagy mérete miatt.'
+    ],
+    ans:['Erősen irányított antenna, amely egy meghatározott irányban sugároz, illetve vesz nagy nyereséggel.','Jellemzően egy sugárzó dipólból, egy annál hosszabb reflexiós elemből és egy vagy több rövidebb direktor elemből áll.']
+  },
+  {
+    // OSZTV 2026 VII.2 · szövegpontosítás: „pl.” → „pl.:”
+    id:'O26_VII2', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik terjedési jelenség teszi lehetővé, hogy a rádióhullámok részlegesen „megkerüljék” az akadályok (pl.: épületek, hegyek) éleit, és így a közvetlen rálátáson kívül is lehetséges a vétel?',
+    opts:[
+      'Reflexió',
+      'Refrakció',
+      'Diffrakció',
+      'Abszorpció'
+    ],
+    ans:'Diffrakció'
+  },
+  {
+    // OSZTV 2026 VII.3 · szövegpontosítás: „behangolva” → „behangolva.”
+    id:'O26_VII3', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen problémákat jelez az 1-től jelentősen eltérő, magas állóhullámarány (SWR) egy adórendszer tápvonalán?',
+    opts:[
+      'Az antenna, a tápvonal és az adó közötti impedancia-illesztetlenséget jelzi.',
+      'A rossz illesztés miatt a teljesítmény egy része visszaverődik az adó felé, ami csökkenti a kisugárzott teljesítményt és károsíthatja az adóvégfokozatot.',
+      'Azt jelzi, hogy az antenna túl nagy nyereséggel rendelkezik.',
+      'Azt jelzi, hogy a rendszer tökéletesen van behangolva.'
+    ],
+    ans:['Az antenna, a tápvonal és az adó közötti impedancia-illesztetlenséget jelzi.','A rossz illesztés miatt a teljesítmény egy része visszaverődik az adó felé, ami csökkenti a kisugárzott teljesítményt és károsíthatja az adóvégfokozatot.']
+  },
+  {
+    // OSZTV 2026 VII.4 · szövegpontosítás: „érdiverzitás” → „térdiverzitás”
+    id:'O26_VII4', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
+    q:'Milyen célt szolgál a diverzitás alkalmazása a mikrohullámú pont-pont összeköttetéseknél?',
+    opts:[
+      'A továbbított adatok titkosítását.',
+      'A kapcsolat megbízhatóságának növelését a jel elhalványulása ellen.',
+      'A fading hatásainak csökkentésére elterjedt módszer térdiverzitás és a frekvenciadiverzitás.',
+      'Az adóberendezés energiafogyasztásának csökkentését.'
+    ],
+    ans:['A kapcsolat megbízhatóságának növelését a jel elhalványulása ellen.','A fading hatásainak csökkentésére elterjedt módszer térdiverzitás és a frekvenciadiverzitás.']
+  },
+  {
+    // OSZTV 2026 VII.5
+    id:'O26_VII5', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
+    q:'Melyik műholdpálya teszi lehetővé, hogy egy távközlési műhold a Föld egy adott pontja felett látszólagosan fix pozícióban maradjon?',
+    opts:[
+      'Alacsony Föld körüli pálya (LEO)',
+      'Közepes Föld körüli pálya (MEO)',
+      'Geostacionárius pálya (GEO)',
+      'Poláris pálya'
+    ],
+    ans:'Geostacionárius pálya (GEO)'
+  },
+  {
+    // OSZTV 2026 VII.6
+    id:'O26_VII6', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy Wi-Fi hozzáférési pont 100 mW teljesítménnyel sugároz. Hány dBm ez a teljesítményszint?',
+    opts:[
+      '10 dBm',
+      '20 dBm',
+      '30 dBm',
+      '100 dBm'
+    ],
+    ans:'20 dBm'
+  },
+  {
+    // OSZTV 2026 VII.7
+    id:'O26_VII7', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
+    q:'Mi az elektromágneses hullámok polarizációja?',
+    opts:[
+      'A hullám terjedési sebessége.',
+      'A hullám frekvenciája.',
+      'Az elektromos térerősség-vektorának lengési síkjának iránya a terjedési irányra merőlegesen.',
+      'A hullám mágneses összetevőjének erőssége.'
+    ],
+    ans:'Az elektromos térerősség-vektorának lengési síkjának iránya a terjedési irányra merőlegesen.'
+  },
+  {
+    // OSZTV 2026 VII.8
+    id:'O26_VII8', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás jellemzi a LoRaWAN technológiát, amelyet gyakran használnak IoT (Dolgok Internete) hálózatokban?',
+    opts:[
+      'Nagy hatótávolságú kommunikációra tervezték, akár több kilométeres távolságra is.',
+      'Működése rendkívül alacsony energiafogyasztást igényel, ami lehetővé teszi az elemes szenzorok többéves üzemidejét.',
+      'Nagy sávszélességű adatátvitelt, például videó streaminget tesz lehetővé.',
+      'Kizárólag beltéri, rövid hatótávolságú kommunikációra alkalmas.'
+    ],
+    ans:['Nagy hatótávolságú kommunikációra tervezték, akár több kilométeres távolságra is.','Működése rendkívül alacsony energiafogyasztást igényel, ami lehetővé teszi az elemes szenzorok többéves üzemidejét.']
+  },
+  {
+    // OSZTV 2026 VII.9
+    id:'O26_VII9', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
+    q:'Egy antenna nyeresége 3 dBi. Mit jelent ez a gyakorlatban?',
+    opts:[
+      'Az antenna háromszorosára erősíti a bemenő jelet.',
+      'Az antenna a fő sugárzási irányában kétszeres teljesítménysűrűséget hoz létre egy ideális, minden irányba egyformán sugárzó (izotróp) antennához képest.',
+      'Az antenna 3 W teljesítményt képes leadni.',
+      'Az antenna 3 dB csillapítja a jelet.'
+    ],
+    ans:'Az antenna a fő sugárzási irányában kétszeres teljesítménysűrűséget hoz létre egy ideális, minden irányba egyformán sugárzó (izotróp) antennához képest.'
+  },
+
+  // ── VIII. Nagytávolságú IP-hálózatok ─────────────────────────────────────
+  {
+    // OSZTV 2026 VIII.1
+    id:'O26_VIII1', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a DR (Designated Router) és a BDR (Backup Designated Router) szerepe egy OSPF hálózaton?',
+    opts:[
+      'A DR és BDR választás célja a szomszédsági kapcsolatok számának csökkentése, ezzel optimalizálva a protokoll működését.',
+      'A DR felelős a hálózati szegmensen lévő többi routernek szóló LSA üzenetek szétosztásáért.',
+      'Minden OSPF hálózattípuson kötelező DR-t és BDR-t választani.',
+      'A legmagasabb IP-címmel rendelkező router lesz mindig a DR.'
+    ],
+    ans:['A DR és BDR választás célja a szomszédsági kapcsolatok számának csökkentése, ezzel optimalizálva a protokoll működését.','A DR felelős a hálózati szegmensen lévő többi routernek szóló LSA üzenetek szétosztásáért.']
+  },
+  {
+    // OSZTV 2026 VIII.2
+    id:'O26_VIII2', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Mi a fő különbség a szimmetrikus és az aszimmetrikus kulcsú titkosítási eljárások között?',
+    opts:[
+      'A szimmetrikus titkosítás ugyanazt a kulcsot használja a titkosításhoz és a visszafejtéshez is.',
+      'Az aszimmetrikus titkosítás egy kulcspárt használ: egy publikus kulcsot a titkosításhoz és egy privát kulcsot a visszafejtéshez.',
+      'A szimmetrikus titkosítás általában lassabb, de biztonságosabb, mint az aszimmetrikus.',
+      'Az aszimmetrikus titkosítás nem igényel kulcsokat.'
+    ],
+    ans:['A szimmetrikus titkosítás ugyanazt a kulcsot használja a titkosításhoz és a visszafejtéshez is.','Az aszimmetrikus titkosítás egy kulcspárt használ: egy publikus kulcsot a titkosításhoz és egy privát kulcsot a visszafejtéshez.']
+  },
+  {
+    // OSZTV 2026 VIII.3
+    id:'O26_VIII3', type:'single', topic:'Nagytávolságú IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    q:'Melyik NAT típus teszi lehetővé, hogy a belső hálózatról egyszerre több eszköz is kommunikáljon az interneten egyetlen publikus IP-cím felhasználásával, a portszámok alapján történő megkülönböztetéssel?',
+    opts:[
+      'Statikus NAT',
+      'Dinamikus NAT',
+      'Túlterheléses NAT',
+      'Porttovábbítás'
+    ],
+    ans:'Túlterheléses NAT'
+  },
+  {
+    // OSZTV 2026 VIII.4
+    id:'O26_VIII4', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két alapvető biztonsági szolgáltatást nyújtja az IPSec protokollcsomag egy VPN kapcsolatba?',
+    opts:[
+      'Bizalmasság',
+      'Adatintegritás',
+      'Hálózati címfordítás',
+      'Forgalomszűrés'
+    ],
+    ans:['Bizalmasság','Adatintegritás']
+  },
+  {
+    // OSZTV 2026 VIII.5
+    id:'O26_VIII5', type:'single', topic:'Nagytávolságú IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    q:'Mi az NTP elsődleges funkciója egy komplex hálózatban?',
+    opts:[
+      'Hálózati eszközök konfigurációinak központi mentése.',
+      'A hálózati eszközök óráinak szinkronizálása egy hiteles időforráshoz, ami elengedhetetlen a naplóüzenetek pontos időbélyegzéséhez és a hibakereséshez.',
+      'A hálózati forgalom priorizálása.',
+      'A szomszédos eszközök automatikus felderítése.'
+    ],
+    ans:'A hálózati eszközök óráinak szinkronizálása egy hiteles időforráshoz, ami elengedhetetlen a naplóüzenetek pontos időbélyegzéséhez és a hibakereséshez.'
+  },
+  {
+    // OSZTV 2026 VIII.6 · szövegpontosítás: „192.168.16.0 - 192.168.31.255” → „192.168.16.0 – 192.168.31.255”
+    id:'O26_VIII6', type:'single', topic:'Nagytávolságú IP hálózatok', points:2, calc:true, source:'OSZTV-2026-TT',
+    q:'Melyik helyettesítő maszk (wildcard mask) illeszkedik pontosan a 192.168.16.0 – 192.168.31.255 címtartományra egy hozzáférési listában (ACL)?',
+    opts:[
+      '0.0.0.255',
+      '0.0.255.255',
+      '0.0.15.255',
+      '0.0.31.255'
+    ],
+    ans:'0.0.15.255'
+  },
+
+  // ── IX. Digitális távközlési rendszerek üzemeltetése ─────────────────────
+  {
+    // OSZTV 2026 IX.1
+    id:'O26_IX1', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két funkció tartozik a hálózatmenedzsment öt alapvető funkcionális területe közé?',
+    opts:[
+      'Felhasználói jogosultságok kiosztása.',
+      'A hálózati eszközök beállításainak központi kezelése, nyomon követése és módosítása.',
+      'A hálózati hibák detektálása, naplózása és elhárítása.',
+      'Hardveres alkatrészek beszerzése.'
+    ],
+    ans:['A hálózati eszközök beállításainak központi kezelése, nyomon követése és módosítása.','A hálózati hibák detektálása, naplózása és elhárítása.']
+  },
+  {
+    // OSZTV 2026 IX.2 · szövegpontosítás: „99.9%” → „99,9%”
+    id:'O26_IX2', type:'single', topic:'Digitális rendszerek üzemeltetése', points:1, calc:true, source:'OSZTV-2026-TT',
+    q:'Egy szolgáltató 99,9%-os rendelkezésre állást garantál egy évre. Ez körülbelül mennyi megengedett kiesési időt jelent összesen egy év alatt?',
+    opts:[
+      'Kb. 5 perc',
+      'Kb. 1 óra',
+      'Kb. 8 óra 45 perc',
+      'Kb. 1 nap'
+    ],
+    ans:'Kb. 8 óra 45 perc'
+  },
+  {
+    // OSZTV 2026 IX.3
+    id:'O26_IX3', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás írja le helyesen a szervertermekkel szemben támasztott alapvető üzemeltetési követelményeket a magas rendelkezésre állás érdekében?',
+    opts:[
+      'A helyiségnek a földszinten, könnyen hozzáférhető helyen kell lennie.',
+      'Szünetmentes és redundáns áramellátás biztosítása az áramkimaradások áthidalására.',
+      'Nagy ablakfelületek a természetes fény és szellőzés biztosítására.',
+      'Precíziós hűtőrendszer kiépítése a berendezések által termelt hő elvezetésére és az optimális üzemi hőmérséklet fenntartására.'
+    ],
+    ans:['Szünetmentes és redundáns áramellátás biztosítása az áramkimaradások áthidalására.','Precíziós hűtőrendszer kiépítése a berendezések által termelt hő elvezetésére és az optimális üzemi hőmérséklet fenntartására.']
+  },
+
+  // ── X. Távközlési architektúrák ──────────────────────────────────────────
+  {
+    // OSZTV 2026 X.1
+    id:'O26_X1', type:'multiple', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2026-TT',
+    q:'Melyik két állítás írja le helyesen a gerinchálózat és a hozzáférési hálózat közötti alapvető architekturális különbséget?',
+    opts:[
+      'A hozzáférési hálózatban mindig nagyobb a sávszélesség, mint a gerinchálózatban.',
+      'A hozzáférési hálózat köti össze a végfelhasználókat a szolgáltató hálózatának legközelebbi csomópontjával.',
+      'A gerinchálózatban a legfontosabb szempont a minél alacsonyabb költség, míg a hozzáférési hálózatban a redundancia.',
+      'A gerinchálózat elsődleges feladata a nagy kapacitású, nagy sebességű adatforgalom továbbítása a hálózat fő csomópontjai között.'
+    ],
+    ans:['A hozzáférési hálózat köti össze a végfelhasználókat a szolgáltató hálózatának legközelebbi csomópontjával.','A gerinchálózat elsődleges feladata a nagy kapacitású, nagy sebességű adatforgalom továbbítása a hálózat fő csomópontjai között.']
+  },
+  {
+    // OSZTV 2026 X.2
+    id:'O26_X2', type:'multiple', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2026-TT',
+    q:'Melyek voltak a technológiai motivációk a PDH (Pleziokron Digitális Hierarchia) rendszerekről az SDH (Szinkron Digitális Hierarchia) rendszerekre való áttérés mögött a gerinchálózatokban?',
+    opts:[
+      'A PDH rendszerek nagyobb sávszélességet biztosítottak, mint az SDH.',
+      'Az SDH kizárólag vezeték nélküli átvitelre volt tervezve.',
+      'Az SDH szinkron felépítése és a „mutatók” (pointer) használata lehetővé tette, hogy egy alacsonyabb sebességű jelfolyamot egyszerűen, a teljes adatfolyam szétbontása nélkül lehessen kiemelni vagy beilleszteni.',
+      'Az SDH beépített, robusztusabb menedzsment- és felügyeleti csatornákat kínált, ami megkönnyítette a hálózatüzemeltetést.'
+    ],
+    ans:['Az SDH szinkron felépítése és a „mutatók” (pointer) használata lehetővé tette, hogy egy alacsonyabb sebességű jelfolyamot egyszerűen, a teljes adatfolyam szétbontása nélkül lehessen kiemelni vagy beilleszteni.','Az SDH beépített, robusztusabb menedzsment- és felügyeleti csatornákat kínált, ami megkönnyítette a hálózatüzemeltetést.']
+  },
+  {
+    // OSZTV 2026 X.3
+    id:'O26_X3', type:'single', topic:'Távközlési architektúrák', points:1, source:'OSZTV-2026-TT',
+    q:'Mi a különbség AON és a PON hozzáférési hálózati architektúrák között?',
+    opts:[
+      'Nincs különbség, a két elnevezés ugyanazt a technológiát takarja.',
+      'Az AON aktív hálózati eszközöket, például switcheket használ a terepen az előfizetői jelek szétosztására, míg a PON passzív optikai elosztókat alkalmaz erre a célra.',
+      'A PON gyorsabb, de kisebb hatótávolságú, mint az AON.',
+      'Az AON csak csillag, míg a PON csak gyűrű topológiában építhető ki.'
+    ],
+    ans:'Az AON aktív hálózati eszközöket, például switcheket használ a terepen az előfizetői jelek szétosztására, míg a PON passzív optikai elosztókat alkalmaz erre a célra.'
+  },
+
+  // ── OSZTV 2026 alapján, nem hivatalos (a régi bank helyes, a hivatalos sorban nem szereplő kérdései) ──
+  {
+    // korábban O26_I1
+    id:'K26_1', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Milyen ekvivalens hálózattal helyettesíthető bármely lineáris egyenáramú kétpólus a Thévenin-tétel alapján?',
+    opts:[
+      'Áramforrás párhuzamos ellenállással (Norton-ekvivalens)',
+      'Feszültségforrás soros ellenállással',
+      'Párhuzamos LC-rezgőkör',
+      'Soros RC kapcsolás'
+    ],
+    ans:'Feszültségforrás soros ellenállással'
+  },
+  {
+    // korábban O26_I3
+    id:'K26_2', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Mi a kapacitív reaktancia (Xc) és a frekvencia (f) közötti összefüggés?',
+    opts:[
+      'Xc arányos f-fel: magasabb frekvencián nagyobb a reaktancia',
+      'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia',
+      'Xc független a frekvenciától',
+      'Xc csak egyenáramra értelmezett'
+    ],
+    ans:'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia'
+  },
+  {
+    // korábban O26_I4
+    id:'K26_3', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Mi az induktív reaktancia (XL) és a frekvencia (f) közötti összefüggés?',
+    opts:[
+      'XL csökken a frekvencia növekedtével',
+      'XL független a frekvenciától',
+      'XL arányos a frekvenciával: XL = 2πfL',
+      'XL a frekvencia négyzetével arányos'
+    ],
+    ans:'XL arányos a frekvenciával: XL = 2πfL'
+  },
+  {
+    // korábban O26_I5 · calc: –
+    id:'K26_4', type:'single', topic:'Elektrotechnika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Hogyan függ össze a jóság faktor (Q) a soros rezonáns kör rezonanciafrekvenciája (f₀) és sávszélessége (Δf) között?',
+    opts:[
+      'Q = Δf / f₀',
+      'Q = f₀ · Δf',
+      'Q = f₀ / Δf',
+      'Q = (f₀ + Δf) / 2'
+    ],
+    ans:'Q = f₀ / Δf'
+  },
+  {
+    // korábban O26_II2
+    id:'K26_5', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Mi történik a p-n átmenet kiürített (záró) rétegével nyitó irányú előfeszítés hatására?',
     opts:[
       'A kiürített réteg kiszélesedik, az áram nem tud átjutni.',
@@ -2134,29 +2811,33 @@ const QUESTION_BANK = [
     ans:'A kiürített réteg szűkül, a potenciálgát csökken és áram tud folyni.'
   },
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): angol szó magyarul
-    id:'O26_II3', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
+    // korábban O26_II3
+    id:'K26_6', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026 alapján (nem hivatalos)',
     formula:'Av = −Rf / Rin (invertáló erősítő)',
     q:'Mekkora egy invertáló erősítő kapcsolás feszültségerősítése (Av), ha a visszacsatoló ellenállás (Rf) egyenlő a bemeneti ellenállással (Rin)?',
-    opts:['3','-3','-1','0,5'],
+    opts:[
+      '3',
+      '-3',
+      '-1',
+      '0,5'
+    ],
     ans:'-1'
   },
-
-  // ── III. Távközlési ismeretek ─────────────────────────────────────────────
   {
-    id:'O26_III1', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz az időtartomány és a frekvenciatartomány összefüggéséről? (2 helyes)',
+    // korábban O26_II9
+    id:'K26_7', type:'single', topic:'Távközlési elektronika', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Melyik állítás igaz az ideális műveleti erősítő (op-amp) bemeneti impedanciájára?',
     opts:[
-      'Egy jel időtartomány- és frekvenciatartomány-leírása egymástól teljesen független.',
-      'Egy periódikus jel frekvenciakomponensei a Fourier-transzformáció segítségével meghatározhatók.',
-      'Az egyenáramú (DC) jelnek nincs frekvenciaspektruma.',
-      'A frekvenciakomponensek amplitúdói és fázisai teljes mértékben meghatározzák a jel időbeli alakját.'
+      'Bemeneti impedanciája nulla.',
+      'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.',
+      'Bemeneti impedanciája egyenlő a kimeneti impedanciával.',
+      'Bemeneti impedanciája frekvenciától függ.'
     ],
-    ans:['Egy periódikus jel frekvenciakomponensei a Fourier-transzformáció segítségével meghatározhatók.','A frekvenciakomponensek amplitúdói és fázisai teljes mértékben meghatározzák a jel időbeli alakját.']
+    ans:'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.'
   },
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): mintavételi határeset, mint a T26-nál (egységes megfogalmazás)
-    id:'O26_III2', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
+    // korábban O26_III2
+    id:'K26_8', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Mi a Nyquist-féle mintavételezési tétel alapvető feltétele egy alapsávi, sávkorlátozott jel torzításmentes visszaállításához?',
     opts:[
       'A mintavételezési frekvencia legalább a jel sávszélességének tízszerese.',
@@ -2167,98 +2848,21 @@ const QUESTION_BANK = [
     ans:'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).'
   },
   {
-    id:'O26_III3', type:'single', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
-    q:'Egy 75 Ω-os hullámimpedanciájú koaxiális kábelt rövidzárral zárunk le. Mekkora a reflexiós tényező (Γ) értéke a lezárásnál?',
-    opts:['+1','0','-1','0,5'],
-    ans:'-1'
-  },
-  {
-    id:'O26_III4', type:'single', topic:'Távközlési ismeretek', points:1, source:'OSZTV-2026-TT',
-    q:'Melyik impulzusmodulációs eljárásnál változtatjuk az impulzusok pozícióját (időbeli helyzetét) a mintavételezett analóg jel amplitúdójának arányában?',
-    opts:['PAM','PWM','PPM','PCM'],
-    ans:'PPM'
-  },
-  {
-    id:'O26_III5', type:'multiple', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás jellemzi helyesen a fehér zajt egy kommunikációs csatornában? (2 helyes)',
-    opts:[
-      'Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.',
-      'A jelben minden frekvenciakomponens azonos energiával van jelen.',
-      'Csak a magas frekvenciákon jelentkezik.',
-      'Hatása megfelelő szűréssel teljesen megszüntethető.'
-    ],
-    ans:['Teljesítménysűrűség-spektruma a teljes frekvenciatartományban (elvileg) konstans.','A jelben minden frekvenciakomponens azonos energiával van jelen.']
-  },
-  // 2026-12-12 szakmai javítás: a képletsúgó a végeredményt is kiírta
-  {
-    id:'O26_III6', type:'single', topic:'Távközlési ismeretek', points:1, calc:true, source:'OSZTV-2026-TT',
-    formula:'BER = hibás bitek száma / összes bit száma',
-    q:'Egy adatátviteli vonalon 100 millió (10⁸) bit átvitele során 10 hibás bitet detektáltunk. Mekkora a mért bithiba-arány (BER)?',
-    opts:['10⁻⁶','10⁻⁷','10⁻⁸','10⁻⁹'],
-    ans:'10⁻⁷'
-  },
-
-  // ── IV. IP-hálózatok ──────────────────────────────────────────────────────
-  {
-    id:'O26_IV1', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz a 802.1q törzs (trunk) protokoll működéséről egy hálózati switch-en? (2 helyes)',
-    opts:[
-      'Az 802.1q egy Cisco-specifikus szabvány, nem IEEE-szabvány.',
-      'Az úgynevezett natív VLAN-hoz tartozó keretek alapértelmezés szerint cimkézetlenül (untagged) haladnak át a trunkon.',
-      'Egy törzs porton kizárólag egy VLAN forgalma vihető át.',
-      'Egy törzs porton egyszerre több VLAN forgalma is átvihető.'
-    ],
-    ans:['Az úgynevezett natív VLAN-hoz tartozó keretek alapértelmezés szerint cimkézetlenül (untagged) haladnak át a trunkon.','Egy törzs porton egyszerre több VLAN forgalma is átvihető.']
-  },
-  {
-    id:'O26_IV2', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás jellemzi leginkább a Rapid Spanning Tree Protocol (RSTP, 802.1w) előnyeit a hagyományos STP-vel (802.1d) szemben? (2 helyes)',
-    opts:[
-      'Lassabb konvergencia, de stabilabb topológia.',
-      'Lényegesen gyorsabb konvergenciát biztosít redundáns összeköttetések esetén.',
-      'Új porttípusokat vezet be (edge, point-to-point) a gyorsabb konvergencia érdekében.',
-      'Kizárólag Cisco eszközökön működik.'
-    ],
-    ans:['Lényegesen gyorsabb konvergenciát biztosít redundáns összeköttetések esetén.','Új porttípusokat vezet be (edge, point-to-point) a gyorsabb konvergencia érdekében.']
-  },
-  {
-    id:'O26_IV3', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    // korábban O26_IV3
+    id:'K26_9', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Mi az OSPF routing protokoll alapértelmezett elsőbbségi távolsága (administrative distance)?',
-    opts:['90','110','120','170'],
+    opts:[
+      '90',
+      '110',
+      '120',
+      '170'
+    ],
     ans:'110'
   },
   {
-    id:'O26_IV4', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a Link-Local IPv6 cím (fe80::/10) elsődleges szerepe a hálózatban?',
-    opts:[
-      'Nyilvánosan routolható kommunikációra szolgál az interneten.',
-      'Közvetlen, útválasztó nélküli kommunikációra szolgál ugyanazon a hálózati szegmensen belül.',
-      'Kizárólag a loopback interfész azonosítására használják.',
-      'VPN-alagutak titkosítási kulcsaként alkalmazzák.'
-    ],
-    ans:'Közvetlen, útválasztó nélküli kommunikációra szolgál ugyanazon a hálózati szegmensen belül.'
-  },
-  {
-    id:'O26_IV5', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két biztonsági funkció segít megelőzni a MAC-cím elárasztásos (MAC flooding) és a hamisított ARP-válaszokra alapuló (ARP spoofing) támadásokat? (2 helyes)',
-    opts:['Port Security','Dynamic ARP Inspection (DAI)','Spanning Tree Protocol (STP)','Access Control List (ACL)'],
-    ans:['Port Security','Dynamic ARP Inspection (DAI)']
-  },
-  {
-    id:'O26_IV6', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a lebegő statikus útvonal (floating static route) jellemzője?',
-    opts:[
-      'Automatikusan változtatja a célhálózatot terhelés alapján.',
-      'Csak akkor kerül be a routing táblába, ha az elsőbbségi (alacsonyabb adminisztratív távolságú) útvonal elérhetetlenné válik.',
-      'Az összes rendelkezésre álló útvonalat egyszerre használja terheléselosztáshoz.',
-      'Kizárólag BGP protokollal alkalmazható.'
-    ],
-    ans:'Csak akkor kerül be a routing táblába, ha az elsőbbségi (alacsonyabb adminisztratív távolságú) útvonal elérhetetlenné válik.'
-  },
-  // 2026-12-12 szakmai javítás: több területes OSPF-nél a router a saját területe topológiáját tárolja
-  {
-    id:'O26_IV7', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz az OSPF routing protokollra? (2 helyes)',
+    // korábban O26_IV7
+    id:'K26_10', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Melyik két állítás igaz az OSPF routing protokollra?',
     opts:[
       'Távolságvektor alapú protokoll, a Bellman–Ford algoritmust használja.',
       'Linkállapot alapú protokoll – minden router a saját területének (area) teljes topológiájáról tart fenn adatbázist.',
@@ -2268,120 +2872,8 @@ const QUESTION_BANK = [
     ans:['Linkállapot alapú protokoll – minden router a saját területének (area) teljes topológiájáról tart fenn adatbázist.','Az OSPF-szomszédok Hello-csomagokkal fedezik fel egymást és tartják fenn a szomszédi kapcsolatot.']
   },
   {
-    id:'O26_IV8', type:'single', topic:'IP hálózatok', points:1, source:'OSZTV-2026-TT',
-    q:'Mi a DHCP relay agent feladata?',
-    opts:[
-      'IP-cím kiosztása broadcast alapján a helyi alhálózaton.',
-      'A DNS névfeloldás gyorsítása helyi gyorsítótárral.',
-      'A DHCP kérések továbbítása különböző alhálózatokon keresztül a DHCP szerver felé.',
-      'A hálózati eszközök MAC-cím alapján történő azonosítása.'
-    ],
-    ans:'A DHCP kérések továbbítása különböző alhálózatokon keresztül a DHCP szerver felé.'
-  },
-
-  {
-    id:'O26_IV9', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a WLC (Wireless LAN Controller) két legfontosabb feladata egy nagyvállalati WLAN-hálózatban? (2 helyes)',
-    opts:[
-      'Az összes hozzáférési pont (AP) központi konfigurálása és menedzselése.',
-      'A kliensek zökkenőmentes roamingja (átadás) a hozzáférési pontok között.',
-      'Kizárólag az internet-kapcsolat titkosítása.',
-      'A hálózati switching Layer 2-n történő ellátása.'
-    ],
-    ans:['Az összes hozzáférési pont (AP) központi konfigurálása és menedzselése.','A kliensek zökkenőmentes roamingja (átadás) a hozzáférési pontok között.']
-  },
-
-  // ── V. Mobil távközlési rendszerek ───────────────────────────────────────
-  {
-    id:'O26_V1', type:'multiple', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két célt szolgálják jellemzően a piko- és femtocellek egy modern mobilhálózatban? (2 helyes)',
-    opts:[
-      'Nagytávolságú, makrocellás lefedettség biztosítása.',
-      'Beltéri lefedettség javítása célzott, kis területen.',
-      'Hálózati kapacitás növelése sűrűn lakott vagy forgalmas területeken.',
-      'Kizárólag műholdas kommunikáció kiegészítésére szolgálnak.'
-    ],
-    ans:['Beltéri lefedettség javítása célzott, kis területen.','Hálózati kapacitás növelése sűrűn lakott vagy forgalmas területeken.']
-  },
-  {
-    id:'O26_V2', type:'multiple', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz a TDD (Time Division Duplex) és az FDD (Frequency Division Duplex) módszerek összehasonlításában? (2 helyes)',
-    opts:[
-      'A TDD azonos frekvencián, időréseket felváltva alkalmaz az adás és a vétel számára.',
-      'Az FDD két különböző frekvenciasávban egyidejűleg folytatja az adást és a vételt.',
-      'A TDD kizárólag uplink adatátvitelre alkalmas.',
-      'Az FDD mindig nagyobb spektrumhatékonyságot biztosít, mint a TDD.'
-    ],
-    ans:['A TDD azonos frekvencián, időréseket felváltva alkalmaz az adás és a vétel számára.','Az FDD két különböző frekvenciasávban egyidejűleg folytatja az adást és a vételt.']
-  },
-
-  // 2026-12-12 szakmai javítás: az e-tilt beállítása mindkét irányba lehet – pontosítva a növelésre
-  {
-    id:'O26_V3', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'Milyen hatása van az antenna elektromos dőlésszöge (e-tilt) növelésének, vagyis a nyaláb lefelé döntésének a mobilhálózati cella lefedettségére és a szomszédos cellákba jutó interferenciára?',
-    opts:[
-      'Kizárólag az antenna nyereségét befolyásolja.',
-      'Csökkenti a cella sugarát és a szomszédos cellákba jutó interferenciát, javítja a frekvenciahatékonyságot.',
-      'Növeli a cella sugarát és a lefedettséget, de az interferenciát is.',
-      'Nincs hatással a cella lefedettségére, csak a jelminőségre.'
-    ],
-    ans:'Csökkenti a cella sugarát és a szomszédos cellákba jutó interferenciát, javítja a frekvenciahatékonyságot.'
-  },
-  {
-    id:'O26_V4', type:'single', topic:'Mobil távközlő rendszerek', points:1, source:'OSZTV-2026-TT',
-    q:'Mit jelent a gyakorlatban, ha egy antenna nyeresége 3 dBi?',
-    opts:[
-      'Az antenna háromszoros erősítési képességgel rendelkezik az izotróp antennához képest.',
-      'Az antenna közel kétszeres teljesítménysűrűséget sugároz a főirányban az izotróp antennához képest.',
-      'Az antenna teljesítményének 30%-a hőként disszipál.',
-      'Az antenna minimális jelszintet ér el 3 dB csillapítású kábelen keresztül.'
-    ],
-    ans:'Az antenna közel kétszeres teljesítménysűrűséget sugároz a főirányban az izotróp antennához képest.'
-  },
-  {
-    id:'O26_V5', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'A mobilhálózatok architektúrájában melyik alrendszer felel a rádióhozzáférésért, és áll legközelebb a végfelhasználói eszközökhöz?',
-    opts:['Core Network (CN)','Radio Access Network (RAN)','Transport Network','Public Switched Telephone Network (PSTN)'],
-    ans:'Radio Access Network (RAN)'
-  },
-  {
-    id:'O26_V6', type:'single', topic:'Mobil távközlő rendszerek', points:1, source:'OSZTV-2026-TT',
-    q:'Mi az LTE (4G) hálózat legfontosabb architektúrális újítása a korábbi 2G/3G rendszerekhez képest?',
-    opts:[
-      'Kizárólag SMS-alapú kommunikációt alkalmaz.',
-      'Teljesen IP-alapú, csomagkapcsolt architektúrát vezet be – nincs külön áramkapcsolt domén a hanghoz.',
-      'A frekvenciahasználat hatékonysága csökkent a korábbi generációkhoz képest.',
-      'Kizárólag TDD duplex módot alkalmaz.'
-    ],
-    ans:'Teljesen IP-alapú, csomagkapcsolt architektúrát vezet be – nincs külön áramkapcsolt domén a hanghoz.'
-  },
-
-  // ── VI. Műsorszóró rendszerek ─────────────────────────────────────────────
-  {
-    id:'O26_VI1', type:'single', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'Mi jellemzi a hibrid rost-koaxiális (HFC – Hybrid Fibre-Coaxial) kábelhálózat felépítését?',
-    opts:[
-      'A teljes hálózatot koaxiális kábel alkotja.',
-      'A teljes hálózatot optikai szál alkotja.',
-      'Az optikai szál a fejállomástól (headend) a csomópontig (node) terjed, onnan koaxiális kábel vezet a felhasználóhoz.',
-      'Az optikai szálat kizárólag visszirányú (upstream) adatátvitelre alkalmazzák.'
-    ],
-    ans:'Az optikai szál a fejállomástól (headend) a csomópontig (node) terjed, onnan koaxiális kábel vezet a felhasználóhoz.'
-  },
-  {
-    id:'O26_VI2', type:'multiple', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz a modern digitális televíziós sugárzásra (pl. DVB-T2 / MPEG-4)? (2 helyes)',
-    opts:[
-      'A hatékony tömörítésnek (MPEG-4/H.264) köszönhetően egyetlen frekvenciacsatornán több műsor is sugározható.',
-      'A DVB-T2 szabvány szerint minden csatornán garantáltan maximum 3 műsor fér el.',
-      'Interaktív (pl. HbbTV) és kiegészítő (pl. EPG) szolgáltatások is közvetíthetők.',
-      'Kizárólag analóg hangátvitelt tesz lehetővé.'
-    ],
-    ans:['A hatékony tömörítésnek (MPEG-4/H.264) köszönhetően egyetlen frekvenciacsatornán több műsor is sugározható.','Interaktív (pl. HbbTV) és kiegészítő (pl. EPG) szolgáltatások is közvetíthetők.']
-  },
-
-  {
-    id:'O26_VI3', type:'single', topic:'Műsorszóró rendszerek', points:1, source:'OSZTV-2026-TT',
+    // korábban O26_VI3
+    id:'K26_11', type:'single', topic:'Műsorszóró rendszerek', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Mi a vevőantenna magas irányítottságának (directivity) legfőbb előnye a műsorszóró rendszerekben?',
     opts:[
       'Növeli a vevőkészülék fogyasztását.',
@@ -2391,138 +2883,46 @@ const QUESTION_BANK = [
     ],
     ans:'Csökkenti a szomszédos adóktól és visszavert utakon érkező (multipath) interferenciát.'
   },
-
-  // ── VII. Antennák / Vezeték nélküli adatátvitel ───────────────────────────
   {
-    id:'O26_VII1', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz a Yagi-Uda antennáról? (2 helyes)',
+    // korábban O26_VII2b
+    id:'K26_12', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?',
     opts:[
-      'Omnidirektionális, minden irányban egyenletes sugárzással rendelkezik.',
-      'Erősen irányított antenna – jellemzően egy meghatározott irányban sugároz és vesz.',
-      'Kizárólag mikrohullámú (GHz-es) frekvenciákon alkalmazható.',
-      'Reflektor és direktorelemek segítségével növeli az irányítottságot és a nyereséget.'
+      'Doppler-jelenség (frekvenciaeltolódás)',
+      'Törés (refrakció)',
+      'Diffrakció (elhajlás)',
+      'Abszorpció (elnyelés)'
     ],
-    ans:['Erősen irányított antenna – jellemzően egy meghatározott irányban sugároz és vesz.','Reflektor és direktorelemek segítségével növeli az irányítottságot és a nyereséget.']
-  },
-  // 2026-12-12 szakmai javítás: a reflexió is védhető lett volna – helyette Doppler-jelenség
-  {
-    id:'O26_VII2b', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét? (2 helyes)',
-    opts:['Doppler-jelenség (frekvenciaeltolódás)','Törés (refrakció)','Diffrakció (elhajlás)','Abszorpció (elnyelés)'],
     ans:['Diffrakció (elhajlás)','Abszorpció (elnyelés)']
   },
   {
-    id:'O26_VII3', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Milyen problémát jelez a magas SWR (állóhullám-arány / VSWR) érték egy antennás rendszerben?',
-    opts:[
-      'Az antenna nem a megfelelő frekvencián sugároz.',
-      'Az antenna és a csatlakozó kábel/adó között impedancia-illesztési probléma áll fenn – a visszavert teljesítmény magas.',
-      'Az antenna fizikailag meghibásodott.',
-      'A kábel csillapítása meghaladja az elfogadható határt.'
-    ],
-    ans:'Az antenna és a csatlakozó kábel/adó között impedancia-illesztési probléma áll fenn – a visszavert teljesítmény magas.'
-  },
-  {
-    id:'O26_VII2', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Mi jellemzi az elektromágneses hullámok polarizációját?',
-    opts:[
-      'A hullám terjedési sebességét jelöli.',
-      'A mágneses tér vektorának rezgési irányát jelöli a terjedési irányban.',
-      'Az elektromos tér vektorának rezgési irányát jelöli a terjedési irányra merőleges síkban.',
-      'A polarizáció csak optikai (látható fényű) hullámoknál értelmezhető.'
-    ],
-    ans:'Az elektromos tér vektorának rezgési irányát jelöli a terjedési irányra merőleges síkban.'
-  },
-  // 2026-12-12 szakmai javítás: ugyanaz a kérdés, mint az O26_VII6 – új azonosító (az O26_VII3 az SWR-kérdésé); a képletsúgó a végeredményt is kiírta
-  {
-    id:'O26_VII6b', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, calc:true, source:'OSZTV-2026-TT',
-    formula:'P [dBm] = 10 · log₁₀(P / 1 mW)',
-    q:'Egy Wi-Fi hozzáférési pont 100 mW teljesítménnyel sugároz. Hány dBm a teljesítménye?',
-    opts:['10 dBm','20 dBm','30 dBm','100 dBm'],
-    ans:'20 dBm'
-  },
-  {
-    id:'O26_VII4', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két célt szolgál a diverzitás alkalmazása a mikrohullámú pont-pont (PtP) összeköttetéseknél? (2 helyes)',
-    opts:[
-      'A fading (jelgyengülés) hatásainak csökkentése.',
-      'A rendszer rendelkezésre állásának növelése.',
-      'Az antennák fizikai méretének csökkentése.',
-      'Az adatátviteli sebesség megduplázása.'
-    ],
-    ans:['A fading (jelgyengülés) hatásainak csökkentése.','A rendszer rendelkezésre állásának növelése.']
-  },
-
-  {
-    id:'O26_VII8', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Melyik két jellemző teszi a LoRaWAN technológiát alkalmassá IoT-eszközök számára? (2 helyes)',
-    opts:[
-      'Nagy adatátviteli sebesség (>1 Gbit/s).',
-      'Nagyon kis energiafogyasztás – az eszköz elemről évekig üzemelhet.',
-      'Nagy hatósugár (akár több km) kis adóteljesítménnyel.',
-      'Kizárólag beltéri használatra alkalmas.'
-    ],
-    ans:['Nagyon kis energiafogyasztás – az eszköz elemről évekig üzemelhet.','Nagy hatósugár (akár több km) kis adóteljesítménnyel.']
-  },
-  {
-    id:'O26_VII9', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Egy antenna nyeresége 3 dBi. Mit jelent ez a gyakorlatban?',
-    opts:[
-      'Az antenna háromszoros teljesítményt sugároz minden irányban.',
-      'Az antenna körülbelül kétszeres teljesítményt koncentrál a maximális irányban az izotróp antennához képest.',
-      'Az antenna 3 dB-lel csillapítja a bemenő jelet.',
-      'Az antenna kizárólag 3 GHz-es frekvencián működik hatékonyan.'
-    ],
-    ans:'Az antenna körülbelül kétszeres teljesítményt koncentrál a maximális irányban az izotróp antennához képest.'
-  },
-  // 2026-12-12 szakmai javítás: három GEO-műhold a sarkvidékeket nem fedi le; Polaris → Poláris
-  {
-    id:'O26_VII5', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
+    // korábban O26_VII5
+    id:'K26_13', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik műholdpálya-típusnál elég a legkevesebb műhold a Föld nagy részének (a sarkvidékek kivételével) lefedéséhez?',
-    opts:['Alacsony Föld körüli pálya (LEO)','Közép Föld körüli pálya (MEO)','Geostacionárius pálya (GEO)','Poláris pálya'],
+    opts:[
+      'Alacsony Föld körüli pálya (LEO)',
+      'Közép Föld körüli pálya (MEO)',
+      'Geostacionárius pálya (GEO)',
+      'Poláris pálya'
+    ],
     ans:'Geostacionárius pálya (GEO)'
   },
   {
-    id:'O26_VII6', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, calc:true, source:'OSZTV-2026-TT',
-    formula:'P(dBm) = 10 · log₁₀(P_mW / 1 mW)',
-    q:'Egy Wi-Fi hozzáférési pont 100 mW teljesítménnyel sugároz. Hány dBm ez?',
-    opts:['10 dBm','20 dBm','30 dBm','100 dBm'],
-    ans:'20 dBm'
-  },
-  {
-    id:'O26_VII7', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026-TT',
-    q:'Mi az elektromágneses hullámok polarizációja?',
-    opts:[
-      'A hullám terjedési sebessége.',
-      'A hullám mágneses összetevőjének iránya.',
-      'Az elektromos tér-vektor irányítottsága a terjedési iránnyal merőlegesen.',
-      'A hullám frekvenciájának és amplitúdójának aránya.'
-    ],
-    ans:'Az elektromos tér-vektor irányítottsága a terjedési iránnyal merőlegesen.'
-  },
-
-  // ── VIII. Nagytávolságú IP-hálózatok / OSPF ───────────────────────────────
-  {
-    id:'O26_VIII1', type:'single', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a Kijelölt Router (DR) és a Tartalék Kijelölt Router (BDR) elsődleges szerepe az OSPF protokollban?',
-    opts:[
-      'Kizárólag az OSPF területek (area-k) közötti forgalomirányítást végzik.',
-      'A DR koordinálja az LSA-k terjesztését a szegmensen belül, ezzel csökkenti az OSPF-szomszédi kapcsolatok és a protokollforgalom mennyiségét.',
-      'A BDR mindig átveszi a DR szerepét, ha a DR bármilyen forgalmat fogad.',
-      'Kizárólag a hálózat titkosítását végzik.'
-    ],
-    ans:'A DR koordinálja az LSA-k terjesztését a szegmensen belül, ezzel csökkenti az OSPF-szomszédi kapcsolatok és a protokollforgalom mennyiségét.'
-  },
-  // 2026-12-12 szakmai javítás: a képletsúgó a végeredményt is kiírta
-  {
-    id:'O26_VIII2', type:'single', topic:'Nagytávolságú IP hálózatok', points:1, calc:true, source:'OSZTV-2026-TT',
+    // korábban O26_VIII2
+    id:'K26_14', type:'single', topic:'Nagytávolságú IP hálózatok', points:1, calc:true, source:'OSZTV-2026 alapján (nem hivatalos)',
     formula:'Wildcard maszk = 255.255.255.255 − alhálózati maszk',
     q:'Melyik wildcard maszk adja meg OSPF konfigurációban a 192.168.0.0 – 192.168.31.255 tartományt?',
-    opts:['0.0.0.255','0.0.255.255','0.0.31.255','0.0.15.255'],
+    opts:[
+      '0.0.0.255',
+      '0.0.255.255',
+      '0.0.31.255',
+      '0.0.15.255'
+    ],
     ans:'0.0.31.255'
   },
   {
-    id:'O26_VIII3', type:'single', topic:'Nagytávolságú IP hálózatok', points:1, source:'OSZTV-2026-TT',
+    // korábban O26_VIII3 · topic: Vezeték nélküli adatátvitel
+    id:'K26_15', type:'single', topic:'Vezeték nélküli adatátvitel', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik pályán keringenek a GPS navigációs műholdak?',
     opts:[
       'Alacsony Föld körüli pálya (LEO, ~200–2 000 km)',
@@ -2532,11 +2932,10 @@ const QUESTION_BANK = [
     ],
     ans:'Közepes Föld körüli pálya (MEO, ~20 200 km)'
   },
-
-  // ── X. Távközlési architektúrák ──────────────────────────────────────────
   {
-    id:'O26_X1', type:'multiple', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás jellemzi a geostacionárius (GEO) műholdas pályát? (2 helyes)',
+    // korábban O26_X1 · topic: Vezeték nélküli adatátvitel
+    id:'K26_16', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
+    q:'Melyik két állítás jellemzi a geostacionárius (GEO) műholdas pályát?',
     opts:[
       'Nagyon kis késleltetéssel (~5 ms) alkalmas valós idejű kommunikációra.',
       'Nagy egyirányú terjedési késleltetést okoz (~270 ms), ami befolyásolja a valós idejű alkalmazásokat.',
@@ -2544,66 +2943,6 @@ const QUESTION_BANK = [
       'Alacsony (~1 000 km) magasságon kering.'
     ],
     ans:['Nagy egyirányú terjedési késleltetést okoz (~270 ms), ami befolyásolja a valós idejű alkalmazásokat.','A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.']
-  },
-  // 2026-12-12 szakmai javítás: a PDH pleziokron (közel szinkron), nem aszinkron
-  {
-    id:'O26_X2', type:'single', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik volt a technológiai motiváció a SDH (Szinkron Digitális Hierarchia) rendszerek megjelenéséhez?',
-    opts:[
-      'A PDH rendszerek szinkron jellegéből adódó többletkapacitás kihasználása.',
-      'A PDH rendszerek pleziokron (nem teljesen szinkron) jellege megnehezítette a multiplexálást és a hibafelügyeletet; a SDH szinkron átvitellel ezeket a problémákat oldotta meg.',
-      'A SDH rendszerek olcsóbbak és egyszerűbbek a PDH rendszereknél.',
-      'A PDH szabvány globálisan egységes volt, de a SDH regionálisan különböző változatokat biztosít.'
-    ],
-    ans:'A PDH rendszerek pleziokron (nem teljesen szinkron) jellege megnehezítette a multiplexálást és a hibafelügyeletet; a SDH szinkron átvitellel ezeket a problémákat oldotta meg.'
-  },
-  {
-    id:'O26_X3', type:'single', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2026-TT',
-    q:'Mi a különbség az AON (Active Optical Network) és a PON (Passive Optical Network) típusú optikai hozzáférési hálózatok között?',
-    opts:[
-      'Mindkettő kizárólag passzív optikai elosztókat alkalmaz.',
-      'Az AON aktív elektronikus elemeket (pl. kapcsolókat, erősítőket) tartalmaz; a PON kizárólag passzív optikai osztókat (splittereket) alkalmaz.',
-      'A PON aktív elektronikus elemeket tartalmaz; az AON passzív optikai elemekre épül.',
-      'Nincs köztük érdemi különbség, csak a névhasználat tér el.'
-    ],
-    ans:'Az AON aktív elektronikus elemeket (pl. kapcsolókat, erősítőket) tartalmaz; a PON kizárólag passzív optikai osztókat (splittereket) alkalmaz.'
-  },
-
-  // ── IX. Digitális rendszerek üzemeltetése ─────────────────────────────────
-  {
-    id:'O26_IX1', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két állítás igaz a szimmetrikus és aszimmetrikus titkosításra? (2 helyes)',
-    opts:[
-      'A szimmetrikus titkosítás nyilvános és privát kulcspárt alkalmaz.',
-      'Az aszimmetrikus titkosítás nyilvános (public) és privát (private) kulcspárt alkalmaz.',
-      'A szimmetrikus titkosítás mindkét irányban egyazon közös titkos kulcsot alkalmaz.',
-      'Az aszimmetrikus titkosítás általában gyorsabb, mint a szimmetrikus.'
-    ],
-    ans:['Az aszimmetrikus titkosítás nyilvános (public) és privát (private) kulcspárt alkalmaz.','A szimmetrikus titkosítás mindkét irányban egyazon közös titkos kulcsot alkalmaz.']
-  },
-  // 2026-12-12 szakmai javítás: az SNAT gyűjtőfogalom, a PAT is az – helyette DNAT
-  {
-    id:'O26_IX2', type:'single', topic:'Digitális rendszerek üzemeltetése', points:1, source:'OSZTV-2026-TT',
-    q:'Melyik NAT típus teszi lehetővé, hogy egyetlen nyilvános IP-cím mögé sok belső hoszt legyen elhelyezhető (portszám-alapú megkülönböztetéssel)?',
-    opts:['Statikus NAT','Dinamikus NAT','Célcím-fordítás (DNAT, port forwarding)','Túlterheléses NAT (PAT – Port Address Translation)'],
-    ans:'Túlterheléses NAT (PAT – Port Address Translation)'
-  },
-  {
-    id:'O26_IX3', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:2, source:'OSZTV-2026-TT',
-    q:'Melyik két alapvető biztonsági szolgáltatást nyújtja az IPSec protokollcsomag VPN kapcsolathoz? (2 helyes)',
-    opts:['Adattitkosítás (bizalmasság)','Adatintegritás és forrás-hitelesítés','IP-cím fordítás (NAT)','Tartalomalapú tűzfal-szűrés'],
-    ans:['Adattitkosítás (bizalmasság)','Adatintegritás és forrás-hitelesítés']
-  },
-  {
-    id:'O26_IX4', type:'single', topic:'Digitális rendszerek üzemeltetése', points:1, source:'OSZTV-2026-TT',
-    q:'Mi az NTP (Network Time Protocol) elsődleges feladata a hálózatban?',
-    opts:[
-      'Hálózati eszközök konfigurációinak automatikus biztonsági mentése.',
-      'A hálózati forgalom monitorozása és hibadetektálás.',
-      'Hálózati eszközök pontos órajel-szinkronizálása egységes időforráshoz.',
-      'A szomszédos hálózati eszközök automatikus felderítése.'
-    ],
-    ans:'Hálózati eszközök pontos órajel-szinkronizálása egységes időforráshoz.'
   },
 ];
 
@@ -2631,8 +2970,11 @@ const TOPIC_QUOTAS = {
 
 // Azonos vagy nagyon hasonló kérdések: egy tesztbe legfeljebb egy kerülhet közülük
 const ROKON_KERDESEK = [
-  ['O26_VII6', 'O26_VII6b'], ['O26_V4', 'O26_VII9'], ['O26_VII2', 'O26_VII7'],
-  ['T26', 'T74', 'O26_III2'], ['T23', 'T65'], ['O25_II2', 'O26_II9'], ['T5', 'TF5', 'TF27']
+  ['T26', 'T74', 'K26_8'], ['T23', 'T65'], ['O25_II2', 'K26_7'], ['T5', 'TF5', 'TF27'],
+  ['O26_I1', 'K26_1'], ['K26_2', 'K26_3'], ['O26_I5', 'K26_4'], ['O26_II2', 'K26_5'],
+  ['O26_II3', 'K26_6'], ['O26_VII2', 'K26_12'], ['O26_VII5', 'K26_13', 'K26_16', 'O25_VII7'], ['O26_VIII6', 'K26_14'],
+  ['O26_VIII2', 'T39'], ['O26_IX1', 'O25_IX3'], ['O26_IV8', 'S9'], ['O26_V6', 'S6'],
+  ['O26_III6', 'S17']
 ];
 const ROKON_CSOPORT = {};
 ROKON_KERDESEK.forEach((cs, i) => cs.forEach(id => { ROKON_CSOPORT[id] = i; }));
