@@ -1358,54 +1358,99 @@ const QUESTION_BANK = [
   },
 
   // ── OSZTV 2025 – Távközlési technikus (Területi előválogató) ─────────────
-  // I. Elektrotechnika
-  // 2026-12-12 szakmai javítás: kapcsolási rajz pótolva (R₃–R₁–R₄–R₂ létra, ebből jön ki a 3 V); a képletsúgó nem árulja el a megoldást
+  // source:'OSZTV-2025-TT' | 78 feladat, 200 pont | 2026-12-13: hű újraátírás a hivatalos feladatsorból
+  // (szakmasztar.hu), a kulcs a hivatalos megoldás aláhúzásaiból (D12-65); a javítások tételenként jelölve.
+  // Generálva: AI_KOZOS/eszkozok/tavkozles_osztv/osztv2025_gen.py
+
+  // ── I. Elektrotechnika ───────────────────────────────────────────────────
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): az eredeti 2025-ös rajz nem áll rendelkezésre; a kapcsolás a 3 V-os kulcsból visszafejtett, önálló gyakorlófeladat
-    id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT (a rajz a kulcsból rekonstruált)',
+    // OSZTV 2025 I.1 · az ábra a hivatalos rajzzal azonos kapcsolás (R₃–R₁–R₄–R₂ létra), újrarajzolva
+    id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
     img:'img/negypolus_letra.svg',
-    kepMegjegyzes:'A rajzot a megoldókulcs alapján rajzoltuk újra; az eredeti vizsgafeladat ábrája ettől eltérhet.',
     formula:'Feszültségosztó: U_ki = U_be · R_alsó / (R_felső + R_alsó); az első osztót terheli a mögötte lévő ág',
-    q:'Az ábrán látható négypólus bemenetére u₁ = 27 V feszültséget adunk. Mekkora feszültség mérhető terheletlen esetben a kimenetén (u₂)? R₁ = 150 Ω, R₂ = 100 Ω, R₃ = R₄ = 200 Ω',
-    opts:['3,86 V','5,4 V','3 V','9 V'],
+    q:'Mekkora feszültség esik terheletlen esetben a négypólus kimenetén (u2), ha a bemenetre u1=27 V feszültséget adunk? R1=150 Ω, R2=100 Ω, R3=R4=200 Ω',
+    opts:[
+      '3,86 V',
+      '5,4 V',
+      '3 V',
+      '9 V'
+    ],
     ans:'3 V'
   },
-  // 2026-12-12 szakmai javítás: kapcsolási rajz pótolva; a régi képletsúgó (R₂·U₂/(U₁−U₂)) 200 Ω-ot adott volna
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): pontosan −6 dB-hez 100,48 Ω kellene, a 100 Ω a felezés
+    // OSZTV 2025 I.2 · pontosan −6 dB-hez 100,48 Ω kellene; a 100 Ω a feszültség felezése
+    // [SZ] kérdés „feszültség (Uki) 6 dB-lel” → „feszültség (Uki) kb. 6 dB-lel”
     id:'O25_I2', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
     img:'img/negypolus_terheles.svg',
     formula:'−6 dB ⇒ U₂ / U₁ = 10^(−6/20) ≈ 0,5; a kimenet belső ellenállása (Thévenin): R_b = R₁ · R₂ / (R₁ + R₂)',
-    q:'Az ábrán látható négypólus kimenetére mekkora terhelő-ellenállást (R_t) kell kapcsolni, hogy a kimeneti feszültség (U_ki) közelítőleg 6 dB-lel csökkenjen az üresjárásihoz képest? R₁ = R₂ = 200 Ω',
-    opts:['100 Ω','200 Ω','50 Ω','33 Ω'],
+    q:'Mekkora terhelőellenállást kell a kimenetre kapcsolni, hogy a feszültség (Uki) kb. 6 dB-lel csökkenjen az üresjáráshoz képest? R1=R2=200 Ω',
+    opts:[
+      '100 Ω',
+      '200 Ω',
+      '50 Ω',
+      '33 Ω'
+    ],
     ans:'100 Ω'
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
   {
+    // OSZTV 2025 I.3
+    // [T] kérdés „2 V- ról” → „2 V-ról”
     id:'O25_I3', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'Q = C · ΔU',
-    q:'Egy 100 nF-os kondenzátor feszültségét egyenletesen növeljük 2 V-ról 5 V-ra 10 μs idő alatt. Mekkora töltést mozgattunk ez idő alatt?',
-    opts:['30 μAs','3 μAs','30 nAs','300 nAs'],
+    q:'Egy 100 nF-os kondenzátor feszültségét egyenletesen (állandó sebességgel) növeljük 2 V-ról 5 V-ra 10 µs idő alatt. Mekkora töltést mozgattunk ez idő alatt?',
+    opts:[
+      '30 µAs',
+      '3 µAs',
+      '30 nAs',
+      '300 nAs'
+    ],
     ans:'300 nAs'
   },
   {
+    // OSZTV 2025 I.4 · lineáris hálózat új frekvenciát nem kelt; egy komponens el is tűnhet (pl.: rezgőkör zérushelye)
+    // [SZ] kérdés „spektrumkomponensek jelennek meg?” → „spektrumkomponensek jelenhetnek meg?”
+    id:'O25_I4', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2025-TT',
+    q:'Egy RLC elemeket tartalmazó négypólusra f1 és f2 frekvenciájú szinuszos jelek összegét kapcsoljuk. A kimenetén megjelenő feszültségben milyen frekvenciájú spektrumkomponensek jelenhetnek meg?',
+    opts:[
+      'f1',
+      'f2',
+      'f1+f2',
+      'f1-f2'
+    ],
+    ans:['f1','f2']
+  },
+  {
+    // OSZTV 2025 I.5
     id:'O25_I5', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'τ = R·C; t = τ → U_C ≈ 0,632 · U_végső',
-    q:'Adott egy soros RC kapcsolás. A hálózatra 100 V feszültséget kapcsolunk. Mennyi idő alatt éri el a kapacitás feszültsége a 63 V-ot? R=100 Ω, C=1 μF',
-    opts:['100 μs','63 μs','10 ns','6,3 ns'],
-    ans:'100 μs'
+    q:'Adott egy soros RC kapcsolás! A hálózatra 100 V feszültséget kapcsolunk. Mennyi idő alatt éri el a kapacitás feszültsége a 63 V-ot? R=100 Ω, C=1 µF',
+    opts:[
+      '100 µs',
+      '63 µs',
+      '10 ns',
+      '6,3 ns'
+    ],
+    ans:'100 µs'
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
   {
+    // OSZTV 2025 I.6
+    // [P] kérdés „(α = 0.00385 °C-1)” → „(α = 0,00385 °C⁻¹)”
     id:'O25_I6', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'R = R₀ · (1 + α · ΔT)',
-    q:'Egy Pt100-as platina hőmérséklet szenzor 0 °C-on 100 Ω ellenállású. Mekkora hőmérsékletet mér a szenzor, ha 120 Ω ellenállást mérünk? (α = 0,00385 °C⁻¹)',
-    opts:['52 °C','20 °C','26 °C','104 °C'],
+    q:'Egy Pt100-as platina hőmérséklet szenzoron 0 °C-on 100 Ω ellenállás mérhető. Mekkora hőmérsékletet mér a szenzor, ha 120 Ω ellenállást mérünk? (α = 0,00385 °C⁻¹)',
+    opts:[
+      '52 °C',
+      '20 °C',
+      '26 °C',
+      '104 °C'
+    ],
     ans:'52 °C'
   },
   {
+    // OSZTV 2025 I.7
+    // [P] b) „megszűntetéséhez” → „megszüntetéséhez”
     id:'O25_I7', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2025-TT',
-    q:'Jelölje meg az igaz állításokat a koercitív erővel kapcsolatban! (2 helyes)',
+    q:'Jelölje meg az igaz állításokat a koercitív erővel kapcsolatban!',
     opts:[
       'A koercitív erő az anyag belső mágnesességét mutatja, a remanens indukció fennmaradásáért felelős.',
       'A koercitív erő mértéke megmutatja, hogy mekkora térerősség szükséges a remanens indukció megszüntetéséhez.',
@@ -1414,441 +1459,875 @@ const QUESTION_BANK = [
     ],
     ans:['A koercitív erő mértéke megmutatja, hogy mekkora térerősség szükséges a remanens indukció megszüntetéséhez.','A koercitív erő mértékű térerősség nem azonos irányban alkalmazandó, mint az aktuális mágnesezettség.']
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem árulja el a megoldást
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a régi súgó a pozitív gyökkel a rossz (+72 var) válaszhoz vezetett
+    // OSZTV 2025 I.8
+    // [P] b) „-96 Var” → „−96 VAr”
+    // [P] c) „72 Var” → „72 VAr”
+    // [P] d) „-72 VAr” → „−72 VAr”
     id:'O25_I8', type:'single', topic:'Elektrotechnika', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'|Q| = S · √(1 − cos² φ); az előjelet a terhelés jellege adja',
     q:'Egy kapacitív jellegű fogyasztó látszólagos teljesítménye 120 VA, teljesítménytényezője 0,8. Mekkora meddő teljesítmény mérhető a fogyasztón?',
-    opts:['96 VAr','−96 VAr','72 VAr','−72 VAr'],
+    opts:[
+      '96 VAr',
+      '−96 VAr',
+      '72 VAr',
+      '−72 VAr'
+    ],
     ans:'−72 VAr'
   },
 
-  // II. Távközlési elektronika
+  // ── II. Távközlési elektronika ───────────────────────────────────────────
   {
+    // OSZTV 2025 II.1
+    // [P] kérdés „Zener diódákat” → „Zener-diódákat”
     id:'O25_II1', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    q:'Mire használják a Zener-diódákat? (2 helyes)',
-    opts:['A jel felerősítésére','Feszültségstabilizálásra','Referenciafeszültség előállítására','Szűrők kialakítására'],
+    q:'Mire használják a Zener-diódákat?',
+    opts:[
+      'A jel felerősítésére',
+      'Feszültségstabilizálásra',
+      'Referenciafeszültség előállítására',
+      'Szűrők kialakítására'
+    ],
     ans:['Feszültségstabilizálásra','Referenciafeszültség előállítására']
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
   {
+    // OSZTV 2025 II.2
+    id:'O25_II2', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
+    q:'Mit nevezünk ideális műveleti erősítőnek?',
+    opts:[
+      'Erősítési tényezője nulla, bemeneti ellenállása végtelen nagy, kimeneti ellenállása végtelen nagy, frekvenciatartománya 0-tól ∞-ig tart.',
+      'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartománya 100 Hz-től ∞-ig tart.',
+      'Erősítési tényezője végtelen nagy, bemeneti ellenállása nulla, kimeneti ellenállása nulla, frekvenciatartománya 0-tól ∞-ig tart.',
+      'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartománya 0-tól ∞-ig tart.'
+    ],
+    ans:'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartománya 0-tól ∞-ig tart.'
+  },
+  {
+    // OSZTV 2025 II.3
+    // [P] kérdés „Milyen logikai és” → „Milyen logikai kapu és”
+    id:'O25_II3', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
+    img:'img/tavkozles_cmos_nand.png',
+    q:'Milyen logikai kapu és milyen technológiával készült logikai kapcsolat látható az ábrán?',
+    opts:[
+      'CMOS NAND',
+      'TTL NAND',
+      'CMOS NOR',
+      'TTL NOR'
+    ],
+    ans:'CMOS NAND'
+  },
+  {
+    // OSZTV 2025 II.4
+    // [P] a) „N csatornás” → „N-csatornás”
+    // [P] b) „N csatornás” → „N-csatornás”
+    // [P] c) „P csatornás” → „P-csatornás”
+    // [P] d) „P csatornás” → „P-csatornás”
+    id:'O25_II4', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
+    img:'img/osztv2025_II4.png',
+    q:'Melyik tranzisztor elvi kristályszerkezete látható az ábrán?',
+    opts:[
+      'N-csatornás kiürítéses MOSFET',
+      'N-csatornás növekményes MOSFET',
+      'P-csatornás kiürítéses MOSFET',
+      'P-csatornás növekményes MOSFET'
+    ],
+    ans:'P-csatornás növekményes MOSFET'
+  },
+  {
+    // OSZTV 2025 II.5
+    id:'O25_II5', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
+    q:'Válassza ki, hogy mely állítások nem igazak a DC (egyenáramú) erősítőre!',
+    opts:[
+      'Váltakozó feszültség erősítésére nem alkalmas.',
+      'Alsó határfrekvenciáját hangátvitel esetén 300 Hz környékére érdemes állítani.',
+      'Sávszélessége megegyezik a felső határfrekvenciával.',
+      'Felső határfrekvencia alatt az erősítése állandónak tekinthető.'
+    ],
+    ans:['Váltakozó feszültség erősítésére nem alkalmas.','Alsó határfrekvenciáját hangátvitel esetén 300 Hz környékére érdemes állítani.']
+  },
+  {
+    // OSZTV 2025 II.6 · a hivatalos ábra (a feladatsorból, megoldásjelölés nélkül)
+    // adat: opciók: a PDF két opciót egy sorba tördelt (a/b és c/d) – szétválasztva
+    // [T] kérdés „UD0 = 0,9 V, ID0 = 17,5 mA” → „U_D0 = 0,9 V, I_D0 = 17,5 mA”
+    id:'O25_II6', type:'image-q', topic:'Távközlési elektronika', points:2, calc:true, source:'OSZTV-2025-TT',
+    img:'img/osztv2025_II6.png',
+    formula:'r_d = ΔU / ΔI  (differenciális ellenállás a munkapontban)',
+    q:'Egy dióda mérése során az alábbi karakterisztikát kaptuk. Közelítőleg adja meg az U_D0 = 0,9 V, I_D0 = 17,5 mA munkapontban a dióda közelítő differenciális ellenállását!',
+    opts:[
+      '13 mΩ',
+      '52 Ω',
+      '13 Ω',
+      '52 mΩ'
+    ],
+    ans:'13 Ω'
+  },
+  {
+    // OSZTV 2025 II.7
+    // [T] kérdés „5,4V-os” → „5,4 V-os”
+    // [T] kérdés „2mA-es” → „2 mA-es”
+    // [T] kérdés „0,6V?” → „0,6 V?”
     id:'O25_II7', type:'single', topic:'Távközlési elektronika', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'R = (U_táp − U_f) / I_m',
     q:'Egy diódát 5,4 V-os tápról üzemeltetve 2 mA-es munkaponti áramot szeretnénk beállítani. Mekkora munkapont-beállító ellenállásra van szükségünk, ha a dióda nyitófeszültsége 0,6 V?',
-    opts:['2,4 kΩ','0,3 kΩ','2,7 kΩ','10,8 kΩ'],
+    opts:[
+      '2,4 kΩ',
+      '0,3 kΩ',
+      '2,7 kΩ',
+      '10,8 kΩ'
+    ],
     ans:'2,4 kΩ'
   },
   {
+    // OSZTV 2025 II.8 · kulcs: C + Ā·B̄ + A·B (a hivatalos tábla alapján ellenőrizve)
+    // adat: opciók: a PDF matematikai betűi olvasható jelöléssel (felülvonás = tagadás), a kirajzolt oldalképről ellenőrizve
+    id:'O25_II8', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
+    img:'img/karnaugh_3var.svg',
+    q:'Adott egy három változós logikai függvény Veitch-Karnaugh táblája. Válassza ki a függvény legegyszerűbb diszjunktív alakját!',
+    opts:[
+      'C̄·Ā + A·B + C',
+      'C̄·Ā + A·B + B',
+      'C·B̄ + C̄·Ā + A·B',
+      'C + Ā·B̄ + A·B'
+    ],
+    ans:'C + Ā·B̄ + A·B'
+  },
+  {
+    // OSZTV 2025 II.9
     id:'O25_II9', type:'truefalse', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
     q:'Egy műveleti erősítő negatív visszacsatolásával invertáló komparátor kapcsolás állítható elő.',
     ans:'Hamis'
   },
   {
+    // OSZTV 2025 II.10
     id:'O25_II10', type:'truefalse', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
     q:'A közös emitteres áramerősítési tényező független a frekvenciától.',
     ans:'Hamis'
   },
 
-  // III. Távközlési ismeretek
-  // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
+  // ── III. Távközlési ismeretek ────────────────────────────────────────────
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 0,5 V csak 0 alapszintű négyszögimpulzusra igaz
+    // OSZTV 2025 III.1
     id:'O25_III1', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'U_eff = A · √(τ / T)',
-    q:'Egy négyszögimpulzus-sorozat 0 V-os alapszintről 5 V-ra ugrik. Periódusidő T = 1 ms, impulzusszélesség τ = 10 μs. Mekkora a jel effektív értéke?',
-    opts:['5 V','0,5 V','25 mV','250 mV'],
+    q:'Egy unipoláris négyszögjel periódusideje 1 ms, impulzusideje 10 µs, az impulzus nagysága 5 V. Számítsa ki a jel effektív értékét!',
+    opts:[
+      '5 V',
+      '0,5 V',
+      '25 mV',
+      '250 mV'
+    ],
     ans:'0,5 V'
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem adja meg a sávhatárt
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 3,4 kHz-es sávhatár eddig nem szerepelt a kérdésben; a gyakorlati érték (G.711) 8000 minta/s
+    // OSZTV 2025 III.2
+    id:'O25_III2', type:'multiple', topic:'Távközlési ismeretek', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki az igaz állításokat!',
+    opts:[
+      'Az időfüggvény értékeit megváltoztatva változik a fázisspektrum.',
+      'A fázisspektrum a jel időbeli elhelyezkedéséről ad információt.',
+      'Periodikus jelek spektruma diszkrét.',
+      'Aperiodikus jelek spektruma periodikus.'
+    ],
+    ans:['A fázisspektrum a jel időbeli elhelyezkedéséről ad információt.','Periodikus jelek spektruma diszkrét.']
+  },
+  {
+    // OSZTV 2025 III.3
     id:'O25_III3', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'Nyquist-tétel: f_s > 2 · f_max',
-    q:'A telefonos beszédsáv felső határa 3400 Hz. Mekkora ennek az alapsávjelnek a mintavételi frekvenciájára vonatkozó elméleti alsó határ (Nyquist-ráta)?',
-    opts:['300 Hz','600 Hz','3400 Hz','6800 Hz'],
+    q:'Legalább mekkora frekvenciával kell mintavételezni az alapsávi beszédet, ha telefonvonalon szeretnénk átvinni?',
+    opts:[
+      '300 Hz',
+      '600 Hz',
+      '3400 Hz',
+      '6800 Hz'
+    ],
     ans:'6800 Hz'
   },
-  // 2026-12-12 szakmai javítás: a képletsúgó nem írja be a számokat
   {
+    // OSZTV 2025 III.4
+    id:'O25_III4', type:'multiple', topic:'Távközlési ismeretek', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki, hogy mi az előnye a HDB3 kódnak az NRZ kódhoz képest.',
+    opts:[
+      'Az egyenfeszültségű komponens zérus.',
+      'A bithibák kezelése automatikusan megoldott.',
+      'A hosszú nulla sorozatok kezelése automatikusan megoldott.',
+      'A beiktatott bitsértéseknek hála az információ nehezen kinyerhető.'
+    ],
+    ans:['Az egyenfeszültségű komponens zérus.','A hosszú nulla sorozatok kezelése automatikusan megoldott.']
+  },
+  {
+    // OSZTV 2025 III.5
     id:'O25_III5', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'P = D · P_max (D = kitöltési tényező)',
-    q:'Egy LED fénycső fényerejét impulzusszélesség-modulációval (PWM) szabályozzuk. A maximális teljesítmény 9 W. Mekkora kitöltési tényezőt kell választani, ha fele ekkora teljesítménnyel szeretnénk hajtani?',
-    opts:['0,5','0,25','2,5','0,71'],
+    q:'Egy LED fénycső fényerejét impulzusszélesség modulációval (PWM) szabályozzuk. A maximális teljesítmény, amelyet a LED fénycső felvesz 9 W. Mekkora kitöltési tényezőt kell választani, ha fele ekkora teljesítménnyel szeretnénk hajtani?',
+    opts:[
+      '0,5',
+      '0,25',
+      '2,5',
+      '0,71'
+    ],
     ans:'0,5'
   },
-  // 2026-12-12 szakmai javítás: a fehér zaj is igaz lett volna, „Thomson-zaj” nem létezik
   {
+    // OSZTV 2025 III.6 · a termikus zaj is fehér zaj, ezért a „Fehér zaj” opció védhető volt – egyértelmű tévesztőre cserélve
+    // [SZ] b) „Fehér zaj” → „Kozmikus zaj”
     id:'O25_III6', type:'multiple', topic:'Távközlési ismeretek', points:4, source:'OSZTV-2025-TT',
-    q:'Az alábbiak közül mely zajok keletkeznek félvezetőkben? (2 helyes)',
-    opts:['Termikus zaj','Kozmikus zaj','Rózsaszín (1/f) zaj','Légköri (atmoszférikus) zaj'],
-    ans:['Termikus zaj','Rózsaszín (1/f) zaj']
+    q:'Az alábbiak közül mely zajok keletkeznek félvezetőkben?',
+    opts:[
+      'Termikus zaj',
+      'Kozmikus zaj',
+      'Rózsaszín zaj',
+      'Thomson zaj'
+    ],
+    ans:['Termikus zaj','Rózsaszín zaj']
   },
   {
+    // OSZTV 2025 III.7
     id:'O25_III7', type:'truefalse', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2025-TT',
     q:'A BPSK jel előállítható két ASK jel összegéből.',
     ans:'Igaz'
   },
   {
+    // OSZTV 2025 III.8
     id:'O25_III8', type:'truefalse', topic:'Távközlési ismeretek', points:2, source:'OSZTV-2025-TT',
     q:'Ideális vezeték esetén a hullámimpedancia csak az ohmos paraméterektől függ.',
     ans:'Hamis'
   },
 
-  // IV. IP-hálózatok
-  // 2026-12-12 szakmai javítás: a fogadó portra nem küldi vissza
+  // ── IV. IP-hálózatok ─────────────────────────────────────────────────────
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): VLAN-ok esetén csak az adott VLAN portjaira áraszt
+    // OSZTV 2025 IV.1
     id:'O25_IV1', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Mit tesz egy kapcsoló (switch), ha a MAC/CAM táblában nem találja a célcímhez tartozó portot?',
-    opts:['Eldobja a keretet.','Visszaküldi a forrásporthoz.','Elküldi ugyanazon VLAN összes többi, továbbító állapotú portjára, a fogadó port kivételével (elárasztás, flooding).','A cél MAC-ot lekéri az OUI adatbázisból.'],
-    ans:'Elküldi ugyanazon VLAN összes többi, továbbító állapotú portjára, a fogadó port kivételével (elárasztás, flooding).'
+    q:'Mit tesz egy kapcsoló (switch), ha a MAC/CAM táblában nem találja a címzetthez tartozó portot?',
+    opts:[
+      'Eldobja a keretet.',
+      'Elárasztja a portokat.',
+      'Eltárolja a keretet és vár, amíg nem kerül a címzett a MAC/CAM táblába.',
+      'A cél MAC cím gyártói azonosítója (OUI) alapján küldi ki.'
+    ],
+    ans:'Elárasztja a portokat.'
   },
   {
+    // OSZTV 2025 IV.2 · a hivatalos kulcs /10 a link-local blokké (fe80::/10); az interfészen a cím prefixe /64 (lásd K25_3)
+    // [SZ] kérdés „Mekkora ezen cím esetén a prefix hossza?” → „Mekkora annak a link-local címtartománynak (blokknak) a prefixhossza, amelybe ez a cím tartozik?”
+    id:'O25_IV2', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
+    q:'A számítógépben lévő hálózati kártya az alábbi IP címet kapta: fe80::b74e:3184:6c03:730d. Mekkora annak a link-local címtartománynak (blokknak) a prefixhossza, amelybe ez a cím tartozik?',
+    opts:[
+      '/10',
+      '/32',
+      '/128',
+      '/64'
+    ],
+    ans:'/10'
+  },
+  {
+    // OSZTV 2025 IV.3
+    id:'O25_IV3', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
+    q:'Mely paraméterek állíthatók be SLAAC segítségével?',
+    opts:[
+      'GUA',
+      'Prefix',
+      'Legközelebbi DNS szerver címe',
+      'Legközelebbi DHCPv6 szerver címe'
+    ],
+    ans:['GUA','Prefix']
+  },
+  {
+    // OSZTV 2025 IV.4
+    id:'O25_IV4', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
+    q:'Miről ismerhetjük meg a mérgezett ARP táblát?',
+    opts:[
+      'Egy MAC címhez, egy IP cím tartozik',
+      'Egy MAC címhez, több IP cím tartozik',
+      'Több MAC címhez, egy IP cím tartozik',
+      'Több MAC címhez, több IP cím tartozik'
+    ],
+    ans:'Egy MAC címhez, több IP cím tartozik'
+  },
+  {
+    // OSZTV 2025 IV.5
+    id:'O25_IV5', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki az igaz állításokat!',
+    opts:[
+      'A kapcsoló (switch) minden portja külön-külön ütközési tartományok.',
+      'A kapcsoló (switch) minden portja külön-külön szórási tartományok.',
+      'A kapcsolónak (switch) a keretek továbbításához nincs szüksége saját MAC címre.',
+      'Az STP algoritmus közben két kapcsoló kicserélheti a VLAN tábláját.'
+    ],
+    ans:['A kapcsoló (switch) minden portja külön-külön ütközési tartományok.','A kapcsolónak (switch) a keretek továbbításához nincs szüksége saját MAC címre.']
+  },
+  {
+    // OSZTV 2025 IV.6 · a DTP a trönk kialakításáról egyezik meg, nem a VLAN-konfigurációról – a hivatalos kulcs (b, c) így igaz
+    // [SZ] b) „képesek megegyezni a VLAN konfigurációban egymással.” → „képesek megegyezni egymással a trönk kialakításáról.”
+    id:'O25_IV6', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki az alábbiak közül a helyes állításokat!',
+    opts:[
+      'Egy trönk és egy hozzáférési (access) port összekötésével nem lehet kommunikációt folytatni.',
+      'A DTP protokoll segítségével a kapcsolók (switch-ek) képesek megegyezni egymással a trönk kialakításáról.',
+      'A VTP protokoll segítségével a kapcsolók (switch-ek) képesek szinkronizálni a VLAN adatbázisukat.',
+      'A VLAN-ok közötti forgalomirányításhoz annyi fizikai forgalomirányító (router) portra van szükség, amennyi VLAN között forgalmat szeretnénk bonyolítani.'
+    ],
+    ans:['A DTP protokoll segítségével a kapcsolók (switch-ek) képesek megegyezni egymással a trönk kialakításáról.','A VTP protokoll segítségével a kapcsolók (switch-ek) képesek szinkronizálni a VLAN adatbázisukat.']
+  },
+  {
+    // OSZTV 2025 IV.7 · PortFast: a figyelési és a tanulási állapot is kimarad
+    // [P] a) „A BDPU guard” → „A BPDU guard”
+    // [P] a) „a BDPU üzeneteket” → „a BPDU üzeneteket”
+    // [P] c) „hatja végre” → „hajtja végre”
+    // [SZ] d) „felgyorsíthatjuk az STP algoritmust, a tanulási fázis kihagyásával.” → „felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.”
+    id:'O25_IV7', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki a helyes állításokat!',
+    opts:[
+      'A BPDU guard segítségével megakadályozhatjuk, hogy a hálózati eszközök elolvassák a BPDU üzeneteket.',
+      'A szórási vihar csak a kialakult hurok megszüntetésével szüntethető meg.',
+      'A PortFast beállítás segítségével a switch gyorsabban hajtja végre az STP algoritmus elemeit.',
+      'A PortFast segítségével felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.'
+    ],
+    ans:['A szórási vihar csak a kialakult hurok megszüntetésével szüntethető meg.','A PortFast segítségével felgyorsíthatjuk a port üzembe állását: a port kihagyja a figyelési (listening) és a tanulási (learning) fázist, és azonnal továbbító (forwarding) állapotba kerül.']
+  },
+  {
+    // OSZTV 2025 IV.8
     id:'O25_IV8', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Milyen sorrendben zajlik le a DHCPv4 üzenetcsere?',
+    q:'Válassza ki a DHCPv4 üzenetek megfelelő sorrendjét!',
     opts:[
       'DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK',
-      'DHCPREQUEST, DHCPOFFER, DHCPACK, DHCPDISCOVER',
-      'DHCPOFFER, DHCPDISCOVER, DHCPACK, DHCPREQUEST',
-      'DHCPACK, DHCPDISCOVER, DHCPREQUEST, DHCPOFFER'
+      'DHCPOFFER, DHCPDISCOVER, DHCPREQUEST, DHCPACK',
+      'DHCPREQUEST, DHCPOFFER, DHCPDISCOVER, DHCPACK',
+      'DHCPREQUEST, DHCPACK, DHCPOFFER, DHCPDISCOVER'
     ],
     ans:'DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK'
   },
-  // 2026-12-12 szakmai javítás: a „minden esetben” csak hálózati eszközre igaz
   {
+    // OSZTV 2025 IV.9 · a hivatalos állítás általánosan (pl.: Linux, kulcsos belépés) nem igaz – hálózati eszközre szűkítve
+    // [SZ] kérdés „SSH kapcsolat létesítéséhez” → „Hálózati eszközön (pl.: Cisco) az SSH kapcsolat létesítéséhez”
     id:'O25_IV9', type:'truefalse', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Cisco hálózati eszközön az SSH-belépéshez felhasználót kell létrehozni (vagy AAA-hitelesítést kell beállítani).',
+    q:'Hálózati eszközön (pl.: Cisco) az SSH kapcsolat létesítéséhez minden esetben szükséges felhasználót létrehozni.',
     ans:'Igaz'
   },
   {
+    // OSZTV 2025 IV.10
     id:'O25_IV10', type:'truefalse', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
     q:'A VLAN azonosító kötelezően megegyezik az alhálózat címével.',
     ans:'Hamis'
   },
   {
+    // OSZTV 2025 IV.11
     id:'O25_IV11', type:'truefalse', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
     q:'Két kapcsolót (switch-et) két kábellel is összekötöttek. Biztosak lehetünk benne, hogy az egyiket lekapcsolta az STP protokoll.',
     ans:'Hamis'
   },
   {
+    // OSZTV 2025 IV.12
     id:'O25_IV12', type:'truefalse', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'A DHCP protokoll segítségével IP-cimet kapnak a hálózati eszközök, ezért csak szórási tartományon belül használható.',
+    q:'A DHCP protokoll segítségével IP címet kapnak a hálózati eszközök, ezért csak szórási tartományon belül használható.',
     ans:'Hamis'
   },
 
-  // V. Mobil távközlő rendszerek
-  // 2026-12-12 szakmai javítás: a képletsúgó maga volt a helyes válasz – törölve
+  // ── V. Mobil távközlő rendszerek ─────────────────────────────────────────
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): az Av jelölés feszültségarányt sugall, amelyre a 4πR/λ volna jó
+    // OSZTV 2025 V.1 · a hivatalos kulcs c; a megoldás PDF-ben a törtvonalak aláhúzásnak látszanak
+    // adat: a képletek törtvonalai aláhúzásnak látszottak (a, b, c); a valódi kulcs csak c (félkövér + kirajzolt oldalkép); kérdés/opciók: a tört számlálója a PDF-szövegben az előző sorba került – olvasható jelöléssel
+    // [SZ] kérdés „csillapítást helyesen” → „csillapítást (teljesítményarányként) helyesen”
     id:'O25_V1', type:'single', topic:'Mobil távközlő rendszerek', points:2, calc:true, source:'OSZTV-2025-TT',
-    q:'Válassza ki a szabadtéri csillapítást (a teljesítmények arányát, L_fs) helyesen megadó formulát!',
-    opts:['L_fs = 4πR / λ','L_fs = 4πλ / R','L_fs = (4πR / λ)²','L_fs = (4πλ / R)²'],
-    ans:'L_fs = (4πR / λ)²'
+    q:'Válassza ki a szabadtéri csillapítást (teljesítményarányként) helyesen megadó formulát!',
+    opts:[
+      'A_V = 4πR / λ',
+      'A_V = 4πλ / R',
+      'A_V = (4πR / λ)²',
+      'A_V = (4πλ / R)²'
+    ],
+    ans:'A_V = (4πR / λ)²'
   },
   {
+    // OSZTV 2025 V.2 · a „kisebb összfogyasztás” nem egyértelmű előny; a DAS valódi előnye a jelölt opció
+    // [SZ] c) „Kisebb összfogyasztás” → „Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel”
+    id:'O25_V2', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
+    q:'Mi az előnye az elosztott antenna rendszereknek (DAS) az egy antennás rendszerekkel szemben?',
+    opts:[
+      'Alacsonyabb kiépítési költség',
+      'Könnyebb menedzselhetőség',
+      'Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel',
+      'Egyik sem'
+    ],
+    ans:'Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel'
+  },
+  {
+    // OSZTV 2025 V.3 · a BNC és az F is koax csatlakozó – a „Koax csatlakozó” opció kétértelmű volt
+    // [SZ] b) „Koax csatlakozó” → „SMA csatlakozó”
+    id:'O25_V3', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
+    img:'img/tavkozles_f_csatlakozo.png',
+    q:'Milyen csatlakozó látható a képen?',
+    opts:[
+      'BNC',
+      'SMA csatlakozó',
+      'F csatlakozó',
+      'SCART csatlakozó'
+    ],
+    ans:'F csatlakozó'
+  },
+  {
+    // OSZTV 2025 V.4
+    id:'O25_V4', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
+    img:'img/tavkozles_single_lnb.png',
+    q:'Milyen eszköz látható a képen?',
+    opts:[
+      'Single LNB',
+      'BNC',
+      'Mikrofon',
+      'Twin LNB'
+    ],
+    ans:'Single LNB'
+  },
+  {
+    // OSZTV 2025 V.5 · a kép alapján a kliens oldala nem látszik; a kulcs (Egyik sem) a MIMO miatt
+    // [SZ] kérdés „látható a képen?” → „látható a képen, ha a router egy szintén többantennás klienssel kommunikál?”
+    id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
+    img:'img/tavkozles_mimo_router.png',
+    q:'Milyen antenna technológia látható a képen, ha a router egy szintén többantennás klienssel kommunikál?',
+    opts:[
+      'MISO',
+      'SISO',
+      'SIMO',
+      'Egyik sem'
+    ],
+    ans:'Egyik sem'
+  },
+  {
+    // OSZTV 2025 V.6
     id:'O25_V6', type:'truefalse', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     q:'A DOT antennarendszer beltérben használható hatékonyan.',
     ans:'Igaz'
   },
-  // 2026-12-12 szakmai javítás: a TDD és az FDD duplexelési mód, nem multiplexálás
   {
+    // OSZTV 2025 V.7 · a TDD/FDD duplexelési mód, nem multiplexálás
+    // [SZ] kérdés „Az időosztásos multiplexálás (TDD) és frekvencia-osztásos multiplexálás (FDD)” → „Az időosztásos duplex (TDD) és frekvencia-osztásos duplex (FDD)”
     id:'O25_V7', type:'truefalse', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Az időosztásos duplex (TDD) és a frekvenciaosztásos duplex (FDD) egy rendszeren belül nem használható együtt.',
+    q:'Az időosztásos duplex (TDD) és frekvencia-osztásos duplex (FDD) együtt nem használható.',
     ans:'Hamis'
   },
   {
+    // OSZTV 2025 V.8
     id:'O25_V8', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     q:'Egy Walkie-Talkie antennája esetén milyen feladatot lát el az antenna feeder?',
-    opts:['Fázisfordítás','Impedancia illesztés','Moduláció','Demoduláció'],
+    opts:[
+      'Fázisfordítás',
+      'Impedancia illesztés',
+      'Moduláció',
+      'Demoduláció'
+    ],
     ans:'Impedancia illesztés'
   },
 
-  // VI. Műsorszóró rendszerek
+  // ── VI. Műsorszóró rendszerek ────────────────────────────────────────────
   {
+    // OSZTV 2025 VI.1 · a „Lépcsőzetes” (lépcsőfeszültséges, számlálós) módszer létezik – egyértelmű tévesztőre cserélve
+    // [SZ] kérdés „a helyes kvantálási technikákat!” → „a helyes A/D-átalakítási (kvantálási) technikákat!”
+    // [SZ] c) „Lépcsőzetes” → „Fáziseltolásos”
+    id:'O25_VI1', type:'multiple', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025-TT',
+    q:'Válassza ki a helyes A/D-átalakítási (kvantálási) technikákat!',
+    opts:[
+      'Számlálót alkalmazó módszer',
+      'Szukcesszív approximáció',
+      'Fáziseltolásos',
+      'Billineáris'
+    ],
+    ans:['Számlálót alkalmazó módszer','Szukcesszív approximáció']
+  },
+  {
+    // OSZTV 2025 VI.2 · a DAB maga is visz járulékos adatot – FM-re szűkítve egyértelmű
+    // [SZ] kérdés „hivatott a rádiós műsorszórásban” → „hivatott az FM rádiós műsorszórásban”
+    id:'O25_VI2', type:'single', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
+    q:'Az alábbiak közül melyik protokoll hivatott az FM rádiós műsorszórásban a hangátvitel mellett a járulékos információk továbbítására?',
+    opts:[
+      'RDS',
+      'DRS',
+      'DAB',
+      'EPG'
+    ],
+    ans:'RDS'
+  },
+  {
+    // OSZTV 2025 VI.3
+    // [P] kérdés „helyezkedik 12 GHz” → „helyezkedik el 12 GHz”
     id:'O25_VI3', type:'single', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Melyik műhold frekvenciasávban helyezkedik el a 12 GHz és 18 GHz közötti tartomány?',
-    opts:['Ku','K','Ka','VHF'],
+    q:'Melyik műholdas frekvenciasáv helyezkedik el 12 GHz és 18 GHz között?',
+    opts:[
+      'Ku',
+      'X',
+      'Ka',
+      'VHF'
+    ],
     ans:'Ku'
   },
-
-  // VII. Vezeték nélküli adatátviteli rendszerek
   {
-    id:'O25_VII2', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    q:'Melyik antenna sugároz tökéletes gömbfelületen?',
-    opts:['Logper','Yagi','Parabola','Izotróp'],
-    ans:'Izotróp'
+    // OSZTV 2025 VI.4
+    id:'O25_VI4', type:'image-q', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
+    img:'img/jpeg_zigzag.svg',
+    q:'Miért alkalmazzák a Zig-Zag mintát a JPEG tömörítés során?',
+    opts:[
+      'Mert a képkocka spektruma a bal felső sarokból sugárirányba csökken.',
+      'Mert a használt célprocesszoroknak így gyorsabb olvasni a memóriából.',
+      'Nincs különösebb oka.',
+      'Mert a közben használt Huffman-kódolás ezt a mintát követeli meg.'
+    ],
+    ans:'Mert a képkocka spektruma a bal felső sarokból sugárirányba csökken.'
+  },
+
+  // ── VII. Vezeték nélküli adatátviteli rendszerek ─────────────────────────
+  {
+    // OSZTV 2025 VII.1
+    id:'O25_VII1', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
+    img:'img/tavkozles_logper_antenna.png',
+    q:'Melyik antenna látható a képen?',
+    opts:[
+      'logper',
+      'Yagi',
+      'parabola',
+      'izotróp'
+    ],
+    ans:'logper'
   },
   {
+    // OSZTV 2025 VII.2
+    id:'O25_VII2', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
+    q:'Melyik antenna sugároz tökéletes gömbfelületen?',
+    opts:[
+      'logper',
+      'Yagi',
+      'parabola',
+      'izotróp'
+    ],
+    ans:'izotróp'
+  },
+  {
+    // OSZTV 2025 VII.3
     id:'O25_VII3', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     q:'Minek a rövidítése az SNR?',
-    opts:['Simple Network Radio','Signal-to-noise ratio','Signaling Network Redundancy','Sorted Neural Radiation'],
+    opts:[
+      'Simple Network Radio',
+      'Signal-to-noise ratio',
+      'Signaling Network Redundancy',
+      'Sorted Neural Radiation'
+    ],
     ans:'Signal-to-noise ratio'
   },
   {
+    // OSZTV 2025 VII.4
+    // [P] kérdés „sorozatot küldte át” → „sorozatot küldték át”
     id:'O25_VII4', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, calc:true, source:'OSZTV-2025-TT',
     formula:'BER = hibás bitek száma / összes bit száma',
     q:'Egy forrásból az 1011001100 sorozatot küldték át egy csatornán. A vevő az 1000001110 sorozatot vette. Mekkora a BER értéke?',
-    opts:['60%','30%','33,3%','10%'],
+    opts:[
+      '60%',
+      '30%',
+      '33,3%',
+      '10%'
+    ],
     ans:'30%'
   },
   {
+    // OSZTV 2025 VII.5
+    id:'O25_VII5', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
+    img:'img/qam16_const.svg',
+    q:'Melyik modulációs eljárás konstellációs ábrája látható az ábrán?',
+    opts:[
+      'BPSK',
+      '16 QAM',
+      'ASK',
+      'FM'
+    ],
+    ans:'16 QAM'
+  },
+  {
+    // OSZTV 2025 VII.6
     id:'O25_VII6', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     q:'Melyik antennához viszonyítva számítjuk az antennanyereséget?',
-    opts:['Logper','Yagi','Parabola','Izotróp'],
-    ans:'Izotróp'
-  },
-  // 2026-12-12 szakmai javítás: a keringési idő önmagában a geoszinkron pályát írja le → 2 helyes
-  {
-    id:'O25_VII7', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    q:'Mit értünk geostacionárius műholdpálya alatt? (2 helyes)',
     opts:[
-      'Amelyen a műhold a Föld forgásirányával ellentétes irányban haladva állónak tekinthető.',
+      'logper',
+      'Yagi',
+      'parabola',
+      'izotróp'
+    ],
+    ans:'izotróp'
+  },
+  {
+    // OSZTV 2025 VII.7 · hivatalos kulcs: c; az a) és d) „a naprendszerben állónak” megfogalmazása hibás, ezért helytelen
+    id:'O25_VII7', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
+    q:'Mit értünk geostacionárius műhold pálya alatt?',
+    opts:[
+      'Amelyen a műhold a Föld forgásirányával ellentétes irányban haladva állónak tekinthető a naprendszerben.',
       'Amelynek a keringési ideje megegyezik a Föld keringési idejével.',
       'Amelynek a keringési ideje megegyezik a Föld forgási periódusával.',
-      'Amelyen a műhold az egyenlítő síkjában, a Föld forgásirányával megegyező irányban haladva a Földről nézve állónak látszik.'
+      'Amelyen a műhold a Föld forgásirányával megegyező irányban haladva állónak tekinthető a naprendszerben.'
     ],
-    ans:['Amelynek a keringési ideje megegyezik a Föld forgási periódusával.','Amelyen a műhold az egyenlítő síkjában, a Föld forgásirányával megegyező irányban haladva a Földről nézve állónak látszik.']
+    ans:'Amelynek a keringési ideje megegyezik a Föld forgási periódusával.'
   },
-  // 2026-12-12 szakmai javítás: a Galileót az ESA fejlesztette (tulajdonos az EU); RKA → Roszkoszmosz
   {
+    // OSZTV 2025 VII.8 · a Galileo az EU-é (üzemeltető: EUSPA), az ESA fejlesztette ki; RKA = ma Roszkoszmosz
+    // [SZ] kérdés „Melyik társaság felügyelete alatt áll a Galileo GNSS?” → „Melyik szervezet fejlesztette ki a Galileo GNSS-t?”
+    // [SZ] d) „RKA (Oroszország)” → „Roszkoszmosz (Oroszország)”
     id:'O25_VII8', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    q:'Melyik szervezet fejlesztette ki a Galileo GNSS rendszert?',
-    opts:['NASA (Egyesült Államok)','ESA (Európa)','CNSA (Kína)','Roszkoszmosz (Oroszország)'],
+    q:'Melyik szervezet fejlesztette ki a Galileo GNSS-t?',
+    opts:[
+      'NASA (Egyesült Államok)',
+      'ESA (Európa)',
+      'CNSA (Kína)',
+      'Roszkoszmosz (Oroszország)'
+    ],
     ans:'ESA (Európa)'
   },
   {
+    // OSZTV 2025 VII.9
+    // [P] d) „Derterministic” → „Deterministic”
     id:'O25_VII9', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     q:'Minek a rövidítése az OFDM?',
-    opts:['Orbital frequency-division multiplexing','Orbital field-division modulation','Orthogonal frequency-division multiplexing','Oriented Force Deterministic Modulation'],
+    opts:[
+      'Orbital frequency-division multiplexing',
+      'Orbital field-division modulation',
+      'Orthogonal frequency-division multiplexing',
+      'Oriented Force Deterministic Modulation'
+    ],
     ans:'Orthogonal frequency-division multiplexing'
   },
   {
+    // OSZTV 2025 VII.10
     id:'O25_VII10', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     q:'A lakossági műholdas műsorszórás során használt parabola antennához milyen típusú kábellel csatlakoztatjuk a set-top-box-ot?',
-    opts:['Strip','Optikai','Koaxiális','HDMI'],
+    opts:[
+      'Strip',
+      'Optikai',
+      'Koaxiális',
+      'HDMI'
+    ],
     ans:'Koaxiális'
   },
-  // 2026-12-12 szakmai javítás: a távoltérben a hullám gömbhullám, amely kis tartományban síkhullámnak tekinthető
   {
+    // OSZTV 2025 VII.11 · a távoltérben a gömbhullám lokálisan síkhullámnak tekinthető – a hivatalos (Hamis) kulcs vitatható volt
+    // [SZ] kérdés „már gömbhullámnak tekinthető.” → „kis tartományban (lokálisan) síkhullámnak tekinthető.”
+    // [SZ] kulcs: Hamis → Igaz
     id:'O25_VII11', type:'truefalse', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     q:'Az antennák távolterében az elektromágneses hullám kis tartományban (lokálisan) síkhullámnak tekinthető.',
     ans:'Igaz'
   },
   {
+    // OSZTV 2025 VII.12
+    // [P] kérdés „Ha tápvonal” → „Ha a tápvonal”
     id:'O25_VII12', type:'truefalse', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    q:'Ha tápvonal ohmos veszteségeit elhanyagoljuk, akkor a hullámimpedanciája tisztán ohmosnak tekinthető.',
+    q:'Ha a tápvonal ohmos veszteségeit elhanyagoljuk, akkor a hullámimpedanciája tisztán ohmosnak tekinthető.',
     ans:'Igaz'
   },
 
-  // VIII. Nagytávolságú IP-hálózatok
+  // ── VIII. Nagytávolságú IP-hálózatok ─────────────────────────────────────
   {
+    // OSZTV 2025 VIII.1
+    // [P] kérdés „közül azt, amely távolságvektor-alapú (distance vector) algoritmust használ!” → „közül azokat, amelyek távolságvektor-alapú (distance vector) algoritmust használnak!”
     id:'O25_VIII1', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az alábbiak közül a távolságvektor-alapú (distance vector) útválasztó protokollokat! (2 helyes)',
-    opts:['RIP','OSPF','IS-IS','IGRP'],
+    q:'Válassza ki az alábbiak közül azokat, amelyek távolságvektor-alapú (distance vector) algoritmust használnak!',
+    opts:[
+      'RIP',
+      'OSPF',
+      'IS-IS',
+      'IGRP'
+    ],
     ans:['RIP','IGRP']
   },
-  // 2026-12-12 szakmai javítás: az OSPFv3 router ID-je is 32 bites (RFC 5340) – a régi kulcs egyik eleme hamis volt
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): virtuális linken globális cím kell (RFC 5340, 2.5)
+    // OSZTV 2025 VIII.2
+    // [P] kérdés „közöti” → „közötti”
+    // [P] d) „OSPFv4” → „OSPFv2”
     id:'O25_VIII2', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az OSPFv2 és OSPFv3 közötti különbségeket tartalmazó igaz állításokat! (2 helyes)',
-    opts:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 nagyobb területekben (area) képes dolgozni, mint az OSPFv2.','Az OSPFv3 területek 64 bites router ID-t használnak, míg az OSPFv2-ben 32 bites.','Az OSPFv3 a szomszédaival (a virtuális linkek kivételével) link-local IPv6-címről kommunikál.'],
-    ans:['Az OSPFv3 az OSPFv2-vel ellentétben már az IPv6-címeket is alapvetően támogatja.','Az OSPFv3 a szomszédaival (a virtuális linkek kivételével) link-local IPv6-címről kommunikál.']
+    q:'Válassza ki az OSPFv2 és OSPFv3 közötti különbségre igaz állításokat!',
+    opts:[
+      'Az OSPFv3 az OSPFv2-vel ellentétben már IPv6-os címzést használ.',
+      'Az OSPFv3 nagyobb környezetet (area) képes kezelni, mint az OSPFv2.',
+      'Az OSPFv3 az OSPFv2-vel ellentétben már IPsec-et használ azonosításra.',
+      'Az OSPFv3 esetén a router ID 64 bit, míg az OSPFv2 esetén csak 32 bit.'
+    ],
+    ans:['Az OSPFv3 az OSPFv2-vel ellentétben már IPv6-os címzést használ.','Az OSPFv3 az OSPFv2-vel ellentétben már IPsec-et használ azonosításra.']
   },
-  // 2026-12-12 szakmai javítás: a leírás a rétegenkénti módszerre is ráillett
   {
+    // OSZTV 2025 VIII.3 · a hivatalos leírás az alulról felfelé módszerre is illett
+    // [SZ] kérdés „az OSI egy rétegében. Ha a teszt eredménye sikeres, akkor a felettes rétegekben keressük tovább a hibát.” → „az OSI egy középső rétegében. Ha a teszt eredménye sikeres, akkor a felettes, ha sikertelen, akkor az alatta lévő rétegekben keressük tovább a hibát.”
     id:'O25_VIII3', type:'single', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'A hibakereső egy középső rétegen kezdi a tesztelést; ha a teszt sikeres, a felsőbb, ha sikertelen, az alsóbb rétegeken keres tovább. Melyik hibakeresési módszert alkalmazza?',
-    opts:['Lineáris hibakeresés','Osztd fel és urald technika','Rétegenkénti technika','Szaktársi technika'],
-    ans:'Osztd fel és urald technika'
+    q:'Végrehajtunk egy tesztet az OSI egy középső rétegében. Ha a teszt eredménye sikeres, akkor a felettes, ha sikertelen, akkor az alatta lévő rétegekben keressük tovább a hibát. Mely hibakeresési módszernek a leírása ez?',
+    opts:[
+      'Lineáris hibakeresés',
+      '„Oszd meg és uralkodj” technika',
+      'Rétegelt technika',
+      'Szalámi technika'
+    ],
+    ans:'„Oszd meg és uralkodj” technika'
   },
   {
+    // OSZTV 2025 VIII.4
     id:'O25_VIII4', type:'single', topic:'Nagytávolságú IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Melyik eljárásnak a rövidítése a NAT?',
-    opts:['Not Acceptable Transmission','Network Address Translation','Network Aggregation Transition','Nullable Agile Transistor'],
+    q:'Melyik eljárásnak a rövidítése az NAT?',
+    opts:[
+      'Not Acceptable Transmission',
+      'Network Address Translation',
+      'Network Aggregation Transition',
+      'Nullable Agile Transistor'
+    ],
     ans:'Network Address Translation'
   },
   {
+    // OSZTV 2025 VIII.5
     id:'O25_VIII5', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az alábbiak közül a szimmetrikus kulcsú algoritmusokat! (2 helyes)',
-    opts:['AES','RSA','SHA','DES'],
+    q:'Válassza ki az alábbiak közül a szimmetrikus kulcsú algoritmusokat!',
+    opts:[
+      'AES',
+      'RSA',
+      'SHA',
+      'DES'
+    ],
     ans:['AES','DES']
   },
   {
+    // OSZTV 2025 VIII.6
+    // [P] b) „Encappsulation” → „Encapsulation”
+    // [P] c) „Payloads” → „Payload”
     id:'O25_VIII6', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az IPSec alprotokollait! (2 helyes)',
-    opts:['Authentication Header','Generic Encapsulation Protocol','Encapsulating Security Payload','Advanced Symmetric Security Protocol'],
+    q:'Válassza ki az IPSec alprotokolljait!',
+    opts:[
+      'Authentication Header',
+      'Generic Encapsulation Protocol',
+      'Encapsulating Security Payload',
+      'Advanced Symmetric Security Protocol'
+    ],
     ans:['Authentication Header','Encapsulating Security Payload']
   },
   {
+    // OSZTV 2025 VIII.7
     id:'O25_VIII7', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a QoS CoS jellemzőit! (2 helyes)',
-    opts:['Harmadik rétegbeli paraméter.','Második rétegbeli paraméter.','3 biten ábrázolt érték.','6 biten ábrázolt érték.'],
+    q:'Válassza ki a QoS CoS jellemzőit!',
+    opts:[
+      'Harmadik rétegbeli paraméter.',
+      'Második rétegbeli paraméter.',
+      '3 biten ábrázolt érték.',
+      '6 biten ábrázolt érték.'
+    ],
     ans:['Második rétegbeli paraméter.','3 biten ábrázolt érték.']
   },
   {
+    // OSZTV 2025 VIII.8
     id:'O25_VIII8', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a szomszédos eszközök felderítésére használt protokollokat! (2 helyes)',
-    opts:['SNMP','CDP','LLDP','NTP'],
+    q:'Válassza ki a szomszédos eszközök felderítésére használt protokollokat!',
+    opts:[
+      'SNMP',
+      'CDP',
+      'LLDP',
+      'NTP'
+    ],
     ans:['CDP','LLDP']
   },
 
-  // IX. Digitális távközlési rendszerek elemzése
+  // ── IX. Digitális távközlési rendszerek üzemeltetése ─────────────────────
   {
+    // OSZTV 2025 IX.1
     id:'O25_IX1', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a távolfelügyelet során használt protokollokat! (2 helyes)',
-    opts:['CCST','SSH','SNMP','DEFLATE'],
+    q:'Válassza ki a távfelügyelet során használt protokollokat!',
+    opts:[
+      'CCS7',
+      'SSH',
+      'SNMP',
+      'DEFLATE'
+    ],
     ans:['SSH','SNMP']
   },
   {
+    // OSZTV 2025 IX.2
     id:'O25_IX2', type:'single', topic:'Digitális rendszerek üzemeltetése', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a rendelkezésre állás helyes definícióját!',
+    q:'Válassza ki a rendelkezésre állás definícióját!',
     opts:[
-      'Azt jelzi, hogy milyen időrészben érhető el az ütközési határ.',
+      'Két meghibásodás között eltelt idő.',
       'Annak a valószínűsége, hogy a rendszer működőképes állapotban van.',
-      'A működéssel töltött idők és a javítással töltött idők összege.',
-      'A meghibásodások közötti átlagos idő és a javítási idő szorzata.'
+      'A javítással töltött átlagos idő reciproka.',
+      'A működéssel és javítással töltött idő különbsége.'
     ],
     ans:'Annak a valószínűsége, hogy a rendszer működőképes állapotban van.'
   },
-  // 2026-12-12 szakmai javítás: a szabványos FCAPS-nevek szerint
   {
+    // OSZTV 2025 IX.3 · az FCAPS-ben a hibakezelés (Fault) szerepel; az „Alarm management” ennek része
+    // [SZ] kérdés „a létező menedzsment funkciókat!” → „a létező (FCAPS) menedzsment funkciókat!”
+    // [SZ] a) „Riasztás menedzsment (Alarm management)” → „Hiba menedzsment (Fault management)”
     id:'O25_IX3', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki, melyek tartoznak a hálózatmenedzsment szabványos (FCAPS) funkcióterületei közé! (2 helyes)',
+    q:'Válassza ki a létező (FCAPS) menedzsment funkciókat!',
     opts:[
-      'Hibakezelés (Fault management)',
+      'Hiba menedzsment (Fault management)',
       'Sávszélesség menedzsment (Bandwidth management)',
-      'Teljesítménymenedzsment (Performance management)',
+      'Teljesítmény menedzsment (Performance management)',
       'Erőforrás-menedzsment (Resource management)'
     ],
-    ans:['Hibakezelés (Fault management)','Teljesítménymenedzsment (Performance management)']
+    ans:['Hiba menedzsment (Fault management)','Teljesítmény menedzsment (Performance management)']
   },
   {
+    // OSZTV 2025 IX.4
     id:'O25_IX4', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:4, source:'OSZTV-2025-TT',
-    q:'Hogyan növelhető a rendelkezésre állás (készenléti tényező)? (2 helyes)',
+    q:'Hogyan növelhető a készenléti tényező?',
     opts:[
-      'A meghibásodások közötti átlagos idő (MTBF) növelésével.',
-      'A meghibásodások közötti átlagos idő (MTBF) csökkentésével.',
-      'Az átlagos javítási idő (MTTR) növelésével.',
-      'Az átlagos javítási idő (MTTR) csökkentésével.'
+      'A meghibásodások közötti átlagos idő növelésével.',
+      'A meghibásodások közötti maximális idő csökkentésével.',
+      'Az átlagos javítási idő növelésével.',
+      'Az átlagos javítási idő csökkentésével.'
     ],
-    ans:['A meghibásodások közötti átlagos idő (MTBF) növelésével.','Az átlagos javítási idő (MTTR) csökkentésével.']
+    ans:['A meghibásodások közötti átlagos idő növelésével.','Az átlagos javítási idő csökkentésével.']
   },
 
-  // X. Távközlési architektúrák
+  // ── X. Távközlési architektúrák ──────────────────────────────────────────
   {
+    // OSZTV 2025 X.1
     id:'O25_X1', type:'multiple', topic:'Távközlési architektúrák', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a csomagkapcsolt hálózatokat! (2 helyes)',
-    opts:['PSTN','ISDN B-csatorna','Ethernet','ATM'],
+    q:'Válassza ki a csomagkapcsolt hálózatokat!',
+    opts:[
+      'PSTN',
+      'ISDN B-csatorna',
+      'Ethernet',
+      'ATM'
+    ],
     ans:['Ethernet','ATM']
   },
   {
+    // OSZTV 2025 X.2
     id:'O25_X2', type:'single', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2025-TT',
-    q:'Az alábbiak közül melyik fizikai jelenség teszi lehetővé, hogy a fény az optikai szálban haladjon?',
-    opts:['Fresnel reflexió','Totális reflexió','Descartes reflexió','Bragg reflexió'],
+    q:'Az alábbiak közül melyik fizikai jelenség teszi lehetővé, hogy a fény az optikai szál magjában haladjon?',
+    opts:[
+      'Fresnel reflexió',
+      'Totális reflexió',
+      'Descartes reflexió',
+      'Bragg reflexió'
+    ],
     ans:'Totális reflexió'
   },
   {
+    // OSZTV 2025 X.3
     id:'O25_X3', type:'single', topic:'Távközlési architektúrák', points:2, source:'OSZTV-2025-TT',
     q:'Minek a rövidítése a PON?',
-    opts:['Power Over Network','Phone Over Network','Passive Optical Network','Powered Optical Node'],
+    opts:[
+      'Power Over Network',
+      'Phone Over Network',
+      'Passive Optical Network',
+      'Powered Optical Node'
+    ],
     ans:'Passive Optical Network'
   },
-  // 2026-12-12 szakmai javítás: a PDH legfelső szintje kb. 565 Mbit/s (564,992)
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a 565 Mbit/s az európai (E) hierarchia adata
+    // OSZTV 2025 X.4 · az európai PDH legfelső (5.) szintje 564,992 Mbit/s
+    // [SZ] a) „A maximum kapacitása 566 Mbit/s.” → „A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).”
     id:'O25_X4', type:'multiple', topic:'Távközlési architektúrák', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az európai PDH-hierarchia jellemzőit! (2 helyes)',
+    q:'Válassza ki a PDH rendszerek jellemzőit!',
     opts:[
-      'A legfelső (5.) szintjének kapacitása kb. 565 Mbit/s.',
+      'A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).',
       'A referencia órajelet az eszközök nem szinkronizálják.',
-      'Szinkron rendszer – minden csomópont azonos órajelet használ.',
-      'Maximális kapacitása 10 Gbit/s felett van.'
+      'Fázishasításon alapuló nyalábolási technika.',
+      'Előfizetői szinten is képes a Gbit/s-os sebességet biztosítani.'
     ],
-    ans:['A legfelső (5.) szintjének kapacitása kb. 565 Mbit/s.','A referencia órajelet az eszközök nem szinkronizálják.']
+    ans:['A maximum kapacitása kb. 565 Mbit/s (európai hierarchia).','A referencia órajelet az eszközök nem szinkronizálják.']
   },
 
-  // ── Korábban hiányzó szöveges kérdések – 2025 ────────────────────────────
-
-  // I. Elektrotechnika
-  // 2026-12-12 szakmai javítás: lineáris RLC-hálózat kimenetén f₁ és f₂ is megjelenik → 2 helyes
+  // ── OSZTV 2025 alapján, nem hivatalos (a régi bank helyes, a hivatalos sorban nem szereplő kérdései) ──
   {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): átviteli zérusnál egy összetevő el is tűnhet, ezért „jelenhetnek meg”
-    id:'O25_I4', type:'multiple', topic:'Elektrotechnika', points:2, source:'OSZTV-2025-TT',
-    q:'Egy lineáris RLC elemeket tartalmazó négypólusra f₁ és f₂ frekvenciájú szinuszos jelek összegét kapcsoljuk. Állandósult állapotban milyen frekvenciájú spektrumkomponensek jelenhetnek meg a kimeneti feszültségben? (2 helyes)',
-    opts:['f₁','f₂','f₁+f₂','f₁−f₂'],
-    ans:['f₁','f₂']
-  },
-
-  // II. Távközlési elektronika
-  {
-    id:'O25_II2', type:'single', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    q:'Mit nevezünk ideális műveleti erősítőnek?',
-    opts:[
-      'Erősítési tényezője nulla, bemeneti ellenállása végtelen nagy, kimeneti ellenállása végtelen nagy, frekvenciatartomány 0-tól ∞-ig tart.',
-      'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartomány 100 Hz-től ∞-ig tart.',
-      'Erősítési tényezője végtelen nagy, bemeneti ellenállása nulla, kimeneti ellenállása nulla, frekvenciatartomány 0-tól ∞-ig tart.',
-      'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartomány 0-tól ∞-ig tart.'
-    ],
-    ans:'Erősítési tényezője végtelen nagy, bemeneti ellenállása végtelen nagy, kimeneti ellenállása nulla, frekvenciatartomány 0-tól ∞-ig tart.'
-  },
-  // 2026-12-12 szakmai javítás: a régi opciók torzak voltak, a változó jelre vonatkozó hamis állítás kimaradt a kulcsból
-  {
-    id:'O25_II5', type:'multiple', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    q:'Válassza ki, mely állítások NEM igazak a DC (egyenfeszültség-) erősítőre! (2 helyes)',
-    opts:['Változó (váltakozó) jelek erősítésére nem alkalmas.','Csak nagyfrekvenciás jelek erősítésére alkalmas.','Az erősítő frekvenciasávja 0 Hz-től terjed.','A fokozatok közvetlenül, csatolókondenzátor nélkül kapcsolódnak.'],
-    ans:['Változó (váltakozó) jelek erősítésére nem alkalmas.','Csak nagyfrekvenciás jelek erősítésére alkalmas.']
-  },
-
-  // III. Távközlési ismeretek
-  {
-    id:'O25_III2', type:'multiple', topic:'Távközlési ismeretek', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az igaz állításokat a jelek spektrumával kapcsolatban! (2 helyes)',
-    opts:[
-      'Fázisszinkron, periodikus jelek spektruma folytonos és széles.',
-      'Fázisszinkron, periodikus jelek spektruma diszkrét, fázisszinkron komponensekből áll.',
-      'Csak a magas frekvenciákon jelennek meg spektrumkomponensek.',
-      'Aperiodikus jelek folytonos, széles frekvenciaspektrumot adnak.'
-    ],
-    ans:['Fázisszinkron, periodikus jelek spektruma diszkrét, fázisszinkron komponensekből áll.','Aperiodikus jelek folytonos, széles frekvenciaspektrumot adnak.']
-  },
-  {
-    id:'O25_III4', type:'multiple', topic:'Távközlési ismeretek', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki, hogy mi igaz a HDB3 kódnak az NRZ kódhoz képest! (2 helyes)',
-    opts:[
-      'Az egyenáramú komponens nulla.',
-      'Hosszú nulla sorozatoknál szinkronizáció veszhet el.',
-      'A hosszú nulla sorozatokat speciális kóddal helyettesíti.',
-      'Az átviteli közegben egyenáramú összetevője van.'
-    ],
-    ans:['Az egyenáramú komponens nulla.','A hosszú nulla sorozatokat speciális kóddal helyettesíti.']
-  },
-
-  // IV. IP-hálózatok
-  // 2026-12-12 szakmai javítás: pontosítás: az interfészen beállított cím prefixhossza (a tartomány fe80::/10)
-  {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a link-local tartomány FE80::/10, az automatikusan képzett cím prefixe /64
-    id:'O25_IV2', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Egy számítógép Ethernet-kártyája automatikusan képezte az alábbi link-local IPv6-címet: fe80::b74c:31bf:feb5:3d1e. Mekkora az így képzett cím prefixhossza?',
-    opts:['/18','/32','/128','/64'],
-    ans:'/64'
-  },
-  // 2026-12-12 szakmai javítás: a „prefix és prefixhossz” is igaz lett volna (SLAAC az RA-ból állítja)
-  {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a címet a SLAAC, az átjárót a Router Advertisement adja
-    id:'O25_IV3', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'SLAAC (Stateless Address Autoconfiguration) használatakor mely beállításokat kapja meg a gazdagép a router hirdetései (Router Advertisement) alapján?',
-    opts:[
-      'IPv6-cím és alapértelmezett átjáró',
-      'Statikus IPv4-cím és alhálózati maszk',
-      'Legközelebbi DNS szerver neve',
-      'Legközelebbi DHCPv6 szerver neve'
-    ],
-    ans:'IPv6-cím és alapértelmezett átjáró'
-  },
-  {
-    id:'O25_IV4', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
+    // korábban O25_IV4
+    id:'K25_1', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025 alapján (nem hivatalos)',
     q:'Miről szól az ARP (Address Resolution Protocol) tábla?',
     opts:[
       'IP-cím → több MAC-cím leképezés',
@@ -1858,55 +2337,10 @@ const QUESTION_BANK = [
     ],
     ans:'IP-cím → MAC-cím leképezés'
   },
-  // 2026-12-12 szakmai javítás: a „szegmentálás” kétértelmű volt (ütközési vagy szórási tartomány)
   {
-    id:'O25_IV5', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az igaz állításokat a kapcsolókkal (switch-ek) kapcsolatban! (2 helyes)',
-    opts:[
-      'A kapcsoló minden portján elárasztja az összes bejövő keretet, a célcímtől függetlenül.',
-      'A kapcsoló az egyes kereteket MAC-cím alapján a megfelelő porthoz irányítja.',
-      'A kapcsoló VLAN-ok nélkül nem képes ütközési tartományokra bontani a hálózatot.',
-      'A kapcsolók VTP protokoll segítségével szinkronizálhatják egymás között a VLAN konfigurációt.'
-    ],
-    ans:['A kapcsoló az egyes kereteket MAC-cím alapján a megfelelő porthoz irányítja.','A kapcsolók VTP protokoll segítségével szinkronizálhatják egymás között a VLAN konfigurációt.']
-  },
-  {
-    id:'O25_IV6', type:'multiple', topic:'IP hálózatok', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki az igaz állításokat a VTP (VLAN Trunking Protocol) protokollról! (2 helyes)',
-    opts:[
-      'A VTP lehetővé teszi, hogy a VLAN konfiguráció automatikusan terjedjen a trunk kapcsolatokon.',
-      'A VTP kliens módban lévő kapcsolón is lehet VLAN-t hozzáadni és törölni.',
-      'A VTP szerver módban lévő kapcsolón lehet módosítani a VLAN adatbázist.',
-      'A VTP minden forgalmat titkosít a kapcsolók között.'
-    ],
-    ans:['A VTP lehetővé teszi, hogy a VLAN konfiguráció automatikusan terjedjen a trunk kapcsolatokon.','A VTP szerver módban lévő kapcsolón lehet módosítani a VLAN adatbázist.']
-  },
-  {
-    id:'O25_IV7', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025-TT',
-    q:'Mi a különbség az OSPFv2 és az OSPFv3 között?',
-    opts:[
-      'Az OSPFv2 nagyobb hálózatokban alkalmazható, mint az OSPFv3.',
-      'Az OSPFv3-at IPv4-hez fejlesztették, az OSPFv2-t IPv6-hoz.',
-      'Mindkettő egyforma, csak a verziószámban különböznek.',
-      'Az OSPFv3-at IPv6-hoz fejlesztették, az OSPFv2-t IPv4-hez.'
-    ],
-    ans:'Az OSPFv3-at IPv6-hoz fejlesztették, az OSPFv2-t IPv4-hez.'
-  },
-
-  // V. Mobil távközlő rendszerek
-  {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a kisebb összfogyasztás általánosan nem igazolható (az aktív egységek is fogyasztanak)
-    id:'O25_V2', type:'single', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Mi az előnye egy nagy épületben az elosztott antennarendszernek (DAS) az egyetlen, nagy teljesítményű antennával szemben?',
-    opts:['Alacsonyabb kiépítési költség','Egyszerűbb, kevesebb eszközből álló rendszer','Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel','Egyik sem'],
-    ans:'Egyenletesebb lefedettség, antennánként kisebb kisugárzott teljesítménnyel'
-  },
-
-  // VI. Műsorszóró rendszerek
-  // 2026-12-12 szakmai javítás: a „legmagasabb szintű” nem szakmai szempont, a „lépcsőzetes” kétértelmű
-  {
-    id:'O25_VI1', type:'multiple', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025-TT',
-    q:'Válassza ki a két leggyorsabb analóg-digitális átalakítási módszert! (2 helyes)',
+    // korábban O25_VI1
+    id:'K25_2', type:'multiple', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025 alapján (nem hivatalos)',
+    q:'Válassza ki a két leggyorsabb analóg-digitális átalakítási módszert!',
     opts:[
       'Számlálós (counter-ramp) módszer',
       'Szukcesszív approximáció (SAR)',
@@ -1915,103 +2349,17 @@ const QUESTION_BANK = [
     ],
     ans:['Szukcesszív approximáció (SAR)','Párhuzamos összehasonlítás (flash ADC)']
   },
-  // 2026-12-12 szakmai javítás: a DAB is visz adatszolgáltatást – a kérdés az FM-rádióra szűkítve
   {
-    id:'O25_VI2', type:'single', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
-    q:'Az FM rádiós műsorszórásban melyik rendszert alkalmazzák az adatszolgáltatások (pl.: állomásnév, forgalmi hírek) továbbítására?',
-    opts:['RDS','DRS','DAB','EPG'],
-    ans:'RDS'
-  },
-
-  // ── Korábban hiányzó képes kérdések – 2025 ───────────────────────────────
-
-  // II. Távközlési elektronika – képes
-  {
-    id:'O25_II3', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    img:'img/tavkozles_cmos_nand.png',
-    q:'Milyen logikai kapu és milyen technológiával készült logikai kapcsolat látható az ábrán?',
-    opts:['CMOS NAND','TTL NAND','CMOS NOR','TTL NOR'],
-    ans:'CMOS NAND'
-  },
-  // 2026-12-12 szakmai javítás: „kizárási” helyett a bevett „kiürítéses”; az ábra újrarajzolva
-  {
-    id:'O25_II4', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    img:'img/mosfet_p_ench.svg',
-    q:'Melyik tranzisztor elvi kapcsolási rajza látható az ábrán?',
-    opts:['N-csatornás kiürítéses MOSFET','N-csatornás növekményes MOSFET','P-csatornás kiürítéses MOSFET','P-csatornás növekményes MOSFET'],
-    ans:'P-csatornás növekményes MOSFET'
-  },
-  // 2026-12-12 szakmai javítás: az ábra skálával újrarajzolva, a jelölések egységesítve
-  {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): a görbe egyszerűsített modell, nem mérési eredmény
-    id:'O25_II6', type:'image-q', topic:'Távközlési elektronika', points:2, calc:true, source:'OSZTV-2025-TT',
-    img:'img/dioda_char.svg',
-    formula:'r_d = ΔU / ΔI  (differenciális ellenállás a munkapontban)',
-    q:'Az ábrán egy dióda szemléltető nyitóirányú jelleggörbéje látható. Olvassa le a diagramból: mekkora a dióda differenciális ellenállása a munkapontban (U₀ = 0,9 V, I₀ = 17,5 mA)?',
-    opts:['13 mΩ','52 Ω','13 Ω','52 mΩ'],
-    ans:'13 Ω'
-  },
-  {
-    id:'O25_II8', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    img:'img/karnaugh_3var.svg',
-    q:'Adott egy három változós logikai függvény Veitch–Karnaugh táblája. Válassza ki a függvény legegyszerűbb diszjunktív alakját!',
-    opts:['C̄·Ā + A·B + C','C̄·Ā + A·B + B','C·B̄ + C̄·Ā + A·B','C + Ā·B̄ + A·B'],
-    ans:'C + Ā·B̄ + A·B'
-  },
-
-  // V. Mobil távközlő rendszerek – képes
-  // 2026-12-12 szakmai javítás: az F csatlakozó is koaxiális – a „Koax csatlakozó” opció is igaz lett volna
-  {
-    id:'O25_V3', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    img:'img/tavkozles_f_csatlakozo.png',
-    q:'Milyen csatlakozó látható a képen?',
-    opts:['BNC csatlakozó','SMA csatlakozó','F csatlakozó','SCART csatlakozó'],
-    ans:'F csatlakozó'
-  },
-  {
-    id:'O25_V4', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    img:'img/tavkozles_single_lnb.png',
-    q:'Milyen eszköz látható a képen?',
-    opts:['Single LNB','BNC csatlakozó','Mikrofon','Twin LNB'],
-    ans:'Single LNB'
-  },
-  {
-    // 2026-12-12 lektori javítás (ChatGPT-csapat): egyetlen routerfotóból a kapcsolat két vége nem dönthető el, ezért a kérdés kimondja
-    id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
-    img:'img/tavkozles_mimo_router.png',
-    q:'A képen látható router egy szintén többantennás klienssel kommunikál; mindkét oldalon több antenna ad és vesz. Milyen antennatechnológiát valósítanak meg?',
-    opts:['MISO','SISO','SIMO','MIMO'],
-    ans:'MIMO'
-  },
-
-  // VI. Műsorszóró rendszerek – képes
-  {
-    id:'O25_VI4', type:'image-q', topic:'Műsorszóró rendszerek', points:4, source:'OSZTV-2025-TT',
-    img:'img/jpeg_zigzag.svg',
-    q:'Miért alkalmazzák a Zig-Zag bejárási mintát a JPEG tömörítés DCT blokkjában?',
+    // korábban O25_IV2
+    id:'K25_3', type:'single', topic:'IP hálózatok', points:2, source:'OSZTV-2025 alapján (nem hivatalos)',
+    q:'Egy számítógép Ethernet-kártyája automatikusan képezte az alábbi link-local IPv6-címet: fe80::b74c:31bf:feb5:3d1e. Mekkora az így képzett cím prefixhossza?',
     opts:[
-      'Mert a legtöbb processzor cache-mérete pontosan 64 bájtot tud tárolni.',
-      'Mert a Zig-Zag bejárás az alacsony frekvenciájú (nagy energiájú) komponensektől halad a magas frekvenciájúak felé, így a sok egymást követő nullán a futamhosszú kódolás hatékonyabb.',
-      'Nincs különösebb oka, csupán hagyomány.',
-      'A Huffman-kódolás csak Zig-Zag sorrendű adatokkal működik.'
+      '/18',
+      '/32',
+      '/128',
+      '/64'
     ],
-    ans:'Mert a Zig-Zag bejárás az alacsony frekvenciájú (nagy energiájú) komponensektől halad a magas frekvenciájúak felé, így a sok egymást követő nullán a futamhosszú kódolás hatékonyabb.'
-  },
-
-  // VII. Vezeték nélküli adatátvitel – képes
-  {
-    id:'O25_VII1', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    img:'img/tavkozles_logper_antenna.png',
-    q:'Melyik antenna látható a képen?',
-    opts:['Logper','Yagi','Parabola','Izotróp'],
-    ans:'Logper'
-  },
-  {
-    id:'O25_VII5', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    img:'img/qam16_const.svg',
-    q:'Melyik modulációs eljárás konstellációs ábrája látható az ábrán?',
-    opts:['BPSK','16 QAM','ASK','FM'],
-    ans:'16 QAM'
+    ans:'/64'
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -2974,7 +3322,8 @@ const ROKON_KERDESEK = [
   ['O26_I1', 'K26_1'], ['K26_2', 'K26_3'], ['O26_I5', 'K26_4'], ['O26_II2', 'K26_5'],
   ['O26_II3', 'K26_6'], ['O26_VII2', 'K26_12'], ['O26_VII5', 'K26_13', 'K26_16', 'O25_VII7'], ['O26_VIII6', 'K26_14'],
   ['O26_VIII2', 'T39'], ['O26_IX1', 'O25_IX3'], ['O26_IV8', 'S9'], ['O26_V6', 'S6'],
-  ['O26_III6', 'S17']
+  ['O26_III6', 'S17'],
+  ['O25_IV4', 'K25_1'], ['O25_VI1', 'K25_2'], ['O25_IV2', 'K25_3']
 ];
 const ROKON_CSOPORT = {};
 ROKON_KERDESEK.forEach((cs, i) => cs.forEach(id => { ROKON_CSOPORT[id] = i; }));
