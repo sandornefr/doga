@@ -283,6 +283,11 @@
         .option-card.ikt .icon { color: #a78bfa; }
         /* 9. évfolyam: csak WEB + IKT Projektmunka I., két oszlopban */
         .student-two-col.kilences { grid-template-columns: repeat(2, 1fr); }
+        /* 13. évf. Távközlési technikus: egyetlen kártya (Réka, 2026-12-13) */
+        .student-two-col.egykartyas { grid-template-columns: minmax(0, 420px); justify-content: center; }
+        .option-card.tavkozles { border-color: #06b6d4; }
+        .option-card.tavkozles:hover { border-color: #22d3ee; box-shadow: 0 8px 24px rgba(6,182,212,0.25); }
+        .option-card.tavkozles .icon { color: #22d3ee; }
         @media (max-width: 520px) { .student-two-col.kilences { grid-template-columns: 1fr; } }
 
         .option-card {
@@ -1177,6 +1182,14 @@
                     <span class="desc">Témaoldal · vezetett tanmenet</span>
                 </a>
             </div>
+            <!-- TÁVKÖZLÉS oszlop – csak a Távközlési technikus szakmának (Réka, 2026-12-13) -->
+            <div class="student-col" id="tavkozles-section" style="display:none">
+                <a class="option-card tavkozles" href="tavkozles/index.html">
+                    <span class="icon"><i class="fas fa-tower-broadcast"></i></span>
+                    <span class="label">TÁVKÖZLÉS</span>
+                    <span class="desc">OSZTV · Szakmai vizsga · Szabad gyakorlás</span>
+                </a>
+            </div>
             <!-- HÁLÓZAT oszlop -->
             <div class="student-col" id="halozat-section">
                 <a class="option-card halozat" href="halozat-hub.html">
@@ -2023,6 +2036,17 @@
                 ['python-section', 'halozat-section', 'interaktiv-section'].forEach(id => document.getElementById(id).style.display = 'none');
                 document.getElementById('ikt-section').style.display = 'flex';
                 document.querySelector('.student-two-col').classList.add('kilences');
+            }
+            // Távközlési technikus: Távközlés gyakorló kártya (az eredmény a fiókhoz mentődik);
+            // a 13. évfolyam csak ezt kapja (Réka, 2026-12-13)
+            if ((user.szakma || '') === 'Távközlési technikus') {
+                document.getElementById('tavkozles-section').style.display = 'flex';
+                if (String(user.evfolyam || '') === '13') {
+                    ['python-section', 'halozat-section', 'interaktiv-section', 'ikt-section'].forEach(id => document.getElementById(id).style.display = 'none');
+                    document.getElementById('card-web').closest('.student-col').style.display = 'none';
+                    document.querySelector('.student-two-col').classList.add('egykartyas');
+                    document.getElementById('portal-sub').textContent = 'Készülj a szakmai vizsgára és az OSZTV-re!';
+                }
             }
             // Jegybeírás banner — csak 10. évfolyamosoknak jelenik meg
             window.addEventListener('load', () => {

@@ -497,18 +497,19 @@ public class SzamonkeresMunkaItem
 public record TavolkozlesValaszDto(
     string Id, string Tema, string Kerdes,
     string? Valasz, string Helyes_valasz, string Eredmeny,
-    // a kérdésre kapott (tört) pont és a kérdés pontértéke – régi beküldésnél nincs
-    double? Pontszam = null, int? Max_pont = null
+    string? Tipus = null, double? Pontszam = null, double? Max_pont = null
 );
 
-public record TavolkozlesEredmenyDto(int Helyes, int Helytelen, int Ures, int Osszesen, int Szazalek);
+public record TavolkozlesEredmenyDto(int Helyes, int Helytelen, int Ures, int Osszesen, int Szazalek,
+    double? SzerzettPont = null, double? MaxPont = null, int? Reszleges = null);
 
 public record TavolkozlesSubmitRequest(
-    string Nev,
+    string? Nev,
     string? Datum,
     string? FelhasznaltIdo,
     TavolkozlesEredmenyDto Eredmeny,
-    List<TavolkozlesValaszDto>? Valaszok
+    List<TavolkozlesValaszDto>? Valaszok,
+    string? Mod = null
 );
 
 public class TavolkozlesResultItem
@@ -518,16 +519,17 @@ public class TavolkozlesResultItem
     public string  Datum         { get; set; } = "";
     public string? FelhasznaltIdo { get; set; }
     public int     Helyes        { get; set; }
-    public int     Reszleges     { get; set; }
     public int     Helytelen     { get; set; }
     public int     Ures          { get; set; }
     public int     Osszesen      { get; set; }
     public int     Szazalek      { get; set; }
-    // a kérdésenkénti tört pontok összege és a maximum (régi beküldésnél null)
-    public double? SzerzettPont  { get; set; }
-    public int?    MaxPont       { get; set; }
     public string  ValaszokJson  { get; set; } = "[]";
     public string  SubmittedAt   { get; set; } = "";
+    public string? Email         { get; set; }   // csak belépve kitöltött sornál
+    public string? Mod           { get; set; }   // vizsga | osztv | gyakorlas (régi soroknál null)
+    public double? SzerzettPont  { get; set; }
+    public double? MaxPont       { get; set; }
+    public int?    Reszleges     { get; set; }
 }
 
 // ── Oktatói haladás dashboard ─────────────────────────────────────────────────

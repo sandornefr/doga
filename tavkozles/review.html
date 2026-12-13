@@ -54,6 +54,14 @@ tr:hover td{background:#161b22;}
 .btn-detail:hover{border-color:#58a6ff;color:#58a6ff;}
 .btn-import{padding:8px 16px;border-radius:7px;border:1px solid #22c55e55;background:#14532d22;color:#22c55e;cursor:pointer;font-size:0.82rem;display:flex;align-items:center;gap:6px;}
 .btn-import:hover{border-color:#22c55e;background:#14532d44;}
+.mod-badge{display:inline-block;white-space:nowrap;padding:1px 7px;border-radius:10px;font-size:0.68rem;font-weight:700;margin-left:6px;vertical-align:middle;border:1px solid #30363d;color:#8b949e;}
+.mod-badge.osztv{color:#c084fc;border-color:#c084fc55;background:#c084fc14;}
+.mod-badge.vizsga{color:#58a6ff;border-color:#58a6ff55;background:#58a6ff14;}
+.mod-badge.gyakorlas{color:#8b949e;}
+.fiok-jel{color:#22c55e;margin-left:6px;font-size:0.8rem;}
+.szuro-nev,.szuro-mod{padding:8px 10px;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:#e0e0e0;font:inherit;font-size:0.85rem;}
+.szuro-nev{min-width:220px;}
+.verdikt{font-weight:800;font-size:0.8rem;margin-left:4px;}
 .imported-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:0.68rem;font-weight:700;background:#78350f33;color:#f59e0b;border:1px solid #f59e0b44;margin-left:6px;vertical-align:middle;}
 .import-toast{display:none;padding:9px 14px;border-radius:7px;font-size:0.82rem;margin-bottom:14px;align-items:center;gap:8px;}
 .import-toast.ok{display:flex;background:#14532d33;border:1px solid #22c55e55;color:#22c55e;}
@@ -123,6 +131,14 @@ tr:hover td{background:#161b22;}
         <i class="fas fa-file-import"></i> JSON betöltése
       </button>
       <input type="file" id="json-file-input" accept=".json" style="display:none" onchange="handleJSONFile(event)">
+      <input type="search" class="szuro-nev" id="szuro-nev" placeholder="Tanuló keresése…" oninput="alkalmazTanevSzuro()" aria-label="Tanuló keresése">
+      <select class="szuro-mod" id="szuro-mod" onchange="alkalmazTanevSzuro()" aria-label="Mód">
+        <option value="">Minden mód</option>
+        <option value="osztv">OSZTV</option>
+        <option value="vizsga">Szakmai vizsga</option>
+        <option value="gyakorlas">Szabad gyakorlás</option>
+        <option value="-">Korábbi (mód nélkül)</option>
+      </select>
       <button class="btn-import" id="btn-archiv" onclick="toggleArchiv()" title="A korábbi tanévek eredményei (nem törlődnek, csak alapból nem látszanak)">
         <i class="fas fa-box-archive"></i> Archívum
       </button>
@@ -233,15 +249,20 @@ function alkalmazTanevSzuro() {
   const aktualis = osszesEredmeny.filter(r => { const n = eredmenyNap(r); return !n || n >= kezdet; });
   const korabbi = osszesEredmeny.length - aktualis.length;
   allResults = archivNezet ? osszesEredmeny.filter(r => { const n = eredmenyNap(r); return n && n < kezdet; }) : aktualis;
+  // név (vagy fiók) és mód szerinti szűrés – pl.: egy tanuló összes kitöltése, hogy meg lehessen vele beszélni
+  const kereso = (document.getElementById('szuro-nev')?.value || '').trim().toLocaleLowerCase('hu');
+  const modSz = document.getElementById('szuro-mod')?.value || '';
+  if (kereso) allResults = allResults.filter(r => `${r.nev} ${r.email || ''}`.toLocaleLowerCase('hu').includes(kereso));
+  if (modSz) allResults = allResults.filter(r => modSz === '-' ? !MODOK[r.mod] : r.mod === modSz);
   const tv = kezdet.slice(0, 4);
   const btn = document.getElementById('btn-archiv');
   btn.innerHTML = archivNezet
     ? `<i class="fas fa-rotate-left"></i> Vissza a ${tv}/${Number(tv) + 1}. tanévhez`
     : `<i class="fas fa-box-archive"></i> Archívum (${korabbi} korábbi)`;
   btn.disabled = !archivNezet && korabbi === 0;
-  document.getElementById('topbar-sub').textContent = archivNezet
+  document.getElementById('topbar-sub').textContent = (archivNezet
     ? `Archívum: ${allResults.length} beküldés a korábbi tanévekből`
-    : `${tv}/${Number(tv) + 1}. tanév: ${allResults.length} beküldés`;
+    : `${tv}/${Number(tv) + 1}. tanév: ${allResults.length} beküldés`) + (kereso || modSz ? ' (szűrve)' : '');
   document.getElementById('detail-panel').classList.remove('open');
   openDetailId = null;
   document.getElementById('summary-card').innerHTML = allResults.length ? '' : '<div style="color:#8b949e">Ebben a nézetben még nincs beküldés.</div>';
@@ -266,6 +287,23 @@ async function loadResults(token) {
   }
 }
 
+// Mód (2026-12-13-tól mentődik): OSZTV 60%-tól, szakmai vizsga 40%-tól sikeres; a gyakorlásnál nincs minősítés.
+// A régi, mód nélküli beküldéseknél marad az eddigi jegyskála.
+const MODOK = {
+  osztv:     { nev: 'OSZTV', kuszob: 60 },
+  vizsga:    { nev: 'Szakmai vizsga', kuszob: 40 },
+  gyakorlas: { nev: 'Gyakorlás', kuszob: null }
+};
+function modBadge(r) {
+  const m = MODOK[r.mod];
+  return m ? `<span class="mod-badge ${r.mod}">${m.nev}</span>` : '';
+}
+function sikeres(r) {
+  const m = MODOK[r.mod];
+  if (!m) return r.szazalek >= 40;
+  return m.kuszob === null ? null : r.szazalek >= m.kuszob;
+}
+
 function calcGrade(pct) {
   if (pct >= 85) return 5;
   if (pct >= 70) return 4;
@@ -281,14 +319,15 @@ function gradeColor(g) {
 function renderSummary() {
   if (!allResults.length) return;
   const avg = Math.round(allResults.reduce((s,r)=>s+r.szazalek,0)/allResults.length);
-  const pass = allResults.filter(r=>r.szazalek>=40).length;
+  const ertekelt = allResults.filter(r => sikeres(r) !== null);
+  const pass = ertekelt.filter(r => sikeres(r)).length;
   const best = Math.max(...allResults.map(r=>r.szazalek));
   document.getElementById('summary-card').innerHTML = `
     <div class="summary-stat blue"><strong>${allResults.length}</strong><span>beküldés</span></div>
     <div style="width:1px;height:40px;background:#21262d;flex-shrink:0"></div>
     <div class="summary-stat green"><strong>${avg}%</strong><span>átlag</span></div>
     <div class="summary-stat amber"><strong>${best}%</strong><span>legjobb</span></div>
-    <div class="summary-stat ${pass===allResults.length?'green':'red'}"><strong>${pass}/${allResults.length}</strong><span>megfelelt (≥40%)</span></div>`;
+    <div class="summary-stat ${pass===ertekelt.length?'green':'red'}"><strong>${pass}/${ertekelt.length}</strong><span title="OSZTV: 60%-tól, szakmai vizsga (és a régi, mód nélküli teszt): 40%-tól; a gyakorlás nem számít bele">sikeres (OSZTV ≥60%, vizsga ≥40%)</span></div>`;
 }
 
 function taroltValaszok(r) {
@@ -335,12 +374,20 @@ function renderTable() {
   tbody.innerHTML = '';
   sorted.forEach((r, i) => {
     const pct = r.szazalek;
-    const cls = pct>=60?'pct-pass':pct>=40?'pct-mid':'pct-fail';
+    const siker = sikeres(r);
+    const cls = r.mod === 'osztv' ? (siker ? 'pct-pass' : 'pct-fail') : r.mod === 'gyakorlas' ? 'pct-mid'
+      : pct>=60?'pct-pass':pct>=40?'pct-mid':'pct-fail';
     const grade = calcGrade(pct);
+    // OSZTV: csak sikeres / nem sikeres (60%); gyakorlás: nincs minősítés; szakmai vizsga és régi sor: a jegyskála (40%-tól 2-es)
+    const verdikt = r.mod === 'osztv'
+      ? `<span class="verdikt" style="color:${siker ? '#22c55e' : '#ef4444'}">${siker ? 'sikeres' : 'nem sikeres'}</span>`
+      : r.mod === 'gyakorlas' ? '<span class="verdikt" style="color:#8b949e">gyakorlás</span>'
+      : `<span style="font-weight:800;font-size:1rem;color:${gradeColor(grade)};margin-left:4px">${grade}</span>`;
+    const fiokJel = r.email ? '<i class="fas fa-user-check fiok-jel" title="Belépve töltötte ki (iskolai fiók)"></i>' : '';
     const tr = document.createElement('tr');
     const importBadge = r.imported ? '<span class="imported-badge"><i class="fas fa-file-import"></i> Importált</span>' : '';
     tr.innerHTML = `
-      <td><span style="color:#6b7280;margin-right:6px">${i+1}</span><strong>${esc(r.nev)}</strong>${importBadge}</td>
+      <td><span style="color:#6b7280;margin-right:6px">${i+1}</span><strong>${esc(r.nev)}</strong>${fiokJel}${modBadge(r)}${importBadge}</td>
       <td style="color:#8b949e;font-size:0.8rem">${esc(r.submittedAt)}</td>
       <td style="color:#8b949e">${esc(r.felhasznaltIdo??'—')}</td>
       <td style="color:#22c55e;font-weight:700">${r.helyes}</td>
@@ -348,7 +395,7 @@ function renderTable() {
       <td style="color:#ef4444;font-weight:700">${r.helytelen}</td>
       <td style="color:#8b949e;font-weight:700">${r.ures}</td>
       <td style="color:#c9d1d9;font-weight:700;white-space:nowrap">${pontCella(r)}</td>
-      <td><span class="pct-badge ${cls}">${pct}%</span> <span style="font-weight:800;font-size:1rem;color:${gradeColor(grade)};margin-left:4px">${grade}</span></td>
+      <td><span class="pct-badge ${cls}">${pct}%</span> ${verdikt}</td>
       <td><button class="btn-detail" onclick="toggleDetail(${r.id})"><i class="fas fa-eye"></i> Részletek</button></td>`;
     tbody.appendChild(tr);
   });
@@ -452,17 +499,22 @@ function toggleDetail(id) {
   const pct = r.szazalek;
   const cls = pct>=60?'pct-pass':pct>=40?'pct-mid':'pct-fail';
   const grade = calcGrade(pct);
-  const gColor = gradeColor(grade);
+  // OSZTV: sikeres / nem sikeres (60%-tól), gyakorlás: nincs minősítés; szakmai vizsga és régi sor: jegyskála
+  const jegyes = r.mod !== 'osztv' && r.mod !== 'gyakorlas';
+  const siker = sikeres(r);
+  const gColor = jegyes ? gradeColor(grade) : siker === null ? '#8b949e' : siker ? '#22c55e' : '#ef4444';
+  const minosites = jegyes ? grade : siker === null ? 'gyakorlás' : siker ? 'sikeres' : 'nem sikeres';
   const panel = document.getElementById('detail-panel');
   panel.innerHTML = `
     <div class="detail-header">
       <div>
         <div class="detail-name"><i class="fas fa-user" style="color:#58a6ff;margin-right:6px"></i>${esc(r.nev)}</div>
-        <div class="detail-meta">${esc(r.submittedAt)} &nbsp;·&nbsp; ${esc(r.felhasznaltIdo??'—')}</div>
+        <div class="detail-meta">${esc(r.submittedAt)} &nbsp;·&nbsp; ${esc(r.felhasznaltIdo??'—')}${MODOK[r.mod] ? ` &nbsp;·&nbsp; ${MODOK[r.mod].nev}` : ''}${r.email ? ' &nbsp;·&nbsp; belépve' : ''}</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
         <span class="pct-badge ${cls}" style="font-size:0.95rem;padding:5px 14px">${pct}%</span>
-        <div style="width:40px;height:40px;border-radius:50%;border:3px solid ${gColor};display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:${gColor};">${grade}</div>
+        ${jegyes ? `<div style="width:40px;height:40px;border-radius:50%;border:3px solid ${gColor};display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:${gColor};">${grade}</div>`
+          : `<span class="verdikt" style="color:${gColor};font-size:0.95rem">${minosites}</span>`}
         <button class="btn-close-detail" onclick="toggleDetail(${r.id})"><i class="fas fa-times"></i> Bezárás</button>
       </div>
     </div>
@@ -472,10 +524,10 @@ function toggleDetail(id) {
       <div class="stat-chip bad"><strong>${r.helytelen}</strong>Helytelen</div>
       <div class="stat-chip empty"><strong>${r.ures}</strong>Üres</div>
       ${(p => p ? `<div class="stat-chip"><strong>${pontSzoveg(p.sz)} / ${p.max}</strong>Pont</div>` : '')(pontok(r, valaszok))}
-      <div class="stat-chip" style="border-color:${gColor}33;"><strong style="color:${gColor}">${grade}</strong>Érdemjegy</div>
+      <div class="stat-chip" style="border-color:${gColor}33;"><strong style="color:${gColor}">${minosites}</strong>${jegyes ? 'Érdemjegy' : 'Minősítés'}</div>
     </div>
     <div style="font-size:0.72rem;color:#6b7280;margin-bottom:14px;padding:6px 10px;background:#0d1117;border-radius:6px;border:1px solid #21262d;">
-      Ponthatárok: &nbsp; <span style="color:#ef4444">1 &lt;40%</span> &nbsp;·&nbsp; <span style="color:#fb923c">2 ≥40%</span> &nbsp;·&nbsp; <span style="color:#f59e0b">3 ≥55%</span> &nbsp;·&nbsp; <span style="color:#86efac">4 ≥70%</span> &nbsp;·&nbsp; <span style="color:#22c55e">5 ≥85%</span>
+      ${r.mod === 'osztv' ? 'OSZTV: 60%-tól sikeres (egész százalék, lefelé kerekítve)' : r.mod === 'gyakorlas' ? 'Szabad gyakorlás: nincs minősítés' : `Ponthatárok: &nbsp; <span style="color:#ef4444">1 &lt;40%</span> &nbsp;·&nbsp; <span style="color:#fb923c">2 ≥40%</span> &nbsp;·&nbsp; <span style="color:#f59e0b">3 ≥55%</span> &nbsp;·&nbsp; <span style="color:#86efac">4 ≥70%</span> &nbsp;·&nbsp; <span style="color:#22c55e">5 ≥85%</span>`}
     </div>
     ${topicHtml}
     <div style="font-size:0.75rem;color:#8b949e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Kérdésenkénti válaszok &nbsp;<span style="color:#22c55e;font-weight:400">zöld = helyes válasz</span> &nbsp;·&nbsp; <span style="color:#ef4444;font-weight:400">piros = tanuló téves választása</span></div>
@@ -503,6 +555,7 @@ function handleJSONFile(e) {
         valasz:        Array.isArray(v.valasz)         ? v.valasz.join(', ')         : (v.valasz         ?? v.Valasz         ?? null),
         helyes_valasz: Array.isArray(v.helyes_valasz)  ? v.helyes_valasz.join(', ')  : (v.helyes_valasz  ?? v.Helyes_valasz  ?? ''),
         eredmeny:      v.eredmeny      ?? v.Eredmeny      ?? '',
+        tipus:         v.tipus         ?? v.Tipus         ?? null,
         pontszam:      szamVagyNull(v.pontszam ?? v.Pontszam),
         max_pont:      maxPontVagyNull(v.max_pont ?? v.Max_pont)
       }));
@@ -519,6 +572,7 @@ function handleJSONFile(e) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nev: data.nev,
+          mod: MODOK[data.mod] ? data.mod : null,
           datum: data.datum || new Date().toLocaleString('hu-HU'),
           felhasznaltIdo: data.felhasznalt_ido || data.felhasznaltIdo || null,
           eredmeny: {
@@ -526,7 +580,10 @@ function handleJSONFile(e) {
             helytelen: teljes ? kategoriak.helytelen : (data.eredmeny.helytelen ?? 0),
             ures:      teljes ? kategoriak.üres : (data.eredmeny.ures ?? 0),
             osszesen,
-            szazalek: data.eredmeny.szazalek ?? 0
+            szazalek: Math.max(0, Math.floor(Number(data.eredmeny.szazalek) || 0)),
+            szerzettPont: szamVagyNull(data.eredmeny.szerzett_pont ?? data.eredmeny.szerzettPont),
+            maxPont: szamVagyNull(data.eredmeny.max_pont ?? data.eredmeny.maxPont),
+            reszleges: teljes ? kategoriak['részleges'] : (Number.isInteger(data.eredmeny.reszleges) ? data.eredmeny.reszleges : null)
           },
           valaszok
         })

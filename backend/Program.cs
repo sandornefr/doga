@@ -2437,14 +2437,40 @@ app.MapPost("/api/chat", (HttpContext ctx, ChatSendRequest req, Database db) =>
 
 // ── Távközlési technikus vizsga ───────────────────────────────────────────────
 
-app.MapPost("/api/tavolkozles/submit", (TavolkozlesSubmitRequest req, Database db) =>
+app.MapPost("/api/tavolkozles/submit", (HttpContext ctx, TavolkozlesSubmitRequest req, Database db) =>
 {
-    if (string.IsNullOrWhiteSpace(req.Nev))
+    // Réka (2026-12-13): az eredmény mindig jusson el a tanárhoz. Belépett tanulónál a név és az email
+    // a fiókból jön (így látja a saját fejlődését); belépés nélkül a beírt névvel mentjük.
+    var nev = (req.Nev ?? "").Trim();
+    string? email = null;
+    var (valid, identity, _) = InspectAuthContext(ctx);
+    if (valid)
+    {
+        var u = db.GetUserByEmail(identity);
+        if (u != null && u.Szerep == "tanulo" && identity is not ("tesztelek@kkszki.hu" or "bot@kkszki.hu"))
+        {
+            email = u.Email.Trim().ToLowerInvariant();
+            var fiokNev = $"{u.Vezeteknev} {u.Keresztnev}".Trim();
+            if (fiokNev.Length > 0) nev = fiokNev;
+        }
+    }
+    if (string.IsNullOrWhiteSpace(nev))
         return Results.BadRequest(new { error = "Nev megadása kötelező" });
+    if (nev.Length > 80) nev = nev[..80];
+    if (req.Eredmeny == null) return Results.BadRequest(new { error = "Eredmény hiányzik" });
+    var mod = req.Mod is "vizsga" or "osztv" or "gyakorlas" ? req.Mod : null;
     var valaszokJson = JsonSerializer.Serialize(req.Valaszok ?? new List<TavolkozlesValaszDto>(),
         new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
-    var id = db.SaveTavolkozlesResult(req, valaszokJson);
-    return Results.Ok(new { id });
+    var id = db.SaveTavolkozlesResult(req, valaszokJson, nev, email, mod);
+    return Results.Ok(new { id, fiokhoz = email != null });
+});
+
+// A belépett tanuló saját (belépve kitöltött) Távközlés-eredményei – a fejlődése
+app.MapGet("/api/tavolkozles/sajat", (HttpContext ctx, Database db) =>
+{
+    var (valid, identity, _) = InspectAuthContext(ctx);
+    if (!valid) return Results.Unauthorized();
+    return Results.Ok(db.GetTavolkozlesResults(identity));
 });
 
 app.MapGet("/api/tavolkozles/results", (HttpContext ctx, Database db) =>

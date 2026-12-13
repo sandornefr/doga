@@ -209,6 +209,13 @@ public partial class Database
                 submitted_at    TEXT DEFAULT (datetime('now','localtime'))
             );
         ");
+        // Távközlés (2026-12-13, Réka): mód, pontszám, belépett tanulónál a fiók (email) is
+        try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN email TEXT"); } catch { }
+        try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN mod TEXT"); } catch { }
+        try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN szerzett_pont REAL"); } catch { }
+        try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN max_pont REAL"); } catch { }
+        try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN reszleges INTEGER"); } catch { }
+        Exec(conn, "CREATE INDEX IF NOT EXISTS idx_tavolkozles_email ON tavolkozles_results(email)");
         try { Exec(conn, "ALTER TABLE submissions ADD COLUMN subject TEXT"); } catch { }
         try { Exec(conn, "ALTER TABLE progress ADD COLUMN mode TEXT DEFAULT 'gyakorlo'"); } catch { }
         try { Exec(conn, "ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0"); } catch { }
@@ -1436,9 +1443,10 @@ public partial class Database
     private static readonly HashSet<string> VegzosEvfolyamok = new() { "13", "2/14" };
 
     // Tanuló-azonosítóhoz (email) kötött adatok táblánként – végzős törlésekor mind törlődik.
-    // (tavolkozles_results csak nevet tárol, emailt nem, ezért nem törölhető biztonságosan.)
+    // (tavolkozles_results: csak a belépve kitöltött sorokban van email – azok törlődnek; a belépés nélküli, beírt nevű sorok nem köthetők tanulóhoz.)
     private static readonly (string Tabla, string Oszlop)[] TanuloAdatTablak =
     {
+        ("tavolkozles_results",       "email"),
         ("submissions",               "email"),
         ("progress",                  "email"),
         ("progress_javitas",          "email"),   // WEB újrabeadás: javítás-események
@@ -4162,14 +4170,14 @@ public partial class Database
     }
 
     // ── Távközlési technikus vizsga ───────────────────────────────────────────
-    public int SaveTavolkozlesResult(TavolkozlesSubmitRequest req, string valaszokJson)
+    public int SaveTavolkozlesResult(TavolkozlesSubmitRequest req, string valaszokJson, string nev, string? email, string? mod)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"INSERT INTO tavolkozles_results
-            (nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json)
-            VALUES ($nev,$datum,$ido,$helyes,$helytelen,$ures,$osszesen,$szazalek,$valaszok)";
-        cmd.Parameters.AddWithValue("$nev",       req.Nev.Trim());
+            (nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json,email,mod,szerzett_pont,max_pont,reszleges)
+            VALUES ($nev,$datum,$ido,$helyes,$helytelen,$ures,$osszesen,$szazalek,$valaszok,$email,$mod,$szerzett,$maxpont,$reszleges)";
+        cmd.Parameters.AddWithValue("$nev",       nev);
         cmd.Parameters.AddWithValue("$datum",     req.Datum ?? DateTime.Now.ToString("yyyy.MM.dd. HH:mm"));
         cmd.Parameters.AddWithValue("$ido",       (object?)req.FelhasznaltIdo ?? DBNull.Value);
         cmd.Parameters.AddWithValue("$helyes",    req.Eredmeny.Helyes);
@@ -4178,24 +4186,31 @@ public partial class Database
         cmd.Parameters.AddWithValue("$osszesen",  req.Eredmeny.Osszesen);
         cmd.Parameters.AddWithValue("$szazalek",  req.Eredmeny.Szazalek);
         cmd.Parameters.AddWithValue("$valaszok",  valaszokJson);
+        cmd.Parameters.AddWithValue("$email",     (object?)email ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$mod",       (object?)mod ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$szerzett",  (object?)req.Eredmeny.SzerzettPont ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$maxpont",   (object?)req.Eredmeny.MaxPont ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$reszleges", (object?)req.Eredmeny.Reszleges ?? DBNull.Value);
         cmd.ExecuteNonQuery();
         using var idCmd = conn.CreateCommand();
         idCmd.CommandText = "SELECT last_insert_rowid()";
         return (int)(long)idCmd.ExecuteScalar()!;
     }
 
-    public List<TavolkozlesResultItem> GetTavolkozlesResults()
+    // email == null: mind (tanári nézet); különben csak az adott tanuló belépve kitöltött sorai
+    public List<TavolkozlesResultItem> GetTavolkozlesResults(string? email = null)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = @"SELECT id,nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json,submitted_at
-            FROM tavolkozles_results ORDER BY submitted_at DESC";
+        cmd.CommandText = @"SELECT id,nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json,submitted_at,
+                   email,mod,szerzett_pont,max_pont,reszleges
+            FROM tavolkozles_results"
+            + (email != null ? " WHERE LOWER(email) = LOWER($email)" : "")
+            + " ORDER BY id DESC";
+        if (email != null) cmd.Parameters.AddWithValue("$email", email.Trim());
         using var r = cmd.ExecuteReader();
         var list = new List<TavolkozlesResultItem>();
         while (r.Read())
-        {
-            var valaszokJson = r.IsDBNull(9) ? "[]" : r.GetString(9);
-            var (szerzett, maxPont) = TavolkozlesPontok(valaszokJson);
             list.Add(new TavolkozlesResultItem
             {
                 Id            = r.GetInt32(0),
@@ -4203,60 +4218,19 @@ public partial class Database
                 Datum         = r.GetString(2),
                 FelhasznaltIdo = r.IsDBNull(3) ? null : r.GetString(3),
                 Helyes        = r.GetInt32(4),
-                Reszleges     = TavolkozlesReszlegesDarab(valaszokJson),
                 Helytelen     = r.GetInt32(5),
                 Ures          = r.GetInt32(6),
                 Osszesen      = r.GetInt32(7),
                 Szazalek      = r.GetInt32(8),
-                SzerzettPont  = szerzett,
-                MaxPont       = maxPont,
-                ValaszokJson  = valaszokJson,
-                SubmittedAt   = r.GetString(10)
+                ValaszokJson  = r.IsDBNull(9) ? "[]" : r.GetString(9),
+                SubmittedAt   = r.IsDBNull(10) ? "" : r.GetString(10),
+                Email         = r.IsDBNull(11) ? null : r.GetString(11),
+                Mod           = r.IsDBNull(12) ? null : r.GetString(12),
+                SzerzettPont  = r.IsDBNull(13) ? null : r.GetDouble(13),
+                MaxPont       = r.IsDBNull(14) ? null : r.GetDouble(14),
+                Reszleges     = r.IsDBNull(15) ? null : r.GetInt32(15)
             });
-        }
         return list;
-    }
-
-    private static int TavolkozlesReszlegesDarab(string valaszokJson)
-    {
-        try
-        {
-            using var doc = JsonDocument.Parse(valaszokJson);
-            if (doc.RootElement.ValueKind != JsonValueKind.Array) return 0;
-            return doc.RootElement.EnumerateArray().Count(v =>
-                v.ValueKind == JsonValueKind.Object &&
-                ((v.TryGetProperty("eredmeny", out var eredmeny) && eredmeny.ValueKind != JsonValueKind.Null) ||
-                    v.TryGetProperty("Eredmeny", out eredmeny)) &&
-                eredmeny.ValueKind == JsonValueKind.String && eredmeny.GetString() == "részleges");
-        }
-        catch (JsonException) { return 0; }
-    }
-
-    // A kérdésenkénti pontok összege: tört érték, a kérdés pontértékével súlyozva (Réka, 2026-12-12).
-    // Ha bármelyik válaszból hiányzik a pont (régi beküldés), null – ilyenkor csak a százalék ismert.
-    private static (double? Szerzett, int? Max) TavolkozlesPontok(string valaszokJson)
-    {
-        try
-        {
-            using var doc = JsonDocument.Parse(valaszokJson);
-            if (doc.RootElement.ValueKind != JsonValueKind.Array) return (null, null);
-            double szerzett = 0;
-            int max = 0, db = 0;
-            foreach (var v in doc.RootElement.EnumerateArray())
-            {
-                if (v.ValueKind != JsonValueKind.Object ||
-                    !v.TryGetProperty("pontszam", out var p) || p.ValueKind != JsonValueKind.Number ||
-                    !v.TryGetProperty("max_pont", out var m) || m.ValueKind != JsonValueKind.Number ||
-                    !m.TryGetInt32(out var mp) || mp <= 0 || mp > 100)
-                    return (null, null);
-                szerzett += Math.Clamp(p.GetDouble(), 0, mp);
-                max += mp;
-                db++;
-            }
-            return db == 0 ? (null, null) : (Math.Round(szerzett, 1), max);
-        }
-        // hibás/hiányos pontpár (pl.: null vagy szöveges max_pont) → a régi, pont nélküli nézet (ChatGPT 557/ec)
-        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException) { return (null, null); }
     }
     // ── Ágazati leaderboard ─────────────────────────────────────────────────
     public List<AgazatiTaskRank> GetAgazatiLeaderboard(string myEmail, string? osztaly, string? csoport, string? evfolyam)

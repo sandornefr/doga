@@ -180,6 +180,26 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .btn-ellenoriz{padding:9px 16px;background:#0d1117;border:2px solid #1f6feb;border-radius:8px;color:#58a6ff;font:inherit;font-weight:700;cursor:pointer;}
 .btn-ellenoriz:disabled{border-color:#30363d;color:#484f58;cursor:not-allowed;}
 
+/* Belépés, saját eredmények, küldés állapota (Réka, 2026-12-13) */
+.belepve{display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:#c9d1d9;}
+.belepve>i{color:#22c55e;font-size:1.1rem;margin-top:2px;}
+.name-megj{font-size:0.8rem;color:#8b949e;margin-top:8px;line-height:1.45;}
+.name-megj a{color:#58a6ff;}
+.sajat-wrap{margin-top:22px;padding-top:18px;border-top:1px solid #30363d;}
+.sajat-osszeg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.sajat-osszeg span{font-size:0.8rem;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:6px 10px;color:#c9d1d9;}
+.sajat-osszeg .fel{color:#22c55e;}.sajat-osszeg .le{color:#ef4444;}
+.sajat-lista{max-height:240px;overflow-y:auto;border:1px solid #30363d;border-radius:10px;}
+.sajat-sor{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;padding:8px 12px;background:none;border:0;border-bottom:1px solid #21262d;color:#c9d1d9;font:inherit;font-size:0.82rem;text-align:left;cursor:pointer;}
+.sajat-sor:hover{background:#1c2128;}
+.sajat-ok{color:#22c55e;font-weight:700;}.sajat-nem{color:#ef4444;font-weight:700;}.sajat-gy{color:#8b949e;}
+.sajat-reszlet{padding:8px 12px 12px;font-size:0.8rem;line-height:1.45;background:#0d1117;border-bottom:1px solid #21262d;color:#c9d1d9;}
+.sajat-reszlet .hiba{margin:8px 0;}
+.sajat-reszlet .hiba-v{color:#8b949e;}
+.kuldes-allapot{font-size:0.85rem;margin-top:10px;color:#8b949e;}
+.kuldes-allapot.ok{color:#22c55e;}.kuldes-allapot.hiba{color:#fbbf24;}
+.kuldes-allapot button{margin-left:8px;padding:3px 10px;background:#0d1117;border:1px solid #fbbf24;border-radius:6px;color:#fbbf24;font:inherit;cursor:pointer;}
+
 @media(max-width:500px){
   .topic-grid{grid-template-columns:1fr;}
   .mod-valaszto{grid-template-columns:1fr;}
@@ -227,6 +247,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
     </div>
 
     <button class="btn-start" onclick="startQuiz()"><i class="fas fa-play" style="margin-right:8px"></i><span id="btn-start-szoveg">Teszt indítása</span></button>
+    <div class="sajat-wrap" id="sajat-wrap" hidden></div>
   </div>
 </div>
 
@@ -291,6 +312,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
       <div style="font-size:0.85rem;color:#8b949e;margin-bottom:4px" id="result-name"></div>
       <div class="result-pct" id="result-pct">—</div>
       <div class="result-label" id="result-label"></div>
+      <div class="kuldes-allapot" id="kuldes-allapot"></div>
     </div>
     <div class="result-stats" style="grid-template-columns:repeat(5,1fr);">
       <div class="stat-box">
@@ -335,7 +357,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
   </div>
 </div>
 
-<script src="vizsgaszabaly.js?v=1"></script>
+<script src="vizsgaszabaly.js?v=2"></script>
 <script>
 'use strict';
 
@@ -3383,6 +3405,16 @@ let answers = [];
 let timerInterval = null;
 let secondsLeft = 60 * 60;
 let studentName = '';
+// Belépett tanuló (a portálról jön): a név a fiókból, az eredmény a fiókjához is mentődik, és látja a korábbiakat.
+// Belépés nélkül a beírt névvel küldjük – az eredmény így is eljut a tanárhoz (Réka, 2026-12-13).
+const BELEPETT = (() => {
+  try {
+    const u = JSON.parse(sessionStorage.getItem('kandoUser') || 'null');
+    return u && u.szerep === 'tanulo' && u.token && u.nev ? u : null;
+  } catch { return null; }
+})();
+let SAJAT = [];
+const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let ellenorizve = [];
 let secondsUsed = 0;
 
@@ -3430,6 +3462,7 @@ function renderIntro() {
 }
 
 document.querySelectorAll('.mod-gomb').forEach(b => b.addEventListener('click', () => { MOD = b.dataset.mod; renderIntro(); }));
+belepesBeallit();
 document.getElementById('db-valaszto').addEventListener('click', e => {
   const b = e.target.closest('.db-gomb'); if (!b) return;
   gyakDb = Number(b.dataset.db); renderIntro();
@@ -3462,14 +3495,14 @@ function shuffle(arr) {
 function startQuiz() {
   const inp = document.getElementById('student-name');
   const err = document.getElementById('name-error');
-  studentName = inp.value.trim();
+  studentName = BELEPETT ? BELEPETT.nev : inp.value.trim();
   if (!studentName) {
     inp.classList.add('error');
     err.classList.add('show');
     inp.focus();
     return;
   }
-  inp.classList.remove('error');
+  if (inp) inp.classList.remove('error');
   err.classList.remove('show');
   if (MOD === 'gyakorlas' && !gyakTemak.length) {
     document.getElementById('tema-error').classList.add('show');
@@ -3511,6 +3544,92 @@ function startQuiz() {
 function restartQuiz() {
   document.getElementById('screen-result').style.display = 'none';
   document.getElementById('screen-intro').style.display = 'flex';
+  if (BELEPETT) sajatBetolt();
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// BELÉPÉS ÉS SAJÁT EREDMÉNYEK
+// ════════════════════════════════════════════════════════════════════════════
+function belepesBeallit() {
+  const wrap = document.querySelector('.name-wrap');
+  if (BELEPETT) {
+    wrap.innerHTML = `<div class="belepve"><i class="fas fa-circle-check"></i><div>Belépve: <strong>${escH(BELEPETT.nev)}</strong>`
+      + `<div class="name-megj" style="margin-top:2px">Az eredményed a fiókodhoz mentődik, és a tanárod is látja. <a href="../portal.html">Vissza a portálra</a></div></div></div>`
+      + `<div class="name-error" id="name-error"></div>`;
+    sajatBetolt();
+  } else {
+    wrap.insertAdjacentHTML('beforeend', `<div class="name-megj"><i class="fas fa-paper-plane"></i> Az eredményed belépés nélkül is eljut a tanárodhoz. `
+      + `Ha az iskolai fiókoddal <a href="../login.html">belépsz</a>, a korábbi eredményeidet és a fejlődésedet is látod.</div>`);
+  }
+}
+
+async function sajatBetolt() {
+  const doboz = document.getElementById('sajat-wrap');
+  try {
+    const r = await fetch(`${BACKEND}/api/tavolkozles/sajat`, { headers: { Authorization: `Bearer ${BELEPETT.token}` } });
+    if (!r.ok) throw new Error(r.status);
+    SAJAT = await r.json();
+  } catch {
+    doboz.hidden = false;
+    doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">Most nem sikerült betölteni a korábbi eredményeidet.</div>';
+    return;
+  }
+  sajatRajzol();
+}
+
+function sajatErtekeles(r) {
+  const m = SZABALY.modok[r.mod];
+  if (!m || r.mod === 'gyakorlas') return '<span class="sajat-gy">gyakorlás</span>';
+  return r.szazalek >= m.kuszob ? '<span class="sajat-ok">sikeres</span>' : '<span class="sajat-nem">nem sikeres</span>';
+}
+
+function sajatRajzol() {
+  const doboz = document.getElementById('sajat-wrap');
+  doboz.hidden = false;
+  if (!SAJAT.length) {
+    doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">Még nincs mentett kitöltésed. Az első után itt látod a fejlődésedet.</div>';
+    return;
+  }
+  const osszeg = ['osztv', 'vizsga', 'gyakorlas'].map(m => {
+    const s = SAJAT.filter(r => r.mod === m);           // a legújabb elöl
+    if (!s.length) return '';
+    const legjobb = Math.max(...s.map(r => r.szazalek));
+    const irany = s.length < 2 ? '' : s[0].szazalek > s[1].szazalek ? ' <i class="fas fa-arrow-trend-up fel" title="javult"></i>'
+      : s[0].szazalek < s[1].szazalek ? ' <i class="fas fa-arrow-trend-down le" title="romlott"></i>' : '';
+    return `<span><strong>${escH(SZABALY.modok[m].nev)}</strong>: ${s.length} kitöltés · utolsó ${s[0].szazalek}%${irany} · legjobb ${legjobb}%</span>`;
+  }).join('');
+  const sorok = SAJAT.map((r, i) => {
+    const pont = r.szerzettPont != null && r.maxPont ? `${huSzam(r.szerzettPont)} / ${huSzam(r.maxPont)} p · ` : '';
+    const mod = SZABALY.modok[r.mod] ? SZABALY.modok[r.mod].nev : 'korábbi teszt';
+    return `<button type="button" class="sajat-sor" data-i="${i}"><span>${escH(r.datum)} · ${escH(mod)}</span>`
+      + `<span>${pont}<strong>${r.szazalek}%</strong></span>${sajatErtekeles(r)}</button>`
+      + `<div class="sajat-reszlet" id="sajat-r-${i}" hidden></div>`;
+  }).join('');
+  doboz.innerHTML = `<div class="mod-label">Korábbi eredményeim <span style="text-transform:none;letter-spacing:0;font-weight:400">– kattints egy sorra: mit rontottál el?</span></div>`
+    + (osszeg ? `<div class="sajat-osszeg">${osszeg}</div>` : '') + `<div class="sajat-lista">${sorok}</div>`;
+  doboz.querySelectorAll('.sajat-sor').forEach(b => b.addEventListener('click', () => sajatReszlet(+b.dataset.i)));
+}
+
+function valaszSzoveg(v, tipus) {
+  if (v == null || v === '') return '(nem válaszolt)';
+  let x = v;
+  if (typeof v === 'string' && v.startsWith('[')) { try { x = JSON.parse(v); } catch { /* marad szöveg */ } }
+  return Array.isArray(x) ? x.join(tipus === 'ranking' ? ' → ' : '; ') : String(x);
+}
+
+function sajatReszlet(i) {
+  const el = document.getElementById(`sajat-r-${i}`);
+  if (!el.hidden) { el.hidden = true; return; }
+  let v = [];
+  try { v = JSON.parse(SAJAT[i].valaszokJson || '[]'); } catch { /* üres */ }
+  const rossz = v.map((x, k) => ({ ...x, k })).filter(x => x.eredmeny !== 'helyes');
+  el.innerHTML = !v.length ? 'Ehhez a kitöltéshez nincs mentett válasz.'
+    : !rossz.length ? '<span class="sajat-ok">Minden kérdésre teljes pontot kaptál.</span>'
+    : rossz.map(x => `<div class="hiba"><strong>${x.k + 1}. ${escH(x.kerdes)}</strong>`
+        + (x.pontszam != null && (x.max_pont ?? x.maxPont) ? ` <span class="hiba-v">(${huSzam(x.pontszam)} / ${huSzam(x.max_pont ?? x.maxPont)} pont)</span>` : '')
+        + `<div class="hiba-v">Te: ${escH(valaszSzoveg(x.valasz, x.tipus))}</div>`
+        + `<div>Helyes: ${escH(valaszSzoveg(x.helyesValasz ?? x.helyes_valasz, x.tipus))}</div></div>`).join('');
+  el.hidden = false;
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -3737,15 +3856,20 @@ function gyakVisszajelzes(q, container) {
 // Szabad gyakorlás: a tanuló lássa, hogyan jött ki a pont (Réka, 2026-12-13)
 function pontMagyarazat(q, ans, pts) {
   const ossz = `${huSzam(pts)} / ${q.points} pont`;
+  // ha a rész nem pontos tizedes (pl.: 4/3), törtként írjuk, és megmondjuk, hogy csak a végén kerekítünk
+  const pontos = n => Math.abs(q.points * 10 / n - Math.round(q.points * 10 / n)) < 1e-9;
+  const kerekit = ' A kérdés pontját a végén egy tizedesre kerekítjük.';
   if (q.type === 'multiple') {
-    const resz = huSzam(q.points / q.ans.length);
+    const n = q.ans.length, tort = !pontos(n);
+    const resz = tort ? `${q.points}/${n}` : huSzam(q.points / n);
     const jo = (ans || []).filter(a => q.ans.includes(a)).length, rossz = (ans || []).length - jo;
-    return `A kérdés ${q.points} pontos, ${q.ans.length} helyes válasszal: jó jelölésenként +${resz}, rossz jelölésenként −${resz} pont `
-      + `(a kérdés pontja nem lehet negatív). Most ${jo} jó és ${rossz} rossz jelölés: ${ossz}.`;
+    return `A kérdés ${q.points} pontos, ${n} helyes válasszal: jó jelölésenként +${resz}, rossz jelölésenként −${resz} pont `
+      + `(a kérdés pontja nem lehet negatív).${tort ? kerekit : ''} Most ${jo} jó és ${rossz} rossz jelölés: ${ossz}.`;
   }
   if (q.type === 'ranking') {
     const jo = (ans || []).filter((x, i) => x === q.ans[i]).length;
-    return `A kérdés ${q.points} pontos, a pont a jó helyre tett elemek arányában jár. Most ${jo} / ${q.ans.length} jó helyen: ${ossz}.`;
+    return `A kérdés ${q.points} pontos, a pont a jó helyre tett elemek arányában jár.${pontos(q.ans.length) ? '' : kerekit} `
+      + `Most ${jo} / ${q.ans.length} jó helyen: ${ossz}.`;
   }
   return `A kérdés ${q.points} pontos (az összetettsége szerint); csak a helyes válasz ér pontot: ${ossz}.`;
 }
@@ -3861,6 +3985,9 @@ function finishQuiz() {
 }
 
 async function submitToBackend() {
+  const allapot = document.getElementById('kuldes-allapot');
+  allapot.className = 'kuldes-allapot';
+  allapot.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Az eredmény küldése a tanárodnak…';
   try {
     const totalPts = shuffledQuestions.reduce((s, q) => s + q.points, 0);
     const fmtVal = v => Array.isArray(v) ? JSON.stringify(v) : (v ?? null);
@@ -3875,9 +4002,9 @@ async function submitToBackend() {
       };
     });
     const earned = pontOsszeg(valaszok.map(v => v.pontszam));
-    await fetch(`${BACKEND}/api/tavolkozles/submit`, {
+    const res = await fetch(`${BACKEND}/api/tavolkozles/submit`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(BELEPETT ? { Authorization: `Bearer ${BELEPETT.token}` } : {}) },
       body: JSON.stringify({
         nev: studentName,
         mod: MOD,
@@ -3895,7 +4022,15 @@ async function submitToBackend() {
         valaszok
       })
     });
-  } catch { /* silent */ }
+    if (!res.ok) throw new Error(res.status);
+    allapot.className = 'kuldes-allapot ok';
+    allapot.innerHTML = '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.' + (BELEPETT ? ' A fiókodba is mentettük.' : '');
+  } catch {
+    allapot.className = 'kuldes-allapot hiba';
+    allapot.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Nem sikerült elküldeni az eredményt.'
+      + '<button type="button" onclick="submitToBackend()">Újraküldés</button>'
+      + '<div>Ha most sem megy, töltsd le az eredményt (lent), és add oda a tanárodnak.</div>';
+  }
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -3921,7 +4056,7 @@ function showResult() {
   });
 
   const earned = pontOsszeg(pontok);
-  // Réka (D12-69): egész százalék, lefelé kerekítve, és ez dönt – a központi rendszerek sem kerekítenek felfelé (39,9% → 39%)
+  // Réka (D12-69) tanári szabálya: egész százalék, lefelé kerekítve, és ez dönt – felfelé nem kerekítünk (39,9% → 39%)
   const pct = szazalekLe(earned, totalPts);
   const kuszob = SZABALY.modok[MOD].kuszob;
   const ertekel = MOD !== 'gyakorlas';
