@@ -71,7 +71,7 @@ tr:hover td{background:#161b22;}
 .detail-panel{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;margin-bottom:32px;display:none;}
 .detail-panel.open{display:block;}
 .detail-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:10px;flex-wrap:wrap;}
-.detail-name{font-size:1.05rem;font-weight:700;}
+.detail-name{font-size:1.05rem;font-weight:700;overflow-wrap:anywhere;}
 .detail-meta{font-size:0.78rem;color:#8b949e;margin-top:3px;}
 .btn-close-detail{padding:5px 12px;border-radius:6px;border:1px solid #30363d;background:transparent;color:#8b949e;cursor:pointer;font-size:0.78rem;white-space:nowrap;}
 .btn-close-detail:hover{border-color:#ef4444;color:#ef4444;}
@@ -304,6 +304,13 @@ function sikeres(r) {
   return m.kuszob === null ? null : r.szazalek >= m.kuszob;
 }
 
+// a lista és a részletek ugyanazt a színt adja: OSZTV a 60%-os határ szerint, a többi a 40/60-as sávok szerint
+function pctOsztaly(r) {
+  if (r.mod === 'osztv') return sikeres(r) ? 'pct-pass' : 'pct-fail';
+  const p = r.szazalek;
+  return p >= 60 ? 'pct-pass' : p >= 40 ? 'pct-mid' : 'pct-fail';
+}
+
 function calcGrade(pct) {
   if (pct >= 85) return 5;
   if (pct >= 70) return 4;
@@ -375,8 +382,7 @@ function renderTable() {
   sorted.forEach((r, i) => {
     const pct = r.szazalek;
     const siker = sikeres(r);
-    const cls = r.mod === 'osztv' ? (siker ? 'pct-pass' : 'pct-fail') : r.mod === 'gyakorlas' ? 'pct-mid'
-      : pct>=60?'pct-pass':pct>=40?'pct-mid':'pct-fail';
+    const cls = pctOsztaly(r);
     const grade = calcGrade(pct);
     // OSZTV: csak sikeres / nem sikeres (60%); gyakorlás: nincs minősítés; szakmai vizsga és régi sor: a jegyskála (40%-tól 2-es)
     const verdikt = r.mod === 'osztv'
@@ -387,7 +393,7 @@ function renderTable() {
     const tr = document.createElement('tr');
     const importBadge = r.imported ? '<span class="imported-badge"><i class="fas fa-file-import"></i> Importált</span>' : '';
     tr.innerHTML = `
-      <td><span style="color:#6b7280;margin-right:6px">${i+1}</span><strong>${esc(r.nev)}</strong>${fiokJel}${modBadge(r)}${importBadge}</td>
+      <td><span style="color:#6b7280;margin-right:6px">${i+1}</span><strong style="overflow-wrap:anywhere">${esc(r.nev)}</strong>${fiokJel}${modBadge(r)}${importBadge}</td>
       <td style="color:#8b949e;font-size:0.8rem">${esc(r.submittedAt)}</td>
       <td style="color:#8b949e">${esc(r.felhasznaltIdo??'—')}</td>
       <td style="color:#22c55e;font-weight:700">${r.helyes}</td>
@@ -497,7 +503,7 @@ function toggleDetail(id) {
   }).join('');
 
   const pct = r.szazalek;
-  const cls = pct>=60?'pct-pass':pct>=40?'pct-mid':'pct-fail';
+  const cls = pctOsztaly(r);
   const grade = calcGrade(pct);
   // OSZTV: sikeres / nem sikeres (60%-tól), gyakorlás: nincs minősítés; szakmai vizsga és régi sor: jegyskála
   const jegyes = r.mod !== 'osztv' && r.mod !== 'gyakorlas';

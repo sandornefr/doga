@@ -182,6 +182,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 
 /* Belépés, saját eredmények, küldés állapota (Réka, 2026-12-13) */
 .belepve{display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:#c9d1d9;}
+.belepve>div{min-width:0;}
+.belepve strong,#result-name,.sajat-sor>span{overflow-wrap:anywhere;}
 .belepve>i{color:#22c55e;font-size:1.1rem;margin-top:2px;}
 .name-megj{font-size:0.8rem;color:#8b949e;margin-top:8px;line-height:1.45;}
 .name-megj a{color:#58a6ff;}
@@ -200,10 +202,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .result-hatar{font-size:0.92rem;margin-top:6px;color:#8b949e;}
 .result-hatar.kozel{color:#fbbf24;font-weight:700;}.result-hatar.fent{color:#22c55e;}
 .sajat-hiany{color:#8b949e;font-weight:400;font-size:0.78rem;}
+.sajat-min{text-align:right;}
 .kuldes-allapot.ok{color:#22c55e;}.kuldes-allapot.hiba{color:#fbbf24;}
 .kuldes-allapot button{margin-left:8px;padding:3px 10px;background:#0d1117;border:1px solid #fbbf24;border-radius:6px;color:#fbbf24;font:inherit;cursor:pointer;}
 
 @media(max-width:500px){
+  .sajat-sor{grid-template-columns:1fr auto;}
+  .sajat-sor .sajat-min{grid-column:1/-1;text-align:left;}
   .topic-grid{grid-template-columns:1fr;}
   .mod-valaszto{grid-template-columns:1fr;}
   .result-stats{grid-template-columns:1fr 1fr;}
@@ -245,7 +250,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
     <div class="name-wrap">
       <div class="name-wrap-heading"><i class="fas fa-circle-exclamation"></i> A teszt kezdéséhez add meg a nevedet!</div>
       <label for="student-name"><i class="fas fa-user" style="margin-right:5px"></i>Teljes neved</label>
-      <input type="text" id="student-name" class="name-input" placeholder="pl.: Kovács János" autocomplete="name">
+      <input type="text" id="student-name" class="name-input" placeholder="pl.: Kovács János" autocomplete="name" maxlength="80">
       <div class="name-error" id="name-error">Kérjük, add meg a nevedet a teszt indítása előtt.</div>
     </div>
 
@@ -3418,6 +3423,7 @@ const BELEPETT = (() => {
   } catch { return null; }
 })();
 let SAJAT = [];
+let sajatFriss = false;   // a fiókos mentés után már frissítettük a listát – az Újrakezdés ne töltse újra (ne csukja be a lenyitott sort)
 const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let ellenorizve = [];
 let secondsUsed = 0;
@@ -3548,7 +3554,8 @@ function startQuiz() {
 function restartQuiz() {
   document.getElementById('screen-result').style.display = 'none';
   document.getElementById('screen-intro').style.display = 'flex';
-  if (BELEPETT) sajatBetolt();
+  if (BELEPETT && !sajatFriss) sajatBetolt();
+  sajatFriss = false;
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -3571,6 +3578,12 @@ async function sajatBetolt() {
   const doboz = document.getElementById('sajat-wrap');
   try {
     const r = await fetch(`${BACKEND}/api/tavolkozles/sajat`, { headers: { Authorization: `Bearer ${BELEPETT.token}` } });
+    if (r.status === 401) {
+      doboz.hidden = false;
+      doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">A belépésed lejárt, ezért most nem látod a korábbi eredményeidet. '
+        + '<a href="../login.html">Lépj be újra</a>. Ha most kitöltöd a tesztet, az eredményed így is eljut a tanárodhoz.</div>';
+      return;
+    }
     if (!r.ok) throw new Error(r.status);
     SAJAT = await r.json();
   } catch {
@@ -3608,7 +3621,7 @@ function sajatRajzol() {
     const pont = r.szerzettPont != null && r.maxPont ? `${huSzam(r.szerzettPont)} / ${huSzam(r.maxPont)} p · ` : '';
     const mod = SZABALY.modok[r.mod] ? SZABALY.modok[r.mod].nev : 'korábbi teszt';
     return `<button type="button" class="sajat-sor" data-i="${i}"><span>${escH(r.datum)} · ${escH(mod)}</span>`
-      + `<span>${pont}<strong>${r.szazalek}%</strong></span>${sajatErtekeles(r)}</button>`
+      + `<span>${pont}<strong>${r.szazalek}%</strong></span><span class="sajat-min">${sajatErtekeles(r)}</span></button>`
       + `<div class="sajat-reszlet" id="sajat-r-${i}" hidden></div>`;
   }).join('');
   doboz.innerHTML = `<div class="mod-label">Korábbi eredményeim <span style="text-transform:none;letter-spacing:0;font-weight:400">– kattints egy sorra: mit rontottál el?</span></div>`
@@ -3620,7 +3633,8 @@ function valaszSzoveg(v, tipus) {
   if (v == null || v === '') return '(nem válaszolt)';
   let x = v;
   if (typeof v === 'string' && v.startsWith('[')) { try { x = JSON.parse(v); } catch { /* marad szöveg */ } }
-  return Array.isArray(x) ? x.join(tipus === 'ranking' ? ' → ' : '; ') : String(x);
+  if (Array.isArray(x)) return x.length ? x.join(tipus === 'ranking' ? ' → ' : '; ') : '(nem válaszolt)';
+  return String(x);
 }
 
 function sajatReszlet(i) {
@@ -4045,8 +4059,14 @@ async function submitToBackend() {
       })
     });
     if (!res.ok) throw new Error(res.status);
+    let nyugta = {};
+    try { nyugta = await res.json(); } catch { /* régi szerver: nincs nyugta */ }
     allapot.className = 'kuldes-allapot ok';
-    allapot.innerHTML = '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.' + (BELEPETT ? ' A fiókodba is mentettük.' : '');
+    // csak a szerver nyugtája alapján írjuk, hogy a fiókba is mentettük (lejárt belépésnél csak névvel mentődik)
+    allapot.innerHTML = '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.'
+      + (nyugta.fiokhoz === true ? ' A fiókodba is mentettük.'
+        : BELEPETT ? ' A belépésed lejárt, ezért a korábbi eredményeid közé nem került be. <a href="../login.html">Lépj be újra</a>, ha a következőt már a fiókodba mentenéd.' : '');
+    if (nyugta.fiokhoz === true) { sajatFriss = true; sajatBetolt(); }
   } catch {
     allapot.className = 'kuldes-allapot hiba';
     allapot.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Nem sikerült elküldeni az eredményt.'
