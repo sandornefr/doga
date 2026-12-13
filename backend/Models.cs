@@ -497,7 +497,8 @@ public class SzamonkeresMunkaItem
 public record TavolkozlesValaszDto(
     string Id, string Tema, string Kerdes,
     string? Valasz, string Helyes_valasz, string Eredmeny,
-    string? Tipus = null, double? Pontszam = null, double? Max_pont = null
+    // a kérdésre kapott (tört) pont, a kérdés pontértéke és típusa – régi beküldésnél nincs
+    string? Tipus = null, double? Pontszam = null, int? Max_pont = null
 );
 
 public record TavolkozlesEredmenyDto(int Helyes, int Helytelen, int Ures, int Osszesen, int Szazalek,
