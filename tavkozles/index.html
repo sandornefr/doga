@@ -3404,8 +3404,8 @@ function renderIntro() {
     ? sor('fa-star', '#fbbf24', 'A kérdés <strong>1–5 pontot</strong> ér: a témakörön belül a nehezebb kérdés kap többet')
     : sor('fa-star', '#fbbf24', 'A kérdés a saját pontját éri (1–5), az összetettsége szerint'));
   r.push(sor('fa-check-double', '#f59e0b', 'Több helyes válasznál a rossz jelölés pontot von le, de egy kérdés pontja nem lesz negatív'));
-  if (MOD === 'vizsga') r.push(sor('fa-flag-checkered', '#22c55e', `<strong>${o.kuszob}%-tól</strong> eredményes`));
-  if (MOD === 'osztv') r.push(sor('fa-flag-checkered', '#22c55e', 'Versenyfeladat: a pontszámodat és a százalékot látod'));
+  if (MOD !== 'gyakorlas') r.push(sor('fa-flag-checkered', '#22c55e',
+    `<strong>${o.kuszob}%-tól sikeres</strong> – a százalékot lefelé kerekítjük egészre, így pl.: ${o.kuszob - 1},9% még nem elég`));
   r.push(sor('fa-calculator', '#f59e0b', 'Számolásnál érdemes ceruzát, papírt és számológépet előkészíteni'));
   document.getElementById('intro-rules').innerHTML = r.join('');
   document.getElementById('intro-forras').textContent = 'Forrás: ' + m.forras + '.';
@@ -3921,18 +3921,20 @@ function showResult() {
   });
 
   const earned = pontOsszeg(pontok);
-  const pctT = Math.floor(Math.round(earned * 10) * 100 / totalPts);
+  // Réka (D12-69): egész százalék, lefelé kerekítve, és ez dönt – a központi rendszerek sem kerekítenek felfelé (39,9% → 39%)
+  const pct = szazalekLe(earned, totalPts);
   const kuszob = SZABALY.modok[MOD].kuszob;
-  const pass = MOD !== 'vizsga' || Math.round(earned * 10) * 10 >= kuszob * totalPts;   // pontos határ: 40,0 igen, 39,7 nem
+  const ertekel = MOD !== 'gyakorlas';
+  const pass = !ertekel || pct >= kuszob;
 
   document.getElementById('result-name').textContent = studentName;
   const pctEl = document.getElementById('result-pct');
-  pctEl.textContent = `${huSzam(pctT / 10)}%`;
+  pctEl.textContent = `${pct}%`;
   pctEl.className = 'result-pct ' + (pass ? 'pass' : 'fail');
   document.getElementById('result-label').textContent =
-    `${huSzam(earned)} / ${totalPts} pont · ` + (MOD === 'vizsga'
-      ? (pass ? '✓ Megfelelt' : `✗ Nem felelt meg (min. ${kuszob}%)`)
-      : MOD === 'osztv' ? 'OSZTV-próba' : `Szabad gyakorlás · a szakmai vizsgán ${kuszob}%-tól eredményes`);
+    `${huSzam(earned)} / ${totalPts} pont · ` + (ertekel
+      ? (pass ? '✓ Sikeres' : `✗ Nem sikeres (min. ${kuszob}%)`)
+      : `Szabad gyakorlás · a szakmai vizsgán ${kuszob}%-tól sikeres`);
 
   document.getElementById('stat-correct').textContent = correct;
   document.getElementById('stat-partial').textContent = partial;

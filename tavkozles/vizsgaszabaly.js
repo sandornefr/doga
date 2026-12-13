@@ -29,7 +29,7 @@
         vizsga: {
           nev: 'Szakmai vizsga',
           leiras: 'A központi interaktív vizsga formája',
-          forras: 'Távközlési technikus KKK v3, 8.3: 30 kérdés, 60 perc, a pont témakörönkénti aránya, kérdésenként 1–5 pont, 40%-tól eredményes',
+          forras: 'Távközlési technikus KKK v3, 8.3: 30 kérdés, 60 perc, a pont témakörönkénti aránya, kérdésenként 1–5 pont, 40%-tól sikeres',
           perc: 60, kuszob: 40, pontozas: 'c',
           // Réka (D12-66): a 2025-ös szakmai vizsgán 10 számolós kérdés volt – ennyi marad
           szamolos: 10, szamolosMaxArany: 0.5,
@@ -38,10 +38,11 @@
         osztv: {
           nev: 'OSZTV',
           leiras: 'A területi előválogató formája',
-          forras: 'OSZTV területi előválogató, 2026: 59 feladat, 120 perc, 100 pont, a témakörök pontja a KKK arányával egyezik',
-          perc: 120, kuszob: null, pontozas: 'c',
+          forras: 'OSZTV területi előválogató: 60 kérdés, 120 perc, 100 pont, 60%-tól sikeres; a témakörök kérdésszáma és pontja a KKK arányát követi',
+          // Réka (D12-69): mindig 60 kérdés, 120 perc, 100 pont, 60%-tól sikeres
+          perc: 120, kuszob: 60, pontozas: 'c',
           szamolos: 9, szamolosMaxArany: 0.5,
-          temak: tk([[5, 10], [9, 15], [6, 10], [9, 15], [6, 10], [3, 5], [9, 15], [6, 10], [3, 5], [3, 5]])
+          temak: tk([[6, 10], [9, 15], [6, 10], [9, 15], [6, 10], [3, 5], [9, 15], [6, 10], [3, 5], [3, 5]])
         },
         gyakorlas: {
           nev: 'Szabad gyakorlás',
