@@ -173,6 +173,9 @@ function forrasFajlok(b) {
   let atmeneti = false;   // a letöltés nem „nincs ilyen fájl” miatt hiúsult meg
   return {
     tipus: 'fajl',
+    // A beadás eredeti GitHub-alapja (ha linkkel is beadta): a pillanatkép saját teljes linkjei így ugyanúgy
+    // egyeznek, mint közvetlenül a GitHubról (ChatGPT kontroll, 2026-12-09); nélküle helyettesítő gyökér.
+    alap: b.githubUrl ? githubAlap(b.githubUrl) : null,
     atmeneti: () => atmeneti,
     hianyUzenet: ut => 'nincs beadva: ' + fajlnev(ut),
     szoveg(ut) {
