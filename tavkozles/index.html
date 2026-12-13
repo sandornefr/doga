@@ -3426,7 +3426,8 @@ const BELEPETT = (() => {
 let SAJAT = [];
 let sajatFriss = false;   // a fiókos mentés után már frissítettük a listát – az Újrakezdés ne töltse újra (ne csukja be a lenyitott sort)
 let sajatGen = 0;          // csak a legutóbb indított lekérés válasza írhat a listába (a régi, későn érkező nem írja felül a frisset)
-let kuldesFolyamatban = false;
+let aktivKuldes = null;   // az eredménylapon látható kitöltés küldése
+let fuggoKuldes = 0;      // folyamatban lévő küldések száma
 const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let ellenorizve = [];
 let secondsUsed = 0;
@@ -3558,7 +3559,7 @@ function restartQuiz() {
   document.getElementById('screen-result').style.display = 'none';
   document.getElementById('screen-intro').style.display = 'flex';
   // mentés közben nem kérünk korai (még régi) listát: a mentés nyugtája után úgyis frissül
-  if (BELEPETT && !sajatFriss && !kuldesFolyamatban) sajatBetolt();
+  if (BELEPETT && !sajatFriss && fuggoKuldes === 0) sajatBetolt();
   sajatFriss = false;
 }
 
@@ -4028,66 +4029,85 @@ function finishQuiz() {
   closeOverlay();
   document.getElementById('screen-quiz').style.display = 'none';
   showResult();
-  submitToBackend();
+  // a beküldendő adat a befejezés pillanatában rögzül; ez a kitöltés az eredménylap „tulajdonosa”
+  aktivKuldes = kuldesKeszit();
+  kuldes(aktivKuldes);
 }
 
-async function submitToBackend() {
-  const allapot = document.getElementById('kuldes-allapot');
-  allapot.className = 'kuldes-allapot';
-  allapot.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Az eredmény küldése a tanárodnak…';
-  kuldesFolyamatban = true;
+// Kitöltésenkénti küldés (ChatGPT D12-70 P2): egy korábbi, később válaszoló küldés nem írhatja az új
+// eredménylap állapotát, és az Újraküldés a saját, rögzített adatát küldi (nem a mostani állapotot).
+function kuldesKeszit() {
+  const totalPts = shuffledQuestions.reduce((s, q) => s + q.points, 0);
+  const fmtVal = v => Array.isArray(v) ? JSON.stringify(v) : (v ?? null);
+  const valaszok = shuffledQuestions.map((q, i) => {
+    const answered = isAnswered(i);
+    const pts = answered ? calcPoints(q, answers[i]) : 0;
+    return {
+      id: q.id, tema: q.topic, kerdes: q.q, tipus: q.type,
+      valasz: fmtVal(answers[i]), helyes_valasz: fmtVal(q.ans),
+      pontszam: pts, max_pont: q.points,
+      eredmeny: !answered ? 'üres' : pts === q.points ? 'helyes' : pts > 0 ? 'részleges' : 'helytelen'
+    };
+  });
+  const earned = pontOsszeg(valaszok.map(v => v.pontszam));
+  return {
+    fut: false, kesz: false,
+    body: JSON.stringify({
+      nev: studentName,
+      mod: MOD,
+      datum: new Date().toLocaleString('hu-HU'),
+      felhasznaltIdo: `${Math.round(secondsUsed / 60)} perc`,
+      eredmeny: {
+        szerzettPont: earned, maxPont: totalPts,
+        szazalek: szazalekLe(earned, totalPts),
+        helyes: valaszok.filter(v => v.eredmeny === 'helyes').length,
+        reszleges: valaszok.filter(v => v.eredmeny === 'részleges').length,
+        helytelen: valaszok.filter(v => v.eredmeny === 'helytelen').length,
+        ures: valaszok.filter(v => v.eredmeny === 'üres').length,
+        osszesen: shuffledQuestions.length
+      },
+      valaszok
+    })
+  };
+}
+
+async function kuldes(k) {
+  if (!k || k.fut || k.kesz) return;          // már úton van vagy kész: nincs dupla küldés
+  // csak a képernyőn lévő (legutóbbi) kitöltés írhat az eredménylap állapotsorába
+  const jelez = (cls, html) => {
+    if (k !== aktivKuldes) return;
+    const el = document.getElementById('kuldes-allapot');
+    el.className = 'kuldes-allapot' + (cls ? ' ' + cls : '');
+    el.innerHTML = html;
+  };
+  k.fut = true; fuggoKuldes++;
+  jelez('', '<i class="fas fa-spinner fa-spin"></i> Az eredmény küldése a tanárodnak…');
   try {
-    const totalPts = shuffledQuestions.reduce((s, q) => s + q.points, 0);
-    const fmtVal = v => Array.isArray(v) ? JSON.stringify(v) : (v ?? null);
-    const valaszok = shuffledQuestions.map((q, i) => {
-      const answered = isAnswered(i);
-      const pts = answered ? calcPoints(q, answers[i]) : 0;
-      return {
-        id: q.id, tema: q.topic, kerdes: q.q, tipus: q.type,
-        valasz: fmtVal(answers[i]), helyes_valasz: fmtVal(q.ans),
-        pontszam: pts, max_pont: q.points,
-        eredmeny: !answered ? 'üres' : pts === q.points ? 'helyes' : pts > 0 ? 'részleges' : 'helytelen'
-      };
-    });
-    const earned = pontOsszeg(valaszok.map(v => v.pontszam));
     const res = await fetch(`${BACKEND}/api/tavolkozles/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(BELEPETT ? { Authorization: `Bearer ${BELEPETT.token}` } : {}) },
-      body: JSON.stringify({
-        nev: studentName,
-        mod: MOD,
-        datum: new Date().toLocaleString('hu-HU'),
-        felhasznaltIdo: `${Math.round(secondsUsed / 60)} perc`,
-        eredmeny: {
-          szerzettPont: earned, maxPont: totalPts,
-          szazalek: szazalekLe(earned, totalPts),
-          helyes: valaszok.filter(v => v.eredmeny === 'helyes').length,
-          reszleges: valaszok.filter(v => v.eredmeny === 'részleges').length,
-          helytelen: valaszok.filter(v => v.eredmeny === 'helytelen').length,
-          ures: valaszok.filter(v => v.eredmeny === 'üres').length,
-          osszesen: shuffledQuestions.length
-        },
-        valaszok
-      })
+      body: k.body
     });
     if (!res.ok) throw new Error(res.status);
     let nyugta = {};
     try { nyugta = await res.json(); } catch { /* régi szerver: nincs nyugta */ }
-    allapot.className = 'kuldes-allapot ok';
+    k.kesz = true;
     // csak a szerver nyugtája alapján írjuk, hogy a fiókba is mentettük (lejárt belépésnél csak névvel mentődik)
-    allapot.innerHTML = '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.'
+    jelez('ok', '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.'
       + (nyugta.fiokhoz === true ? ' A fiókodba is mentettük.'
-        : BELEPETT ? ' A belépésed lejárt, ezért a korábbi eredményeid közé nem került be. <a href="../login.html">Lépj be újra</a>, ha a következőt már a fiókodba mentenéd.' : '');
+        : BELEPETT ? ' A belépésed lejárt, ezért a korábbi eredményeid közé nem került be. <a href="../login.html">Lépj be újra</a>, ha a következőt már a fiókodba mentenéd.' : ''));
+    // a korábbi kitöltés sikeres mentése is bekerül a listába (akkor is, ha már új teszt fut)
     if (nyugta.fiokhoz === true) { sajatFriss = true; sajatBetolt(); }
   } catch {
-    allapot.className = 'kuldes-allapot hiba';
-    allapot.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Nem sikerült elküldeni az eredményt.'
-      + '<button type="button" onclick="submitToBackend()">Újraküldés</button>'
-      + '<div>Ha most sem megy, töltsd le az eredményt (lent), és add oda a tanárodnak.</div>';
+    jelez('hiba', '<i class="fas fa-triangle-exclamation"></i> Nem sikerült elküldeni az eredményt.'
+      + '<button type="button" onclick="ujrakuld()">Újraküldés</button>'
+      + '<div>Ha most sem megy, töltsd le az eredményt (lent), és add oda a tanárodnak.</div>');
   } finally {
-    kuldesFolyamatban = false;
+    k.fut = false; fuggoKuldes--;
   }
 }
+
+function ujrakuld() { kuldes(aktivKuldes); }
 
 // ════════════════════════════════════════════════════════════════════════════
 // EREDMÉNY
