@@ -4091,6 +4091,7 @@ async function kuldes(k) {
     if (!res.ok) throw new Error(res.status);
     let nyugta = {};
     try { nyugta = await res.json(); } catch { /* régi szerver: nincs nyugta */ }
+    if (!nyugta || typeof nyugta !== 'object') nyugta = {};   // rendhagyó (pl.: null) nyugta se akassza meg
     k.kesz = true;
     // csak a szerver nyugtája alapján írjuk, hogy a fiókba is mentettük (lejárt belépésnél csak névvel mentődik)
     jelez('ok', '<i class="fas fa-circle-check"></i> Az eredményedet megkapta a tanárod.'
