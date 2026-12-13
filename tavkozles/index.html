@@ -197,6 +197,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
 .sajat-reszlet .hiba{margin:8px 0;}
 .sajat-reszlet .hiba-v{color:#8b949e;}
 .kuldes-allapot{font-size:0.85rem;margin-top:10px;color:#8b949e;}
+.result-hatar{font-size:0.92rem;margin-top:6px;color:#8b949e;}
+.result-hatar.kozel{color:#fbbf24;font-weight:700;}.result-hatar.fent{color:#22c55e;}
+.sajat-hiany{color:#8b949e;font-weight:400;font-size:0.78rem;}
 .kuldes-allapot.ok{color:#22c55e;}.kuldes-allapot.hiba{color:#fbbf24;}
 .kuldes-allapot button{margin-left:8px;padding:3px 10px;background:#0d1117;border:1px solid #fbbf24;border-radius:6px;color:#fbbf24;font:inherit;cursor:pointer;}
 
@@ -312,6 +315,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
       <div style="font-size:0.85rem;color:#8b949e;margin-bottom:4px" id="result-name"></div>
       <div class="result-pct" id="result-pct">—</div>
       <div class="result-label" id="result-label"></div>
+      <div class="result-hatar" id="result-hatar"></div>
       <div class="kuldes-allapot" id="kuldes-allapot"></div>
     </div>
     <div class="result-stats" style="grid-template-columns:repeat(5,1fr);">
@@ -3580,7 +3584,9 @@ async function sajatBetolt() {
 function sajatErtekeles(r) {
   const m = SZABALY.modok[r.mod];
   if (!m || r.mod === 'gyakorlas') return '<span class="sajat-gy">gyakorlás</span>';
-  return r.szazalek >= m.kuszob ? '<span class="sajat-ok">sikeres</span>' : '<span class="sajat-nem">nem sikeres</span>';
+  if (r.szazalek >= m.kuszob) return '<span class="sajat-ok">sikeres</span>';
+  const ha = r.szerzettPont != null && r.maxPont ? hatarAllapot(r.szerzettPont, r.maxPont, m.kuszob, true) : null;
+  return '<span class="sajat-nem">nem sikeres</span>' + (ha && ha.hiany ? `<span class="sajat-hiany"> · ${huSzam(ha.hiany)} pont hiányzott</span>` : '');
 }
 
 function sajatRajzol() {
@@ -3898,6 +3904,22 @@ function isAnswered(i) {
 }
 
 // Pontösszeg egész tizedpontokban: 0,8 + 38 + 0,4 + 0,8 pontosan 40 (lebegőpontosan 39,999…)
+// Mennyi hiányzott a sikereshez, ill. mennyivel van fölötte (Réka, 2026-12-13: „lássa, ha már csak egy kicsi hiányzik”).
+// A határ az a legkisebb tizedpont, amelynél a lefelé kerekített százalék eléri a küszöböt.
+function hatarPont(kuszob, total) { return Math.ceil(kuszob * total / 10 - 1e-9) / 10; }
+function hatarAllapot(earned, total, kuszob, vizsga) {
+  const kell = hatarPont(kuszob, total);
+  const kul = Math.round((earned - kell) * 10) / 10;
+  const hatar = `${kuszob}% = ${huSzam(kell)} pont`;
+  if (kul === 0) return { cls: 'fent', txt: vizsga ? `Pont elérted a határt (${hatar}).` : `Ez a szakmai vizsgán éppen elég lenne (${hatar}).` };
+  if (kul > 0) return { cls: 'fent', txt: vizsga ? `${huSzam(kul)} ponttal a határ fölött (${hatar}).` : `Ez a szakmai vizsgán már sikeres lenne (${hatar}).` };
+  const hiany = -kul, kozel = hiany <= total * 0.1;
+  const txt = vizsga
+    ? (kozel ? `Már csak ${huSzam(hiany)} pont hiányzott a sikereshez` : `A sikereshez ${huSzam(hiany)} pont hiányzott`)
+    : (kozel ? `A szakmai vizsgán már csak ${huSzam(hiany)} pont hiányozna a sikereshez` : `A szakmai vizsgán ${huSzam(hiany)} pont hiányozna a sikereshez`);
+  return { cls: kozel ? 'kozel' : '', txt: `${txt} (${hatar}).`, hiany };
+}
+
 function pontOsszeg(pontok) { return pontok.reduce((s, p) => s + Math.round(p * 10), 0) / 10; }
 // Mentett százalék: lefelé kerekített egész, így sosem lépi át a valódi határt (39,7% → 39); a tanári nézet ebből minősít
 function szazalekLe(earned, total) { return Math.floor(Math.round(earned * 10) * 10 / total); }
@@ -4070,6 +4092,10 @@ function showResult() {
     `${huSzam(earned)} / ${totalPts} pont · ` + (ertekel
       ? (pass ? '✓ Sikeres' : `✗ Nem sikeres (min. ${kuszob}%)`)
       : `Szabad gyakorlás · a szakmai vizsgán ${kuszob}%-tól sikeres`);
+  const ha = hatarAllapot(earned, totalPts, kuszob, ertekel);
+  const haEl = document.getElementById('result-hatar');
+  haEl.className = 'result-hatar ' + ha.cls;
+  haEl.textContent = ha.txt;
 
   document.getElementById('stat-correct').textContent = correct;
   document.getElementById('stat-partial').textContent = partial;
