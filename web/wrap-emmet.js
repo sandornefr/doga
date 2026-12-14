@@ -232,7 +232,7 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
     editor.addCommand(monaco.KeyCode.Tab, () => {
       const ed = monaco.editor.getEditors().find(e => tabSzerkesztok.has(e) && e.hasTextFocus());
       if (ed) tabKibont(ed, monaco);
-    }, 'kandoTabEmmet && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
+    }, 'kandoTabEmmet && editorTextFocus && !editorTabMovesFocus && !suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
   }
   function tabKibont(editor, monaco) {
       const allapot = tabSzerkesztok.get(editor);
@@ -242,9 +242,9 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
       const talalat = sel && sel.isEmpty() && elotte.match(/(?:^\s*|>)([a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*)$/);
       if (!talalat) { editor.trigger('keyboard', 'tab', null); return; }
       const rovid = talalat[1], sor = p.lineNumber, verzio = m.getVersionId();
-      // minden késleltetett lépés előtt: ugyanaz a kérés, modell, változat, kurzor, és nincs kijelölés – különben mellékhatás nélkül kilép
+      // minden késleltetett lépés előtt: ugyanaz a kérés, a szerkesztő még fókuszban, modell, változat, kurzor, és nincs kijelölés – különben mellékhatás nélkül kilép
       const ervenyes = () => { const k = editor.getSelection(), most = editor.getPosition();
-        return id === allapot.keres && editor.getModel() === m && m.getVersionId() === verzio && k && k.isEmpty() && most && most.lineNumber === sor && most.column === p.column; };
+        return id === allapot.keres && editor.hasTextFocus() && editor.getModel() === m && m.getVersionId() === verzio && k && k.isEmpty() && most && most.lineNumber === sor && most.column === p.column; };
       editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
       setTimeout(() => {
         if (!ervenyes()) return;
