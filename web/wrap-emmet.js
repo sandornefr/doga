@@ -215,14 +215,28 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
   /* Tab = Emmet-kibontás, mint a VS Code-ban (Réka, 2026-12-03: az „a” + Tab nem adott hivatkozást, mert a
      javaslatlista nem jelent meg, a Tab pedig csak a listából tudott kibontani). Csak sor elején (behúzás után)
      vagy közvetlenül egy „>” után, hogy a szövegbeli „a” névelőből ne legyen hivatkozás. Ha nincs mit kibontani,
-     a Tab a szokásos behúzás marad. */
+     a Tab a szokásos behúzás marad.
+     A Monaco addCommand-ja az oldal MINDEN szerkesztőjére érvényes: a CSS-szerkesztőben nyomott Tab a HTML-szerkesztőbe
+     szúrt be (2026-12-14, böngészőben igazolva). Ezért egyszer regisztráljuk, a „kandoTabEmmet” kontextuskulcs csak a
+     bekapcsolt szerkesztőben engedi, és mindig a fókuszban lévő szerkesztőn dolgozunk. */
   // a HTML elemek neve: a tartalék kibontás csak ezekből készít taget
   const HTML_ELEMEK = new Set(('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script section select small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr').split(' '));
+  const tabSzerkesztok = new WeakMap();   // szerkesztő → { keres }: szerkesztőnként egy érvényes Tab-kérés
+  let tabParancs = false;
   function tabKibontas(editor, monaco) {
     monaco = monaco || window.monaco;
-    let keres = 0;   // szerkesztőnként egy érvényes Tab-kérés; az újabb érvényteleníti a régit
+    tabSzerkesztok.set(editor, { keres: 0 });
+    editor.createContextKey('kandoTabEmmet', true);
+    if (tabParancs) return;
+    tabParancs = true;
     editor.addCommand(monaco.KeyCode.Tab, () => {
-      const id = ++keres;
+      const ed = monaco.editor.getEditors().find(e => tabSzerkesztok.has(e) && e.hasTextFocus());
+      if (ed) tabKibont(ed, monaco);
+    }, 'kandoTabEmmet && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
+  }
+  function tabKibont(editor, monaco) {
+      const allapot = tabSzerkesztok.get(editor);
+      const id = ++allapot.keres;   // az újabb kérés érvényteleníti a régit
       const m = editor.getModel(), p = editor.getPosition(), sel = editor.getSelection();
       const elotte = m.getLineContent(p.lineNumber).slice(0, p.column - 1);
       const talalat = sel && sel.isEmpty() && elotte.match(/(?:^\s*|>)([a-zA-Z!][\w.#:\-]*(?:[>+*^][\w.#:\-]*)*)$/);
@@ -230,7 +244,7 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
       const rovid = talalat[1], sor = p.lineNumber, verzio = m.getVersionId();
       // minden késleltetett lépés előtt: ugyanaz a kérés, modell, változat, kurzor, és nincs kijelölés – különben mellékhatás nélkül kilép
       const ervenyes = () => { const k = editor.getSelection(), most = editor.getPosition();
-        return id === keres && editor.getModel() === m && m.getVersionId() === verzio && k && k.isEmpty() && most && most.lineNumber === sor && most.column === p.column; };
+        return id === allapot.keres && editor.getModel() === m && m.getVersionId() === verzio && k && k.isEmpty() && most && most.lineNumber === sor && most.column === p.column; };
       editor.trigger('emmet-tab', 'editor.action.triggerSuggest', {});
       setTimeout(() => {
         if (!ervenyes()) return;
@@ -274,7 +288,6 @@ function wrapWithAbbreviation(editor, monaco, abbreviation) {
         editor.executeEdits('emmet-tab', [{ range: new monaco.Range(sor, kezd, sor, p.column), text: szoveg }]);
         editor.setPosition({ lineNumber: sor, column: kezd + kurzor });
       }, 250);
-    }, '!suggestWidgetVisible && !inSnippetMode && !editorHasSelection');
   }
 
   window.WrapEmmet = { wrap: (editor, monaco, abbr) => wrapWithAbbreviation(editor, monaco || window.monaco, abbr), lanc: wrapLanc, tabKibontas };
