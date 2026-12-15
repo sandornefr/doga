@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hálózatépítő – Eredmények</title>
+<link rel="icon" href="../kozos/img/kando_favion_dark.png"  type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../kozos/img/kando_favion_light.png" type="image/png" media="(prefers-color-scheme: dark)">
+<script src="../kozos/js/html-szoveg.js?v=1"></script>
+<script src="../kozos/js/api-cim.js?v=1"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../kozos/css/szakmai-eredmenyek.css?v=1">
+</head>
+<body>
+<!-- Hálózatépítő gyakorló teszt – tanári eredménynézet (Réka, 2026-12-15): csak a „halozatepito” oktatói joggal
+     (vagy adminként) nyílik; a Távközlés eredményei külön oldalon, a saját jogukkal. A felületet a közös
+     kozos/js/szakmai-eredmenyek.js rajzolja, a módok és küszöbök a kozos/js/vizsgaszabaly.js-ből jönnek. -->
+<script src="../kozos/js/vizsgaszabaly.js?v=4"></script>
+<script src="../kozos/js/szakmai-teszt.js?v=3"></script>
+<script src="../kozos/js/szakmai-eredmenyek.js?v=2"></script>
+<script>
+SzakmaiEredmenyek.indit({
+  szakma: 'halozatepito',
+  jog: 'halozatepito',
+  jogNev: 'Hálózatépítő',
+  api: `${window.KandoApiOrigin}/api/halozatepito`,
+  cim: 'Hálózatépítő – Eredmények',
+  ikon: 'fa-ethernet',
+  ikonSzin: '#34d399',
+  oldal: 'halozatepito/review'
+});
+</script>
+</body>
+</html>

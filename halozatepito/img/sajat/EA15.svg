@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img">
+<title>Távtáp: forrás, oda- és visszavezeték, végponti eszköz, mérőműszerek</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="600" height="240" fill="#0d1117" rx="8"/>
+<polyline points="110,60 110,119" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,131 110,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="92,119 128,119" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="101,131 119,131" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
+<text x="134" y="117.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<text x="136" y="147.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>48 V</tspan></text>
+<polyline points="110,60 40,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,190 40,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="40,60 40,108" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="40,142 40,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="40.0" cy="125.0" r="17" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="40.0" y="131.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>V</tspan></text>
+<text x="64" y="131" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>U</tspan><tspan dy="5" font-size="12">1</tspan></text>
+<polyline points="110,60 150,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="150,60 168,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="202,60 220,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="185.0" cy="60.0" r="17" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="185.0" y="66.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A</tspan></text>
+<text x="185" y="34" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>I</tspan></text>
+<polyline points="220,60 320,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="380,60 480,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="320.0" y="49.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="350.0" y="40.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">v</tspan></text>
+<polyline points="480,60 480,95" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="480,155 480,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="469.0" y="95.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="460.0" y="131.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>R</tspan><tspan dy="5" font-size="12">t</tspan></text>
+<polyline points="110,190 265,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="325,190 480,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="265.0" y="179.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="295.0" y="224.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">v</tspan></text>
+<polyline points="480,60 540,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="480,190 540,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="540,60 540,108" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="540,142 540,190" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="540.0" cy="125.0" r="17" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="540.0" y="131.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>V</tspan></text>
+<text x="562" y="131" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>U</tspan><tspan dy="5" font-size="12">2</tspan></text>
+<circle cx="110" cy="60" r="4" fill="#58a6ff"/>
+<circle cx="110" cy="190" r="4" fill="#58a6ff"/>
+<circle cx="480" cy="60" r="4" fill="#58a6ff"/>
+<circle cx="480" cy="190" r="4" fill="#58a6ff"/>
+</svg>

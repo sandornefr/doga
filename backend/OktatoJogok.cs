@@ -12,7 +12,7 @@ public record LetezoCsoport(string Evfolyam, string Osztaly, string Csoport, int
 public partial class Database
 {
     // Tananyag-csomagok és extra szerepek. Új kulcs: ide + a portal.html / admin.html listájába.
-    public static readonly string[] OktatoCsomagok = { "python", "web", "ikt", "halozat", "interaktiv", "tavkozles" };
+    public static readonly string[] OktatoCsomagok = { "python", "web", "ikt", "halozat", "interaktiv", "tavkozles", "halozatepito" };
     public static readonly string[] OktatoExtraSzerepek = { "agazati_javito", "feladatkeszito" };
     public static IEnumerable<string> OktatoMindenJog => OktatoCsomagok.Concat(OktatoExtraSzerepek);
 

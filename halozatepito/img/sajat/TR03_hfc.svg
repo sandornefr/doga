@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="230" viewBox="0 0 700 230" role="img">
+<title>Vegyes optikai–koaxiális (HFC) hálózat vázlata</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="700" height="230" fill="#0d1117" rx="8"/>
+<rect x="20" y="70" width="100" height="60" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="70.0" y="105.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1</tspan></text>
+<polyline points="120,100 230,100" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="230" y="70" width="80" height="60" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="270.0" y="105.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2</tspan></text>
+<polyline points="310,100 400,100" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="400,72 400,128 456,100" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="418" y="106" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>3</tspan></text>
+<polyline points="456,100 530,100" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="530" y="80" width="44" height="40" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="552.0" y="105.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>4</tspan></text>
+<polyline points="574,100 600,45 630,45" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="630" y="30" width="40" height="30" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="650.0" y="50.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>5</tspan></text>
+<polyline points="574,100 600,100 630,100" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="630" y="85" width="40" height="30" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="650.0" y="105.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>5</tspan></text>
+<polyline points="574,100 600,155 630,155" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="630" y="140" width="40" height="30" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="650.0" y="160.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>5</tspan></text>
+<polyline points="30,200 70,200" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="78" y="204" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>optikai szál</tspan></text>
+<polyline points="200,200 240,200" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="248" y="204" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>koaxiális kábel</tspan></text>
+</svg>

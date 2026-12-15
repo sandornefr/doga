@@ -216,6 +216,28 @@ public partial class Database
         try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN max_pont REAL"); } catch { }
         try { Exec(conn, "ALTER TABLE tavolkozles_results ADD COLUMN reszleges INTEGER"); } catch { }
         Exec(conn, "CREATE INDEX IF NOT EXISTS idx_tavolkozles_email ON tavolkozles_results(email)");
+        // Hálózatépítő gyakorló teszt (Réka, 2026-12-15): a Távközléssel azonos szerkezet, külön táblában
+        Exec(conn, @"
+            CREATE TABLE IF NOT EXISTS halozatepito_results (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                nev             TEXT NOT NULL,
+                datum           TEXT NOT NULL,
+                felhasznalt_ido TEXT,
+                helyes          INTEGER NOT NULL,
+                helytelen       INTEGER NOT NULL,
+                ures            INTEGER NOT NULL,
+                osszesen        INTEGER NOT NULL,
+                szazalek        INTEGER NOT NULL,
+                valaszok_json   TEXT NOT NULL DEFAULT '[]',
+                submitted_at    TEXT DEFAULT (datetime('now','localtime')),
+                email           TEXT,
+                mod             TEXT,
+                szerzett_pont   REAL,
+                max_pont        REAL,
+                reszleges       INTEGER
+            );
+        ");
+        Exec(conn, "CREATE INDEX IF NOT EXISTS idx_halozatepito_email ON halozatepito_results(email)");
         try { Exec(conn, "ALTER TABLE submissions ADD COLUMN subject TEXT"); } catch { }
         try { Exec(conn, "ALTER TABLE progress ADD COLUMN mode TEXT DEFAULT 'gyakorlo'"); } catch { }
         try { Exec(conn, "ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0"); } catch { }
@@ -1443,10 +1465,11 @@ public partial class Database
     private static readonly HashSet<string> VegzosEvfolyamok = new() { "13", "2/14" };
 
     // Tanuló-azonosítóhoz (email) kötött adatok táblánként – végzős törlésekor mind törlődik.
-    // (tavolkozles_results: csak a belépve kitöltött sorokban van email – azok törlődnek; a belépés nélküli, beírt nevű sorok nem köthetők tanulóhoz.)
+    // (tavolkozles_results, halozatepito_results: csak a belépve kitöltött sorokban van email – azok törlődnek; a belépés nélküli, beírt nevű sorok nem köthetők tanulóhoz.)
     private static readonly (string Tabla, string Oszlop)[] TanuloAdatTablak =
     {
         ("tavolkozles_results",       "email"),
+        ("halozatepito_results",      "email"),
         ("submissions",               "email"),
         ("progress",                  "email"),
         ("progress_javitas",          "email"),   // WEB újrabeadás: javítás-események
@@ -4169,12 +4192,25 @@ public partial class Database
         return Convert.ToInt32(cmd.ExecuteScalar());
     }
 
-    // ── Távközlési technikus vizsga ───────────────────────────────────────────
-    public int SaveTavolkozlesResult(TavolkozlesSubmitRequest req, string valaszokJson, string nev, string? email, string? mod)
+    // ── Szakmai gyakorló tesztek: Távközlés, Hálózatépítő (2026-12-15) ────────
+    // Szakmánként külön tábla, azonos szerkezettel; a tábla neve csak ebből a listából jöhet (SQL-be fűzzük).
+    private static readonly Dictionary<string, string> SzakmaiTesztTablak = new()
+    {
+        ["tavolkozles"]  = "tavolkozles_results",
+        ["halozatepito"] = "halozatepito_results",
+    };
+    private static string SzakmaiTabla(string szakma) =>
+        SzakmaiTesztTablak.TryGetValue(szakma, out var t) ? t : throw new ArgumentException("ismeretlen szakma: " + szakma);
+
+    public int SaveTavolkozlesResult(TavolkozlesSubmitRequest req, string valaszokJson, string nev, string? email, string? mod) =>
+        SaveSzakmaiTesztResult("tavolkozles", req, valaszokJson, nev, email, mod);
+    public List<TavolkozlesResultItem> GetTavolkozlesResults(string? email = null) => GetSzakmaiTesztResults("tavolkozles", email);
+
+    public int SaveSzakmaiTesztResult(string szakma, TavolkozlesSubmitRequest req, string valaszokJson, string nev, string? email, string? mod)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = @"INSERT INTO tavolkozles_results
+        cmd.CommandText = $@"INSERT INTO {SzakmaiTabla(szakma)}
             (nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json,email,mod,szerzett_pont,max_pont,reszleges)
             VALUES ($nev,$datum,$ido,$helyes,$helytelen,$ures,$osszesen,$szazalek,$valaszok,$email,$mod,$szerzett,$maxpont,$reszleges)";
         cmd.Parameters.AddWithValue("$nev",       nev);
@@ -4198,13 +4234,13 @@ public partial class Database
     }
 
     // email == null: mind (tanári nézet); különben csak az adott tanuló belépve kitöltött sorai
-    public List<TavolkozlesResultItem> GetTavolkozlesResults(string? email = null)
+    public List<TavolkozlesResultItem> GetSzakmaiTesztResults(string szakma, string? email = null)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = @"SELECT id,nev,datum,felhasznalt_ido,helyes,helytelen,ures,osszesen,szazalek,valaszok_json,submitted_at,
                    email,mod,szerzett_pont,max_pont,reszleges
-            FROM tavolkozles_results"
+            FROM " + SzakmaiTabla(szakma)
             + (email != null ? " WHERE LOWER(email) = LOWER($email)" : "")
             + " ORDER BY id DESC";
         if (email != null) cmd.Parameters.AddWithValue("$email", email.Trim());

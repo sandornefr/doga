@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hálózatépítő – Gyakorló teszt</title>
+<link rel="icon" href="../kozos/img/kando_favion_dark.png"  type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../kozos/img/kando_favion_light.png" type="image/png" media="(prefers-color-scheme: dark)">
+<script src="../kozos/js/html-szoveg.js?v=1"></script>
+<script src="../kozos/js/api-cim.js?v=1"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../kozos/css/szakmai-teszt.css?v=2">
+</head>
+<body>
+<!-- Infokommunikációs hálózatépítő és -üzemeltető technikus – gyakorló teszt (Réka, 2026-12-12; terv: AI_KOZOS/HALOZATEPITO_TERV.md).
+     A felületet a közös motor (kozos/js/szakmai-teszt.js) rajzolja, a kérdéssort a kozos/js/vizsgaszabaly.js állítja össze.
+     Kérdésbank: kerdesbank/*.js (generált fájlok – a forrásuk a mellettük lévő .py/.json). -->
+<script src="kerdesbank/osztv2026.js?v=1"></script>
+<script src="kerdesbank/osztv2025.js?v=1"></script>
+<script src="kerdesbank/sajat_ea.js?v=1"></script>
+<script src="kerdesbank/sajat_el.js?v=1"></script>
+<script src="kerdesbank/sajat_di.js?v=1"></script>
+<script src="kerdesbank/sajat_tr.js?v=1"></script>
+<script src="../kozos/js/eredmeny-kuldes.js?v=3"></script>
+<script src="../kozos/js/vizsgaszabaly.js?v=4"></script>
+<script src="../kozos/js/szakmai-teszt.js?v=3"></script>
+<script>
+'use strict';
+window.HalozatepitoTeszt = SzakmaiTeszt.indit({
+  szakma: 'halozatepito',
+  bank: window.HalozatepitoBank,
+  cim: 'Infokommunikációs hálózatépítő',
+  alcim: 'Szakmai ismeret – gyakorló teszt',
+  ikon: 'fa-ethernet',
+  api: `${window.KandoApiOrigin}/api/halozatepito`,
+  // D12-66: az OSZTV és a szakmai vizsga kérdéssora itt azonos, de az OSZTV 60%-tól, a vizsga 40%-tól sikeres
+  // (Réka, 2026-12-15), ezért a gomb kettévált – a sorrend a Távközlésé
+  modok: [
+    { mod: 'osztv', ikon: 'fa-trophy', cim: 'OSZTV', alcim: 'Területi előválogató' },
+    { mod: 'vizsga', ikon: 'fa-graduation-cap', cim: 'Szakmai vizsga', alcim: 'Központi interaktív vizsga' },
+    { mod: 'gyakorlas', ikon: 'fa-dumbbell', cim: 'Szabad gyakorlás', alcim: 'Te választasz' }
+  ],
+  alapMod: 'vizsga',
+  letoltesElotag: 'halozatepito',
+  // a hivatalos OSZTV-tételeknél a kérdés fejlécében az év
+  forrasCimke: q => { const m = /^OSZTV-(\d{4})/.exec(q.source || ''); return m ? `OSZTV ${m[1]}` : ''; }
+});
+</script>
+</body>
+</html>

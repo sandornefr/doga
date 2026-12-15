@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" role="img">
+<title>HFC koaxiális fa mérőpontokkal</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="680" height="260" fill="#0d1117" rx="8"/>
+<rect x="20" y="100" width="100" height="56" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="70.0" y="126.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Optikai</tspan></text>
+<text x="70.0" y="143.0" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csomópont</tspan></text>
+<polyline points="120,128 220,128" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="220,106 220,150 260,128" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="234" y="133" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>E1</tspan></text>
+<polyline points="260,128 300,128 300,60 380,60" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="380,38 380,82 420,60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="394" y="65" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>E2</tspan></text>
+<polyline points="300,128 300,200 380,200" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="380,178 380,222 420,200" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="394" y="205" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>E3</tspan></text>
+<polyline points="420,60 560,60" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="420,200 560,200" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="600" y="66" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A ág</tspan></text>
+<text x="600" y="206" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>B ág</tspan></text>
+<circle cx="135" cy="128" r="5" fill="#e6edf3"/>
+<text x="135" y="118" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>M1</tspan></text>
+<circle cx="278" cy="128" r="5" fill="#e6edf3"/>
+<text x="278" y="118" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>M2</tspan></text>
+<circle cx="445" cy="60" r="5" fill="#e6edf3"/>
+<text x="445" y="50" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>M3</tspan></text>
+<circle cx="540" cy="60" r="5" fill="#e6edf3"/>
+<text x="540" y="50" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>M4</tspan></text>
+<circle cx="445" cy="200" r="5" fill="#e6edf3"/>
+<text x="445" y="190" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>M5</tspan></text>
+<circle cx="300" cy="128" r="4" fill="#58a6ff"/>
+</svg>

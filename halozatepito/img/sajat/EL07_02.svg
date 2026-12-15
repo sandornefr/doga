@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="200" viewBox="0 0 380 200" role="img">
+<title>Jelző-LED előtét-ellenállással</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="200" fill="#0d1117" rx="8"/>
+<polyline points="60,50 60,104" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60,116 60,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="42,104 78,104" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="51,116 69,116" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
+<text x="84" y="102.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<text x="34" y="116.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>48 V</tspan></text>
+<polyline points="60,50 120,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="180,50 240,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="120.0" y="39.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="150.0" y="30.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan></text>
+<polyline points="240,50 300,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,50 300,101" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,119 300,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="289,101 311,101 300,119" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<polyline points="289,119 311,119" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="286,106 276.101,115.899" fill="none" stroke="#e6edf3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="276.101,115.899 278.222,109.536 282.464,113.778" fill="#e6edf3"/>
+<polyline points="286,116 276.101,125.899" fill="none" stroke="#e6edf3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="276.101,125.899 278.222,119.536 282.464,123.778" fill="#e6edf3"/>
+<polyline points="60,170 300,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+</svg>

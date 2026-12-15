@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="150" viewBox="0 0 260 150" role="img">
+<title>Kétbemenetű logikai kapu (szabványos téglalap jelölés)</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="260" height="150" fill="#0d1117" rx="8"/>
+<polyline points="40,55 90,55" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="40,95 90,95" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="30" y="61" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>A</tspan></text>
+<text x="30" y="101" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>B</tspan></text>
+<rect x="90" y="30" width="80" height="90" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="130" y="82" fill="#e6edf3" font-size="22" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>&amp;</tspan></text>
+<circle cx="177" cy="75" r="7" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<polyline points="184,75 225,75" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="235" y="81" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Y</tspan></text>
+</svg>

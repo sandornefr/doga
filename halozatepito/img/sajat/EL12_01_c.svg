@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="160" viewBox="0 0 380 160" role="img">
+<title>Erősítő tömbvázlata visszacsatolás nélkül</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="160" fill="#0d1117" rx="8"/>
+<line x1="14" y1="60" x2="64" y2="60" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="18" y="48" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>be</tspan></text>
+<circle cx="80" cy="60" r="15" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="80" y="66" fill="#e6edf3" font-size="17" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Σ</tspan></text>
+<text x="58" y="50" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<line x1="95" y1="60" x2="148" y2="60" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<rect x="150" y="40" width="80" height="40" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="190.0" y="67.0" fill="#e6edf3" font-size="19" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A</tspan></text>
+<polyline points="230,60 300,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="300" y1="60" x2="360" y2="60" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="352" y="48" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>ki</tspan></text>
+</svg>

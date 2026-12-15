@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="270" viewBox="0 0 380 270" role="img">
+<title>MOSFET-es kapcsoló</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="270" fill="#0d1117" rx="8"/>
+<circle cx="260" cy="25" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="275" y="31" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>+12 V</tspan></text>
+<polyline points="230,118 230,162" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="238,116 238,128" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="238,134 238,146" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="238,152 238,164" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="238,122 260,122" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="238,158 260,158" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="238,140 260,140 260,158" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="240,140 250,135 250,145" fill="#fbbf24"/>
+<polyline points="260,30 260,46" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,106 260,122" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="249.0" y="46.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="280.0" y="82.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">t</tspan></text>
+<polyline points="260,158 260,169" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,229 260,240" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="249.0" y="169.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="280.0" y="205.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">S</tspan></text>
+<rect x="246" y="240" width="28" height="5" fill="#58a6ff"/>
+<circle cx="40" cy="140" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="40" y="125" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>U</tspan><tspan dy="5" font-size="12">vez</tspan></text>
+<polyline points="45,140 82.5,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="142.5,140 180,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="82.5" y="129.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="112.5" y="120.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">G</tspan></text>
+<polyline points="180,140 230,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="205" cy="140" r="4" fill="#58a6ff"/>
+<text x="205" y="128" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>G</tspan></text>
+<circle cx="260" cy="122" r="4" fill="#58a6ff"/>
+<text x="246" y="116" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D</tspan></text>
+<circle cx="260" cy="158" r="4" fill="#58a6ff"/>
+<text x="246" y="172" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>S</tspan></text>
+</svg>

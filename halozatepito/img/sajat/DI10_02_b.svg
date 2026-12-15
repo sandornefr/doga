@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="114" viewBox="0 0 560 114" role="img">
+<title>Lehetséges Q jelalak</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="560" height="114" fill="#0d1117" rx="8"/>
+<polyline points="80,70 180,70 180,40 380,40 380,70 530,70" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="66" y="62" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>Q</tspan></text>
+<polyline points="130,22 130,92" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="130" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t1</tspan></text>
+<polyline points="230,22 230,92" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="230" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t2</tspan></text>
+<polyline points="330,22 330,92" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="330" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t3</tspan></text>
+<polyline points="430,22 430,92" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="430" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t4</tspan></text>
+<polyline points="80,94 80,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>0</tspan></text>
+<polyline points="130,94 130,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="130" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1</tspan></text>
+<polyline points="180,94 180,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="180" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2</tspan></text>
+<polyline points="230,94 230,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="230" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>3</tspan></text>
+<polyline points="280,94 280,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="280" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>4</tspan></text>
+<polyline points="330,94 330,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="330" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>5</tspan></text>
+<polyline points="380,94 380,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="380" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>6</tspan></text>
+<polyline points="430,94 430,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="430" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>7</tspan></text>
+<polyline points="480,94 480,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="480" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>8</tspan></text>
+<polyline points="530,94 530,100" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="112" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>9</tspan></text>
+</svg>

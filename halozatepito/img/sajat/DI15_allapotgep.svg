@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" role="img">
+<title>Hibajelző működési vázlata (állapotgép)</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="560" height="350" fill="#0d1117" rx="8"/>
+<rect x="40" y="40" width="180" height="62" rx="10" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="130" y="66" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>NORMÁL</tspan></text>
+<text x="130" y="88" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>LED: nem világít</tspan></text>
+<rect x="340" y="40" width="180" height="62" rx="10" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="430" y="66" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>RIASZTÁS</tspan></text>
+<text x="430" y="88" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>LED: gyorsan villog</tspan></text>
+<rect x="40" y="220" width="180" height="62" rx="10" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="130" y="246" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>FENNÁLL</tspan></text>
+<text x="130" y="268" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>LED: folyamatosan világít</tspan></text>
+<rect x="340" y="220" width="180" height="62" rx="10" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="430" y="246" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>MEGSZŰNT</tspan></text>
+<text x="430" y="268" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>LED: lassan villog</tspan></text>
+<line x1="220" y1="60" x2="338" y2="60" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="279" y="50" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>hiba = 1</tspan></text>
+<line x1="490" y1="102" x2="490" y2="218" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="498" y="165" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>hiba = 0</tspan></text>
+<line x1="400" y1="220" x2="400" y2="104" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="392" y="165" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>hiba = 1</tspan></text>
+<line x1="350" y1="102" x2="214" y2="218" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="262" y="150" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>nyugta</tspan></text>
+<line x1="130" y1="220" x2="130" y2="104" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="138" y="165" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>hiba = 0</tspan></text>
+<polyline points="430,282 430,330 18,330 18,71" fill="none" stroke="#e6edf3" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="18" y1="71" x2="38" y2="71" stroke="#e6edf3" stroke-width="1.6" marker-end="url(#ny)"/>
+<text x="224" y="322" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>nyugta</tspan></text>
+</svg>

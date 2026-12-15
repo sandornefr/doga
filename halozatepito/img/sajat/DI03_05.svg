@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img">
+<title>Jelút két kapuval; a K1 kapu megjelölve</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="420" height="200" fill="#0d1117" rx="8"/>
+<polyline points="40,50 90,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="30" y="56" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>A</tspan></text>
+<polyline points="40,90 90,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="30" y="96" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>B</tspan></text>
+<rect x="90" y="30" width="70" height="80" fill="#1c2128" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 3"/>
+<text x="125" y="77" fill="#e6edf3" font-size="20" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>&amp;</tspan></text>
+<text x="125" y="22" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>K1</tspan></text>
+<circle cx="167" cy="70" r="7" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<polyline points="174,70 230,70 230,85 260,85" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="40,150 230,150 230,125 260,125" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="30" y="156" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>C</tspan></text>
+<rect x="260" y="65" width="70" height="80" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="295" y="112" fill="#e6edf3" font-size="20" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>&amp;</tspan></text>
+<polyline points="330,105 380,105" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="390" y="111" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Y</tspan></text>
+</svg>

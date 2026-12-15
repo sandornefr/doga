@@ -2437,7 +2437,10 @@ app.MapPost("/api/chat", (HttpContext ctx, ChatSendRequest req, Database db) =>
 
 // ── Távközlési technikus vizsga ───────────────────────────────────────────────
 
-app.MapPost("/api/tavolkozles/submit", (HttpContext ctx, TavolkozlesSubmitRequest req, Database db) =>
+// Hálózatépítő (Réka, 2026-12-15): ugyanezek a végpontok /api/halozatepito/ alatt, saját táblával és saját joggal.
+void SzakmaiTesztVegpontok(string szakma, string jog, string[] modok)
+{
+app.MapPost($"/api/{szakma}/submit", (HttpContext ctx, TavolkozlesSubmitRequest req, Database db) =>
 {
     // Réka (2026-12-13): az eredmény mindig jusson el a tanárhoz. Belépett tanulónál a név és az email
     // a fiókból jön (így látja a saját fejlődését); belépés nélkül a beírt névvel mentjük.
@@ -2458,28 +2461,33 @@ app.MapPost("/api/tavolkozles/submit", (HttpContext ctx, TavolkozlesSubmitReques
         return Results.BadRequest(new { error = "Nev megadása kötelező" });
     if (nev.Length > 80) nev = nev[..80];
     if (req.Eredmeny == null) return Results.BadRequest(new { error = "Eredmény hiányzik" });
-    var mod = req.Mod is "vizsga" or "osztv" or "gyakorlas" ? req.Mod : null;
+    var mod = req.Mod != null && modok.Contains(req.Mod) ? req.Mod : null;
     var valaszokJson = JsonSerializer.Serialize(req.Valaszok ?? new List<TavolkozlesValaszDto>(),
         new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
-    var id = db.SaveTavolkozlesResult(req, valaszokJson, nev, email, mod);
+    var id = db.SaveSzakmaiTesztResult(szakma, req, valaszokJson, nev, email, mod);
     return Results.Ok(new { id, fiokhoz = email != null });
 });
 
-// A belépett tanuló saját (belépve kitöltött) Távközlés-eredményei – a fejlődése
-app.MapGet("/api/tavolkozles/sajat", (HttpContext ctx, Database db) =>
+// A belépett tanuló saját (belépve kitöltött) eredményei – a fejlődése
+app.MapGet($"/api/{szakma}/sajat", (HttpContext ctx, Database db) =>
 {
     var (valid, identity, _) = InspectAuthContext(ctx);
     if (!valid) return Results.Unauthorized();
-    return Results.Ok(db.GetTavolkozlesResults(identity));
+    return Results.Ok(db.GetSzakmaiTesztResults(szakma, identity));
 });
 
-app.MapGet("/api/tavolkozles/results", (HttpContext ctx, Database db) =>
+app.MapGet($"/api/{szakma}/results", (HttpContext ctx, Database db) =>
 {
-    // „tavkozles” jogú oktató (Sándor Péter) és az admin
+    // a szakma jogával rendelkező oktató és az admin
     if (!ValidateOktato(ctx)) return Results.Unauthorized();
-    if (!OktatoJog(ctx, "tavkozles")) return NincsJog();
-    return Results.Ok(db.GetTavolkozlesResults());
+    if (!OktatoJog(ctx, jog)) return NincsJog();
+    return Results.Ok(db.GetSzakmaiTesztResults(szakma));
 });
+}
+// Távközlés: „tavkozles” jogú oktató (Sándor Péter) és az admin
+SzakmaiTesztVegpontok("tavolkozles", "tavkozles", new[] { "vizsga", "osztv", "gyakorlas" });
+// Hálózatépítő (Réka, 2026-12-15): „halozatepito” jogú oktató és az admin; OSZTV (60%), szakmai vizsga (40%), gyakorlás
+SzakmaiTesztVegpontok("halozatepito", "halozatepito", new[] { "vizsga", "osztv", "gyakorlas" });
 
 // ── Havi jegyek ──────────────────────────────────────────────────────────────
 

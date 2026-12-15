@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="210" viewBox="0 0 660 210" role="img">
+<title>SDH gerincszakasz három csomóponttal</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="660" height="210" fill="#0d1117" rx="8"/>
+<rect x="40" y="70" width="90" height="70" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="85.0" y="110.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A</tspan></text>
+<text x="48" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Ny</tspan></text>
+<text x="122" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>K</tspan></text>
+<rect x="290" y="70" width="90" height="70" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="335.0" y="110.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>B</tspan></text>
+<text x="298" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Ny</tspan></text>
+<text x="372" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>K</tspan></text>
+<rect x="540" y="70" width="90" height="70" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="585.0" y="110.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>C</tspan></text>
+<text x="548" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Ny</tspan></text>
+<text x="622" y="64" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>K</tspan></text>
+<polyline points="130,92 290,92" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="288,92 278,97 278,87" fill="#f97316"/>
+<polyline points="290,118 130,118" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="132,118 142,113 142,123" fill="#f97316"/>
+<polyline points="380,92 540,92" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="538,92 528,97 528,87" fill="#f97316"/>
+<polyline points="540,118 380,118" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="382,118 392,113 392,123" fill="#f97316"/>
+<text x="210" y="84" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A → B szál</tspan></text>
+<text x="210" y="136" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>B → A szál</tspan></text>
+<text x="460" y="84" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>B → C szál</tspan></text>
+<text x="460" y="136" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>C → B szál</tspan></text>
+<text x="330" y="185" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Ny: nyugati port, K: keleti port; minden szakaszon irányonként külön szál</tspan></text>
+</svg>

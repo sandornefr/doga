@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="330" viewBox="0 0 380 330" role="img">
+<title>Állapotszó kódtáblája: bitek és hibajelzők</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="330" fill="#0d1117" rx="8"/>
+<rect x="30" y="20" width="320" height="292" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<text x="80" y="46" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Bit</tspan></text>
+<text x="220" y="46" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Jelző (1 = aktív)</tspan></text>
+<polyline points="30,58 350,58" fill="none" stroke="#30363d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,20 130,312" fill="none" stroke="#30363d" stroke-width="2" stroke-linejoin="round"/>
+<text x="80" y="84" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b7</tspan></text>
+<text x="145" y="84" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Karbantartási mód</tspan></text>
+<polyline points="30,94 350,94" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="113" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b6</tspan></text>
+<text x="145" y="113" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Füstérzékelő</tspan></text>
+<polyline points="30,123 350,123" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="142" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b5</tspan></text>
+<text x="145" y="142" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Optikai jelvesztés</tspan></text>
+<polyline points="30,152 350,152" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="171" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b4</tspan></text>
+<text x="145" y="171" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Ajtónyitás</tspan></text>
+<polyline points="30,181 350,181" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="200" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b3</tspan></text>
+<text x="145" y="200" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Túlmelegedés</tspan></text>
+<polyline points="30,210 350,210" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="229" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b2</tspan></text>
+<text x="145" y="229" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Ventilátorhiba</tspan></text>
+<polyline points="30,239 350,239" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="258" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b1</tspan></text>
+<text x="145" y="258" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Akkumulátorhiba</tspan></text>
+<polyline points="30,268 350,268" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="287" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>b0</tspan></text>
+<text x="145" y="287" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Tápfeszültség-hiba</tspan></text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img">
+<title>Optikai hozzáférési szakasz elemei (ehhez a feladathoz)</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="880" height="180" fill="#0d1117" rx="8"/>
+<rect x="20" y="60" width="90" height="56" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="65.0" y="86.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>OLT</tspan></text>
+<text x="65.0" y="103.0" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>adó</tspan></text>
+<polyline points="110,88 790,88" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="144" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="150" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<path d="M202,88 q9,-12 18,0 t18,0 t18,0 t18,0" fill="none" stroke="#f97316" stroke-width="3"/>
+<text x="238" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>szál (24 km)</tspan></text>
+<rect x="320" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="326" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>hegesztések (8)</tspan></text>
+<rect x="408" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="414" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<polygon points="482,88 522,68 522,108" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="502" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>osztó 1:4</tspan></text>
+<rect x="584" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="590" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<polygon points="658,88 698,68 698,108" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="678" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>osztó 1:8</tspan></text>
+<rect x="760" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="766" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<rect x="790" y="60" width="70" height="56" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="825.0" y="86.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>ONT</tspan></text>
+<text x="825.0" y="103.0" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>vevő</tspan></text>
+</svg>

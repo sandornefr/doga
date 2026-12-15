@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300" viewBox="0 0 460 300" role="img">
+<title>Négy szűrőkondenzátorral felvett kimeneti hullámosság, azonos skálán</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="460" height="300" fill="#0d1117" rx="8"/>
+<polyline points="70,21 430,21" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,29 430,29" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,37 430,37" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,45 430,45" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,53 430,53" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,61 430,61" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,69 430,69" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="51" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>C₁</tspan></text>
+<polyline points="70,51.4 76,38.6 130,51.4 130,51.4 136,38.6 190,51.4 190,51.4 196,38.6 250,51.4 250,51.4 256,38.6 310,51.4 310,51.4 316,38.6 370,51.4 370,51.4 376,38.6 430,51.4" fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,89 430,89" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,97 430,97" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,105 430,105" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,113 430,113" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,121 430,121" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,129 430,129" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,137 430,137" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="119" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>C₂</tspan></text>
+<polyline points="70,114.6 76,111.4 130,114.6 130,114.6 136,111.4 190,114.6 190,114.6 196,111.4 250,114.6 250,114.6 256,111.4 310,114.6 310,114.6 316,111.4 370,114.6 370,114.6 376,111.4 430,114.6" fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,157 430,157" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,165 430,165" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,173 430,173" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,181 430,181" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,189 430,189" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,197 430,197" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,205 430,205" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="187" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>C₃</tspan></text>
+<polyline points="70,193 76,169 130,193 130,193 136,169 190,193 190,193 196,169 250,193 250,193 256,169 310,193 310,193 316,169 370,193 370,193 376,169 430,193" fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,225 430,225" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,233 430,233" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,241 430,241" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,249 430,249" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,257 430,257" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,265 430,265" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="70,273 430,273" fill="none" stroke="#30363d" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="255" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>C₄</tspan></text>
+<polyline points="70,252.2 76,245.8 130,252.2 130,252.2 136,245.8 190,252.2 190,252.2 196,245.8 250,252.2 250,252.2 256,245.8 310,252.2 310,252.2 316,245.8 370,252.2 370,252.2 376,245.8 430,252.2" fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round"/>
+<text x="430" y="292" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>1 osztás = 0,1 V, minden sávon azonos</tspan></text>
+</svg>

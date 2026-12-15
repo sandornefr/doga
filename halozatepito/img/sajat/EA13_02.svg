@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="240" viewBox="0 0 540 240" role="img">
+<title>Feszültségosztó, K kapcsolóval rákapcsolható terheléssel</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="540" height="240" fill="#0d1117" rx="8"/>
+<polyline points="60,40 60,114" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60,126 60,200" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="42,114 78,114" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="51,126 69,126" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
+<text x="84" y="112.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<text x="34" y="126.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>24 V</tspan></text>
+<polyline points="60,40 200,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,40 200,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,110 200,120" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="189.0" y="50.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="220.0" y="86.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">1</tspan><tspan dy="-5"> = 2 kΩ</tspan></text>
+<polyline points="200,120 200,130" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,190 200,200" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="189.0" y="130.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="220.0" y="166.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">2</tspan><tspan dy="-5"> = 3 kΩ</tspan></text>
+<polyline points="200,120 330,120" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="330" cy="120" r="4" fill="#58a6ff"/>
+<polyline points="330,120 368,98" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="375" cy="120" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="352" y="92" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>K</tspan></text>
+<polyline points="380,120 420,120" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="420,120 420,130" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="420,190 420,200" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="409.0" y="130.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="440.0" y="166.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">t</tspan><tspan dy="-5"> = 6 kΩ</tspan></text>
+<polyline points="60,200 420,200" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="200" cy="120" r="4" fill="#58a6ff"/>
+<circle cx="200" cy="200" r="4" fill="#58a6ff"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img">
+<title>Négybemenetű adatválasztó (multiplexer)</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="420" height="280" fill="#0d1117" rx="8"/>
+<polygon points="140,30 260,70 260,200 140,240" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="200" y="140" fill="#e6edf3" font-size="17" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>MUX</tspan></text>
+<polyline points="60,70 140,70" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="50" y="76" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D0</tspan></text>
+<text x="150" y="75" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>0</tspan></text>
+<polyline points="60,115 140,115" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="50" y="121" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D1</tspan></text>
+<text x="150" y="120" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>1</tspan></text>
+<polyline points="60,160 140,160" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="50" y="166" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D2</tspan></text>
+<text x="150" y="165" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>2</tspan></text>
+<polyline points="60,205 140,205" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="50" y="211" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D3</tspan></text>
+<text x="150" y="210" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>3</tspan></text>
+<polyline points="260,135 330,135" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="340" y="141" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>Y</tspan></text>
+<polyline points="180,227 180,268" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="186" y="266" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>S1</tspan></text>
+<polyline points="225,212 225,268" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="231" y="266" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>S0</tspan></text>
+<polyline points="200,37 200,8" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="200" cy="43" r="5" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="208" y="18" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>/EN</tspan></text>
+</svg>

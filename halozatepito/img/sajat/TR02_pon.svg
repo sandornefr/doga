@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="240" viewBox="0 0 620 240" role="img">
+<title>Passzív optikai hozzáférési hálózat (PON) vázlata</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="620" height="240" fill="#0d1117" rx="8"/>
+<rect x="20" y="90" width="90" height="60" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="65.0" y="125.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"></text>
+<polyline points="30,104 62,104" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="30,118 62,118" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="30,132 62,132" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="86" y="127" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>X</tspan></text>
+<polyline points="110,120 230,120" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="230,120 280,88 280,152" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="260" y="125" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Y</tspan></text>
+<text x="255" y="172" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1:8</tspan></text>
+<polyline points="280,96 340,60 520,60" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="520" y="42" width="60" height="36" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="550.0" y="65.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Z</tspan></text>
+<polyline points="280,120 340,120 520,120" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="520" y="102" width="60" height="36" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="550.0" y="125.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Z</tspan></text>
+<polyline points="280,144 340,180 520,180" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="520" y="162" width="60" height="36" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="550.0" y="185.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>Z</tspan></text>
+<text x="560" y="222" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>… további előfizetők</tspan></text>
+<polyline points="30,228 70,228" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="78" y="232" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>optikai szál</tspan></text>
+</svg>

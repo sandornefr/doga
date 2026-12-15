@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="180" viewBox="0 0 680 180" role="img">
+<title>Optikai hozzáférési szakasz elemei</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="680" height="180" fill="#0d1117" rx="8"/>
+<rect x="20" y="60" width="90" height="56" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="65.0" y="86.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>OLT</tspan></text>
+<text x="65.0" y="103.0" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>adó</tspan></text>
+<polyline points="110,88 660,88" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="144" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="150" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<path d="M210,88 q10,-12 20,0 t20,0 t20,0 t20,0" fill="none" stroke="#f97316" stroke-width="3"/>
+<text x="250" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>szál (km)</tspan></text>
+<rect x="354" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="360" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>hegesztések</tspan></text>
+<polygon points="450,88 490,68 490,108" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="470" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>osztó 1:N</tspan></text>
+<rect x="564" y="78" width="12" height="20" fill="#fbbf24"/>
+<text x="570" y="135" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>csatlakozó</tspan></text>
+<rect x="610" y="60" width="60" height="56" rx="6" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="640.0" y="86.0" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>ONT</tspan></text>
+<text x="640.0" y="103.0" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>vevő</tspan></text>
+</svg>

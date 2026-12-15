@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" viewBox="0 0 500 260" role="img">
+<title>Mérőpanel: hat ellenállás, P és N kapocs</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="500" height="260" fill="#0d1117" rx="8"/>
+<polyline points="45,90 107.5,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="167.5,90 230,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="107.5" y="79.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="137.5" y="124.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">1</tspan></text>
+<polyline points="70,90 70,35" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,35 120,35" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="180,35 230,35" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="120.0" y="24.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="150.0" y="15.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">3</tspan></text>
+<polyline points="230,35 230,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,90 230,125" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,185 230,220" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="219.0" y="125.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="250.0" y="161.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">2</tspan></text>
+<polyline points="230,90 260,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="320,90 350,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="260.0" y="79.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="290.0" y="70.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">5</tspan></text>
+<polyline points="350,90 350,125" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350,185 350,220" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="339.0" y="125.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="370.0" y="161.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">6</tspan></text>
+<polyline points="350,90 440,90" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="440,90 440,125" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="440,185 440,220" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="429.0" y="125.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="460.0" y="161.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">4</tspan></text>
+<polyline points="45,220 440,220" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70" cy="90" r="4" fill="#58a6ff"/>
+<circle cx="230" cy="90" r="4" fill="#58a6ff"/>
+<circle cx="350" cy="90" r="4" fill="#58a6ff"/>
+<circle cx="230" cy="220" r="4" fill="#58a6ff"/>
+<circle cx="350" cy="220" r="4" fill="#58a6ff"/>
+<circle cx="40" cy="90" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="40" cy="220" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="26" y="96" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>P</tspan></text>
+<text x="26" y="226" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>N</tspan></text>
+</svg>

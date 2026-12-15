@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="200" viewBox="0 0 330 200" role="img">
+<title>Mérőkör: 12 V-os telep és fogyasztó</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="330" height="200" fill="#0d1117" rx="8"/>
+<polyline points="60,40 60,94" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60,106 60,160" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="42,94 78,94" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="51,106 69,106" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
+<text x="84" y="92.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<text x="34" y="106.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>12 V</tspan></text>
+<polyline points="60,160 260,160" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,40 260,70" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,130 260,160" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="249.0" y="70.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="280.0" y="106.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">t</tspan></text>
+<polyline points="60,40 115,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="115,40 143,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="177,40 205,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160.0" cy="40.0" r="17" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="160.0" y="46.0" fill="#e6edf3" font-size="18" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>A</tspan></text>
+<polyline points="205,40 260,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+</svg>

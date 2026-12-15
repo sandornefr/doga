@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="260" viewBox="0 0 380 260" role="img">
+<title>Tranzisztoros kapcsoló</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="260" fill="#0d1117" rx="8"/>
+<circle cx="260" cy="25" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="275" y="31" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>+12 V</tspan></text>
+<polyline points="260,30 260,40" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,100 260,110" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="249.0" y="40.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="280.0" y="76.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">t</tspan></text>
+<polyline points="232,115 232,165" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="232,130 260,110" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="232,150 260,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="256,167.143 242.748,165.05 249.723,155.286" fill="#fbbf24"/>
+<polyline points="260,170 260,195" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="246" y="195" width="28" height="5" fill="#58a6ff"/>
+<circle cx="40" cy="140" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="40" y="125" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>U</tspan><tspan dy="5" font-size="12">vez</tspan></text>
+<polyline points="45,140 87.5,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="147.5,140 190,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="87.5" y="129.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="117.5" y="120.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">B</tspan></text>
+<polyline points="190,140 232,140" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="214" y="130" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>B</tspan></text>
+<text x="272" y="118" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>C</tspan></text>
+<text x="272" y="176" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>E</tspan></text>
+</svg>

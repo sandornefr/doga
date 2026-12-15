@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="260" viewBox="0 0 380 260" role="img">
+<title>Tranzisztoros kapcsoló</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="260" fill="#0d1117" rx="8"/>
+<circle cx="260" cy="20" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="275" y="26" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>+12 V</tspan></text>
+<polyline points="260,25 260,32.5" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,92.5 260,100" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="249.0" y="32.5" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="280.0" y="68.5" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R</tspan><tspan dy="5" font-size="12">2</tspan></text>
+<polyline points="260,100 260,113.5" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="260,131.5 260,145" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="249,113.5 271,113.5 260,131.5" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<polyline points="249,131.5 271,131.5" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="246,118.5 236.101,128.399" fill="none" stroke="#e6edf3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="236.101,128.399 238.222,122.036 242.464,126.278" fill="#e6edf3"/>
+<polyline points="246,128.5 236.101,138.399" fill="none" stroke="#e6edf3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="236.101,138.399 238.222,132.036 242.464,136.278" fill="#e6edf3"/>
+<polyline points="232,150 232,200" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="232,165 260,145" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="232,185 260,205" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="256,202.143 242.748,200.05 249.723,190.286" fill="#fbbf24"/>
+<polyline points="260,205 260,225" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="246" y="225" width="28" height="5" fill="#58a6ff"/>
+<circle cx="40" cy="175" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="40" y="160" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>U</tspan><tspan dy="5" font-size="12">vez</tspan></text>
+<polyline points="45,175 87.5,175" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="147.5,175 190,175" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="87.5" y="164.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="117.5" y="155.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">1</tspan></text>
+<polyline points="190,175 232,175" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+</svg>

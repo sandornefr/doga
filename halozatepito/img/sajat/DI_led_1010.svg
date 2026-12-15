@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="190" viewBox="0 0 380 190" role="img">
+<title>Négy LED-es állapotkijelző helyiérték-jelöléssel</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="380" height="190" fill="#0d1117" rx="8"/>
+<rect x="30" y="28" width="320" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<circle cx="80" cy="70" r="19" fill="#f97316" stroke="#f97316" stroke-width="2"/>
+<circle cx="74" cy="64" r="5" fill="#ffd8b0"/>
+<text x="80" y="118" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>8</tspan></text>
+<circle cx="154" cy="70" r="19" fill="#1c2128" stroke="#e6edf3" stroke-width="2"/>
+<text x="154" y="118" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>4</tspan></text>
+<circle cx="228" cy="70" r="19" fill="#f97316" stroke="#f97316" stroke-width="2"/>
+<circle cx="222" cy="64" r="5" fill="#ffd8b0"/>
+<text x="228" y="118" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2</tspan></text>
+<circle cx="302" cy="70" r="19" fill="#1c2128" stroke="#e6edf3" stroke-width="2"/>
+<text x="302" y="118" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1</tspan></text>
+<circle cx="60" cy="162" r="8" fill="#f97316"/>
+<text x="74" y="167" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>világít = 1</tspan></text>
+<circle cx="210" cy="162" r="8" fill="#1c2128" stroke="#e6edf3" stroke-width="2"/>
+<text x="224" y="167" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>nem világít = 0</tspan></text>
+</svg>

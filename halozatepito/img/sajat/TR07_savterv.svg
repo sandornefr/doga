@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="220" viewBox="0 0 660 220" role="img">
+<title>Egy ADSL-vonal frekvenciakiosztása (nem méretarányos)</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="660" height="220" fill="#0d1117" rx="8"/>
+<polyline points="30,160 640,160" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="644,160 634,165 634,155" fill="#e6edf3"/>
+<rect x="50" y="56" width="60" height="104" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="80.0" y="88" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1. sáv</tspan></text>
+<text x="80.0" y="112" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>hang</tspan></text>
+<text x="80.0" y="134" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>(telefon)</tspan></text>
+<rect x="170" y="56" width="160" height="104" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="250.0" y="88" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2. sáv</tspan></text>
+<text x="250.0" y="112" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>feltöltés</tspan></text>
+<text x="250.0" y="134" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>előfizető → központ</tspan></text>
+<rect x="330" y="56" width="270" height="104" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="465.0" y="88" fill="#e6edf3" font-size="14" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>3. sáv</tspan></text>
+<text x="465.0" y="112" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>letöltés</tspan></text>
+<text x="465.0" y="134" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>központ → előfizető</tspan></text>
+<polyline points="50,160 50,166" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="50" y="182" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>0</tspan></text>
+<polyline points="110,160 110,166" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="110" y="182" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>4 kHz</tspan></text>
+<polyline points="170,160 170,166" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="170" y="182" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>25 kHz</tspan></text>
+<polyline points="330,160 330,166" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="330" y="182" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>138 kHz</tspan></text>
+<polyline points="600,160 600,166" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="600" y="182" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1104 kHz</tspan></text>
+<text x="640" y="152" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end" font-style="italic"><tspan>f</tspan></text>
+<text x="330" y="36" fill="#e6edf3" font-size="13" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>ezen a vonalon használt kiosztás; a tengely nem méretarányos</tspan></text>
+</svg>

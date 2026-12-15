@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="130" viewBox="0 0 600 130" role="img">
+<title>Ellenállásosztó két megadott potenciál között</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="600" height="130" fill="#0d1117" rx="8"/>
+<polyline points="55,50 142.5,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="202.5,50 290,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="142.5" y="39.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="172.5" y="30.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">1</tspan><tspan dy="-5"> = 10 kΩ</tspan></text>
+<polyline points="290,50 377.5,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="437.5,50 525,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="377.5" y="39.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="407.5" y="30.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan><tspan dy="5" font-size="12">2</tspan><tspan dy="-5"> = 5 kΩ</tspan></text>
+<circle cx="290" cy="50" r="4" fill="#58a6ff"/>
+<circle cx="50" cy="50" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="530" cy="50" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<text x="22" y="95" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>U</tspan><tspan dy="5" font-size="12">1</tspan><tspan dy="-5"> = +12 V</tspan></text>
+<text x="290" y="95" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>U = ?</tspan></text>
+<text x="578" y="95" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>U</tspan><tspan dy="5" font-size="12">2</tspan><tspan dy="-5"> = −6 V</tspan></text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="220" viewBox="0 0 460 220" role="img">
+<title>Ellenálláshálózat két átlós vezetékkel</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="460" height="220" fill="#0d1117" rx="8"/>
+<polyline points="45,50 92.5,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="152.5,50 200,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="92.5" y="39.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="122.5" y="30.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>R</tspan></text>
+<polyline points="200,50 255,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="315,50 370,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="255.0" y="39.0" width="60" height="22" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="285.0" y="30.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2R</tspan></text>
+<polyline points="370,50 370,80" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="370,140 370,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<rect x="359.0" y="80.0" width="22" height="60" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="390.0" y="116.0" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>R/3</tspan></text>
+<polyline points="45,170 370,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,50 370,170" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,170 370,50" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="200" cy="50" r="4" fill="#58a6ff"/>
+<circle cx="370" cy="50" r="4" fill="#58a6ff"/>
+<circle cx="200" cy="170" r="4" fill="#58a6ff"/>
+<circle cx="370" cy="170" r="4" fill="#58a6ff"/>
+<circle cx="40" cy="50" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="40" cy="170" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="180" viewBox="0 0 430 180" role="img">
+<title>Műveleti erősítő közvetlen visszacsatolással</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="430" height="180" fill="#0d1117" rx="8"/>
+<polyline points="75,60 180,60" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="58" y="66" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>u</tspan><tspan dy="5" font-size="12">be</tspan></text>
+<polygon points="180,35 180,135 290,85" fill="#1c2128" stroke="#fbbf24" stroke-width="2"/>
+<text x="194" y="66.0" fill="#e6edf3" font-size="20" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>+</tspan></text>
+<text x="194" y="116.0" fill="#e6edf3" font-size="20" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>−</tspan></text>
+<polyline points="290,85 365,85" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<text x="382" y="91" fill="#e6edf3" font-size="16" font-family="'Segoe UI',Arial,sans-serif" text-anchor="start"><tspan>u</tspan><tspan dy="5" font-size="12">ki</tspan></text>
+<polyline points="320,85 320,155 150,155 150,110 180,110" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="320" cy="85" r="4" fill="#58a6ff"/>
+<circle cx="70" cy="60" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="370" cy="85" r="5" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+</svg>

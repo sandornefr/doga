@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" viewBox="0 0 560 176" role="img">
+<title>Idődiagram</title>
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/></marker></defs>
+<rect width="560" height="176" fill="#0d1117" rx="8"/>
+<polyline points="80,70 120,70 120,40 190,40 190,70 260,70 260,40 340,40 340,70 420,70 420,40 530,40" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="66" y="62" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>D</tspan></text>
+<polyline points="80,132 155,132 155,102 230,102 230,132 305,132 305,102 380,102 380,132 530,132" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="66" y="124" fill="#e6edf3" font-size="15" font-family="'Segoe UI',Arial,sans-serif" text-anchor="end"><tspan>EN</tspan></text>
+<polyline points="155,22 155,154" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="155.0" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t1</tspan></text>
+<polyline points="230,22 230,154" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="230.0" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t2</tspan></text>
+<polyline points="305,22 305,154" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="305.0" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t3</tspan></text>
+<polyline points="380,22 380,154" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="380.0" y="16" fill="#e6edf3" font-size="12" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>t4</tspan></text>
+<polyline points="80,156 80,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="80" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>0</tspan></text>
+<polyline points="130,156 130,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="130" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>1</tspan></text>
+<polyline points="180,156 180,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="180" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>2</tspan></text>
+<polyline points="230,156 230,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="230" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>3</tspan></text>
+<polyline points="280,156 280,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="280" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>4</tspan></text>
+<polyline points="330,156 330,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="330" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>5</tspan></text>
+<polyline points="380,156 380,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="380" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>6</tspan></text>
+<polyline points="430,156 430,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="430" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>7</tspan></text>
+<polyline points="480,156 480,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="480" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>8</tspan></text>
+<polyline points="530,156 530,162" fill="none" stroke="#e6edf3" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="174" fill="#e6edf3" font-size="11" font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle"><tspan>9</tspan></text>
+</svg>

@@ -1,0 +1,245 @@
+/* Szakmai tesztmotor – közös stílus (kozos/js/szakmai-teszt.js).
+   Az első rész a Távközlés gyakorló (tavkozles/index.html) stílusa változatlanul; alatta a közös motor kiegészítései
+   (felülvonás, képes kérdés és válasz, oldalon belüli nagyítás, gombos válaszok). */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e0;min-height:100vh;}
+
+/* ── INTRO ── */
+#screen-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.intro-card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:40px 36px;max-width:680px;width:100%;}
+.intro-title{font-size:1.5rem;font-weight:800;color:#e0e0e0;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.intro-subtitle{font-size:0.9rem;color:#8b949e;margin-bottom:28px;}
+.intro-rules{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.intro-rules li{display:flex;align-items:center;gap:10px;font-size:0.9rem;color:#c9d1d9;background:#0d1117;border-radius:8px;padding:10px 14px;border:1px solid #21262d;}
+.intro-rules i{color:#58a6ff;width:18px;text-align:center;flex-shrink:0;}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:28px;}
+.topic-tag{background:#1c2128;border:1px solid #30363d;border-radius:6px;padding:6px 10px;font-size:0.75rem;color:#8b949e;}
+.topic-tag strong{color:#c9d1d9;display:block;font-size:0.82rem;}
+.btn-start{width:100%;padding:14px;background:linear-gradient(135deg,#1f6feb,#388bfd);border:none;border-radius:10px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.btn-start:hover{opacity:.9;}
+
+/* ── QUIZ ── */
+#screen-quiz{display:none;flex-direction:column;min-height:100vh;}
+.quiz-header{background:#161b22;border-bottom:1px solid #30363d;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.quiz-header-title{font-size:0.85rem;color:#8b949e;flex:1;min-width:160px;}
+.quiz-header-title strong{color:#e0e0e0;display:block;font-size:0.95rem;}
+.timer{display:flex;align-items:center;gap:6px;font-size:1.1rem;font-weight:800;color:#22c55e;font-variant-numeric:tabular-nums;}
+.timer.warning{color:#f59e0b;}
+.timer.danger{color:#ef4444;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+.progress-bar-wrap{width:100%;height:4px;background:#21262d;border-radius:2px;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#1f6feb,#388bfd);border-radius:2px;transition:width .3s;}
+
+.quiz-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px;gap:16px;}
+.question-counter{font-size:0.78rem;color:#8b949e;align-self:flex-start;max-width:700px;width:100%;}
+.question-counter span{color:#58a6ff;font-weight:700;}
+
+.question-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:28px;max-width:700px;width:100%;}
+.question-badge{display:inline-flex;align-items:center;gap:5px;background:#1c2128;border:1px solid #30363d;border-radius:20px;padding:3px 10px;font-size:0.72rem;color:#8b949e;margin-bottom:14px;}
+.question-badge.calc{border-color:#f59e0b44;color:#f59e0b;background:#78350f22;}
+.question-text{font-size:1.05rem;line-height:1.6;color:#e0e0e0;margin-bottom:20px;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:2px solid #30363d;border-radius:9px;cursor:pointer;transition:border-color .15s,background .15s;}
+.option:hover{border-color:#58a6ff;background:#1c2128;}
+.option.selected{border-color:#1f6feb;background:#1c2c4a;}
+.option.correct{border-color:#22c55e;background:#14532d33;}
+.option.wrong{border-color:#ef4444;background:#7f1d1d33;}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:#21262d;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:#8b949e;flex-shrink:0;}
+.option.selected .opt-letter{background:#1f6feb;color:#fff;}
+.option.correct .opt-letter{background:#22c55e;color:#fff;}
+.option.wrong .opt-letter{background:#ef4444;color:#fff;}
+.opt-text{font-size:0.92rem;color:#c9d1d9;line-height:1.5;padding-top:3px;}
+.formula-hint{background:#0d1117;border:1px solid #f59e0b33;border-radius:8px;padding:10px 14px;font-size:0.82rem;color:#fbbf24;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;}
+
+.nav-row{display:flex;align-items:center;justify-content:space-between;max-width:700px;width:100%;gap:10px;flex-wrap:wrap;}
+.btn-nav{padding:10px 22px;border-radius:8px;border:1px solid #30363d;background:#1c2128;color:#c9d1d9;font-size:0.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:border-color .15s,background .15s;}
+.btn-nav:hover:not(:disabled){border-color:#58a6ff;color:#58a6ff;}
+.btn-nav:disabled{opacity:.3;cursor:default;}
+.btn-submit{padding:10px 22px;border-radius:8px;border:none;background:linear-gradient(135deg,#166534,#22c55e);color:#fff;font-size:0.88rem;font-weight:700;cursor:pointer;}
+.btn-submit:hover{opacity:.9;}
+
+/* Question map */
+.qmap-wrap{max-width:700px;width:100%;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;}
+.qmap-title{font-size:0.75rem;color:#8b949e;margin-bottom:10px;display:flex;justify-content:space-between;}
+.qmap-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.qmap-btn{width:34px;height:34px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#8b949e;font-size:0.78rem;font-weight:600;cursor:pointer;transition:.15s;}
+.qmap-btn:hover{border-color:#58a6ff;color:#58a6ff;}
+.qmap-btn.answered{border-color:#1f6feb44;background:#1c2c4a;color:#58a6ff;}
+.qmap-btn.current{border-color:#58a6ff;background:#1f6feb;color:#fff;}
+.qmap-btn.calc-q{border-color:#f59e0b44;}
+.qmap-legend{display:flex;gap:14px;font-size:0.72rem;color:#6b7280;margin-top:10px;}
+.qmap-legend span{display:flex;align-items:center;gap:4px;}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+/* ── RESULT ── */
+#screen-result{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:24px;}
+.result-card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:32px;max-width:700px;width:100%;margin-bottom:24px;}
+.result-score{text-align:center;margin-bottom:24px;}
+.result-pct{font-size:3rem;font-weight:900;line-height:1;}
+.result-pct.pass{color:#22c55e;}
+.result-pct.fail{color:#ef4444;}
+.result-label{font-size:0.9rem;color:#8b949e;margin-top:6px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.result-stats.ot{grid-template-columns:repeat(5,1fr);}
+.stat-box{background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px;text-align:center;}
+.stat-val{font-size:1.5rem;font-weight:800;}
+.stat-lbl{font-size:0.72rem;color:#8b949e;margin-top:3px;}
+.review-list{display:flex;flex-direction:column;gap:8px;}
+.review-item{background:#0d1117;border-radius:8px;padding:12px 14px;border-left:3px solid #30363d;}
+.review-item.ok{border-color:#22c55e;}
+.review-item.partial{border-color:#f59e0b;}
+.review-item.bad{border-color:#ef4444;}
+.review-q{font-size:0.82rem;color:#c9d1d9;margin-bottom:4px;}
+.review-a{font-size:0.78rem;color:#8b949e;}
+.review-a span.ok{color:#22c55e;}
+.review-a span.partial{color:#f59e0b;}
+.review-a span.bad{color:#ef4444;}
+.btn-restart{padding:12px 32px;border-radius:8px;border:none;background:#1f6feb;color:#fff;font-size:0.9rem;font-weight:700;cursor:pointer;margin-top:16px;}
+.btn-restart:hover{background:#388bfd;}
+
+/* Confirm overlay */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;display:none;align-items:center;justify-content:center;padding:16px;}
+.overlay.active{display:flex;}
+.overlay-box{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:28px;max-width:420px;width:100%;text-align:center;}
+.overlay-box h3{font-size:1.1rem;margin-bottom:10px;}
+.overlay-box p{font-size:0.88rem;color:#8b949e;margin-bottom:20px;line-height:1.5;}
+.overlay-btns{display:flex;gap:10px;justify-content:center;}
+.btn-cancel{padding:9px 22px;border-radius:7px;border:1px solid #30363d;background:transparent;color:#8b949e;cursor:pointer;}
+.btn-confirm{padding:9px 22px;border-radius:7px;border:none;background:#22c55e;color:#fff;font-weight:700;cursor:pointer;}
+
+.name-wrap{margin-bottom:18px;padding:16px 18px;border-radius:12px;border:2px solid #388bfd;background:rgba(31,111,235,0.07);box-shadow:0 0 12px rgba(56,139,253,0.25),0 0 28px rgba(56,139,253,0.1);}
+.name-wrap-heading{font-size:0.82rem;color:#58a6ff;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.name-wrap label{display:block;font-size:0.8rem;color:#8b949e;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.name-input{width:100%;padding:11px 14px;background:#0d1117;border:1.5px solid #388bfd;border-radius:8px;color:#e0e0e0;font-size:0.95rem;outline:none;transition:border-color .15s,box-shadow .15s;}
+.name-input:focus{border-color:#58a6ff;box-shadow:0 0 0 3px rgba(88,166,255,0.2);}
+.name-input.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,0.2);}
+.name-error{font-size:0.78rem;color:#ef4444;margin-top:5px;display:none;}
+.name-error.show{display:block;}
+
+.btn-download{padding:12px 24px;border-radius:8px;border:1px solid #30363d;background:#1c2128;color:#c9d1d9;font-size:0.9rem;font-weight:600;cursor:pointer;}
+.btn-download:hover{border-color:#58a6ff;color:#58a6ff;}
+
+/* ── Rangsorolásos ── */
+.ranking-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid #30363d;border-radius:9px;margin-bottom:8px;background:#0d1117;}
+.rank-num{width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex-shrink:0;}
+.rank-text{flex:1;font-size:0.88rem;color:#c9d1d9;line-height:1.5;}
+.rank-btns{display:flex;flex-direction:column;gap:3px;}
+.rank-btn{width:28px;height:24px;border:1px solid #30363d;border-radius:4px;background:#1c2128;color:#8b949e;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.7rem;transition:.15s;}
+.rank-btn:hover:not([disabled]){border-color:#58a6ff;color:#58a6ff;}
+.rank-btn[disabled]{opacity:.3;cursor:default;}
+/* ── Több helyes ── */
+.type-hint{font-size:0.76rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:5px 10px;margin-bottom:12px;display:flex;align-items:center;gap:6px;color:#f59e0b;}
+.option.multi-sel{border-color:#1f6feb;background:#1c2c4a;}
+.option.multi-sel .opt-letter{background:#1f6feb;color:#fff;}
+/* ── Képes kérdés ── */
+.q-image{width:100%;max-height:260px;object-fit:contain;border-radius:8px;border:1px solid #30363d;margin-bottom:14px;background:#0d1117;cursor:zoom-in;display:block;}
+.q-image-note{font-size:0.78rem;color:#8b949e;font-style:italic;margin:-8px 0 12px;line-height:1.4;}
+/* ── Pont jelvény ── */
+.pts-badge{display:inline-flex;align-items:center;gap:3px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:2px 7px;font-size:0.7rem;color:#fbbf24;margin-left:8px;vertical-align:middle;}
+/* ── Igaz/Hamis ── */
+.tf-hint{font-size:0.76rem;color:#58a6ff;background:rgba(88,166,255,0.08);border:1px solid rgba(88,166,255,0.2);border-radius:6px;padding:5px 10px;margin-bottom:12px;}
+
+/* ── Módválasztó (D12-66) ── */
+[hidden]{display:none!important;}
+.mod-label{font-size:0.78rem;color:#8b949e;margin:0 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.mod-valaszto{display:grid;grid-template-columns:repeat(var(--modok,3),1fr);gap:8px;margin-bottom:16px;}
+.mod-gomb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;background:#0d1117;border:2px solid #30363d;border-radius:10px;color:#c9d1d9;cursor:pointer;font:inherit;text-align:center;transition:border-color .15s,background .15s;}
+.mod-gomb i{font-size:1.2rem;color:#58a6ff;}
+.mod-gomb strong{font-size:0.92rem;}
+.mod-gomb span{font-size:0.72rem;color:#8b949e;}
+.mod-gomb:hover{border-color:#58a6ff;}
+.mod-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.mod-gomb:focus-visible,.db-gomb:focus-visible,.tema-gomb:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
+#intro-rules{margin-bottom:16px;}
+.intro-forras{font-size:0.74rem;color:#8b949e;margin:-8px 0 16px;line-height:1.4;}
+.db-valaszto{display:flex;gap:8px;margin-bottom:14px;}
+.db-gomb{flex:1;padding:8px;background:#0d1117;border:2px solid #30363d;border-radius:8px;color:#c9d1d9;font:inherit;font-weight:700;cursor:pointer;}
+.db-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.db-figy{font-size:0.8rem;color:#fbbf24;margin:-6px 0 14px;line-height:1.4;}
+.gyak-pont{display:block;margin-top:4px;font-size:0.8rem;color:#8b949e;}
+.tema-gomb{text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px;}
+.tema-gomb i{color:#30363d;}
+.tema-gomb.aktiv{border-color:#1f6feb;background:#1c2c4a;}
+.tema-gomb.aktiv i{color:#58a6ff;}
+.link-gomb{background:none;border:none;color:#58a6ff;font:inherit;font-size:0.75rem;text-transform:none;letter-spacing:0;cursor:pointer;padding:0;text-decoration:underline;}
+#tema-pontok,.tema-valaszto{margin-bottom:18px;}
+/* ── Szabad gyakorlás: kérdésenkénti visszajelzés ── */
+.option.zarva{cursor:default;}
+.option.zarva:hover{border-color:#30363d;background:transparent;}
+.option.zarva.correct:hover{border-color:#22c55e;background:#14532d33;}
+.option.zarva.wrong:hover{border-color:#ef4444;background:#7f1d1d33;}
+.gyak-visszajelzes{margin-top:12px;font-size:0.88rem;line-height:1.5;}
+.gyak-visszajelzes.jo{color:#22c55e;}
+.gyak-visszajelzes.resz{color:#fbbf24;}
+.gyak-visszajelzes.rossz{color:#ef4444;}
+.gyak-visszajelzes strong{color:#e0e0e0;}
+.btn-ellenoriz{padding:9px 16px;background:#0d1117;border:2px solid #1f6feb;border-radius:8px;color:#58a6ff;font:inherit;font-weight:700;cursor:pointer;}
+.btn-ellenoriz:disabled{border-color:#30363d;color:#484f58;cursor:not-allowed;}
+
+/* Belépés, saját eredmények, küldés állapota (Réka, 2026-12-13) */
+.belepve{display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:#c9d1d9;}
+.belepve>div{min-width:0;}
+.belepve strong,#result-name,.sajat-sor>span{overflow-wrap:anywhere;}
+.belepve>i{color:#22c55e;font-size:1.1rem;margin-top:2px;}
+.name-megj{font-size:0.8rem;color:#8b949e;margin-top:8px;line-height:1.45;}
+.name-megj a{color:#58a6ff;}
+.sajat-wrap{margin-top:22px;padding-top:18px;border-top:1px solid #30363d;}
+.sajat-osszeg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.sajat-osszeg span{font-size:0.8rem;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:6px 10px;color:#c9d1d9;}
+.sajat-osszeg .fel{color:#22c55e;}.sajat-osszeg .le{color:#ef4444;}
+.sajat-lista{max-height:240px;overflow-y:auto;border:1px solid #30363d;border-radius:10px;}
+.sajat-sor{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;padding:8px 12px;background:none;border:0;border-bottom:1px solid #21262d;color:#c9d1d9;font:inherit;font-size:0.82rem;text-align:left;cursor:pointer;}
+.sajat-sor:hover{background:#1c2128;}
+.sajat-ok{color:#22c55e;font-weight:700;}.sajat-nem{color:#ef4444;font-weight:700;}.sajat-gy{color:#8b949e;}
+.sajat-reszlet{padding:8px 12px 12px;font-size:0.8rem;line-height:1.45;background:#0d1117;border-bottom:1px solid #21262d;color:#c9d1d9;}
+.sajat-reszlet .hiba{margin:8px 0;}
+.sajat-reszlet .hiba-v{color:#8b949e;}
+.kuldes-allapot{font-size:0.85rem;margin-top:10px;color:#8b949e;}
+.result-hatar{font-size:0.92rem;margin-top:6px;color:#8b949e;}
+.result-hatar.kozel{color:#fbbf24;font-weight:700;}.result-hatar.fent{color:#22c55e;}
+.sajat-hiany{color:#8b949e;font-weight:400;font-size:0.78rem;}
+.sajat-min{text-align:right;}
+.kuldes-allapot.ok{color:#22c55e;}.kuldes-allapot.hiba{color:#fbbf24;}
+.kuldes-allapot button{margin-left:8px;padding:3px 10px;background:#0d1117;border:1px solid #fbbf24;border-radius:6px;color:#fbbf24;font:inherit;cursor:pointer;}
+
+@media(max-width:500px){
+  .sajat-sor{grid-template-columns:1fr auto;}
+  .sajat-sor .sajat-min{grid-column:1/-1;text-align:left;}
+  .topic-grid{grid-template-columns:1fr;}
+  .mod-valaszto{grid-template-columns:1fr;}
+  .result-stats,.result-stats.ot{grid-template-columns:1fr 1fr;}
+  .intro-card{padding:24px 18px;}
+}
+
+/* ── Közös motor kiegészítései (hálózatépítő, 2026-12-15) ── */
+/* Felülvonás ([[felul:…]]): egymásba ágyazva is külön vonal (a külső a belső fölött) */
+.felul{display:inline-block;border-top:1.5px solid currentColor;padding-top:1px;line-height:1.25;}
+/* Válaszlehetőség: egérrel, Enterrel és szóközzel is választható (role=radio/checkbox) */
+.option:focus-visible,.kep-nagyit:focus-visible,.zoom-gomb:focus-visible,.rank-btn:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
+.option .opt-test{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1;}
+/* Kérdés ábrája: kattintásra az oldalon belül nagyít, a válasz nem változik */
+.q-figure{position:relative;margin:0 0 14px;}
+.q-figure img{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:8px;border:1px solid #30363d;background:#0d1117;}
+.kep-nagyit{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;}
+.kep-nagyit .nagyit-jel{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:14px;background:rgba(13,17,23,.88);border:1px solid #388bfd;color:#58a6ff;font-size:0.74rem;font-weight:700;pointer-events:none;}
+/* Képes válaszlehetőség: a kép nagyítása külön zóna, nem jelöli be a választ. Széles képernyőn két oszlop
+   (a négy rajz egyszerre látszik), keskenyen egy; a tipp és az ellenőrzés sora a teljes szélességet kapja. */
+.options.kepes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.options.kepes > :not(.option){grid-column:1/-1;}
+.option .kep-nagyit img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:6px;border:1px solid #21262d;background:#0d1117;}
+@media(max-width:600px){.options.kepes{grid-template-columns:1fr;}}
+.opt-felirat{font-weight:700;}
+/* Nagyítás (oldalon belüli ablak) */
+.kep-ablak{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:none;flex-direction:column;}
+.kep-ablak.active{display:flex;}
+.kep-ablak-fej{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#161b22;border-bottom:1px solid #30363d;}
+.kep-ablak-cim{flex:1;font-size:0.85rem;color:#c9d1d9;min-width:0;overflow-wrap:anywhere;}
+.zoom-gomb{padding:7px 12px;border-radius:7px;border:1px solid #30363d;background:#1c2128;color:#c9d1d9;font:inherit;font-size:0.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.zoom-gomb:hover{border-color:#58a6ff;color:#58a6ff;}
+.kep-ablak-test{flex:1;min-height:0;overflow:auto;padding:12px;}
+/* képernyőhöz igazítva a kis (380–700 px-es) SVG is kitölti a helyet; „Nagyobb”: kétszeres szélesség, görgethető */
+.kep-ablak-test img{display:block;width:100%;height:100%;object-fit:contain;background:#0d1117;border-radius:8px;}
+.kep-ablak.nagy .kep-ablak-test img{height:auto;max-width:none;}
+.kep-ablak-leiras{padding:8px 14px 12px;font-size:0.8rem;color:#8b949e;line-height:1.45;background:#161b22;border-top:1px solid #30363d;max-height:22vh;overflow:auto;}
+.question-badge .forras-jel{color:#a78bfa;}
+
