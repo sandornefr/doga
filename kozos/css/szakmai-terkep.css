@@ -6,10 +6,10 @@
    nyíló lapon. Görgetés nélkül fér ki (1280×720 … 2560×1440); minden méret em-ben, a betű a képernyő magasságához
    igazodik. Telefonon és álló képernyőn egy oszlop, ott a görgetés megengedett. A saját stílus UTÁN töltődik be. */
 #screen-intro{
-  font-size:clamp(13px,min(2.3vh,1.45vw),28px);
+  font-size:clamp(13px,min(2.3vh,1.3vw),28px);
   min-height:100vh;min-height:100dvh;padding:2.4vh 2vw;
 }
-#screen-intro .intro-card{position:relative;max-width:max(64em,min(86vw,1180px));padding:1.3em 1.7em 1.4em;border-radius:.9em;
+#screen-intro .intro-card{position:relative;max-width:max(74em,min(94vw,1240px));padding:1.3em 1.7em 1.4em;border-radius:.9em;
   display:flex;flex-direction:column;gap:1.05em;}
 #screen-intro .intro-fej{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1em;}
 #screen-intro .intro-title{font-size:1.55em;margin:0;gap:.45em;}
@@ -17,11 +17,13 @@
 #screen-intro .mod-label{font-size:max(.78em,12px);margin:0 0 .45em;gap:.6em;}
 
 /* ── Felső sor: mód (gyakorlásnál alatta a kérdésszám) | „Mielőtt elkezded”: a szabályok mindig látszanak, kiemelve ── */
-#screen-intro .terkep-felso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.1em;align-items:stretch;}
+/* Réka (2026-12-16): „ha kicsit szélesebbre veszed a fő dobozt, akkor szépen kiférnek a választó kártyák” – a kártya
+   legfeljebb 74em (16:9-en szinte a teljes szélesség), a mód sávja szélesebb: a módgombok címe egy sorba fér. */
+#screen-intro .terkep-felso{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:1.1em;align-items:stretch;}
 #screen-intro .felso-bal{display:flex;flex-direction:column;gap:.7em;min-width:0;}
 #screen-intro .mod-valaszto{gap:.45em;margin:0;}
 /* módgomb: az ikon a cím szövegében (nem külön sorban), alatta a rövid leírás */
-#screen-intro .mod-gomb{justify-content:center;padding:.5em .45em;border-radius:.6em;gap:.15em;}
+#screen-intro .mod-gomb{justify-content:center;padding:.5em .3em;border-radius:.6em;gap:.15em;}
 #screen-intro .mod-gomb strong{font-size:.95em;line-height:1.25;text-wrap:balance;}
 #screen-intro .mod-gomb strong i{font-size:1em;margin-right:.15em;}
 #screen-intro .mod-gomb span{font-size:max(.74em,12px);line-height:1.25;}
@@ -45,9 +47,6 @@
    egymáshoz, így nem marad üres hely, és a doboz nem nő meg egy teljes sorral (görgetés nélkül fér ki) */
 #screen-intro .intro-rules.hasabos{display:block;columns:2;column-gap:.45em;}
 #screen-intro .intro-rules.hasabos li{break-inside:avoid;margin-bottom:.35em;}
-/* …és ha bármelyik módban ennyi szabály van, a szabálydoboz végig szélesebb sávot kap (a bal oldalon, a mód és a név
-   alatt úgyis marad üres hely). A motor induláskor egyszer dönti el (.sok-szabaly), így módváltáskor semmi nem ugrik. */
-#screen-intro .terkep-felso.sok-szabaly{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);}
 /* Forrás: kis gomb a doboz sarkában, kattintásra alatta nyíló buborék (nem tol el semmit) */
 #screen-intro .intro-forras-doboz{position:relative;}
 #screen-intro .intro-forras-doboz summary{list-style:none;cursor:pointer;font-size:max(.78em,12px);color:#8b949e;display:inline-flex;align-items:center;gap:.4em;
@@ -88,7 +87,7 @@
 #screen-intro .cs-sor{display:flex;align-items:center;gap:.5em;}
 #screen-intro .cs-sav{flex:1;height:.42em;border-radius:.21em;background:#21262d;overflow:hidden;}
 #screen-intro .cs-sav>span{display:block;height:100%;background:var(--szin);}
-#screen-intro .cs-pct{font-size:.88em;font-weight:800;color:var(--szin);line-height:1.1;}
+#screen-intro .cs-pct{font-size:max(.88em,12px);font-weight:800;color:var(--szin);line-height:1.1;}
 #screen-intro .cs-allapot{font-size:max(.76em,12px);line-height:1.3;}
 #screen-intro .cs-allapot b{color:var(--szin);font-weight:700;}
 /* Gyakorlás: a csempe kapcsoló; a kiválasztott élénk, a többi halványabb */
@@ -141,7 +140,7 @@
 @media (max-width:760px),(max-aspect-ratio:1/1){
   #screen-intro{font-size:16px;padding:16px;justify-content:flex-start;}
   #screen-intro .intro-card{max-width:680px;padding:22px 16px;}
-  #screen-intro .terkep-felso,#screen-intro .terkep-felso.sok-szabaly{grid-template-columns:minmax(0,1fr);gap:.8em;}
+  #screen-intro .terkep-felso{grid-template-columns:minmax(0,1fr);gap:.8em;}
   #screen-intro .intro-rules{grid-template-columns:minmax(0,1fr);}
   #screen-intro .intro-rules.hasabos{columns:1;}
   #screen-intro .intro-forras-buborek{width:min(30em,calc(100vw - 48px));}

@@ -216,7 +216,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e0e0e
   .intro-card{padding:24px 18px;}
 }
 </style>
-<link rel="stylesheet" href="../kozos/css/szakmai-terkep.css?v=2">
+<link rel="stylesheet" href="../kozos/css/szakmai-terkep.css?v=4">
 </head>
 <body>
 
@@ -3535,7 +3535,8 @@ function gyengeTemak() {
 function terkepFej() {
   const K = KandoFelkeszultseg, jel = document.getElementById('terkep-jel');
   if (!BELEPETT) {
-    jel.innerHTML = '<span><a href="../login.html">Lépj be</a> az iskolai fiókoddal, és itt megmutatjuk, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>';
+    // tanuló csak regisztráció után léphet be – iskolai fiókos belépés nincs (Réka, 2026-12-16)
+    jel.innerHTML = '<span><a href="../login.html">Regisztrálj és lépj be</a> az iskolai e-mail-címeddel, és itt megmutatjuk, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>';
   } else if (TERKEP_UZENET) {
     jel.innerHTML = `<span>${TERKEP_UZENET}</span>`;
   } else if (!FELK) {
@@ -3682,7 +3683,7 @@ function belepesBeallit() {
     sajatBetolt();
   } else {
     wrap.insertAdjacentHTML('beforeend', `<div class="name-megj"><i class="fas fa-paper-plane"></i> Az eredményed belépés nélkül is eljut a tanárodhoz. `
-      + `Ha az iskolai fiókoddal <a href="../login.html">belépsz</a>, a korábbi eredményeidet és a fejlődésedet is látod.</div>`);
+      + `Ha az iskolai e-mail-címeddel <a href="../login.html">regisztrálsz és belépsz</a>, a korábbi eredményeidet és a fejlődésedet is látod.</div>`);
   }
 }
 

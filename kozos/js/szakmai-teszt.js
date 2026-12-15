@@ -220,7 +220,7 @@
     const VAN_KEP = BANK.some(q => q.img || q.optImg);
 
     // ── Kezdőképernyő ──────────────────────────────────────────────────────
-    // A „Mielőtt elkezded” szabálylista egy módhoz (renderIntro rajzolja; induláskor ebből dől el a sávok aránya is)
+    // A „Mielőtt elkezded” szabálylista egy módhoz (renderIntro rajzolja)
     function szabalyLista(mod) {
       const m = SZABALY.modok[mod], o = Vizsgaszabaly.osszegzes(SZAKMA, mod), gy = mod === 'gyakorlas';
       const sor = (ikon, szin, html) => `<li><i class="fas ${ikon}"${szin ? ` style="color:${szin}"` : ''}></i> <span>${html}</span></li>`;
@@ -302,7 +302,8 @@
     function terkepFej() {
       const F = KandoFelkeszultseg, jel = $('terkep-jel');
       if (!BELEPETT) {
-        jel.innerHTML = `<span><a href="${GYOKER}login.html">Lépj be</a> az iskolai fiókoddal, és itt megmutatjuk, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>`;
+        // tanuló csak regisztráció után léphet be – iskolai fiókos belépés nincs (Réka, 2026-12-16)
+        jel.innerHTML = `<span><a href="${GYOKER}login.html">Regisztrálj és lépj be</a> az iskolai e-mail-címeddel, és itt megmutatjuk, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>`;
       } else if (TERKEP_UZENET) {
         jel.innerHTML = `<span>${TERKEP_UZENET}</span>`;
       } else if (!FELK) {
@@ -343,7 +344,7 @@
         sajatBetolt();
       } else {
         wrap.insertAdjacentHTML('beforeend', '<div class="name-megj"><i class="fas fa-paper-plane"></i> Az eredményed belépés nélkül is eljut a tanárodhoz. '
-          + `Ha az iskolai fiókoddal <a href="${GYOKER}login.html">belépsz</a>, a korábbi eredményeidet és a fejlődésedet is látod.</div>`);
+          + `Ha az iskolai e-mail-címeddel <a href="${GYOKER}login.html">regisztrálsz és belépsz</a>, a korábbi eredményeidet és a fejlődésedet is látod.</div>`);
       }
     }
 
@@ -1025,8 +1026,6 @@
     window.addEventListener('beforeunload', e => { if (fut) { e.preventDefault(); e.returnValue = ''; } });
 
     belepesBeallit();
-    $('screen-intro').querySelector('.terkep-felso').classList.toggle('sok-szabaly',
-      Object.keys(SZABALY.modok).some(m => szabalyLista(m).length > 6));
     renderIntro();
 
     // Tesztekhez: az aktuális állapot (olvasásra), és a megjelenítési próba – adott kérdéslistával indít szabad gyakorlást
