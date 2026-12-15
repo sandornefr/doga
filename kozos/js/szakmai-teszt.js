@@ -216,6 +216,7 @@
     // sikerült (akkor TERKEP_UZENET mondja meg, miért). A kiírt feliratok (Réka: „Tudod / Ismételd / Gyakorold”);
     // a belső állapotnevek a felkeszultseg.js-é.
     let FELK = null, TERKEP_UZENET = '';
+    let kartya = null;   // a kezdőkártya magasság-rögzítője (kozos/js/kezdokartya.js), az indításnál jön létre
     const TERKEP_SZOVEG = { megy: 'tudod', ingadozik: 'ismételd', gyakorold: 'gyakorold' };
     const VAN_KEP = BANK.some(q => q.img || q.optImg);
 
@@ -279,6 +280,7 @@
           `<div class="topic-tag terkep-csempe all-${csempeAllapot(tm)}"><strong>${escH(tm)}</strong>`
           + `${csempeTest(tm, `${dbSzoveg(dbT[tm])} kérdés · ${m.temak[tm][1]} pont`)}</div>`).join('');
       }
+      if (kartya) kartya.utana();   // ha a tartalom magasabb lett (pl.: figyelmeztetés), onnantól ez a kártya magassága
     }
 
     // ── Felkészültség-térkép (Réka, 2026-12-15, D12-75): a témakörök a saját korábbi válaszok szerint színezve ──
@@ -338,7 +340,9 @@
     function belepesBeallit() {
       const wrap = document.querySelector('.name-wrap');
       if (BELEPETT) {
-        wrap.innerHTML = `<div class="belepve"><i class="fas fa-circle-check"></i><div>Belépve: <strong>${escH(BELEPETT.nev)}</strong>`
+        // a név egy sorban marad, a túl hosszút „…” zárja, a teljes név rámutatáskor látszik (D12-78 P3)
+        wrap.innerHTML = `<div class="belepve"><i class="fas fa-circle-check"></i><div class="belepve-szoveg">`
+          + `<div class="belepve-nev" title="${escH(BELEPETT.nev)}">Belépve: <strong>${escH(BELEPETT.nev)}</strong></div>`
           + `<div class="name-megj" style="margin-top:2px">Az eredményed a fiókodhoz mentődik, és a tanárod is látja. <a href="${GYOKER}portal.html">Vissza a portálra</a></div></div></div>`
           + '<div class="name-error" id="name-error"></div>';
         sajatBetolt();
@@ -380,6 +384,7 @@
       doboz.hidden = false;
       doboz.innerHTML = `<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">${listaSzoveg}</div>`;
       renderIntro();
+      kartya.mer();
     }
 
     function sajatErtekeles(r) {
@@ -396,6 +401,7 @@
       doboz.hidden = false;
       FELK = KandoFelkeszultseg.szamol(SAJAT, SZABALY.temak);
       renderIntro();
+      kartya.mer();   // a színezett csempék magasabbak lehetnek: minden módot újramérünk
       if (!SAJAT.length) {
         doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">Még nincs mentett kitöltésed. Az első után itt látod a fejlődésedet.</div>';
         return;
@@ -513,6 +519,7 @@
     function restartQuiz() {
       $('screen-result').style.display = 'none';
       $('screen-intro').style.display = 'flex';
+      kartya.mer(true);   // a teszt alatt rejtve volt: újramérés (közben átméretezhették az ablakot)
       if (BELEPETT && !sajatFriss && fuggoKuldes === 0) sajatBetolt();
       sajatFriss = false;
       window.scrollTo(0, 0);
@@ -1025,8 +1032,12 @@
     // futó teszt közben a lap bezárása / frissítése előtt a böngésző rákérdez (a válaszok elveszhetnek)
     window.addEventListener('beforeunload', e => { if (fut) { e.preventDefault(); e.returnValue = ''; } });
 
+    // a kezdőkártya magassága módváltáskor állandó: a középre rendezett kártya és a módgombok nem mozdulnak (D12-78 P3)
+    kartya = KandoKezdokartya.rogzito({ kartya: document.querySelector('#screen-intro .intro-card'),
+      modok: cfg.modok.map(x => x.mod).filter(m => SZABALY.modok[m]), rajzol: m => { MOD = m; renderIntro(); }, aktualis: () => MOD });
     belepesBeallit();
     renderIntro();
+    kartya.mer();
 
     // Tesztekhez: az aktuális állapot (olvasásra), és a megjelenítési próba – adott kérdéslistával indít szabad gyakorlást
     // (pl.: a teljes bank minden kérdésének kirajzolása); a tanulói folyamat ezt nem használja.

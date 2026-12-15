@@ -101,7 +101,8 @@
 #screen-intro .name-error{font-size:max(.8em,12px);margin-top:.3em;}
 
 /* ── Alsó sor: név / belépés | gyengébb témák | indítás ── */
-#screen-intro .terkep-also{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.9em;align-items:center;}
+/* a kártya magassága módváltáskor állandó (kozos/js/kezdokartya.js): a többlet az alsó sor fölé kerül, az indítás nem mozdul */
+#screen-intro .terkep-also{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.9em;align-items:center;margin-top:auto;}
 #screen-intro .name-wrap{margin:auto 0 0;padding:.55em .85em;border-radius:.7em;box-shadow:none;}
 #screen-intro .name-wrap-heading{display:none;}
 #screen-intro .name-wrap label{font-size:max(.74em,12px);margin-bottom:.3em;}
@@ -110,6 +111,9 @@
 #screen-intro .name-wrap:has(.belepve){border-width:1px;background:transparent;}
 #screen-intro .belepve{font-size:.92em;gap:.6em;}
 #screen-intro .belepve>i{font-size:1.15em;}
+/* a név egy sorban: a túl hosszút „…” zárja (a teljes név a title-ben) – különben a kártya kinőné a képernyőt (D12-78 P3) */
+#screen-intro .belepve-szoveg{min-width:0;flex:1;}
+#screen-intro .belepve-nev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #screen-intro .belepve .name-megj{font-size:max(.85em,12px);margin-top:.15em !important;}
 #screen-intro .btn-gyenge{display:inline-flex;align-items:center;gap:.5em;font:inherit;font-size:.95em;font-weight:700;cursor:pointer;
   color:#fbbf24;background:rgba(245,158,11,.08);border:2px solid #f59e0b;border-radius:.6em;padding:.7em 1em;white-space:nowrap;}
@@ -137,6 +141,12 @@
 #screen-intro .sajat-reszlet{font-size:max(.84em,12px);}
 
 /* Telefon, keskeny vagy álló képernyő: egy oszlop, a görgetés megengedett */
+/* Alacsony fekvő nézet (pl.: 150%-os nagyítású laptop: 960×600, 125%: 1093×614): kisebb külső és belső térköz,
+   hogy belépve, a legmagasabb mód szerint rögzített kártya is kiférjen (D12-78 P3); a betűméret nem változik */
+@media (max-height:660px) and (min-width:761px) and (min-aspect-ratio:1/1){
+  #screen-intro{padding:1vh 1.5vw;}
+  #screen-intro .intro-card{padding:1em 1.4em 1.1em;gap:.85em;}
+}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   #screen-intro{font-size:16px;padding:16px;justify-content:flex-start;}
   #screen-intro .intro-card{max-width:680px;padding:22px 16px;}
