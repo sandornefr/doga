@@ -554,6 +554,11 @@ function handleJSONFile(e) {
         showImportToast('Érvénytelen JSON fájl – nem megfelelő formátum.', 'err');
         return;
       }
+      // Csak Távközlés-eredmény tölthető be: a hálózatépítő letöltésében „szakma” mező van (ChatGPT 633-kontroll, IMPORT-SZAKMA)
+      if (data.szakma != null && data.szakma !== 'tavolkozles') {
+        showImportToast('Ez nem Távközlés-eredmény, nem töltöttem be. A hálózatépítő eredményét a Hálózatépítő oldalán lehet betölteni.', 'err');
+        return;
+      }
       const valaszok = data.valaszok.map(v => ({
         id:            v.id            ?? v.Id            ?? '',
         tema:          v.tema          ?? v.Tema          ?? '',

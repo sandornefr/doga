@@ -845,8 +845,9 @@
 
     function downloadResult() {
       const valaszok = valaszLista(), o = osszesito(valaszok);
+      // „szakma”: a tanári import ez alapján utasítja el a másik szakma fájlját (ChatGPT 633-kontroll, HALOZATEPITO-P2-IMPORT-SZAKMA)
       const data = {
-        nev: studentName, mod: MOD, datum: new Date().toLocaleString('hu-HU'),
+        szakma: SZAKMA, nev: studentName, mod: MOD, datum: new Date().toLocaleString('hu-HU'),
         felhasznalt_ido: `${Math.round(secondsUsed / 60)} perc`,
         eredmeny: { szerzett_pont: o.szerzettPont, max_pont: o.maxPont, szazalek: o.szazalek, helyes: o.helyes,
           reszleges: o.reszleges, helytelen: o.helytelen, ures: o.ures, osszesen: o.osszesen },

@@ -329,6 +329,20 @@
       clearTimeout(t._timer);
       t._timer = setTimeout(() => { t.className = 'import-toast'; }, 6000);
     }
+    // Csak ennek a szakmának az eredménye tölthető be (ChatGPT 633-kontroll, HALOZATEPITO-P2-IMPORT-SZAKMA). Az új letöltésben
+    // „szakma” mező van; a régi, jelöletlen fájlnál a kérdések témakörei döntenek – a szakmák témakörei nem fedik egymást,
+    // a kérdésazonosítók igen (pl.: O25_I1 a Távközlésben és a hálózatépítőnél is van).
+    function idegenFajl(data, valaszok) {
+      if (data.szakma != null && data.szakma !== cfg.szakma)
+        return `Ez nem ${cfg.jogNev}-eredmény (a fájlban: „${String(data.szakma).slice(0, 40)}”), nem töltöttem be. A másik szakma eredményét a saját oldalán lehet betölteni.`;
+      const sajat = new Set(SZABALY.temak);
+      const kulso = valaszok.find(v => v.tema && !sajat.has(v.tema));
+      if (kulso)
+        return `A fájl kérdései nem a(z) ${cfg.jogNev} témaköreiből valók (pl.: „${String(kulso.tema).slice(0, 60)}”), valószínűleg másik szakma eredménye – nem töltöttem be.`;
+      if (!valaszok.some(v => sajat.has(v.tema)))
+        return `A fájlban nincs ${cfg.jogNev}-témakörű kérdés, így nem ellenőrizhető, melyik szakmáé – nem töltöttem be.`;
+      return '';
+    }
     function handleJSONFile(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -345,6 +359,8 @@
             eredmeny: v.eredmeny ?? v.Eredmeny ?? '', tipus: v.tipus ?? v.Tipus ?? null,
             pontszam: szamVagyNull(v.pontszam ?? v.Pontszam), max_pont: maxPontVagyNull(v.max_pont ?? v.Max_pont)
           }));
+          const idegen = idegenFajl(data, valaszok);
+          if (idegen) { showImportToast(idegen, 'err'); return; }
           const osszesen = data.eredmeny.osszesen ?? valaszok.length;
           const kat = { helyes: 0, 'részleges': 0, helytelen: 0, 'üres': 0 };
           valaszok.forEach(v => { if (Object.hasOwn(kat, v.eredmeny)) kat[v.eredmeny]++; });
