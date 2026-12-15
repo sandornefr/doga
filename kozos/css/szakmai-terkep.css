@@ -1,0 +1,150 @@
+/* Szakmai gyakorló tesztek kezdőképernyője – FELKÉSZÜLTSÉG-TÉRKÉP (Réka, 2026-12-15, D12-75).
+   A középpontban a témakörök: belépett tanulónál a saját korábbi válaszai szerint színezve
+   (zöld: megy, sárga: ingadozik, piros: gyakorold, szürke: kevés adat) – a számítás: kozos/js/felkeszultseg.js.
+   Felül a mód és mellette kiemelve, mindig látható a szabálylista („Mielőtt elkezded”; a forrás egy kis gomb mögött);
+   a módválasztó alatt a név / belépés; alul balra a „Korábbi eredményeim”, jobbra a „gyengébb témák gyakorlása” és az indítás; a korábbi eredmények listája a kártyán belül
+   nyíló lapon. Görgetés nélkül fér ki (1280×720 … 2560×1440); minden méret em-ben, a betű a képernyő magasságához
+   igazodik. Telefonon és álló képernyőn egy oszlop, ott a görgetés megengedett. A saját stílus UTÁN töltődik be. */
+#screen-intro{
+  font-size:clamp(13px,min(2.3vh,1.45vw),28px);
+  min-height:100vh;min-height:100dvh;padding:2.4vh 2vw;
+}
+#screen-intro .intro-card{position:relative;max-width:max(64em,min(86vw,1180px));padding:1.3em 1.7em 1.4em;border-radius:.9em;
+  display:flex;flex-direction:column;gap:1.05em;}
+#screen-intro .intro-fej{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1em;}
+#screen-intro .intro-title{font-size:1.55em;margin:0;gap:.45em;}
+#screen-intro .intro-subtitle{font-size:max(.9em,12px);margin:0;}
+#screen-intro .mod-label{font-size:max(.78em,12px);margin:0 0 .45em;gap:.6em;}
+
+/* ── Felső sor: mód (gyakorlásnál alatta a kérdésszám) | „Mielőtt elkezded”: a szabályok mindig látszanak, kiemelve ── */
+#screen-intro .terkep-felso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.1em;align-items:stretch;}
+#screen-intro .felso-bal{display:flex;flex-direction:column;gap:.7em;min-width:0;}
+#screen-intro .mod-valaszto{gap:.45em;margin:0;}
+/* módgomb: az ikon a cím szövegében (nem külön sorban), alatta a rövid leírás */
+#screen-intro .mod-gomb{justify-content:center;padding:.5em .45em;border-radius:.6em;gap:.15em;}
+#screen-intro .mod-gomb strong{font-size:.95em;line-height:1.25;text-wrap:balance;}
+#screen-intro .mod-gomb strong i{font-size:1em;margin-right:.15em;}
+#screen-intro .mod-gomb span{font-size:max(.74em,12px);line-height:1.25;}
+/* gyakorlás: „Kérdések száma” egy sorban a gombjaival */
+#screen-intro #gyak-beallitas:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.8em;}
+#screen-intro #gyak-beallitas .mod-label{margin:0;}
+#screen-intro #gyak-beallitas .db-figy{grid-column:1 / -1;}
+#screen-intro .db-valaszto{gap:.45em;margin:0;}
+#screen-intro .db-gomb{font-size:.92em;padding:.45em;border-radius:.5em;}
+#screen-intro .db-figy{font-size:max(.76em,12px);margin:.35em 0 0;}
+#screen-intro .szabaly-doboz{min-width:0;display:flex;flex-direction:column;gap:.45em;padding:.6em .75em .7em;border-radius:.7em;
+  background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.5);}
+#screen-intro .szabaly-fej{display:flex;align-items:center;justify-content:space-between;gap:.8em;}
+#screen-intro .szabaly-fej .mod-label{margin:0;color:#fbbf24;}
+#screen-intro .szabaly-fej .mod-label i{color:#f59e0b;}
+#screen-intro .intro-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em .45em;margin:0;}
+#screen-intro .intro-rules li{font-size:max(.84em,12px);line-height:1.32;padding:.38em .6em;gap:.55em;border-radius:.45em;background:#0d1117;border-color:#21262d;align-items:flex-start;}
+#screen-intro .intro-rules li i{width:1.15em;margin-top:.15em;}
+#screen-intro .intro-rules strong{color:#e6edf3;}
+/* Forrás: kis gomb a doboz sarkában, kattintásra alatta nyíló buborék (nem tol el semmit) */
+#screen-intro .intro-forras-doboz{position:relative;}
+#screen-intro .intro-forras-doboz summary{list-style:none;cursor:pointer;font-size:max(.78em,12px);color:#8b949e;display:inline-flex;align-items:center;gap:.4em;
+  padding:.2em .6em;border:1px solid #30363d;border-radius:1em;white-space:nowrap;}
+#screen-intro .intro-forras-doboz summary::-webkit-details-marker{display:none;}
+#screen-intro .intro-forras-doboz summary:hover,#screen-intro .intro-forras-doboz[open] summary{border-color:#388bfd;color:#58a6ff;}
+#screen-intro .intro-forras-doboz summary:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
+#screen-intro .intro-forras-buborek{position:absolute;right:0;top:calc(100% + .45em);width:min(30em,90vw);z-index:6;
+  background:#0d1117;border:1px solid #388bfd;border-radius:.7em;padding:.7em .85em;box-shadow:0 .5em 1.4em rgba(0,0,0,.55);}
+#screen-intro .intro-forras{font-size:max(.8em,12px);line-height:1.45;color:#c9d1d9;margin:0;}
+
+/* ── A térkép ── */
+#screen-intro .terkep{display:flex;flex-direction:column;gap:.55em;}
+#screen-intro .terkep-fej{display:flex;align-items:center;flex-wrap:wrap;gap:.35em 1.1em;}
+#screen-intro .terkep-fej .mod-label{margin:0;}
+#screen-intro .terkep-jel{display:flex;flex-wrap:wrap;align-items:center;gap:.25em 1em;font-size:max(.8em,12px);color:#8b949e;flex:1 1 20em;min-width:0;line-height:1.4;}
+#screen-intro .terkep-jel a{color:#58a6ff;}
+#screen-intro .jel{display:inline-flex;align-items:center;gap:.4em;color:#c9d1d9;}
+#screen-intro .jel::before{content:"";width:.8em;height:.8em;border-radius:50%;background:var(--szin);}
+#screen-intro .all-megy{--szin:#22c55e;}
+#screen-intro .all-ingadozik{--szin:#f59e0b;}
+#screen-intro .all-gyakorold{--szin:#ef4444;}
+#screen-intro .all-keves,#screen-intro .all-nincs,#screen-intro .all-vendeg{--szin:#6e7681;}
+#screen-intro .sajat-gomb{margin-right:auto;display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:max(.86em,12px);color:#c9d1d9;cursor:pointer;
+  background:#0d1117;border:1px solid #30363d;border-radius:.6em;padding:.55em .9em;}
+#screen-intro .sajat-gomb:hover{border-color:#388bfd;color:#e6edf3;}
+#screen-intro .sajat-gomb i{color:#58a6ff;}
+#screen-intro .link-gomb{font-size:max(.8em,12px);}
+#screen-intro .terkep-racs{display:grid;grid-template-columns:repeat(var(--oszlop,5),minmax(0,1fr));gap:.55em;margin:0;}
+#screen-intro .terkep-csempe{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:.35em;min-width:0;margin:0;
+  padding:.5em .7em .55em;border:1px solid #30363d;border-left:.32em solid var(--szin);border-radius:.6em;
+  background:#0d1117;color:#8b949e;font:inherit;font-size:1em;text-align:left;}
+#screen-intro .terkep-csempe.all-megy,#screen-intro .terkep-csempe.all-ingadozik,#screen-intro .terkep-csempe.all-gyakorold{
+  background:color-mix(in srgb,var(--szin) 9%,#0d1117);}
+#screen-intro .terkep-csempe strong{display:block;font-size:.93em;line-height:1.22;color:#e6edf3;overflow-wrap:anywhere;}
+#screen-intro .cs-also{margin-top:auto;display:flex;flex-direction:column;gap:.22em;}
+#screen-intro .cs-suly{font-size:max(.76em,12px);}
+#screen-intro .cs-sor{display:flex;align-items:center;gap:.5em;}
+#screen-intro .cs-sav{flex:1;height:.42em;border-radius:.21em;background:#21262d;overflow:hidden;}
+#screen-intro .cs-sav>span{display:block;height:100%;background:var(--szin);}
+#screen-intro .cs-pct{font-size:.88em;font-weight:800;color:var(--szin);line-height:1.1;}
+#screen-intro .cs-allapot{font-size:max(.76em,12px);line-height:1.3;}
+#screen-intro .cs-allapot b{color:var(--szin);font-weight:700;}
+/* Gyakorlás: a csempe kapcsoló; a kiválasztott élénk, a többi halványabb */
+#screen-intro .tema-gomb{cursor:pointer;}
+#screen-intro .tema-gomb .cs-pipa{position:absolute;top:.55em;right:.6em;font-size:.95em;color:#484f58;}
+#screen-intro .tema-gomb strong{padding-right:1.3em;}
+#screen-intro .tema-gomb:not(.aktiv){opacity:.62;}
+#screen-intro .tema-gomb:hover{opacity:1;border-color:#58a6ff;border-left-color:var(--szin);}
+#screen-intro .tema-gomb.aktiv{border-color:#388bfd;border-left-color:var(--szin);box-shadow:inset 0 0 0 1px #388bfd;}
+#screen-intro .tema-gomb.aktiv .cs-pipa{color:#58a6ff;}
+#screen-intro .name-error{font-size:max(.8em,12px);margin-top:.3em;}
+
+/* ── Alsó sor: név / belépés | gyengébb témák | indítás ── */
+#screen-intro .terkep-also{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.9em;align-items:center;}
+#screen-intro .name-wrap{margin:auto 0 0;padding:.55em .85em;border-radius:.7em;box-shadow:none;}
+#screen-intro .name-wrap-heading{display:none;}
+#screen-intro .name-wrap label{font-size:max(.74em,12px);margin-bottom:.3em;}
+#screen-intro .name-input{font-size:1em;padding:.45em .7em;border-radius:.5em;}
+#screen-intro .name-megj{font-size:max(.78em,12px);margin-top:.35em;line-height:1.4;}
+#screen-intro .name-wrap:has(.belepve){border-width:1px;background:transparent;}
+#screen-intro .belepve{font-size:.92em;gap:.6em;}
+#screen-intro .belepve>i{font-size:1.15em;}
+#screen-intro .belepve .name-megj{font-size:max(.85em,12px);margin-top:.15em !important;}
+#screen-intro .btn-gyenge{display:inline-flex;align-items:center;gap:.5em;font:inherit;font-size:.95em;font-weight:700;cursor:pointer;
+  color:#fbbf24;background:rgba(245,158,11,.08);border:2px solid #f59e0b;border-radius:.6em;padding:.7em 1em;white-space:nowrap;}
+#screen-intro .btn-gyenge:hover{background:rgba(245,158,11,.16);}
+#screen-intro .btn-gyenge:focus-visible,#screen-intro .sajat-gomb:focus-visible,#screen-intro .sajat-zar:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
+#screen-intro .btn-start{width:auto;min-width:12em;font-size:1.08em;padding:.75em 1.6em;border-radius:.6em;white-space:nowrap;}
+#screen-intro .btn-start i{margin-right:.5em;}
+
+/* ── Korábbi eredményeim: a kártyán belül nyíló lap ── */
+#screen-intro .sajat-panel{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;background:#161b22;
+  border:1px solid #388bfd;border-radius:inherit;padding:1.3em 1.7em 1.4em;box-shadow:0 .5em 2em rgba(0,0,0,.6);}
+#screen-intro .sajat-panel[hidden]{display:none;}
+#screen-intro .sajat-zar{position:absolute;top:.9em;right:1.1em;font:inherit;font-size:.9em;color:#c9d1d9;cursor:pointer;
+  background:#0d1117;border:1px solid #30363d;border-radius:.6em;padding:.4em .8em;display:inline-flex;align-items:center;gap:.45em;}
+#screen-intro .sajat-zar:hover{border-color:#388bfd;}
+#screen-intro .sajat-wrap{margin:0;padding:0;border:0;flex:1 1 auto;min-height:0;flex-direction:column;}
+#screen-intro .sajat-wrap:not([hidden]){display:flex;}
+#screen-intro .sajat-wrap>.mod-label{font-size:.9em;margin:0 7em .7em 0;}
+/* módonként egy-egy összesítés egymás mellett, alatta „Minden kitöltésed” címmel a teljes lista */
+#screen-intro .sajat-osszeg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5em;margin-bottom:.8em;}
+#screen-intro .sajat-osszeg span{display:block;font-size:max(.86em,12px);line-height:1.35;padding:.5em .75em;border-radius:.5em;}
+#screen-intro .sajat-alcim{font-size:max(.78em,12px);color:#8b949e;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:0 0 .4em;}
+#screen-intro .sajat-lista{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;border-radius:.6em;}
+#screen-intro .sajat-sor{font-size:max(.88em,12px);padding:.55em .85em;gap:.75em;}
+#screen-intro .sajat-reszlet{font-size:max(.84em,12px);}
+
+/* Telefon, keskeny vagy álló képernyő: egy oszlop, a görgetés megengedett */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  #screen-intro{font-size:16px;padding:16px;justify-content:flex-start;}
+  #screen-intro .intro-card{max-width:680px;padding:22px 16px;}
+  #screen-intro .terkep-felso{grid-template-columns:minmax(0,1fr);gap:.8em;}
+  #screen-intro .intro-rules{grid-template-columns:minmax(0,1fr);}
+  #screen-intro .intro-forras-buborek{width:min(30em,calc(100vw - 48px));}
+  #screen-intro .terkep-racs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #screen-intro .terkep-also{flex-direction:column;align-items:stretch;}
+  #screen-intro .btn-gyenge{justify-content:center;white-space:normal;}
+  #screen-intro .sajat-gomb{margin-right:0;justify-content:center;}
+  #screen-intro .btn-start{width:100%;}
+  #screen-intro .sajat-panel{position:fixed;padding:20px 16px;border-radius:0;}
+  #screen-intro .sajat-osszeg{grid-auto-flow:row;grid-auto-columns:auto;}
+}
+@media (max-width:500px){
+  #screen-intro .mod-valaszto{grid-template-columns:1fr;}
+}
