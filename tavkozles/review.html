@@ -559,6 +559,14 @@ function handleJSONFile(e) {
         showImportToast('Ez nem Távközlés-eredmény, nem töltöttem be. A hálózatépítő eredményét a Hálózatépítő oldalán lehet betölteni.', 'err');
         return;
       }
+      // A régi, még jelöletlen hálózatépítő-fájlt a témakörei árulják el: a két szakma témakörei sosem fedték egymást
+      // (ChatGPT BC1-kontroll, HALOZATEPITO-P2-REGI-H-TAV-IMPORT). Forrás: kozos/js/vizsgaszabaly.js HALOZATEPITO_TEMAK.
+      const HALOZATEPITO_TEMAK = ['Egyenáramú hálózatok', 'Váltakozóáramú hálózatok', 'Elektronikai alapkapcsolások',
+        'Műveleti erősítők', 'Digitális technika alapjai', 'Távközlési alapismeretek', 'Távközlési rendszerek'];
+      if (data.valaszok.some(v => v && HALOZATEPITO_TEMAK.includes(v.tema ?? v.Tema))) {
+        showImportToast('Ez hálózatépítő-eredmény (a kérdések témakörei alapján), nem töltöttem be. A Hálózatépítő oldalán lehet betölteni.', 'err');
+        return;
+      }
       const valaszok = data.valaszok.map(v => ({
         id:            v.id            ?? v.Id            ?? '',
         tema:          v.tema          ?? v.Tema          ?? '',
