@@ -41,6 +41,13 @@
 #screen-intro .intro-rules li{font-size:max(.84em,12px);line-height:1.32;padding:.38em .6em;gap:.55em;border-radius:.45em;background:#0d1117;border-color:#21262d;align-items:flex-start;}
 #screen-intro .intro-rules li i{width:1.15em;margin-top:.15em;}
 #screen-intro .intro-rules strong{color:#e6edf3;}
+/* 6-nál több szabálynál (pl.: a hálózatépítőnél az ábranagyítás is) két, egymástól független hasáb: a sorok nem igazodnak
+   egymáshoz, így nem marad üres hely, és a doboz nem nő meg egy teljes sorral (görgetés nélkül fér ki) */
+#screen-intro .intro-rules.hasabos{display:block;columns:2;column-gap:.45em;}
+#screen-intro .intro-rules.hasabos li{break-inside:avoid;margin-bottom:.35em;}
+/* …és ha bármelyik módban ennyi szabály van, a szabálydoboz végig szélesebb sávot kap (a bal oldalon, a mód és a név
+   alatt úgyis marad üres hely). A motor induláskor egyszer dönti el (.sok-szabaly), így módváltáskor semmi nem ugrik. */
+#screen-intro .terkep-felso.sok-szabaly{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);}
 /* Forrás: kis gomb a doboz sarkában, kattintásra alatta nyíló buborék (nem tol el semmit) */
 #screen-intro .intro-forras-doboz{position:relative;}
 #screen-intro .intro-forras-doboz summary{list-style:none;cursor:pointer;font-size:max(.78em,12px);color:#8b949e;display:inline-flex;align-items:center;gap:.4em;
@@ -134,8 +141,9 @@
 @media (max-width:760px),(max-aspect-ratio:1/1){
   #screen-intro{font-size:16px;padding:16px;justify-content:flex-start;}
   #screen-intro .intro-card{max-width:680px;padding:22px 16px;}
-  #screen-intro .terkep-felso{grid-template-columns:minmax(0,1fr);gap:.8em;}
+  #screen-intro .terkep-felso,#screen-intro .terkep-felso.sok-szabaly{grid-template-columns:minmax(0,1fr);gap:.8em;}
   #screen-intro .intro-rules{grid-template-columns:minmax(0,1fr);}
+  #screen-intro .intro-rules.hasabos{columns:1;}
   #screen-intro .intro-forras-buborek{width:min(30em,calc(100vw - 48px));}
   #screen-intro .terkep-racs{grid-template-columns:repeat(2,minmax(0,1fr));}
   #screen-intro .terkep-also{flex-direction:column;align-items:stretch;}

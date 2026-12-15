@@ -10,7 +10,8 @@
  * Pontozás „sajat”: a kérdés saját pontja (szabad gyakorlás).
  *
  * Böngészőben: window.Vizsgaszabaly; Node-ban: module.exports (tesztekhez).
- * Másolata: doga tavkozles/vizsgaszabaly.js – az a hálózatépítő (2026-12-15) előtti változat. A bővítések (hálózatépítő
+ * Másolata: doga tavkozles/vizsgaszabaly.js – a D12-77 (2026-12-15) óta ennek a fájlnak a másolata (a Távközlés-oldal tölti be).
+ * Korábban a hálózatépítő előtti változat volt. A bővítések (hálózatépítő
  * szabály, szöveges nehézség, családkizárás, `kizar` párok, „minimum” csoportok, kötetlen számolósarány, pontplafon) csak
  * az ezeket használó adatnál futnak; a Távközlés sorsolása bájtra azonos (gépi próba: azonos véletlenmagokkal).
  */
@@ -55,11 +56,16 @@
         osztv: {
           nev: 'OSZTV',
           leiras: 'A területi előválogató formája',
-          forras: 'OSZTV területi előválogató: 60 kérdés, 120 perc, 100 pont, 60%-tól sikeres; a témakörök kérdésszáma és pontja a KKK arányát követi',
-          // Réka (D12-69): mindig 60 kérdés, 120 perc, 100 pont, 60%-tól sikeres
-          perc: 120, kuszob: 60, pontozas: 'c',
+          forras: 'OSZTV 2026/27 területi előválogató (MKIK-versenyszabályzat, 90. o.): interaktív, 60 perc, 100 pont, 60%-tól sikeres. '
+            + 'A gyakorló a valódinál nehezebb: 45 kérdés (a szakmai vizsga 30 és a korábbi írásbeli kb. 60 kérdése között); '
+            + 'a témakörök kérdésszáma és pontja a KKK arányát követi, ahol nem jön ki egész számra, sorsolás dönt',
+          // Réka (D12-69): 100 pont, 60%-tól sikeres, 9 számolós. D12-77 (2026-12-15): a 2026/27-es előválogató interaktív,
+          // 60 perces (mint a szakmai vizsga); Réka: „tegyük nehezebbé … igazi felkészülést szeretnénk” → 45 kérdés, 60 perc
+          // (a D12-76 69 kérdés / 120 perce helyett). Témakörönként a `db`-ből és a pontarányból (temaDb): 4–5/7/4–5/7/4–5/2/7/
+          // 4–5/2/2 – a négy 10 pontos témakör közül kettő kap 5 kérdést, sorsolással. Itt ezért csak a pont számít.
+          perc: 60, kuszob: 60, pontozas: 'c', db: 45,
           szamolos: 9, szamolosMaxArany: 0.5,
-          temak: tk([[6, 10], [9, 15], [6, 10], [9, 15], [6, 10], [3, 5], [9, 15], [6, 10], [3, 5], [3, 5]])
+          temak: tk([[null, 10], [null, 15], [null, 10], [null, 15], [null, 10], [null, 5], [null, 15], [null, 10], [null, 5], [null, 5]])
         },
         gyakorlas: {
           nev: 'Szabad gyakorlás',
@@ -83,9 +89,12 @@
         osztv: {
           nev: 'OSZTV',
           leiras: 'A területi előválogató formája',
-          forras: 'OSZTV 2026/27 területi előválogató: 25 kérdés, 60 perc, 100 pont, témakörönként 10/10/10/10/20/20/20 pont, '
-            + 'kérdésenként 1–5 pont, legalább 2 elektrotechnikai és 2 elektronikai egyszerű számítás (a szakmai vizsga formája); 60%-tól sikeres',
-          ...HALOZATEPITO_KOTOTT, kuszob: 60
+          forras: 'OSZTV 2026/27 területi előválogató (MKIK-versenyszabályzat, 83. o.): interaktív, 60 perc, 100 pont, 60%-tól sikeres. '
+            + 'A gyakorló a valódinál nehezebb: 45 kérdés (a szakmai vizsga 25 és a korábbi írásbeli kb. 60 kérdése között); '
+            + 'témakörönként 10/10/10/10/20/20/20 pont, kérdésenként 1–5 pont, legalább 2 elektrotechnikai és 2 elektronikai egyszerű számítás',
+          // D12-77 (Réka, 2026-12-15): 45 kérdés, 60 perc – témakörönként a pontarányból (temaDb): 4–5/4–5/4–5/4–5/9/9/9, a négy
+          // 10 pontos témakör közül kettő kap 5 kérdést, sorsolással. A szakmai vizsga (25 kérdés, KKK) változatlan.
+          ...HALOZATEPITO_KOTOTT, kuszob: 60, db: 45
         },
         vizsga: {
           nev: 'Szakmai vizsga',
@@ -178,6 +187,34 @@
     return Object.fromEntries(temak.map((t, i) => [t, ki[i]]));
   }
 
+  // Témakörönkénti kérdésszám egy összeállításhoz. Ha a módnak `db` mezője van (Távközlés OSZTV, D12-76), a témakörök a
+  // pontjuk arányában kapnak kérdést (legnagyobb maradék); az egyenlő maradékok közül egyenletes sorsolás választ
+  // (előbb véletlen sorrend, aztán stabil rendezés). Különben a `temak` [kérdésszám, pont] párjából, változatlanul.
+  function temaDb(m, temak, r) {
+    if (!m.db) return Object.fromEntries(temak.map(t => [t, m.temak[t][0]]));
+    const ossz = temak.reduce((s, t) => s + m.temak[t][1], 0);
+    const nyers = Object.fromEntries(temak.map(t => [t, m.db * m.temak[t][1] / ossz]));
+    const ki = Object.fromEntries(temak.map(t => [t, Math.floor(nyers[t])]));
+    let maradt = m.db - temak.reduce((s, t) => s + ki[t], 0);
+    const sorrend = kever(temak, r).sort((a, b) => (nyers[b] - ki[b]) - (nyers[a] - ki[a]));
+    for (const t of sorrend) { if (maradt <= 0) break; ki[t]++; maradt--; }
+    return ki;
+  }
+
+  /** A kezdőképernyőhöz: témakörönként [legkevesebb, legtöbb] kérdés (kötött számnál a kettő azonos); szabad gyakorlásnál null. */
+  function temaDbTartomany(szakma, mod) {
+    const sz = SZABALYOK[szakma], m = sz.modok[mod];
+    if (m.pontozas === 'sajat') return null;
+    if (!m.db) return Object.fromEntries(sz.temak.map(t => [t, [m.temak[t][0], m.temak[t][0]]]));
+    const ossz = sz.temak.reduce((s, t) => s + m.temak[t][1], 0);
+    const nyers = sz.temak.map(t => m.db * m.temak[t][1] / ossz), also = nyers.map(Math.floor);
+    const mar = nyers.map((x, i) => x - also[i]), k = m.db - also.reduce((s, x) => s + x, 0);
+    const hatar = k > 0 ? [...mar].sort((a, b) => b - a)[k - 1] : Infinity;
+    const felett = mar.filter(x => x > hatar).length, egyenlo = mar.filter(x => x === hatar).length, hely = k - felett;
+    return Object.fromEntries(sz.temak.map((t, i) => [t, mar[i] > hatar ? [also[i] + 1, also[i] + 1]
+      : mar[i] === hatar ? (hely === egyenlo ? [also[i] + 1, also[i] + 1] : [also[i], also[i] + 1]) : [also[i], also[i]]]));
+  }
+
   /**
    * Kérdéssor összeállítása.
    * @param bank   a kérdésbank (nem módosul)
@@ -219,8 +256,10 @@
 
     // „c” pontozás: témakörönként kötött kérdésszám és pontösszeg
     const temak = sz.temak;
+    // a véletlen-sorozat csak `db` mezős módnál (D12-76) fogy itt – a többi mód sorsolása bájtra változatlan
+    const dbT = temaDb(m, temak, r);
     const kap = Object.fromEntries(temak.map(t => [t,
-      Math.min(Math.ceil(m.temak[t][0] * m.szamolosMaxArany), temaSzerint[t].calc.length)]));
+      Math.min(Math.ceil(dbT[t] * m.szamolosMaxArany), temaSzerint[t].calc.length)]));
     // A számolós kérdések egyenként: a témakör a még választható számolós kérdései arányában
     // (így minden számolós kérdés sorra kerülhet), és a rokon csoport miatt kiesők nem számítanak
     const szamolos = Object.fromEntries(temak.map(t => [t, []]));
@@ -229,7 +268,7 @@
     (m.minimumCsoportok || []).forEach(cs => {
       const minValaszthato = t => temaSzerint[t].calc.filter(q => q.minimum && !mar.has(q.id) && rf.szabad(q)).length;
       for (let i = 0; i < cs.db; i++) {
-        const jelolt = cs.temak.filter(t => temaSzerint[t] && szamolos[t].length < m.temak[t][0] && minValaszthato(t) > 0);
+        const jelolt = cs.temak.filter(t => temaSzerint[t] && szamolos[t].length < dbT[t] && minValaszthato(t) > 0);
         if (!jelolt.length) { figy.push(`${cs.nev}: csak ${i} „minimum” számolás fért el`); break; }
         const suly = jelolt.map(minValaszthato);
         let x = r() * suly.reduce((s, w) => s + w, 0), k = 0;
@@ -248,7 +287,7 @@
     }
     let ki = [];
     temak.forEach(t => {
-      const [n, P] = m.temak[t];
+      const n = dbT[t], P = m.temak[t][1];
       let valasztott;
       if (m.szamolos == null) {
         // kötetlen számolósarány: a többi kérdés a témakör teljes (számolós és nem számolós) készletéből
@@ -273,7 +312,7 @@
     if (m.pontozas === 'sajat') return { kerdes: null, perc: m.perc, pont: null, kuszob: m.kuszob, szamolos: null };
     const sorok = Object.values(m.temak);
     const o = {
-      kerdes: sorok.reduce((s, x) => s + x[0], 0), perc: m.perc,
+      kerdes: m.db || sorok.reduce((s, x) => s + x[0], 0), perc: m.perc,
       pont: sorok.reduce((s, x) => s + x[1], 0), kuszob: m.kuszob, szamolos: m.szamolos
     };
     if (m.minimumCsoportok) o.minimum = m.minimumCsoportok.map(c => ({ nev: c.nev, db: c.db }));
@@ -296,7 +335,7 @@
     return db;
   }
 
-  const api = { SZABALYOK, osszeallit, osszegzes, pontKiosztas, nehezseg, aranyosElosztas, elerheto };
+  const api = { SZABALYOK, osszeallit, osszegzes, pontKiosztas, nehezseg, aranyosElosztas, elerheto, temaDb, temaDbTartomany };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else gyoker.Vizsgaszabaly = api;
 })(typeof window !== 'undefined' ? window : globalThis);

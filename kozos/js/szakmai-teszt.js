@@ -13,7 +13,12 @@
  *  - a sorba rendezés sosem a helyes sorrendből indul;
  *  - futó teszt közben a lap bezárása/frissítése előtt a böngésző rákérdez.
  *
- * Használat (a kozos/css/szakmai-teszt.css, html-szoveg.js, api-cim.js, eredmeny-kuldes.js, vizsgaszabaly.js után):
+ * Kezdőképernyő: felkészültség-térkép (Réka, 2026-12-15, D12-75; ugyanaz az elrendezés, mint a Távközlésé) – felül a mód
+ * és mellette kiemelve, mindig láthatóan a szabályok („Mielőtt elkezded”), középen a témakörök a saját korábbi válaszok
+ * szerint színezve (kozos/js/felkeszultseg.js), alul a „Korábbi eredményeim” lap, a „gyengébb témák” gyakorlása és az indítás.
+ *
+ * Használat (a kozos/css/szakmai-teszt.css + szakmai-terkep.css, html-szoveg.js, api-cim.js, eredmeny-kuldes.js,
+ * vizsgaszabaly.js, felkeszultseg.js után):
  *   SzakmaiTeszt.indit({ szakma, bank, cim, alcim, ikon, api, modok: [{ mod, ikon, cim, alcim }], alapMod,
  *                        rokonCsoport, letoltesElotag, forrasCimke(q), gyoker: '../' });
  */
@@ -37,36 +42,66 @@
 
   function vaz(c) {
     const modGombok = c.modok.map(m => `<button type="button" class="mod-gomb" data-mod="${escH(m.mod)}" role="radio">`
-      + `<i class="fas ${escH(m.ikon)}"></i><strong>${escH(m.cim)}</strong><span>${escH(m.alcim || '')}</span></button>`).join('');
+      + `<strong><i class="fas ${escH(m.ikon)}"></i> ${escH(m.cim)}</strong><span>${escH(m.alcim || '')}</span></button>`).join('');
     return `
 <div id="screen-intro">
   <div class="intro-card">
-    <div class="intro-title"><i class="fas ${escH(c.ikon)}" style="color:#58a6ff"></i> ${escH(c.cim)}</div>
-    <div class="intro-subtitle">${escH(c.alcim)}</div>
-    <div class="mod-label">Mire készülsz?</div>
-    <div class="mod-valaszto" role="radiogroup" aria-label="Mire készülsz?" style="--modok:${c.modok.length}">${modGombok}</div>
-    <ul class="intro-rules" id="intro-rules"></ul>
-    <div class="intro-forras" id="intro-forras"></div>
-    <div id="gyak-beallitas" hidden>
-      <div class="mod-label">Kérdések száma</div>
-      <div class="db-valaszto" id="db-valaszto"></div>
-      <div class="db-figy" id="db-figy" hidden></div>
-      <div class="mod-label">Témakörök <button type="button" class="link-gomb" id="tema-mind">mind</button></div>
-      <div class="topic-grid tema-valaszto" id="tema-valaszto"></div>
-      <div class="name-error" id="tema-error">Válassz legalább egy témakört.</div>
+    <div class="intro-fej">
+      <div class="intro-title"><i class="fas ${escH(c.ikon)}" style="color:#58a6ff"></i> ${escH(c.cim)}</div>
+      <div class="intro-subtitle">${escH(c.alcim)}</div>
     </div>
-    <div id="tema-pontok-wrap">
-      <div class="mod-label">Témakörök – kérdés és pont</div>
-      <div class="topic-grid" id="tema-pontok"></div>
+    <!-- Felkészültség-térkép, görgetés nélkül: a közös kozos/css/szakmai-terkep.css rendezi (Réka, 2026-12-15, D12-75) -->
+    <div class="terkep-felso">
+      <div class="felso-bal">
+        <div class="mod-label">Mire készülsz?</div>
+        <div class="mod-valaszto" role="radiogroup" aria-label="Mire készülsz?" style="--modok:${c.modok.length}">${modGombok}</div>
+        <div id="gyak-beallitas" hidden>
+          <div class="mod-label">Kérdések száma</div>
+          <div class="db-valaszto" id="db-valaszto"></div>
+          <div class="db-figy" id="db-figy" hidden></div>
+        </div>
+        <div class="name-wrap">
+          <div class="name-wrap-heading"><i class="fas fa-circle-exclamation"></i> A teszt kezdéséhez add meg a nevedet!</div>
+          <label for="student-name"><i class="fas fa-user" style="margin-right:5px"></i>Teljes neved</label>
+          <input type="text" id="student-name" class="name-input" placeholder="pl.: Kovács János" autocomplete="name" maxlength="80">
+          <div class="name-error" id="name-error">Kérjük, add meg a nevedet a teszt indítása előtt.</div>
+        </div>
+      </div>
+      <!-- A szabályok mindig látszanak, kiemelve (Réka: „senki sem fog rákattintani a szabályokra ha azok nincsenek kiemelve a szemük elé”) -->
+      <div class="szabaly-doboz">
+        <div class="szabaly-fej">
+          <div class="mod-label"><i class="fas fa-circle-exclamation"></i> Mielőtt elkezded</div>
+          <details class="intro-forras-doboz"><summary><i class="fas fa-circle-info"></i> Forrás</summary>
+            <div class="intro-forras-buborek"><div class="intro-forras" id="intro-forras"></div></div>
+          </details>
+        </div>
+        <ul class="intro-rules" id="intro-rules"></ul>
+      </div>
     </div>
-    <div class="name-wrap">
-      <div class="name-wrap-heading"><i class="fas fa-circle-exclamation"></i> A teszt kezdéséhez add meg a nevedet!</div>
-      <label for="student-name"><i class="fas fa-user" style="margin-right:5px"></i>Teljes neved</label>
-      <input type="text" id="student-name" class="name-input" placeholder="pl.: Kovács János" autocomplete="name" maxlength="80">
-      <div class="name-error" id="name-error">Kérjük, add meg a nevedet a teszt indítása előtt.</div>
+
+    <div class="terkep">
+      <div class="terkep-fej">
+        <div class="mod-label" id="terkep-cim">A témaköreid</div>
+        <div class="terkep-jel" id="terkep-jel"></div>
+        <button type="button" class="link-gomb" id="tema-mind" hidden>mind</button>
+      </div>
+      <div id="tema-pontok-wrap"><div class="topic-grid terkep-racs" id="tema-pontok"></div></div>
+      <div id="tema-valaszto-wrap" hidden>
+        <div class="topic-grid terkep-racs tema-valaszto" id="tema-valaszto"></div>
+        <div class="name-error" id="tema-error">Válassz legalább egy témakört.</div>
+      </div>
     </div>
-    <button type="button" class="btn-start" id="btn-start"><i class="fas fa-play" style="margin-right:8px"></i><span id="btn-start-szoveg">Teszt indítása</span></button>
-    <div class="sajat-wrap" id="sajat-wrap" hidden></div>
+
+    <div class="terkep-also">
+      <button type="button" class="sajat-gomb" id="sajat-nyit" hidden><i class="fas fa-clock-rotate-left"></i><span>Korábbi eredményeim (<span id="sajat-db">0</span>)</span></button>
+      <button type="button" class="btn-gyenge" id="btn-gyenge" hidden><i class="fas fa-bullseye"></i><span id="btn-gyenge-szoveg"></span></button>
+      <button type="button" class="btn-start" id="btn-start"><i class="fas fa-play"></i><span id="btn-start-szoveg">Teszt indítása</span></button>
+    </div>
+
+    <div class="sajat-panel" id="sajat-panel" hidden role="dialog" aria-label="Korábbi eredményeim">
+      <button type="button" class="sajat-zar" id="sajat-zar"><i class="fas fa-xmark"></i> Bezárás</button>
+      <div class="sajat-wrap" id="sajat-wrap" hidden></div>
+    </div>
   </div>
 </div>
 
@@ -165,6 +200,7 @@
 
     document.body.insertAdjacentHTML('afterbegin', vaz(cfg));
     const $ = id => document.getElementById(id);
+    document.querySelectorAll('.terkep-racs').forEach(el => el.style.setProperty('--oszlop', Math.ceil(SZABALY.temak.length / 2)));
 
     let current = 0, kerdesek = [], answers = [], ellenorizve = [];
     let timerInterval = null, secondsLeft = 0, secondsUsed = 0, studentName = '', fut = false;
@@ -176,15 +212,17 @@
       } catch { return null; }
     })();
     let SAJAT = [], sajatFriss = false, sajatGen = 0, fuggoKuldes = 0;
+    // Felkészültség-térkép: FELK = KandoFelkeszultseg.szamol() eredménye; null = vendég, vagy még nem töltött be / nem
+    // sikerült (akkor TERKEP_UZENET mondja meg, miért). A kiírt feliratok (Réka: „Tudod / Ismételd / Gyakorold”);
+    // a belső állapotnevek a felkeszultseg.js-é.
+    let FELK = null, TERKEP_UZENET = '';
+    const TERKEP_SZOVEG = { megy: 'tudod', ingadozik: 'ismételd', gyakorold: 'gyakorold' };
     const VAN_KEP = BANK.some(q => q.img || q.optImg);
 
     // ── Kezdőképernyő ──────────────────────────────────────────────────────
-    function renderIntro() {
-      const m = SZABALY.modok[MOD], o = Vizsgaszabaly.osszegzes(SZAKMA, MOD), gy = MOD === 'gyakorlas';
-      document.querySelectorAll('.mod-gomb').forEach(b => {
-        b.classList.toggle('aktiv', b.dataset.mod === MOD);
-        b.setAttribute('aria-checked', String(b.dataset.mod === MOD));
-      });
+    // A „Mielőtt elkezded” szabálylista egy módhoz (renderIntro rajzolja; induláskor ebből dől el a sávok aránya is)
+    function szabalyLista(mod) {
+      const m = SZABALY.modok[mod], o = Vizsgaszabaly.osszegzes(SZAKMA, mod), gy = mod === 'gyakorlas';
       const sor = (ikon, szin, html) => `<li><i class="fas ${ikon}"${szin ? ` style="color:${szin}"` : ''}></i> <span>${html}</span></li>`;
       const r = [];
       if (o.perc) r.push(sor('fa-clock', '', `<strong>${o.perc} perc</strong> – lejártakor a teszt magától befejeződik`));
@@ -202,11 +240,26 @@
         `<strong>${o.kuszob}%-tól sikeres</strong> – a százalékot lefelé kerekítjük egészre, így pl.: ${o.kuszob - 1},9% még nem elég`));
       if (VAN_KEP) r.push(sor('fa-magnifying-glass-plus', '#58a6ff', 'Az ábrára kattintva <strong>nagyíthatsz</strong> – a válaszod ettől nem változik'));
       r.push(sor('fa-calculator', '#f59e0b', 'Számolásnál érdemes ceruzát, papírt és számológépet előkészíteni'));
+      return r;
+    }
+
+    function renderIntro() {
+      const m = SZABALY.modok[MOD], gy = MOD === 'gyakorlas';
+      document.querySelectorAll('.mod-gomb').forEach(b => {
+        b.classList.toggle('aktiv', b.dataset.mod === MOD);
+        b.setAttribute('aria-checked', String(b.dataset.mod === MOD));
+      });
+      const r = szabalyLista(MOD);
       $('intro-rules').innerHTML = r.join('');
+      // 6-nál több szabálynál (pl.: ábranagyítás is) két független hasáb – a doboz így nem lesz magasabb (szakmai-terkep.css)
+      $('intro-rules').classList.toggle('hasabos', r.length > 6);
       $('intro-forras').textContent = 'Forrás: ' + m.forras + '.';
       $('gyak-beallitas').hidden = !gy;
       $('tema-pontok-wrap').hidden = gy;
+      $('tema-valaszto-wrap').hidden = !gy;
+      $('tema-mind').hidden = !gy;
       $('btn-start-szoveg').textContent = gy ? 'Gyakorlás indítása' : 'Teszt indítása';
+      terkepFej();
       if (gy) {
         $('db-valaszto').innerHTML = m.dbValasztek.map(n =>
           `<button type="button" class="db-gomb${n === gyakDb ? ' aktiv' : ''}" data-db="${n}" aria-pressed="${n === gyakDb}">${n} kérdés</button>`).join('');
@@ -216,12 +269,68 @@
         figy.textContent = `A kiválasztott témakörökben ${max} különböző kérdés van, ezért a gyakorlás ${max} kérdéssel indul.`;
         $('tema-valaszto').innerHTML = SZABALY.temak.map((tm, i) => {
           const be = gyakTemak.includes(tm);
-          return `<button type="button" class="topic-tag tema-gomb${be ? ' aktiv' : ''}" data-tema="${i}" aria-pressed="${be}"><i class="fas ${be ? 'fa-square-check' : 'fa-square'}"></i><strong>${escH(tm)}</strong></button>`;
+          return `<button type="button" class="topic-tag tema-gomb terkep-csempe all-${csempeAllapot(tm)}${be ? ' aktiv' : ''}" data-tema="${i}" aria-pressed="${be}">`
+            + `<i class="fas ${be ? 'fa-square-check' : 'fa-square'} cs-pipa"></i><strong>${escH(tm)}</strong>${csempeTest(tm)}</button>`;
         }).join('');
       } else {
+        // a kérdésszám az OSZTV-nél témakörönként sorsolt is lehet (pl.: „4–5 kérdés”, D12-77)
+        const dbT = Vizsgaszabaly.temaDbTartomany(SZAKMA, MOD), dbSzoveg = ([a, b]) => (a === b ? a : `${a}–${b}`);
         $('tema-pontok').innerHTML = SZABALY.temak.map(tm =>
-          `<div class="topic-tag"><strong>${escH(tm)}</strong>${m.temak[tm][0]} kérdés · ${m.temak[tm][1]} pont</div>`).join('');
+          `<div class="topic-tag terkep-csempe all-${csempeAllapot(tm)}"><strong>${escH(tm)}</strong>`
+          + `${csempeTest(tm, `${dbSzoveg(dbT[tm])} kérdés · ${m.temak[tm][1]} pont`)}</div>`).join('');
       }
+    }
+
+    // ── Felkészültség-térkép (Réka, 2026-12-15, D12-75): a témakörök a saját korábbi válaszok szerint színezve ──
+    function csempeAllapot(tm) { return FELK ? FELK[tm].allapot : 'vendeg'; }
+    // A csempe alja (kompakt): sáv + százalék, alatta egy sor – vizsga/OSZTV módban „4 kérdés · 10 pont · tudod”,
+    // gyakorlásban „tudod · 15 kérdésből”.
+    function csempeTest(tm, suly = '') {
+      const f = FELK && FELK[tm], resz = suly ? [suly] : [];
+      let sav = '';
+      if (f && f.allapot === 'nincs') resz.push('még nem volt kérdés belőle');
+      else if (f && f.allapot === 'keves') resz.push(`kevés adat (${f.db} kérdés)`);
+      else if (f) {
+        sav = `<span class="cs-sor"><span class="cs-sav"><span style="width:${f.pct}%"></span></span><span class="cs-pct">${f.pct}%</span></span>`;
+        resz.push(`<b>${TERKEP_SZOVEG[f.allapot]}</b>` + (suly ? '' : ` · ${f.db} kérdésből`));
+      }
+      return resz.length || sav ? `<span class="cs-also">${sav}${resz.length ? `<span class="cs-allapot">${resz.join(' · ')}</span>` : ''}</span>` : '';
+    }
+    function gyengeTemak() {
+      return FELK ? SZABALY.temak.filter(tm => ['gyakorold', 'ingadozik'].includes(FELK[tm].allapot)) : [];
+    }
+    function terkepFej() {
+      const F = KandoFelkeszultseg, jel = $('terkep-jel');
+      if (!BELEPETT) {
+        jel.innerHTML = `<span><a href="${GYOKER}login.html">Lépj be</a> az iskolai fiókoddal, és itt megmutatjuk, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>`;
+      } else if (TERKEP_UZENET) {
+        jel.innerHTML = `<span>${TERKEP_UZENET}</span>`;
+      } else if (!FELK) {
+        jel.innerHTML = '<span>Betöltöm a korábbi válaszaidat…</span>';
+      } else if (!SAJAT.length || !SZABALY.temak.some(tm => FELK[tm].db >= F.MIN)) {
+        jel.innerHTML = SAJAT.length
+          ? `<span>Témakörönként még kevés a válaszod: ha egy témakörből legalább ${F.MIN} kérdésre válaszoltál, itt látod, jól tudod-e, vagy érdemes gyakorolni.</span>`
+          : '<span>Az első kitöltés után itt látod, melyik témakört tudod jól, és melyiket érdemes gyakorolni.</span>';
+      } else {
+        jel.innerHTML = `<span class="jel all-megy">${TERKEP_SZOVEG.megy} (${F.ZOLD}%-tól)</span><span class="jel all-ingadozik">${TERKEP_SZOVEG.ingadozik} (${F.SARGA}–${F.ZOLD - 1}%)</span>`
+          + `<span class="jel all-gyakorold">${TERKEP_SZOVEG.gyakorold} (${F.SARGA}% alatt)</span><span>– témakörönként a legutóbbi legfeljebb ${F.UTOLSO} kérdésed, minden módból</span>`;
+      }
+      const gyenge = gyengeTemak();
+      $('btn-gyenge').hidden = !gyenge.length;
+      $('btn-gyenge-szoveg').textContent = `Gyakorold a gyengébb témáidat (${gyenge.length})`;
+      $('sajat-nyit').hidden = !SAJAT.length;
+      $('sajat-db').textContent = SAJAT.length;
+    }
+    // A „Korábbi eredményeim” lap a kártyán belül nyílik: amíg nyitva van, a mögötte lévő rész nem kattintható és
+    // billentyűvel sem érhető el (inert), a Forrás-buborék bezárul; zárás után a fókusz a nyitó gombra (ha az már nem
+    // látszik, az indításra) kerül vissza.
+    function sajatLap(nyit) {
+      const lap = $('sajat-panel');
+      if (nyit) { const sz = document.querySelector('.intro-forras-doboz[open]'); if (sz) sz.open = false; }
+      lap.hidden = !nyit;
+      [...lap.parentElement.children].forEach(el => { if (el !== lap) el.inert = nyit; });
+      const nyito = $('sajat-nyit');
+      (nyit ? $('sajat-zar') : nyito.hidden ? $('btn-start') : nyito).focus();
     }
 
     // ── Belépés és saját eredmények ────────────────────────────────────────
@@ -239,15 +348,14 @@
     }
 
     async function sajatBetolt() {
-      const doboz = $('sajat-wrap');
       const gen = ++sajatGen;
       try {
         const r = await fetch(`${API}/sajat`, { headers: { Authorization: `Bearer ${BELEPETT.token}` } });
         if (gen !== sajatGen) return;
         if (r.status === 401) {
-          doboz.hidden = false;
-          doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">A belépésed lejárt, ezért most nem látod a korábbi eredményeidet. '
-            + `<a href="${GYOKER}login.html">Lépj be újra</a>. Ha most kitöltöd a tesztet, az eredményed így is eljut a tanárodhoz.</div>`;
+          sajatHiba('A belépésed lejárt, ezért most nem látod a korábbi eredményeidet. '
+            + `<a href="${GYOKER}login.html">Lépj be újra</a>. Ha most kitöltöd a tesztet, az eredményed így is eljut a tanárodhoz.`,
+            `A belépésed lejárt, ezért most nem látod a térképedet. <a href="${GYOKER}login.html">Lépj be újra</a>. Ha most kitöltöd a tesztet, az eredményed így is eljut a tanárodhoz.`);
           return;
         }
         if (!r.ok) throw new Error(r.status);
@@ -256,11 +364,21 @@
         SAJAT = Array.isArray(lista) ? lista : [];
       } catch {
         if (gen !== sajatGen) return;
-        doboz.hidden = false;
-        doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">Most nem sikerült betölteni a korábbi eredményeidet.</div>';
+        sajatHiba('Most nem sikerült betölteni a korábbi eredményeidet.', 'Most nem sikerült betölteni a korábbi válaszaidat, ezért a térkép nem színezett.');
         return;
       }
+      TERKEP_UZENET = '';
       sajatRajzol();
+    }
+
+    // Sikertelen (újra)betöltés: a korábbi, már nem igazolt lista és térkép nem marad aktív – semleges csempék,
+    // nincs „gyengébb témák” gomb, a lista helyén és a térkép fejében a hibaüzenet.
+    function sajatHiba(listaSzoveg, terkepSzoveg) {
+      const doboz = $('sajat-wrap');
+      SAJAT = []; FELK = null; TERKEP_UZENET = terkepSzoveg;
+      doboz.hidden = false;
+      doboz.innerHTML = `<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">${listaSzoveg}</div>`;
+      renderIntro();
     }
 
     function sajatErtekeles(r) {
@@ -275,17 +393,19 @@
       const doboz = $('sajat-wrap');
       const nyitott = new Set([...doboz.querySelectorAll('.sajat-reszlet:not([hidden])')].map(el => el.dataset.id));
       doboz.hidden = false;
+      FELK = KandoFelkeszultseg.szamol(SAJAT, SZABALY.temak);
+      renderIntro();
       if (!SAJAT.length) {
         doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim</div><div class="name-megj">Még nincs mentett kitöltésed. Az első után itt látod a fejlődésedet.</div>';
         return;
       }
-      const osszeg = Object.keys(SZABALY.modok).map(m => {
+      const osszeg = cfg.modok.map(x => x.mod).filter(m => SZABALY.modok[m]).map(m => {
         const s = SAJAT.filter(r => r.mod === m);           // a legújabb elöl
-        if (!s.length) return '';
+        if (!s.length) return `<span data-mod="${m}"><strong>${escH(SZABALY.modok[m].nev)}</strong>: még nincs kitöltésed</span>`;
         const legjobb = Math.max(...s.map(r => r.szazalek));
         const irany = s.length < 2 ? '' : s[0].szazalek > s[1].szazalek ? ' <i class="fas fa-arrow-trend-up fel" title="javult"></i>'
           : s[0].szazalek < s[1].szazalek ? ' <i class="fas fa-arrow-trend-down le" title="romlott"></i>' : '';
-        return `<span><strong>${escH(SZABALY.modok[m].nev)}</strong>: ${s.length} kitöltés · utolsó ${s[0].szazalek}%${irany} · legjobb ${legjobb}%</span>`;
+        return `<span data-mod="${m}"><strong>${escH(SZABALY.modok[m].nev)}</strong>: ${s.length} kitöltés · utolsó ${s[0].szazalek}%${irany} · legjobb ${legjobb}%</span>`;
       }).join('');
       const sorok = SAJAT.map((r, i) => {
         const pont = r.szerzettPont != null && r.maxPont ? `${huSzam(r.szerzettPont)} / ${huSzam(r.maxPont)} p · ` : '';
@@ -295,7 +415,7 @@
           + `<div class="sajat-reszlet" id="sajat-r-${i}" data-id="${escH(r.id)}" hidden></div>`;
       }).join('');
       doboz.innerHTML = '<div class="mod-label">Korábbi eredményeim <span style="text-transform:none;letter-spacing:0;font-weight:400">– kattints egy sorra: mit rontottál el?</span></div>'
-        + (osszeg ? `<div class="sajat-osszeg">${osszeg}</div>` : '') + `<div class="sajat-lista">${sorok}</div>`;
+        + (osszeg ? `<div class="sajat-osszeg">${osszeg}</div>` : '') + `<div class="sajat-alcim">Minden kitöltésed – a legújabb felül</div><div class="sajat-lista">${sorok}</div>`;
       doboz.querySelectorAll('.sajat-sor').forEach(b => b.addEventListener('click', () => sajatReszlet(+b.dataset.i)));
       SAJAT.forEach((r, k) => { if (nyitott.has(String(r.id))) sajatReszlet(k); });
     }
@@ -867,6 +987,7 @@
     $('db-valaszto').addEventListener('click', e => {
       const b = e.target.closest('.db-gomb'); if (!b) return;
       gyakDb = Number(b.dataset.db); renderIntro();
+      document.querySelector(`.db-gomb[data-db="${b.dataset.db}"]`)?.focus({ preventScroll: true });   // az újrarajzolás után is itt marad a fókusz
     });
     $('tema-valaszto').addEventListener('click', e => {
       const b = e.target.closest('.tema-gomb'); if (!b) return;
@@ -874,10 +995,25 @@
       gyakTemak = gyakTemak.includes(tm) ? gyakTemak.filter(x => x !== tm) : [...gyakTemak, tm];
       $('tema-error').classList.remove('show');
       renderIntro();
+      document.querySelector(`.tema-gomb[data-tema="${b.dataset.tema}"]`)?.focus({ preventScroll: true });
     });
     $('tema-mind').addEventListener('click', () => {
       gyakTemak = gyakTemak.length === SZABALY.temak.length ? [] : [...SZABALY.temak];
       renderIntro();
+    });
+    $('btn-gyenge').addEventListener('click', () => {
+      MOD = 'gyakorlas'; gyakTemak = gyengeTemak();
+      $('tema-error').classList.remove('show');
+      renderIntro();
+      $('btn-start').focus();
+    });
+    $('sajat-nyit').addEventListener('click', () => sajatLap(true));
+    $('sajat-zar').addEventListener('click', () => sajatLap(false));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || $('screen-intro').style.display === 'none') return;
+      const sz = document.querySelector('.intro-forras-doboz[open]');
+      if (!$('sajat-panel').hidden) sajatLap(false);   // a lap a legfelső réteg
+      else if (sz) { sz.open = false; sz.querySelector('summary').focus(); }
     });
     $('btn-start').addEventListener('click', startQuiz);
     $('btn-prev').addEventListener('click', () => navigate(-1));
@@ -889,6 +1025,8 @@
     window.addEventListener('beforeunload', e => { if (fut) { e.preventDefault(); e.returnValue = ''; } });
 
     belepesBeallit();
+    $('screen-intro').querySelector('.terkep-felso').classList.toggle('sok-szabaly',
+      Object.keys(SZABALY.modok).some(m => szabalyLista(m).length > 6));
     renderIntro();
 
     // Tesztekhez: az aktuális állapot (olvasásra), és a megjelenítési próba – adott kérdéslistával indít szabad gyakorlást
@@ -902,7 +1040,9 @@
         $('screen-result').style.display = 'none';
         inditKerdesekkel(lista);
       },
-      ugras: i => goToQuestion(i)
+      ugras: i => goToQuestion(i),
+      // a térkép újratöltése (a kezdőképernyő-mérő a sikertelen/sikeres újratöltést próbálja vele)
+      sajatBetolt: () => (BELEPETT ? sajatBetolt() : Promise.resolve())
     };
   }
 
