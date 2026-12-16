@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;}
 /* Kód fül (Réka, 2026-12-16: „a kódot tedd görgethetővé”): egy hasáb, állandó, olvasható betű; a hosszú sor behúzással
    tördelődik, ami nem fér ki, az a dobozon belül görgethető (nincs kicsinyítés, nincs több oszlop) */
 .kod{height:100%;margin:0;padding:.8rem 1rem;background:#0b1020;color:#e2e8f0;font-family:Consolas,'Courier New',monospace;line-height:1.45;
-  font-size:max(.95rem,13px);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
+  font-size:max(.95rem,13px);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;}
 .kod .ks{display:block;min-height:1.45em;}
 .kod .megj{color:#64748b;}
 
@@ -106,6 +106,8 @@ table.at .nem{color:#fca5a5;}
   .panel{position:static;}
   .tartalom{min-height:60vh;}
   .kinezet{height:60vh;}
+  /* telefonon a kód doboza korlátozott magasságú, belül görgethető; a végén a mozdulat az oldalra megy tovább (D12-84) */
+  .kod{height:auto;max-height:70vh;}
   .teendo{flex-wrap:wrap;}
 }
 </style>
