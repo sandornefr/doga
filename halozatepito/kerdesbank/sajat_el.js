@@ -441,7 +441,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "48 V-os telep, R előtét-ellenállás és jelző-LED sorban.",
   "q": "Egy 48 V-os tápról működő jelző-LED nyitófeszültsége 2,0 V, árama legfeljebb 20 mA lehet. Az E12-es sorból melyik a legkisebb előtét-ellenállás, amellyel az áram nem lépi túl a 20 mA-t?",
   "opts": [
-   "1,8 kΩ",
+   "100 Ω",
    "2,2 kΩ",
    "2,7 kΩ",
    "3,3 kΩ"

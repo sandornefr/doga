@@ -686,7 +686,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "F",
    "4",
-   "A",
+   "E",
    "10"
   ],
   "ans": "F"
@@ -1766,7 +1766,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "1023, túlvezérlés",
    "1250, nincs túlvezérlés",
    "1024, túlvezérlés",
-   "512, nincs túlvezérlés"
+   "1023, nincs túlvezérlés"
   ],
   "ans": "1023, túlvezérlés"
  },
