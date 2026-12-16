@@ -487,7 +487,7 @@ const QUESTION_BANK = [
   {
     id:'T2', type:'single', topic:'Elektrotechnika', points:1,
     q:'Mi a különbség a váltóáram (AC) és az egyenáram (DC) között?',
-    opts:['Az AC iránya állandó, a DC iránya periodikusan változik','Az AC iránya periodikusan változik, a DC iránya állandó','Az AC-t elemek és akkumulátorok adják, a DC-t a konnektor','Az AC frekvenciája 0 Hz, a DC frekvenciája 50 Hz'],
+    opts:['Az AC nagysága ingadozik, de az iránya ugyanaz marad','Az AC iránya periodikusan változik, a DC iránya állandó','Az AC-t elemek és akkumulátorok adják, a DC-t a konnektor','Az AC frekvenciája 0 Hz, a DC frekvenciája 50 Hz'],
     ans:'Az AC iránya periodikusan változik, a DC iránya állandó'
   },
   {
@@ -596,7 +596,7 @@ const QUESTION_BANK = [
   {
     id:'T20', type:'single', topic:'Távközlési architektúrák', points:3,
     q:'Mi a különbség a vonalkapcsolt (circuit-switched) és a csomagkapcsolt (packet-switched) hálózat között?',
-    opts:['A csomagkapcsolt a hívás végéig lefoglal egy utat, a vonalkapcsolt megosztva küld','A vonalkapcsolt a hívás végéig lefoglal egy utat, a csomagkapcsolt megosztva küld','A csomagkapcsolt hálózat garantált, állandó késleltetést ad minden csomagnak','Ma már nincs köztük lényeges különbség, mindkettő ugyanúgy működik'],
+    opts:['A vonalkapcsolt hálózat sorszámozza a csomagokat, a csomagkapcsolt nem','A vonalkapcsolt a hívás végéig lefoglal egy utat, a csomagkapcsolt megosztva küld','A csomagkapcsolt hálózat garantált, állandó késleltetést ad minden csomagnak','Ma már nincs köztük lényeges különbség, mindkettő ugyanúgy működik'],
     ans:'A vonalkapcsolt a hívás végéig lefoglal egy utat, a csomagkapcsolt megosztva küld'
   },
 
@@ -923,7 +923,7 @@ const QUESTION_BANK = [
   {
     id:'T34', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a különbség az infrastruktúra és az ad-hoc Wi-Fi üzemmód között?',
-    opts:['Az ad-hoc mód vezetékes, az infrastruktúra mód vezeték nélküli kapcsolat','Infrastruktúra módban közvetlenül, ad-hoc módban hozzáférési ponton (AP) át','Infrastruktúra módban hozzáférési ponton (AP) át, ad-hoc módban közvetlenül','Az ad-hoc mód nagyobb hatótávolságot ad, mert erősebb az adóteljesítmény'],
+    opts:['Az ad-hoc mód vezetékes, az infrastruktúra mód vezeték nélküli kapcsolat','Infrastruktúra módban az eszközök Bluetooth-on csatlakoznak az AP-hez','Infrastruktúra módban hozzáférési ponton (AP) át, ad-hoc módban közvetlenül','Az ad-hoc mód nagyobb hatótávolságot ad, mert erősebb az adóteljesítmény'],
     ans:'Infrastruktúra módban hozzáférési ponton (AP) át, ad-hoc módban közvetlenül'
   },
   {
@@ -953,7 +953,7 @@ const QUESTION_BANK = [
   {
     id:'T39', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mi a különbség a szimmetrikus és az aszimmetrikus titkosítás között?',
-    opts:['Szimmetrikusnál nyilvános és privát kulcs van; aszimmetrikusnál egy közös kulcs','Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs','Az aszimmetrikus titkosítás gyorsabb, ezért nagy adatmennyiséghez ezt használják','A szimmetrikus kulcsot tanúsítványban teszik közzé, az aszimmetrikust titokban tartják'],
+    opts:['A szimmetrikus titkosításnál minden üzenethez új kulcspárt generálnak','Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs','Az aszimmetrikus titkosítás gyorsabb, ezért nagy adatmennyiséghez ezt használják','A szimmetrikus kulcsot tanúsítványban teszik közzé, az aszimmetrikust titokban tartják'],
     ans:'Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs'
   },
   {
@@ -1053,7 +1053,7 @@ const QUESTION_BANK = [
   {
     id:'T44', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mi a különbség az analóg és a digitális moduláció között?',
-    opts:['Az analóg moduláció gyorsabb, mert a jelet nem kell előtte digitalizálni','Analóg (AM, FM): folytonos változás; digitális (ASK, PSK): diszkrét állapotok','Analóg (AM, FM): diszkrét állapotok; digitális (ASK, PSK): folytonos változás','A digitális moduláció nem használ vivőt, a jelet közvetlenül sugározza'],
+    opts:['Az analóg moduláció gyorsabb, mert a jelet nem kell előtte digitalizálni','Analóg (AM, FM): folytonos változás; digitális (ASK, PSK): diszkrét állapotok','Az analóg modulációban négyszögjel a vivő, a digitálisban szinuszos','A digitális moduláció nem használ vivőt, a jelet közvetlenül sugározza'],
     ans:'Analóg (AM, FM): folytonos változás; digitális (ASK, PSK): diszkrét állapotok'
   },
   {
@@ -1077,7 +1077,7 @@ const QUESTION_BANK = [
   {
     id:'T48', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mi a különbség az FDMA és a TDMA hozzáférési módszer között?',
-    opts:['FDMA-ban külön időrést, TDMA-ban külön frekvenciasávot kap a felhasználó','FDMA-ban külön frekvenciasávot, TDMA-ban külön időrést kap a felhasználó','TDMA-ban kódok, FDMA-ban az antennák iránya szerint különülnek el a felhasználók','Az FDMA digitális, a TDMA viszont analóg átviteli technológia'],
+    opts:['Az FDMA a feltöltési, a TDMA a letöltési irányt szervezi','FDMA-ban külön frekvenciasávot, TDMA-ban külön időrést kap a felhasználó','TDMA-ban kódok, FDMA-ban az antennák iránya szerint különülnek el a felhasználók','Az FDMA digitális, a TDMA viszont analóg átviteli technológia'],
     ans:'FDMA-ban külön frekvenciasávot, TDMA-ban külön időrést kap a felhasználó'
   },
   {
@@ -1094,9 +1094,9 @@ const QUESTION_BANK = [
   },
   {
     id:'T51', type:'single', topic:'IP hálózatok', points:2,
-    q:'Melyik OSI rétegen dolgozik a tűzfal (firewall)?',
-    opts:['Az 1. (fizikai) rétegen, a kábelek jelszintje alapján','Főleg a 3–4. rétegen; alkalmazástűzfal a 7.-en is','Főleg a 2. (adatkapcsolati) rétegen, MAC-címek alapján','Főleg az 5–6. rétegen, a munkamenet és a kódolás szintjén'],
-    ans:'Főleg a 3–4. rétegen; alkalmazástűzfal a 7.-en is'
+    q:'Melyik OSI rétegeken dolgozik az IP-címek és TCP/UDP-portok alapján szűrő tűzfal?',
+    opts:['Az 1. (fizikai) és a 2. (adatkapcsolati) rétegen','A 3. (hálózati) és a 4. (szállítási) rétegen','A 2. (adatkapcsolati) és a 3. (hálózati) rétegen','Az 5. (viszony) és a 6. (megjelenítési) rétegen'],
+    ans:'A 3. (hálózati) és a 4. (szállítási) rétegen'
   },
   {
     id:'T52', type:'single', topic:'Mobil távközlő rendszerek', points:2,
@@ -1143,7 +1143,7 @@ const QUESTION_BANK = [
   {
     id:'T59', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi a CDN (Content Delivery Network) szerepe az interneten?',
-    opts:['Az internetes tartalmak titkosítása a böngésző és a szerver között','Tartalmak tárolása elosztott szervereken, a felhasználókhoz közel','Domainneveket fordít IP-címekre, mint a DNS-szerver','Elosztott DDoS-védelmi rendszer, amely kiszűri a támadó forgalmat'],
+    opts:['Az internetes tartalmak titkosítása a böngésző és a szerver között','Tartalmak tárolása elosztott szervereken, a felhasználókhoz közel','A DNS-t helyettesíti: ő fordítja a domainneveket IP-címre','Elosztott DDoS-védelmi rendszer, amely kiszűri a támadó forgalmat'],
     ans:'Tartalmak tárolása elosztott szervereken, a felhasználókhoz közel'
   },
   {
@@ -1238,8 +1238,8 @@ const QUESTION_BANK = [
   },
   {
     id:'M16', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:3,
-    q:'Melyik állítások igazak a VPN (Virtual Private Network) technológiára? (2 helyes)',
-    opts:['Titkosított alagút nyilvános hálózaton keresztül','Vírusirtóként kiszűri a kártevőket a letöltésekből','Lehetővé teszi a biztonságos távoli hozzáférést','Elrejti a felhasználó tevékenységét a VPN-szolgáltató elől is'],
+    q:'Melyik állítások igazak a távoli hozzáférésű VPN-re (pl.: otthonról a céges hálózatra csatlakozva)? (2 helyes)',
+    opts:['Titkosított alagút nyilvános hálózaton keresztül','Az alagút titkosítása kiszűri a letöltött fájlokból a kártevőket','Lehetővé teszi a biztonságos távoli hozzáférést','Elrejti a felhasználó tevékenységét a VPN-szolgáltató elől is'],
     ans:['Titkosított alagút nyilvános hálózaton keresztül','Lehetővé teszi a biztonságos távoli hozzáférést']
   },
   {
@@ -1411,13 +1411,13 @@ const QUESTION_BANK = [
   {
     id:'T69', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mi a J-FET és a MOSFET (szigetelt kapu tranzisztor) közötti legfontosabb különbség?',
-    opts:['A J-FET kapuja oxiddal szigetelt, a MOSFET-é egy záróirányú p-n átmenet','A MOSFET kapuja oxiddal szigetelt, így sokkal nagyobb a bemeneti ellenállása','A J-FET feszültséggel, a MOSFET bázisárammal vezérelhető','A MOSFET bemeneti ellenállása kisebb, mert a kapuárama nagyobb'],
+    opts:['A J-FET bipoláris tranzisztor, a MOSFET pedig unipoláris térvezérlésű tranzisztor','A MOSFET kapuja oxiddal szigetelt, így sokkal nagyobb a bemeneti ellenállása','A J-FET feszültséggel, a MOSFET bázisárammal vezérelhető','A J-FET négy kivezetésű, a MOSFET pedig kétkivezetéses, mint egy dióda'],
     ans:'A MOSFET kapuja oxiddal szigetelt, így sokkal nagyobb a bemeneti ellenállása'
   },
   {
     id:'T70', type:'single', topic:'Digitális rendszerek üzemeltetése', points:3,
     q:'Mi a különbség az IPsec Transport módja és Tunnel módja között?',
-    opts:['Transport módban a teljes IP-csomagot, Tunnel módban az adatmezőt titkosítja','Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)','Transport módban AH, Tunnel módban ESP protokollt alkalmaz','A Tunnel mód a TCP, a Transport mód az UDP forgalmat védi'],
+    opts:['Tunnel módban a csomag nem nő, Transport módban az új fejléc miatt nő','Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)','Transport módban az AH, Tunnel módban az ESP protokoll védi a forgalmat','A Tunnel mód a TCP-, a Transport mód az UDP-forgalmat védi a két végpont között'],
     ans:'Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)'
   },
   {
@@ -1455,7 +1455,7 @@ const QUESTION_BANK = [
   {
     id:'T64', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi a legfontosabb különbség az OSPF és a BGP útválasztó protokoll között?',
-    opts:['Az OSPF távolságvektor-alapú, a BGP pedig link-state alapú protokoll','Az OSPF AS-en belüli (IGP), a BGP autonóm rendszerek közötti (EGP) protokoll','A BGP sokkal gyorsabban konvergál, ezért a helyi hálózatokban használják','Az OSPF autonóm rendszerek közötti, a BGP AS-en belüli protokoll'],
+    opts:['Az OSPF távolságvektor-alapú, a BGP pedig link-state alapú protokoll','Az OSPF AS-en belüli (IGP), a BGP autonóm rendszerek közötti (EGP) protokoll','A BGP sokkal gyorsabban konvergál, ezért a helyi hálózatokban használják','Az OSPF az IPv6-hoz, a BGP az IPv4-hez tartozó protokoll'],
     ans:'Az OSPF AS-en belüli (IGP), a BGP autonóm rendszerek közötti (EGP) protokoll'
   },
   {
