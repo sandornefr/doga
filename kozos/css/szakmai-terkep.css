@@ -4,7 +4,7 @@
    Felül a mód és mellette kiemelve, mindig látható a szabálylista („Mielőtt elkezded”; a forrás egy kis gomb mögött);
    a módválasztó alatt a név / belépés; alul balra a „Korábbi eredményeim”, jobbra a „gyengébb témák gyakorlása” és az indítás; a korábbi eredmények listája a kártyán belül
    nyíló lapon. Görgetés nélkül fér ki (1280×720 … 2560×1440); minden méret em-ben, a betű a képernyő magasságához
-   igazodik. Telefonon és álló képernyőn egy oszlop, ott a görgetés megengedett. A saját stílus UTÁN töltődik be. */
+   igazodik (de egy felirat sem kisebb 12 px-nél). Telefonon és álló képernyőn egy oszlop, ott a görgetés megengedett. A saját stílus UTÁN töltődik be. */
 #screen-intro{
   font-size:clamp(13px,min(2.3vh,1.3vw),28px);
   min-height:100vh;min-height:100dvh;padding:2.4vh 2vw;
@@ -32,7 +32,7 @@
 #screen-intro #gyak-beallitas .mod-label{margin:0;}
 #screen-intro #gyak-beallitas .db-figy{grid-column:1 / -1;}
 #screen-intro .db-valaszto{gap:.45em;margin:0;}
-#screen-intro .db-gomb{font-size:.92em;padding:.45em;border-radius:.5em;}
+#screen-intro .db-gomb{font-size:max(.92em,12px);padding:.45em;border-radius:.5em;}
 #screen-intro .db-figy{font-size:max(.76em,12px);margin:.35em 0 0;}
 #screen-intro .szabaly-doboz{min-width:0;display:flex;flex-direction:column;gap:.45em;padding:.6em .75em .7em;border-radius:.7em;
   background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.5);}
@@ -48,9 +48,10 @@
 #screen-intro .intro-rules.hasabos{display:block;columns:2;column-gap:.45em;}
 #screen-intro .intro-rules.hasabos li{break-inside:avoid;margin-bottom:.35em;}
 /* Forrás: kis gomb a doboz sarkában, kattintásra alatta nyíló buborék (nem tol el semmit) */
+/* a gomb a sor tetejéhez igazodik: ha az ikonkészlet nem töltődik be (lassú vagy szűrt hálózat), akkor se nőjön meg a fejléc (5b18-QA: 1 px görgetés) */
 #screen-intro .intro-forras-doboz{position:relative;}
 #screen-intro .intro-forras-doboz summary{list-style:none;cursor:pointer;font-size:max(.78em,12px);color:#8b949e;display:inline-flex;align-items:center;gap:.4em;
-  padding:.2em .6em;border:1px solid #30363d;border-radius:1em;white-space:nowrap;}
+  padding:.2em .6em;border:1px solid #30363d;border-radius:1em;white-space:nowrap;vertical-align:top;}
 #screen-intro .intro-forras-doboz summary::-webkit-details-marker{display:none;}
 #screen-intro .intro-forras-doboz summary:hover,#screen-intro .intro-forras-doboz[open] summary{border-color:#388bfd;color:#58a6ff;}
 #screen-intro .intro-forras-doboz summary:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;}
@@ -109,7 +110,7 @@
 #screen-intro .name-input{font-size:1em;padding:.45em .7em;border-radius:.5em;}
 #screen-intro .name-megj{font-size:max(.78em,12px);margin-top:.35em;line-height:1.4;}
 #screen-intro .name-wrap:has(.belepve){border-width:1px;background:transparent;}
-#screen-intro .belepve{font-size:.92em;gap:.6em;}
+#screen-intro .belepve{font-size:max(.92em,12px);gap:.6em;}
 #screen-intro .belepve>i{font-size:1.15em;}
 /* a név egy sorban: a túl hosszút „…” zárja (a teljes név a title-ben) – különben a kártya kinőné a képernyőt (D12-78 P3) */
 #screen-intro .belepve-szoveg{min-width:0;flex:1;}
@@ -126,12 +127,12 @@
 #screen-intro .sajat-panel{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;background:#161b22;
   border:1px solid #388bfd;border-radius:inherit;padding:1.3em 1.7em 1.4em;box-shadow:0 .5em 2em rgba(0,0,0,.6);}
 #screen-intro .sajat-panel[hidden]{display:none;}
-#screen-intro .sajat-zar{position:absolute;top:.9em;right:1.1em;font:inherit;font-size:.9em;color:#c9d1d9;cursor:pointer;
+#screen-intro .sajat-zar{position:absolute;top:.9em;right:1.1em;font:inherit;font-size:max(.9em,12px);color:#c9d1d9;cursor:pointer;
   background:#0d1117;border:1px solid #30363d;border-radius:.6em;padding:.4em .8em;display:inline-flex;align-items:center;gap:.45em;}
 #screen-intro .sajat-zar:hover{border-color:#388bfd;}
 #screen-intro .sajat-wrap{margin:0;padding:0;border:0;flex:1 1 auto;min-height:0;flex-direction:column;}
 #screen-intro .sajat-wrap:not([hidden]){display:flex;}
-#screen-intro .sajat-wrap>.mod-label{font-size:.9em;margin:0 7em .7em 0;}
+#screen-intro .sajat-wrap>.mod-label{font-size:max(.9em,12px);margin:0 7em .7em 0;}
 /* módonként egy-egy összesítés egymás mellett, alatta „Minden kitöltésed” címmel a teljes lista */
 #screen-intro .sajat-osszeg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5em;margin-bottom:.8em;}
 #screen-intro .sajat-osszeg span{display:block;font-size:max(.86em,12px);line-height:1.35;padding:.5em .75em;border-radius:.5em;}
