@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:#f4f6f8;color:#1f2933;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.45;}
-.topbar{display:flex;align-items:center;gap:12px;padding:10px 20px;background:#1f2933;color:#fff;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 20px;background:#1f2933;color:#fff;}
 .topbar .cim{font-weight:700;flex:1;}
 .topbar a{color:#fff;background:#3e4c59;border-radius:6px;padding:6px 12px;text-decoration:none;font-size:.9rem;}
 .wrap{max-width:1200px;margin:0 auto;padding:20px;}
@@ -34,7 +34,7 @@ body{background:#f4f6f8;color:#1f2933;font-family:'Segoe UI',system-ui,sans-seri
 .tema{color:#1d4ed8;font-weight:600;}
 .fej .nincs{color:#b54708;font-size:.9rem;}
 .fej button.ujra{border:1px solid #cbd2d9;background:#fff;border-radius:6px;padding:3px 8px;font:inherit;font-size:.82rem;cursor:pointer;color:#b42318;}
-details.temalista{margin-top:24px;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:10px 16px;}
+details.temalista{margin-top:24px;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:10px 16px;overflow-x:auto;}
 details.temalista summary{cursor:pointer;font-weight:700;}
 table.tbl{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px;}
 table.tbl th,table.tbl td{border:1px solid #e4e7eb;padding:4px 8px;text-align:left;}
@@ -46,7 +46,7 @@ table.tbl th{background:#f0f4f8;}
 .fej .megnez{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:6px;padding:4px 10px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;}
 .szorg-cim{margin:26px 0 10px;font-size:1.1rem;}
 .szorg-cim i,.szorg-cimke i{color:#f59e0b;}
-.szorg-db{margin-bottom:14px;}
+.szorg-db{margin-bottom:14px;overflow-x:auto;}
 .szorg-cimke{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#fef3c7;color:#92400e;white-space:nowrap;}
 </style>
 <link rel="stylesheet" href="ikt-nezo.css?v=7">
