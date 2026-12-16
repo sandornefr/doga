@@ -27,7 +27,7 @@ QB.t1 = [
     opts:['Logical Electronic Device (logikai elektronikai eszköz)','Low Energy Display (alacsony fogyasztású kijelző)','Light-Emitting Diode (fénykibocsátó dióda)','Linear Electrical Driver (lineáris meghajtó)'],
     ans:'Light-Emitting Diode (fénykibocsátó dióda)' },
   { id:'E9', q:'Mi látható a képen?',
-    opts:['Voltmérő','Amperemérő','Multiméter','Oszcilloszkóp'], ans:'Multiméter', image:'images/multimeter.jpg', imgAlt:'Sárga kézi műszer kijelzővel, sok mérési tartományt választó forgókapcsolóval, piros és fekete mérőzsinórral' },
+    opts:['Voltmérő','Amperemérő','Multiméter','Oszcilloszkóp'], ans:'Multiméter', image:'images/multimeter.jpg', imgAlt:'Sárga kézi műszer kijelzővel és forgókapcsolóval; a kapcsoló körül V, mV, Ω, mA, µA és A jelölésű állások, alul A, mA/µA, COM és V/Ω feliratú aljzatok; piros és fekete mérőzsinór' },
   { id:'E10', q:'Mi látható a képen?',
     opts:['Ellenállás','Tranzisztor','LED','Egyenirányító dióda'], ans:'LED', image:'images/led.jpg', imgAlt:'Színes, áttetsző, kerek fejű kis alkatrészek, mindegyiknek két hosszú kivezetése van' },
 ];
