@@ -104,7 +104,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "erosseg": "konkrét kimenet alkalmazása"
   },
   "img": "img/osztv2025/I4.png",
-  "imgAlt": "Kapcsolási rajz: R, utána 2R a felső ágban, jobb oldalt R/3; két átlós vezeték köti össze az R utáni csomópontot a jobb alsó, az alsó vezeték csomópontját a jobb felső ponttal.",
+  "imgAlt": "Kapcsolási rajz: a felső bemeneti ponttól R, utána a felső ágban 2R; jobb oldalt függőlegesen R/3 a jobb felső és a jobb alsó pont között. Az alsó bemeneti pont folytonos vezetéke a jobb alsó pontig fut. Két átlós vezeték: az R utáni csomópontot a jobb alsó ponttal, az alsó vezeték csomópontját a jobb felső ponttal köti össze; a keresztezésüknél nincs csomópont.",
   "q": "R értékének hányszorosa az alábbi kétpólus helyettesítő ellenállása?",
   "opts": [
    "0,81",

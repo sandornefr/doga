@@ -772,8 +772,8 @@ const QUESTION_BANK = [
   {
     id:'M12', type:'multiple', topic:'Mobil távközlő rendszerek', points:3,
     q:'Az 5G hálózat milyen frekvenciasávokban képes működni? (2 helyes)',
-    opts:['FR1, kb. 7 GHz alatt (pl.: 700 MHz, 3,5 GHz)','FR2, milliméterhullám (pl.: 26 GHz, 28 GHz)','Kizárólag 2,4 GHz-en (a WiFi-sávban)','Kizárólag 900 MHz-en (a GSM-sávban)'],
-    ans:['FR1, kb. 7 GHz alatt (pl.: 700 MHz, 3,5 GHz)','FR2, milliméterhullám (pl.: 26 GHz, 28 GHz)']
+    opts:['FR1: 410 MHz – 7,125 GHz (pl.: 700 MHz, 3,5 GHz)','FR2: 24,25 – 71 GHz (pl.: 26 GHz, 28 GHz)','HF: 3 – 30 MHz (pl.: 7 MHz, 14 MHz)','VLF: 3 – 30 kHz (pl.: 10 kHz, 20 kHz)'],
+    ans:['FR1: 410 MHz – 7,125 GHz (pl.: 700 MHz, 3,5 GHz)','FR2: 24,25 – 71 GHz (pl.: 26 GHz, 28 GHz)']
   },
 
   // ── RANGSOROLÁS ─────────────────────────────────────────────────────────
@@ -1001,7 +1001,7 @@ const QUESTION_BANK = [
   {
     id:'I5', type:'image-q', topic:'Távközlési elektronika', points:3,
     img:'img/fm.svg',
-    imgAlt:'Fent a moduláló jel, alatta a modulált jel: közel állandó magasságú hullám, amely helyenként sűrűbb, helyenként ritkább',
+    imgAlt:'Fent a moduláló jel, alatta a modulált jel: azonos magasságú hullám, amely a felső jel csúcsai alatt a legsűrűbb, a völgyei alatt a legritkább',
     q:'Az ábrán látható jel melyik modulációs technikát szemlélteti?',
     opts:['AM – amplitúdómoduláció (az amplitúdó változik)','FM – frekvenciamoduláció (a frekvencia változik)','PM – fázismoduláció (a fázis a moduláló jellel arányosan változik)','ASK – amplitúdóbillentyűzés (digitális)'],
     ans:'FM – frekvenciamoduláció (a frekvencia változik)'
@@ -1009,7 +1009,7 @@ const QUESTION_BANK = [
   {
     id:'I6', type:'image-q', topic:'IP hálózatok', points:2,
     img:'img/osi.svg',
-    imgAlt:'Az OSI modell hét rétege egymás alatt, a legalsó az átviteli közeg felé; egy réteg kék kerettel kiemelve',
+    imgAlt:'Az OSI modell hét rétege egymás alatt, a legalsó az átviteli közeg felé; alulról a harmadik réteg kék kerettel kiemelve, a neve helyén kérdőjel',
     q:'Az OSI modell ábrán kékkel kiemelt réteg felelős az IP-cím alapú útvonalválasztásért. Melyik ez a réteg?',
     opts:['2. réteg – Adatkapcsolati','3. réteg – Hálózati','4. réteg – Szállítási','7. réteg – Alkalmazási'],
     ans:'3. réteg – Hálózati'
@@ -1125,8 +1125,8 @@ const QUESTION_BANK = [
   {
     id:'T56', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mit jelent a DAB (Digital Audio Broadcasting)?',
-    opts:['Digitális műholdas televíziózás, parabolaantennával vehető','Digitális rádióműsorszórás, egy frekvencián több csatornával','Az analóg AM rádióadás digitális kiegészítő csatornája','A digitális tévéjel visszaszórására szolgáló módszer'],
-    ans:'Digitális rádióműsorszórás, egy frekvencián több csatornával'
+    opts:['Digitális műholdas televíziózás, parabolaantennával vehető','Digitális rádió: egy frekvenciablokkban több program','Az analóg AM rádióadás digitális kiegészítő csatornája','A digitális tévéjel visszaszórására szolgáló módszer'],
+    ans:'Digitális rádió: egy frekvenciablokkban több program'
   },
   {
     id:'T57', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
@@ -1475,6 +1475,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 I.1 · az ábra a hivatalos feladatlap eredeti képe (R₃–R₁–R₄–R₂ létra)
     id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
     img:'img/osztv2025_I1.png',
+    imgAlt:'Négypólus létrakapcsolás: felül a bemenettől R₃, majd R₄ sorban; R₃ után R₁, R₄ után R₂ ágazik le a közös alsó vezetékre. Bal oldalt az u₁ bemenet (i₁ befelé), jobb oldalt az u₂ kimenet (i₂ befelé).',
     formula:'Feszültségosztó: U_ki = U_be · R_alsó / (R_felső + R_alsó); az első osztót terheli a mögötte lévő ág',
     q:'Mekkora feszültség esik terheletlen esetben a négypólus kimenetén (u2), ha a bemenetre u1=27 V feszültséget adunk? R1=150 Ω, R2=100 Ω, R3=R4=200 Ω',
     opts:[
@@ -1490,6 +1491,7 @@ const QUESTION_BANK = [
     // [SZ] kérdés „feszültség (Uki) 6 dB-lel” → „feszültség (Uki) kb. 6 dB-lel”
     id:'O25_I2', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
     img:'img/osztv2025_I2.png',
+    imgAlt:'Feszültségosztó: az Ube bemenettől R₁, alatta R₂ a földre; a két ellenállás közös pontja az Uki kimenet.',
     formula:'−6 dB ⇒ U₂ / U₁ = 10^(−6/20) ≈ 0,5; a kimenet belső ellenállása (Thévenin): R_b = R₁ · R₂ / (R₁ + R₂)',
     q:'Mekkora terhelőellenállást kell a kimenetre kapcsolni, hogy a feszültség (Uki) kb. 6 dB-lel csökkenjen az üresjáráshoz képest? R1=R2=200 Ω',
     opts:[
@@ -1616,6 +1618,7 @@ const QUESTION_BANK = [
     // [P] kérdés „Milyen logikai és” → „Milyen logikai kapu és”
     id:'O25_II3', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_cmos_nand.png',
+    imgAlt:'Négy MOS-tranzisztor: T1 és T2 felül egymással párhuzamosan a tápfeszültség és az Y kimenet között, T3 és T4 alul egymás után sorban az Y és a föld között. Az A bemenet T1 és T3, a B bemenet T2 és T4 vezérlőelektródájára jut. A felső két tranzisztor nyila kifelé, az alsó kettőé befelé mutat.',
     q:'Milyen logikai kapu és milyen technológiával készült logikai kapcsolat látható az ábrán?',
     opts:[
       'CMOS NAND',
@@ -1633,6 +1636,7 @@ const QUESTION_BANK = [
     // [P] d) „P csatornás” → „P-csatornás”
     id:'O25_II4', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
     img:'img/osztv2025_II4.png',
+    imgAlt:'Tranzisztor keresztmetszete: n típusú alapkristályban két p⁺ tartomány az S és a D kivezetés alatt, közöttük felül a G kivezetés szigetelőrétegen; a két p⁺ tartomány között nincs előre kialakított csatorna. Az alapkristály alsó kivezetése az S-sel össze van kötve.',
     q:'Melyik tranzisztor elvi kristályszerkezete látható az ábrán?',
     opts:[
       'N-csatornás kiürítéses MOSFET',
@@ -1660,6 +1664,7 @@ const QUESTION_BANK = [
     // [T] kérdés „UD0 = 0,9 V, ID0 = 17,5 mA” → „U_D0 = 0,9 V, I_D0 = 17,5 mA”
     id:'O25_II6', type:'image-q', topic:'Távközlési elektronika', points:2, calc:true, source:'OSZTV-2025-TT',
     img:'img/osztv2025_II6.png',
+    imgAlt:'Dióda áram–feszültség jelleggörbéje rácsvonalakkal: vízszintesen u (V) 0–1,2, 0,1 V-onként; függőlegesen i (mA) 0–30, 2,5 mA-enként. A görbe kb. 0,5 V-ig közel nulla, utána egyre meredekebben nő, és kb. 1,05 V-nál éri el a 30 mA-t.',
     formula:'r_d = ΔU / ΔI  (differenciális ellenállás a munkapontban)',
     q:'Egy dióda mérése során az alábbi karakterisztikát kaptuk. Közelítőleg adja meg az U_D0 = 0,9 V, I_D0 = 17,5 mA munkapontban a dióda közelítő differenciális ellenállását!',
     opts:[
@@ -1691,6 +1696,7 @@ const QUESTION_BANK = [
     // adat: opciók: a PDF matematikai betűi olvasható jelöléssel (felülvonás = tagadás), a kirajzolt oldalképről ellenőrizve
     id:'O25_II8', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
     img:'img/osztv2025_II8.png',
+    imgAlt:'Három változós Karnaugh-tábla, 2 sor × 4 oszlop. Felső sor: 1, 0, 1, 0; alsó sor: 1, 1, 1, 1. Az A a középső két oszlop, a B a jobb oldali két oszlop, a C az alsó sor jelölése.',
     q:'Adott egy három változós logikai függvény Veitch-Karnaugh táblája. Válassza ki a függvény legegyszerűbb diszjunktív alakját!',
     opts:[
       'C̄·Ā + A·B + C',
@@ -1968,6 +1974,7 @@ const QUESTION_BANK = [
     // [SZ] b) „Koax csatlakozó” → „SMA csatlakozó”
     id:'O25_V3', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_f_csatlakozo.png',
+    imgAlt:'Fényes fém csatlakozó: elöl belül menetes hatlapú anya, mögötte hosszú, recézett felületű hüvely, amelybe a kábel becsavarható.',
     q:'Milyen csatlakozó látható a képen?',
     opts:[
       'BNC',
@@ -1981,6 +1988,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 V.4
     id:'O25_V4', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_single_lnb.png',
+    imgAlt:'Fekete, tartókarra szerelhető fejegység szürke előlappal; alul egyetlen kábelcsatlakozó.',
     q:'Milyen eszköz látható a képen?',
     opts:[
       'Single LNB',
@@ -1995,6 +2003,7 @@ const QUESTION_BANK = [
     // [SZ] kérdés „látható a képen?” → „látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több külön adó- és vevőjelággal (antennával) egyszerre ad és vesz?”
     id:'O25_V5', type:'image-q', topic:'Mobil távközlő rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_mimo_router.png',
+    imgAlt:'Fekete vezeték nélküli router négy függőleges külső antennával.',
     q:'Milyen antenna technológia látható a képen, ha ugyanazon a rádiós kapcsolaton a router és a kliens is több külön adó- és vevőjelággal (antennával) egyszerre ad és vesz?',
     opts:[
       'MISO',
@@ -2076,6 +2085,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 VI.4
     id:'O25_VI4', type:'image-q', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
     img:'img/osztv2025_VI4.jpg',
+    imgAlt:'8 × 8-as rács, amelyen egy vonal a bal felső cellától átlós cikcakkban halad végig, és a jobb alsó cellában ér véget.',
     q:'Miért alkalmazzák a Zig-Zag mintát a JPEG tömörítés során?',
     opts:[
       'Mert a képkocka spektruma a bal felső sarokból sugárirányba csökken.',
@@ -2091,6 +2101,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 VII.1
     id:'O25_VII1', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     img:'img/tavkozles_logper_antenna.png',
+    imgAlt:'Rúdra szerelt antenna: hosszú vízszintes tartógerinc, rajta két oldalra váltakozva álló fém pálcák, amelyek a rögzítés felé egyre hosszabbak.',
     q:'Melyik antenna látható a képen?',
     opts:[
       'logper',
@@ -2142,6 +2153,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 VII.5
     id:'O25_VII5', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
     img:'img/osztv2025_VII5.jpg',
+    imgAlt:'Konstellációs ábra: 16 pont egyenletes 4 × 4-es rácsban az I és a Q tengely körül, mindegyik síknegyedben 4 pont.',
     q:'Melyik modulációs eljárás konstellációs ábrája látható az ábrán?',
     opts:[
       'BPSK',
@@ -2616,7 +2628,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 II.6
     id:'O26_II6', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
-    formula:'Oszd 2-vel, a maradékokat alulról felfelé olvasd; ellenőrzés: N = Σ bᵢ · 2ⁱ',
+    formula:'Oszd 2-vel, a hányadost is tovább, amíg 0 nem lesz; a maradékokat alulról felfelé olvasd; ellenőrzés: N = Σ bᵢ · 2ⁱ',
     q:'Mennyi a 150-es decimális szám bináris megfelelője?',
     opts:[
       '10010110',
