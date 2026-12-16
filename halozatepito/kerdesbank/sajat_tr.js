@@ -524,12 +524,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Előfizetői helyszín: a szolgáltatói hálózatból optikai szál fut az ONT-hez; az ONT kábellel a WiFi-hozzáférési pontot is tartalmazó routerhez csatlakozik; a routerhez kábellel egy PC, WiFi-n egy laptop kapcsolódik.",
   "q": "Az előfizetés 1000 Mbit/s-os. A mérési lap (a mérések közvetlenül egymás után, ugyanarra a mérőszerverre, más forgalom nélkül): a routerhez kábellel kötött PC-n mért letöltés 930 Mbit/s; a laptopon WiFi-n 110 Mbit/s, a jelszint −78 dBm. Hol keresd először a laptop lassúságának okát?",
   "opts": [
-   "A helyi vezeték nélküli hozzáférésben (WiFi)",
-   "A szolgáltatói csatlakozásban",
-   "Az ONT-ben",
-   "A PC hálózati kártyájában"
+   "A helyi vezeték nélküli hozzáférésben (a WiFi-ben)",
+   "A szolgáltatói csatlakozásban (optikai szakasz)",
+   "Az ONT-ben (az optikai hálózatvégződtetőben)",
+   "A PC vezetékes hálózati kártyájában"
   ],
-  "ans": "A helyi vezeték nélküli hozzáférésben (WiFi)"
+  "ans": "A helyi vezeték nélküli hozzáférésben (a WiFi-ben)"
  },
  {
   "id": "S_TR04_02",
@@ -552,12 +552,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Előfizetői helyszín: a szolgáltatói hálózatból optikai szál fut az ONT-hez; az ONT kábellel a WiFi-hozzáférési pontot is tartalmazó routerhez csatlakozik; a routerhez kábellel egy PC, WiFi-n egy laptop kapcsolódik.",
   "q": "Az előfizetés 1000 Mbit/s-os. A mérési lap (a mérések közvetlenül egymás után, ugyanarra a mérőszerverre, más forgalom nélkül): a routerhez kábellel kötött PC-n mért letöltés 95 Mbit/s; a laptopon WiFi-n 90 Mbit/s, a jelszint −45 dBm. Hol keresd először a sebességcsökkenés okát?",
   "opts": [
-   "A szolgáltatói csatlakozás felől (az ONT és a router WAN-oldala)",
-   "A helyi WiFi-lefedésben",
-   "A laptop WiFi-kártyájában",
-   "A laptop és a router távolságában"
+   "A szolgáltatói csatlakozás felől (ONT, a router WAN-oldala)",
+   "A helyi WiFi-lefedésben (a router rádiós hatótávolsága)",
+   "A laptop WiFi-kártyájában (a vezeték nélküli adapterben)",
+   "A laptop és a router közötti távolságban (falak, zavarás)"
   ],
-  "ans": "A szolgáltatói csatlakozás felől (az ONT és a router WAN-oldala)"
+  "ans": "A szolgáltatói csatlakozás felől (ONT, a router WAN-oldala)"
  },
  {
   "id": "S_TR04_03",
@@ -609,9 +609,9 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Az ONT kézikönyve szerint a LOS jelzőfény akkor világít pirosan, ha az ONT nem kap optikai jelet. A laptopon a WiFi-jelszint −42 dBm, a kapcsolat a routerhez él, de internet nincs; a PC-n kábellel sincs internet, és az ONT LOS jelzőfénye pirosan világít. Hol a hiba?",
   "opts": [
    "A szolgáltatói csatlakozáson (optikai jelvesztés az ONT-n)",
-   "A helyi WiFi-lefedésben",
-   "A PC hálózati kábelében",
-   "A laptop beállításaiban"
+   "A helyi WiFi-lefedésben (a laptop jele túl gyenge)",
+   "A PC hálózati kábelében (szakadt vagy kihúzott kábel)",
+   "A laptop beállításaiban (hibás IP- vagy DNS-beállítás)"
   ],
   "ans": "A szolgáltatói csatlakozáson (optikai jelvesztés az ONT-n)"
  },
@@ -637,9 +637,9 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Az előfizetés 1000 Mbit/s-os. A mérési lap (a mérések közvetlenül egymás után, ugyanarra a mérőszerverre, más forgalom nélkül; mindkét gép WiFi-n): a router mellett lévő laptopon a jelszint −41 dBm, a letöltés 870 Mbit/s; a hálószobában lévő laptopon a jelszint −82 dBm, a letöltés 45 Mbit/s. Hol keresd a hálószobai lassúság okát?",
   "opts": [
    "A helyi WiFi-lefedésben (a hálószoba jelszintje gyenge)",
-   "A szolgáltatói csatlakozásban",
-   "Az ONT optikai szintjében",
-   "A router WAN-oldalán"
+   "A szolgáltatói csatlakozásban (az előfizetett sávszélességben)",
+   "Az ONT optikai szintjében (gyenge optikai vételi szint)",
+   "A router WAN-oldalán (a szolgáltató felé eső porton)"
   ],
   "ans": "A helyi WiFi-lefedésben (a hálószoba jelszintje gyenge)"
  },
@@ -664,8 +664,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "SC/APC csatlakozó",
    "Optikai teljesítménymérő vagy OTDR",
-   "RJ45 csatlakozó",
-   "F csatlakozó"
+   "RJ45 (8P8C) csatlakozó",
+   "Hurokellenállás- és szigetelési ellenállás mérés"
   ],
   "ans": [
    "SC/APC csatlakozó",
@@ -722,8 +722,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "Érpáras (RJ11) csatlakozó",
    "Hurokellenállás- és szigetelési ellenállás mérés",
-   "OTDR",
-   "F csatlakozó"
+   "Optikai teljesítménymérő vagy OTDR",
+   "F csatlakozó (koaxiális kábelhez)"
   ],
   "ans": [
    "Érpáras (RJ11) csatlakozó",
@@ -751,8 +751,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "RJ45 (8P8C) csatlakozó",
    "Kábelteszter (bekötési sorrend, hossz, szakadás)",
-   "SC/APC csatlakozó",
-   "RF jelszintmérő"
+   "SC/APC optikai csatlakozó",
+   "RF jelszintmérő (csatornaszint, jel-zaj viszony)"
   ],
   "ans": [
    "RJ45 (8P8C) csatlakozó",
@@ -1082,9 +1082,9 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Az ábra szerinti ADSL-vonalon a spektrummérés 80 kHz körül erős zavart mutat, az 1. és a 3. sáv tiszta. Milyen panaszt vársz az előfizetőtől?",
   "opts": [
    "Lassú feltöltést, a letöltés és a telefon rendben van",
-   "Lassú letöltést, a feltöltés rendben van",
-   "Zúgást a telefonban",
-   "Mindhárom szolgáltatás romlását"
+   "Lassú letöltést, a feltöltés és a telefon rendben van",
+   "Zúgást a telefonban, az internet rendben van",
+   "Mindhárom szolgáltatás (telefon, le- és feltöltés) romlását"
   ],
   "ans": "Lassú feltöltést, a letöltés és a telefon rendben van"
  },
@@ -1226,13 +1226,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Riasztások: LOS = a csomópont vevője nem kap jelet; RDI = a túloldali csomópont jelzi vissza, hogy ő nem kap jelet; AIS = a lánc mentén továbbított jelzés, hogy előrébb hiba van. A B csomópont nyugati vevőjén LOS, az A csomópont keleti oldalán RDI riasztás van. Hol kell ellenőrző mérést végezni? Jelöld az összes helyeset!",
   "opts": [
    "Az A–B szakasz A → B irányú szálán",
-   "A B csomópont nyugati vevőjén (optikai teljesítménymérés)",
-   "A B–C szakaszon",
-   "A C csomópont adóján"
+   "A B csomópont nyugati vevőjén (optikai szintmérés)",
+   "A B–C szakasz B → C irányú szálán",
+   "A C csomópont nyugati adóján (kimenő optikai szint)"
   ],
   "ans": [
    "Az A–B szakasz A → B irányú szálán",
-   "A B csomópont nyugati vevőjén (optikai teljesítménymérés)"
+   "A B csomópont nyugati vevőjén (optikai szintmérés)"
   ]
  },
  {
@@ -1258,8 +1258,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "A B–C szakasz B → C irányú szálán",
    "A B csomópont keleti adóján (kimenő optikai szint)",
-   "Az A–B szakaszon",
-   "Az A csomópont nyugati portján"
+   "Az A–B szakasz A → B irányú szálán",
+   "Az A csomópont keleti vevőjén (optikai szintmérés)"
   ],
   "ans": [
    "A B–C szakasz B → C irányú szálán",
@@ -1288,13 +1288,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Riasztások: LOS = a csomópont vevője nem kap jelet; RDI = a túloldali csomópont jelzi vissza, hogy ő nem kap jelet; AIS = a lánc mentén továbbított jelzés, hogy előrébb hiba van. Az A–B szakasz két iránya (A → B és B → A) ugyanabban a kábelben fut. A B csomópont nyugati vevőjén és az A csomópont keleti vevőjén is LOS riasztás van. Mi következik ebből? Jelöld az összes helyeset!",
   "opts": [
    "Az A–B szakasz mindkét irányú szálát ellenőrizni kell",
-   "Valószínű a két szálat együtt érintő kábelhiba (pl.: kábelsérülés) az A–B szakaszon",
-   "Elég csak a B csomópont adóját ellenőrizni",
-   "A B–C szakaszon is mérni kell"
+   "Valószínű a két szálat együtt érintő kábelhiba az A–B szakaszon",
+   "Elég csak a B csomópont adóját ellenőrizni, a szálak épek",
+   "A B–C szakaszon is mérni kell, mert oda is átterjedt a hiba"
   ],
   "ans": [
    "Az A–B szakasz mindkét irányú szálát ellenőrizni kell",
-   "Valószínű a két szálat együtt érintő kábelhiba (pl.: kábelsérülés) az A–B szakaszon"
+   "Valószínű a két szálat együtt érintő kábelhiba az A–B szakaszon"
   ]
  },
  {
@@ -1319,13 +1319,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Riasztások: LOS = a csomópont vevője nem kap jelet; RDI = a túloldali csomópont jelzi vissza, hogy ő nem kap jelet; AIS = a lánc mentén továbbított jelzés, hogy előrébb hiba van. A B csomópont nyugati vevőjén LOS, a C csomóponton AIS riasztás van, a B–C szakasz szálai épek. Mi következik ebből? Jelöld az összes helyeset!",
   "opts": [
    "A hibát az A–B szakaszon (A → B irány) kell keresni",
-   "A C-n látható AIS a B-nél érzékelt hiba továbbított jelzése, nem a B–C szakasz hibája",
-   "A B–C szakaszon is szálhiba van",
-   "A C csomópont vevője hibás"
+   "A C-n látható AIS a B-nél érzékelt hiba továbbított jelzése, nem B–C hiba",
+   "A B–C szakaszon is szálhiba van, ezt jelzi a C AIS-riasztása",
+   "A C csomópont vevője hibás, ezért jelez AIS-riasztást"
   ],
   "ans": [
    "A hibát az A–B szakaszon (A → B irány) kell keresni",
-   "A C-n látható AIS a B-nél érzékelt hiba továbbított jelzése, nem a B–C szakasz hibája"
+   "A C-n látható AIS a B-nél érzékelt hiba továbbított jelzése, nem B–C hiba"
   ]
  },
  {
@@ -1648,12 +1648,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Optikai szakasz: OLT-adó, csatlakozó, optikai szál, hegesztések, 1:N optikai osztó, csatlakozó, ONT-vevő.",
   "q": "A szál csillapítása 0,35 dB/km, egy hegesztés 0,1 dB, egy csatlakozó 0,5 dB. Az adó szintje +5 dBm; a szakaszon 2 km szál, 2 hegesztés, 2 csatlakozó és egy 3,5 dB-es 1:2 osztó van. A vevő vételi tartománya −28 … −8 dBm, az előírt legkisebb tartalék 3 dB. Átvehető-e a szakasz?",
   "opts": [
-   "Nem: a várható vételi szint −0,4 dBm, a −8 dBm-es felső határ fölött van",
-   "Igen: a tartalék 27,6 dB, bőven elég",
-   "Nem: a tartalék kisebb 3 dB-nél",
-   "Igen: a várható vételi szint −5,4 dBm"
+   "Nem: a várható vételi szint −0,4 dBm, a −8 dBm-es határ fölött van",
+   "Igen: a tartalék 27,6 dB, ez bőven nagyobb az előírt 3 dB-nél",
+   "Nem: a vételi szint túl alacsony, a tartalék kisebb 3 dB-nél",
+   "Igen: a várható vételi szint −5,4 dBm, a tartományon belül van"
   ],
-  "ans": "Nem: a várható vételi szint −0,4 dBm, a −8 dBm-es felső határ fölött van",
+  "ans": "Nem: a várható vételi szint −0,4 dBm, a −8 dBm-es határ fölött van",
   "kizar": [
    "S_TR02_01",
    "S_TR02_02",
@@ -1686,8 +1686,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "Helyi rádiós lefedési hiba",
    "Vezetékes felhordási hiba",
-   "Mindkettő",
-   "Egyik sem"
+   "Rádiós és felhordási hiba is van",
+   "Egyik sem, minden érték megfelel"
   ],
   "ans": "Helyi rádiós lefedési hiba"
  },
@@ -1715,8 +1715,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "Helyi rádiós lefedési hiba",
    "Vezetékes felhordási hiba",
-   "Mindkettő",
-   "Egyik sem"
+   "Rádiós és felhordási hiba is van",
+   "Egyik sem, minden érték megfelel"
   ],
   "ans": "Vezetékes felhordási hiba"
  },
@@ -1744,8 +1744,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "Helyi rádiós lefedési hiba",
    "Vezetékes felhordási hiba",
-   "Mindkettő",
-   "Egyik sem"
+   "Rádiós és felhordási hiba is van",
+   "Egyik sem, minden érték megfelel"
   ],
   "ans": "Vezetékes felhordási hiba"
  },
@@ -1773,10 +1773,10 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "Helyi rádiós lefedési hiba",
    "Vezetékes felhordási hiba",
-   "Mindkettő",
-   "Egyik sem"
+   "Rádiós és felhordási hiba is van",
+   "Egyik sem, minden érték megfelel"
   ],
-  "ans": "Mindkettő"
+  "ans": "Rádiós és felhordási hiba is van"
  },
  {
   "id": "S_TR13_01",
@@ -1802,8 +1802,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "A hiba az M2 és az M3 mérőpont között van (A ág, az E2-vel együtt)",
    "A B ág M5-ig tartó szakaszát a hiba nem érinti",
-   "Az optikai csomópont hibás",
-   "Az E3 erősítő hibás"
+   "Az optikai csomópont hibás, ezért gyenge minden ág jele",
+   "Az E3 erősítő hibás (a B ágon, az M5 előtt)"
   ],
   "ans": [
    "A hiba az M2 és az M3 mérőpont között van (A ág, az E2-vel együtt)",
@@ -1833,13 +1833,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A HFC-fa mérőpontjain mért RF jelszint a tervezetthez képest: M1: jó, M2: alacsony, M3: alacsony, M4: alacsony, M5: alacsony. Egyetlen szakaszon van hiba; egy szakasz hibája az utána következő összes mérőponton alacsony szintet okoz, az előtte lévőkön nem. Mely állítások igazak? Jelöld az összes helyeset!",
   "opts": [
    "A hiba az M1 és az M2 mérőpont között van (az E1-gyel együtt)",
-   "Mindkét ág előfizetőit érinti",
-   "Csak az A ág hibás",
-   "Az E2 erősítő hibás"
+   "Mindkét ág (az A és a B) előfizetőit érinti",
+   "Csak az A ág hibás, a B ág előfizetőit nem érinti",
+   "Az E2 erősítő hibás (az A ágon, az M3 előtt)"
   ],
   "ans": [
    "A hiba az M1 és az M2 mérőpont között van (az E1-gyel együtt)",
-   "Mindkét ág előfizetőit érinti"
+   "Mindkét ág (az A és a B) előfizetőit érinti"
   ]
  },
  {
@@ -1866,8 +1866,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "opts": [
    "A hiba az M2 és az M5 mérőpont között van (B ág, az E3-mal együtt)",
    "Az A ág M4-ig tartó szakaszát a hiba nem érinti",
-   "Az E1 erősítő hibás",
-   "A hiba az A ágon van"
+   "Az E1 erősítő hibás (a közös szakaszon, az M2 előtt)",
+   "A hiba az A ágon van, az M3 és az M4 mérőpont között"
   ],
   "ans": [
    "A hiba az M2 és az M5 mérőpont között van (B ág, az E3-mal együtt)",
@@ -1897,13 +1897,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A HFC-fa mérőpontjain mért RF jelszint a tervezetthez képest: M1: jó, M2: jó, M3: jó, M4: alacsony, M5: jó. Egyetlen szakaszon van hiba; egy szakasz hibája az utána következő összes mérőponton alacsony szintet okoz, az előtte lévőkön nem. Mely állítások igazak? Jelöld az összes helyeset!",
   "opts": [
    "A hiba az M3 és az M4 mérőpont között van (A ág)",
-   "Az E2 erősítő kimenete jó",
-   "Az M2 és az M3 közötti szakasz hibás",
-   "A B ág is hibás"
+   "Az E2 erősítő kimenete jó (az M3-on jó a szint)",
+   "Az M2 és az M3 közötti szakasz hibás (az E2-vel együtt)",
+   "A B ág is hibás, az M2 és az M5 között"
   ],
   "ans": [
    "A hiba az M3 és az M4 mérőpont között van (A ág)",
-   "Az E2 erősítő kimenete jó"
+   "Az E2 erősítő kimenete jó (az M3-on jó a szint)"
   ]
  },
  {
@@ -1928,12 +1928,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Két spektrumkép azonos skálán, 12 csatorna (alacsony → magas frekvencia), dBµV: P1: 70, 71, 69, 70, 70, 71, 70, 69, 70, 70, 71, 70; P2: 70, 70, 69, 69, 68, 67, 66, 64, 62, 60, 59, 58. Tűréssáv: 67–73 dBµV, tervezett szint: 70 dBµV.",
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizető képhibát jelez a magas csatornákon. Hol van a hiba?",
   "opts": [
-   "A P1 előtt (az erősítőnél vagy az erősítő és a P1 közötti kábelen)",
-   "A P1 és a P2 között",
+   "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
-  "ans": "A P1 és a P2 között"
+  "ans": "A P1 és a P2 között (a két mérőpont közötti kábelen)"
  },
  {
   "id": "S_TR14_02",
@@ -1957,12 +1957,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Két spektrumkép azonos skálán, 12 csatorna (alacsony → magas frekvencia), dBµV: P1: 62, 62, 63, 62, 61, 62, 62, 61, 62, 62, 63, 62; P2: 61, 61, 62, 61, 60, 61, 61, 60, 61, 61, 62, 61. Tűréssáv: 67–73 dBµV, tervezett szint: 70 dBµV.",
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetőnél minden csatorna gyenge. Hol van a hiba?",
   "opts": [
-   "A P1 előtt (az erősítőnél vagy az erősítő és a P1 közötti kábelen)",
-   "A P1 és a P2 között",
+   "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
-  "ans": "A P1 előtt (az erősítőnél vagy az erősítő és a P1 közötti kábelen)"
+  "ans": "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)"
  },
  {
   "id": "S_TR14_03",
@@ -1986,8 +1986,8 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Két spektrumkép azonos skálán, 12 csatorna (alacsony → magas frekvencia), dBµV: P1: 70, 71, 69, 70, 70, 71, 70, 69, 70, 70, 71, 70; P2: 69, 70, 68, 69, 69, 70, 68, 68, 69, 69, 70, 68. Tűréssáv: 67–73 dBµV, tervezett szint: 70 dBµV.",
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetői aljzaton mért szint minden csatornán a tűréshatár alatt van. Hol van a hiba?",
   "opts": [
-   "A P1 előtt (az erősítőnél vagy az erősítő és a P1 közötti kábelen)",
-   "A P1 és a P2 között",
+   "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
@@ -2015,12 +2015,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Két spektrumkép azonos skálán, 12 csatorna (alacsony → magas frekvencia), dBµV: P1: 70, 71, 69, 70, 70, 71, 70, 69, 70, 70, 71, 70; P2: 64, 64, 63, 64, 64, 63, 64, 63, 64, 64, 63, 64. Tűréssáv: 67–73 dBµV, tervezett szint: 70 dBµV.",
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetőnél minden csatorna gyengébb a vártnál. Hol van a hiba?",
   "opts": [
-   "A P1 előtt (az erősítőnél vagy az erősítő és a P1 közötti kábelen)",
-   "A P1 és a P2 között",
+   "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
-  "ans": "A P1 és a P2 között"
+  "ans": "A P1 és a P2 között (a két mérőpont közötti kábelen)"
  },
  {
   "id": "S_TR15_01",
@@ -2046,9 +2046,9 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Az osztó egyenlő osztású, passzív 1:8 osztó. Az ONT vételi tartománya −27 … −8 dBm. Az osztó bemenetén (M0) a tervezett szint −10 dBm ± 1 dB. Mérés: M0 = −10,4 dBm, M1 = −29,1 dBm, M2 = −20,3 dBm, M3 = −21,0 dBm. Mi a helyes értékelés?",
   "opts": [
    "Csak az ONT1 ága hibás, a közös szakasz rendben van",
-   "A közös szakasz hibás",
-   "Mindhárom ONT a tartományban van",
-   "Az ONT2 ága is hibás"
+   "A közös szakasz hibás, ezért gyenge az ONT1 jele is",
+   "Mindhárom ONT a vételi tartományban van, a szakasz jó",
+   "Az ONT1 és az ONT2 ága is hibás, az ONT3-é rendben van"
   ],
   "ans": "Csak az ONT1 ága hibás, a közös szakasz rendben van",
   "kizar": [
@@ -2082,12 +2082,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "PON: az OLT-tól közös szál fut az egyenlő osztású, passzív 1:8 osztóig (M0 az osztó bemenete); az osztó kimeneteiről egy-egy ág az ONT1–ONT3-hoz (M1–M3 a vételi szint).",
   "q": "Az osztó egyenlő osztású, passzív 1:8 osztó. Az ONT vételi tartománya −27 … −8 dBm. Az osztó bemenetén (M0) a tervezett szint −10 dBm ± 1 dB. Mérés: M0 = −18,6 dBm, M1 = −29,0 dBm, M2 = −30,2 dBm, M3 = −28,5 dBm. Mi a helyes értékelés?",
   "opts": [
-   "A közös szakasz hibás (az osztó előtt)",
-   "Csak az ONT1 ága hibás",
-   "Mindhárom ONT a tartományban van",
-   "Az ONT-k vevői hibásak"
+   "A közös szakasz hibás (az osztó előtt), ezért gyenge minden ág",
+   "Csak az ONT1 ága hibás, a közös szakasz rendben van",
+   "Mindhárom ONT a vételi tartományban van, a szakasz jó",
+   "Az ONT-k vevői hibásak, a hálózat szintjei rendben vannak"
   ],
-  "ans": "A közös szakasz hibás (az osztó előtt)",
+  "ans": "A közös szakasz hibás (az osztó előtt), ezért gyenge minden ág",
   "kizar": [
    "S_TR02_01",
    "S_TR02_02",
@@ -2119,12 +2119,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "PON: az OLT-tól közös szál fut az egyenlő osztású, passzív 1:8 osztóig (M0 az osztó bemenete); az osztó kimeneteiről egy-egy ág az ONT1–ONT3-hoz (M1–M3 a vételi szint).",
   "q": "Az osztó egyenlő osztású, passzív 1:8 osztó. Az ONT vételi tartománya −27 … −8 dBm. Az osztó bemenetén (M0) a tervezett szint −10 dBm ± 1 dB. Mérés: M0 = −9,7 dBm, M1 = −21,2 dBm, M2 = −22,4 dBm, M3 = −20,6 dBm. Mi a helyes értékelés?",
   "opts": [
-   "Mindhárom ONT a tartományban van, a szakasz megfelel",
-   "A közös szakasz hibás",
-   "Csak az ONT2 ága hibás",
-   "Mindhárom ág hibás"
+   "Mindhárom ONT a vételi tartományban van, a szakasz megfelel",
+   "A közös szakasz hibás, ezért minden ág szintje alacsony",
+   "Csak az ONT2 ága hibás, a közös szakasz rendben van",
+   "Mindhárom ág hibás, az ONT-k a tartományon kívül vannak"
   ],
-  "ans": "Mindhárom ONT a tartományban van, a szakasz megfelel",
+  "ans": "Mindhárom ONT a vételi tartományban van, a szakasz megfelel",
   "kizar": [
    "S_TR02_01",
    "S_TR02_02",
@@ -2156,12 +2156,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "PON: az OLT-tól közös szál fut az egyenlő osztású, passzív 1:8 osztóig (M0 az osztó bemenete); az osztó kimeneteiről egy-egy ág az ONT1–ONT3-hoz (M1–M3 a vételi szint).",
   "q": "Az osztó egyenlő osztású, passzív 1:8 osztó. Az ONT vételi tartománya −27 … −8 dBm. Az osztó bemenetén (M0) a tervezett szint −10 dBm ± 1 dB. Mérés: M0 = +2,6 dBm, M1 = −9,4 dBm, M2 = −7,1 dBm, M3 = −10,2 dBm. Mi a helyes értékelés?",
   "opts": [
-   "Az M0 a tervezettnél jóval nagyobb, emiatt az ONT2 a vételi tartomány felső határa fölött van: a közös szakasz szintjét kell beállítani",
-   "Csak az ONT2 ága hibás, a közös szakasz rendben van",
+   "Az M0 túl nagy, ezért az ONT2 túllépi a felső határt: a közös szintet kell beállítani",
+   "Csak az ONT2 ága hibás, a közös szakasz és az M0 szintje is rendben van",
    "A közös szakaszon túl kicsi a szint, ezért az ONT-k túl gyenge jelet kapnak",
-   "Mindhárom ONT a vételi tartományban van, a szakasz megfelel"
+   "Mindhárom ONT a vételi tartományban van, ezért a szakasz így megfelel"
   ],
-  "ans": "Az M0 a tervezettnél jóval nagyobb, emiatt az ONT2 a vételi tartomány felső határa fölött van: a közös szakasz szintjét kell beállítani",
+  "ans": "Az M0 túl nagy, ezért az ONT2 túllépi a felső határt: a közös szintet kell beállítani",
   "kizar": [
    "S_TR02_01",
    "S_TR02_02",

@@ -817,13 +817,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "Távtáp: 48 V-os forrás, kapcsain U₁ feszültségmérő, az odavezetékben I árammérő; oda- és visszavezeték (Rv), a végponti eszköz (Rₜ) kapcsain U₂ feszültségmérő.",
   "q": "Egy 48 V-os távtápról működő, ép végponti eszköz névleges terhelés mellett nem indul el; az indulásához legalább 44 V kell. A helyi előírás: terhelve a forrás kapcsain legalább 47 V legyen, a vezetékpáron legfeljebb 1 V essen. Terhelve méred: a forrás kapcsain U₁ = 42,5 V, a végponton U₂ = 42,1 V, az áram I = 1,1 A. Mely megállapítások igazak? Jelöld az összes helyeset!",
   "opts": [
-   "A forrás nem felel meg: terhelve 42,5 V-ra esik a kapocsfeszültsége, a megengedett 47 V alá.",
+   "A forrás nem felel meg: terhelve 42,5 V-ra esik, a megengedett 47 V alá.",
    "A vezetékpáron 0,4 V esik, ez a megengedett határon belül van.",
-   "A vezeték szakadt.",
-   "A hibát a vezetékpáron eső feszültség okozza."
+   "A vezetékpár szakadt, ezért nem jut tápfeszültség a végpontra.",
+   "A hibát a vezetékpáron eső túl nagy feszültség okozza, a forrás jó."
   ],
   "ans": [
-   "A forrás nem felel meg: terhelve 42,5 V-ra esik a kapocsfeszültsége, a megengedett 47 V alá.",
+   "A forrás nem felel meg: terhelve 42,5 V-ra esik, a megengedett 47 V alá.",
    "A vezetékpáron 0,4 V esik, ez a megengedett határon belül van."
   ]
  }

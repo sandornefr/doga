@@ -1823,9 +1823,9 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Egy 12 bites mérőmodul referenciafeszültsége 4,096 V (1 LSB = 1 mV, a legnagyobb kód 4095). A mérési tartomány 0 ≤ U < U_ref; a legnagyobb kódot az U_ref − 1 LSB feszültségnél éri el, U ≥ U_ref esetén túlvezérlés van (a kód a legnagyobb értéken marad). Négy mérés (bemenő feszültség → kiolvasott kód): A: 1,5 V → 1500; B: 3,2 V → 3200; C: 4,2 V → 4095; D: 0,8 V → 800. Melyik állítás igaz a kódokra és az üzemállapotra?",
   "opts": [
    "A C mérés túlvezérelt; a kód a legnagyobb értéken (4095) maradt.",
-   "A C mérés kódja hibás, 4200-nak kellene lennie.",
-   "A B mérés túlvezérelt, mert a kódja 3000 fölött van.",
-   "Egyik mérés sem túlvezérelt."
+   "A C mérés kódja hibás: 4,2 V-nál 4200-nak kellene lennie.",
+   "A B mérés túlvezérelt, mert a kódja 3000 fölött, a tartomány végén van.",
+   "Egyik mérés sem túlvezérelt, mind a négy kód a tartományon belül van."
   ],
   "ans": "A C mérés túlvezérelt; a kód a legnagyobb értéken (4095) maradt."
  },

@@ -487,20 +487,20 @@ const QUESTION_BANK = [
   {
     id:'T2', type:'single', topic:'Elektrotechnika', points:1,
     q:'Mi a különbség a váltóáram (AC) és az egyenáram (DC) között?',
-    opts:['A DC mindig magasabb feszültségű','A váltóáram periodikusan változtatja az irányát, az egyenáram állandó irányú','A DC csak egyenirányítón átmenve vezethető','A váltóáram csak hálózati berendezésekben fordul elő'],
-    ans:'A váltóáram periodikusan változtatja az irányát, az egyenáram állandó irányú'
+    opts:['A DC mindig nagyobb feszültségű, ezért veszélyesebb, mint az AC','Az AC iránya periodikusan változik, a DC iránya állandó','A DC csak egyenirányítón át, az AC csak transzformátoron át vezethető','Az AC csak hálózati berendezésekben, a DC csak elemekben fordul elő'],
+    ans:'Az AC iránya periodikusan változik, a DC iránya állandó'
   },
   {
     id:'T3', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mit jelent a moduláció a távközlésben?',
-    opts:['A jel felerősítését a vevőnél','A vivőhullám valamelyik jellemzőjének (pl. amplitúdó, frekvencia) változtatása az információ átviteléhez','A jel analóg–digitális átalakítását','Az antenna sugárzási irányának beállítását'],
-    ans:'A vivőhullám valamelyik jellemzőjének (pl. amplitúdó, frekvencia) változtatása az információ átviteléhez'
+    opts:['A jel felerősítése a vevőnél, hogy a hangszóró meg tudja szólaltatni','A vivő amplitúdójának, frekvenciájának vagy fázisának változtatása a jellel','A jel analóg–digitális átalakítása mintavételezéssel, kvantálással és kódolással','Az antenna sugárzási irányának beállítása a vevő irányába'],
+    ans:'A vivő amplitúdójának, frekvenciájának vagy fázisának változtatása a jellel'
   },
   {
     id:'T4', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mi az FM (frekvenciamoduláció) legfőbb előnye az AM-mel (amplitúdómodulációval) szemben?',
-    opts:['Nagyobb hatótávolság','Kisebb sávszélesség-igény','Jobb zajállóság – zajos környezetben is tisztább hang','Egyszerűbb adó-vevő felépítés'],
-    ans:'Jobb zajállóság – zajos környezetben is tisztább hang'
+    opts:['Nagyobb hatótávolság ugyanakkora adóteljesítmény mellett','Kisebb sávszélesség-igény, így több adó fér el egy sávban','Jobb zajállóság: zajos környezetben is tisztább a hang','Egyszerűbb adó-vevő felépítés, olcsóbb gyártás és javítás'],
+    ans:'Jobb zajállóság: zajos környezetben is tisztább a hang'
   },
   {
     id:'T5', type:'single', topic:'Távközlési ismeretek', points:2,
@@ -511,14 +511,14 @@ const QUESTION_BANK = [
   {
     id:'T6', type:'single', topic:'Távközlési ismeretek', points:1,
     q:'Mit jelent a PSTN rövidítés?',
-    opts:['Csomagkapcsolt telefonhálózat','Nyilvános kapcsolt telefonhálózat (Public Switched Telephone Network)','Titkosított magánhálózat','Protokollszabvány adathálózatokhoz'],
+    opts:['Csomagkapcsolt telefonhálózat (Packet Switched Telephone Network)','Nyilvános kapcsolt telefonhálózat (Public Switched Telephone Network)','Titkosított magánhálózat (Private Secure Telecom Network)','Protokollszabvány távközlési hálózatokhoz (Protocol Standard for Telecom Networks)'],
     ans:'Nyilvános kapcsolt telefonhálózat (Public Switched Telephone Network)'
   },
   {
     id:'T7', type:'single', topic:'Távközlési ismeretek', points:1,
     q:'Mi a legfőbb különbség az analóg és a digitális jel között?',
-    opts:['Az analóg jel gyorsabb','A digitális jel folytonos értékeket vesz fel','Az analóg jel folytonos, a digitális csak meghatározott (diszkrét) értékeket vehet fel','A digitális jel érzékenyebb a zajra'],
-    ans:'Az analóg jel folytonos, a digitális csak meghatározott (diszkrét) értékeket vehet fel'
+    opts:['Az analóg jel gyorsabb, mert nem kell kódolni és dekódolni','A digitális jel folytonos, az analóg csak két értéket vehet fel','Az analóg jel folytonos, a digitális csak diszkrét értékeket vehet fel','A digitális jel érzékenyebb a zajra, ezért csak rövidebb távon használható'],
+    ans:'Az analóg jel folytonos, a digitális csak diszkrét értékeket vehet fel'
   },
   {
     id:'T8', type:'single', topic:'IP hálózatok', points:2,
@@ -529,14 +529,14 @@ const QUESTION_BANK = [
   {
     id:'T9', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi a NAT (Network Address Translation) fő feladata?',
-    opts:['DNS névfeloldás gyorsítása','Privát IP-cím átfordítása nyilvános IP-címre (és vissza)','A hálózati forgalom titkosítása','IP-csomagok prioritásának beállítása'],
+    opts:['A DNS-névfeloldás gyorsítása a gyakori címek tárolásával','Privát IP-cím átfordítása nyilvános IP-címre (és vissza)','A hálózati forgalom titkosítása a router és az internet között','Az IP-csomagok prioritásának beállítása a forgalom típusa szerint'],
     ans:'Privát IP-cím átfordítása nyilvános IP-címre (és vissza)'
   },
   {
     id:'T10', type:'single', topic:'Mobil távközlő rendszerek', points:2,
     q:'Melyik mobilhálózati generáció vezette be a GPRS csomagkapcsolt adatátvitelt?',
-    opts:['1G (NMT)','2G – GSM/GPRS','3G – UMTS','4G – LTE'],
-    ans:'2G – GSM/GPRS'
+    opts:['1G (NMT)','2G (GSM)','3G (UMTS)','4G (LTE)'],
+    ans:'2G (GSM)'
   },
   {
     id:'T11', type:'single', topic:'Mobil távközlő rendszerek', points:3,
@@ -548,14 +548,14 @@ const QUESTION_BANK = [
     // 2026-12-12 lektori javítás (ChatGPT-csapat): a frekvencia-újrafelhasználás a klasszikus tervre igaz (LTE: reuse-1); egy bázisállomás több cellát is kiszolgálhat
     id:'T12', type:'single', topic:'Mobil távközlő rendszerek', points:2,
     q:'Mit jelent a cellás felépítés a mobilhálózatokban a klasszikus (pl.: GSM) frekvenciatervezés szerint?',
-    opts:['Egyetlen nagy antenna fedi le az egész területet','A területet kisebb cellákra osztják, minden cellát egy bázisállomás antennája szolgál ki, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók','A felhasználók műholdon keresztül kommunikálnak','Csak beltéri használatra tervezett rendszer'],
-    ans:'A területet kisebb cellákra osztják, minden cellát egy bázisállomás antennája szolgál ki, és a frekvenciák egymástól megfelelő távolságra lévő (nem szomszédos) cellákban újra felhasználhatók'
+    opts:['Egyetlen nagy teljesítményű antenna fedi le az egész ország területét','A terület cellákra oszlik, a frekvenciák távolabbi cellákban újra felhasználhatók','A felhasználók egymással közvetlenül, műholdon keresztül kommunikálnak','Minden felhasználó saját, állandóan lefoglalt frekvenciát kap a teljes hálózatban'],
+    ans:'A terület cellákra oszlik, a frekvenciák távolabbi cellákban újra felhasználhatók'
   },
   {
     id:'T13', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mi a DVB-T2 legfőbb előnye a DVB-T-vel szemben?',
-    opts:['Kisebb adóteljesítményt igényel','Teljesen más frekvenciasávban működik','Nagyobb adatátviteli kapacitás – HD és 4K tartalom is sugározható','Egyszerűbb vevőkészülék szükséges hozzá'],
-    ans:'Nagyobb adatátviteli kapacitás – HD és 4K tartalom is sugározható'
+    opts:['Kisebb adóteljesítményt igényel, ezért olcsóbb az adóhálózat','Teljesen más frekvenciasávban működik, így nem zavarja a régi adást','Nagyobb adatátviteli kapacitás, így HD és 4K tartalom is sugározható','Egyszerűbb vevőkészülék kell hozzá, a régi tévék is fogják'],
+    ans:'Nagyobb adatátviteli kapacitás, így HD és 4K tartalom is sugározható'
   },
   {
     id:'T14', type:'single', topic:'Műsorszóró rendszerek', points:2,
@@ -572,20 +572,20 @@ const QUESTION_BANK = [
   {
     id:'T16', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a BLE (Bluetooth Low Energy) legfőbb jellemzője?',
-    opts:['Nagyobb hatótávolság a hagyományos Bluetooth-nál','Nagyon kis energiafogyasztás – okoseszközökhöz, IoT szenzorokhoz ideális','Gyorsabb adatátviteli sebesség','Csak hangátvitelre alkalmas'],
-    ans:'Nagyon kis energiafogyasztás – okoseszközökhöz, IoT szenzorokhoz ideális'
+    opts:['Nagyobb hatótávolság a hagyományos Bluetooth-nál, akár 1 km','Nagyon kis fogyasztás, ezért elemes szenzorokhoz ideális','Gyorsabb adatátviteli sebesség, ezért videóátvitelre is alkalmas','Csak hangátvitelre alkalmas, például vezeték nélküli fülhallgatókhoz'],
+    ans:'Nagyon kis fogyasztás, ezért elemes szenzorokhoz ideális'
   },
   {
     id:'T17', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi az MPLS (Multiprotocol Label Switching) fő előnye a hagyományos IP-routinghoz képest?',
-    opts:['Minden forgalmat titkosít','Csak IPv6-tal kompatibilis','Címkék alapján, előre kiépített útvonalon (LSP) továbbít, így forgalomtervezést, QoS-t és VPN-t tesz lehetővé','Helyettesíti a tűzfalat a hálózat határán'],
-    ans:'Címkék alapján, előre kiépített útvonalon (LSP) továbbít, így forgalomtervezést, QoS-t és VPN-t tesz lehetővé'
+    opts:['Minden átvitt forgalmat titkosít, ezért nem kell külön VPN','Csak IPv6-tal kompatibilis, ezért a régi IPv4-hálózatokat teljesen kiváltja','Címkék alapján, előre kiépített úton továbbít: forgalomtervezés, QoS, VPN','Helyettesíti a tűzfalat a hálózat határán, szűri a csomagokat'],
+    ans:'Címkék alapján, előre kiépített úton továbbít: forgalomtervezés, QoS, VPN'
   },
   {
     id:'T18', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mit jelent a QoS (Quality of Service) a hálózatokban?',
-    opts:['A biztonsági protokollok összessége','A forgalom titkosításának szintje','A különböző forgalmak (hang, videó, adat) prioritásának és minőségi paramétereinek (sebesség, késleltetés) kezelése','Az adatátvitel maximális sebessége'],
-    ans:'A különböző forgalmak (hang, videó, adat) prioritásának és minőségi paramétereinek (sebesség, késleltetés) kezelése'
+    opts:['A biztonsági protokollok összessége, amelyek védik a forgalmat','A forgalom titkosításának szintje, amelyet a router állít be','A forgalmak (hang, videó, adat) prioritásának és minőségének kezelése','Az adatátvitel elérhető legnagyobb sebessége egy adott hálózati kapcsolaton'],
+    ans:'A forgalmak (hang, videó, adat) prioritásának és minőségének kezelése'
   },
   {
     id:'T19', type:'single', topic:'Digitális rendszerek üzemeltetése', points:1,
@@ -596,8 +596,8 @@ const QUESTION_BANK = [
   {
     id:'T20', type:'single', topic:'Távközlési architektúrák', points:3,
     q:'Mi a különbség a vonalkapcsolt (circuit-switched) és a csomagkapcsolt (packet-switched) hálózat között?',
-    opts:['A vonalkapcsolt hálózat csak digitális adatot visz','Vonalkapcsolt hálózatban a hívás teljes idejére lefoglalnak egy útvonalat; csomagkapcsoltban az adatot kis csomagokra bontják és megosztott útvonalon küldik','A csomagkapcsolt hálózat mindig megbízhatóbb','Napjainkban nincs köztük lényeges különbség'],
-    ans:'Vonalkapcsolt hálózatban a hívás teljes idejére lefoglalnak egy útvonalat; csomagkapcsoltban az adatot kis csomagokra bontják és megosztott útvonalon küldik'
+    opts:['A vonalkapcsolt hálózat csak digitális, a csomagkapcsolt csak analóg adatot visz','A vonalkapcsolt a hívás végéig lefoglal egy utat, a csomagkapcsolt megosztva küld','A csomagkapcsolt hálózat mindig megbízhatóbb, mert minden csomagot nyugtáz','Ma már nincs köztük lényeges különbség, mindkettő ugyanúgy működik'],
+    ans:'A vonalkapcsolt a hívás végéig lefoglal egy utat, a csomagkapcsolt megosztva küld'
   },
 
   // ── IGAZ / HAMIS ────────────────────────────────────────────────────────
@@ -724,7 +724,7 @@ const QUESTION_BANK = [
   {
     id:'M4', type:'multiple', topic:'IP hálózatok', points:3,
     q:'Az OSI modell melyik rétegei foglalkoznak végpont-végpont szintű kommunikációval? (2 helyes)',
-    opts:['Fizikai réteg (1.)','Munkamenet- (viszonylati) réteg (5.)','Szállítási réteg (4.)','Adatkapcsolati réteg (2.)'],
+    opts:['Fizikai (bitátviteli) réteg (1.)','Munkamenet- (viszonylati) réteg (5.)','Szállítási réteg (4.)','Adatkapcsolati (MAC-) réteg (2.)'],
     ans:['Munkamenet- (viszonylati) réteg (5.)','Szállítási réteg (4.)']
   },
   {
@@ -760,7 +760,7 @@ const QUESTION_BANK = [
   {
     id:'M10', type:'multiple', topic:'Távközlési architektúrák', points:4,
     q:'Melyek az IMS (IP Multimedia Subsystem) fő jellemzői? (2 helyes)',
-    opts:['Kizárólag GSM-hálózatokban használható','SIP protokollon alapuló munkamenet-vezérlés','IP-alapú multimédiás szolgáltatások kezelése','Csak hangátvitelre alkalmas'],
+    opts:['Kizárólag a régi GSM-hálózatokban használható','SIP protokollon alapuló munkamenet-vezérlés','IP-alapú multimédiás szolgáltatások kezelése','Csak hangátvitelre alkalmas, videóra és üzenetre nem'],
     ans:['SIP protokollon alapuló munkamenet-vezérlés','IP-alapú multimédiás szolgáltatások kezelése']
   },
   {
@@ -772,8 +772,8 @@ const QUESTION_BANK = [
   {
     id:'M12', type:'multiple', topic:'Mobil távközlő rendszerek', points:3,
     q:'Az 5G hálózat milyen frekvenciasávokban képes működni? (2 helyes)',
-    opts:['Sub-6 GHz (pl. 700 MHz, 3,5 GHz)','mmWave (pl. 26 GHz, 28 GHz)','Kizárólag 2,4 GHz-en','Kizárólag 900 MHz-en'],
-    ans:['Sub-6 GHz (pl. 700 MHz, 3,5 GHz)','mmWave (pl. 26 GHz, 28 GHz)']
+    opts:['Sub-6 GHz (pl.: 700 MHz, 3,5 GHz)','mmWave (pl.: 26 GHz, 28 GHz)','Kizárólag 2,4 GHz-en (a WiFi-sávban)','Kizárólag 900 MHz-en (a GSM-sávban)'],
+    ans:['Sub-6 GHz (pl.: 700 MHz, 3,5 GHz)','mmWave (pl.: 26 GHz, 28 GHz)']
   },
 
   // ── RANGSOROLÁS ─────────────────────────────────────────────────────────
@@ -844,51 +844,51 @@ const QUESTION_BANK = [
   {
     id:'T21', type:'single', topic:'Elektrotechnika', points:2,
     q:'Mit mér az oszcilloszkóp?',
-    opts:['Egyenáramú ellenállást','Feszültség időfüggvényét (hullámformáját)','Teljesítményt','Kapacitást'],
+    opts:['Egyenáramú ellenállást (ohmmérőként)','Feszültség időfüggvényét (hullámformáját)','Teljesítményt és energiafogyasztást','Kapacitást és induktivitást (LC-mérőként)'],
     ans:'Feszültség időfüggvényét (hullámformáját)'
   },
   {
     id:'T22', type:'single', topic:'Elektrotechnika', points:2,
     q:'Mi az impedancia?',
-    opts:['Csak az ohmos ellenállás','A váltóáramú áramkör teljes ellenállása (R, XL, XC eredője)','A tekercs ellenállása egyenáramra','A kondenzátor töltési ideje'],
-    ans:'A váltóáramú áramkör teljes ellenállása (R, XL, XC eredője)'
+    opts:['Csak az ohmos ellenállás, amit multiméterrel mérünk','A váltakozó áramú kör eredő ellenállása (R, XL, XC)','A tekercs ellenállása egyenáramra, ohmban kifejezve','A kondenzátor töltési ideje az ellenálláson keresztül'],
+    ans:'A váltakozó áramú kör eredő ellenállása (R, XL, XC)'
   },
   {
     id:'T23', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mi az OFDM moduláció legfőbb előnye?',
-    opts:['Nagyon egyszerű megvalósítás','Ellenálló a frekvenciaszelektív fadinggal és a többutas terjedéssel szemben','Nagyon kis sávszélességet foglal el','Kizárólag optikai szálakon használható'],
-    ans:'Ellenálló a frekvenciaszelektív fadinggal és a többutas terjedéssel szemben'
+    opts:['Nagyon egyszerű megvalósítás, nincs szükség jelfeldolgozásra','Ellenáll a frekvenciaszelektív fadingnek és a többutas terjedésnek','Nagyon kis sávszélességet foglal el, egyetlen keskeny vivőn','Kizárólag optikai szálakon használható, rádiós átvitelre nem'],
+    ans:'Ellenáll a frekvenciaszelektív fadingnek és a többutas terjedésnek'
   },
   {
     id:'T24', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mit jelent az SNR (jel-zaj viszony)?',
-    opts:['A jel frekvenciájának és a zaj frekvenciájának aránya','A hasznos jel teljesítményének és a zaj teljesítményének aránya (általában dB-ben)','A jel amplitúdójának és a vivőhullám amplitúdójának aránya','A csatornahasználat hatékonysága'],
-    ans:'A hasznos jel teljesítményének és a zaj teljesítményének aránya (általában dB-ben)'
+    opts:['A jel frekvenciájának és a zaj frekvenciájának aránya (általában Hz-ben)','A hasznos jel és a zaj teljesítményének aránya (általában dB-ben)','A jel amplitúdójának és a vivőhullám amplitúdójának aránya (%-ban)','A csatornahasználat hatékonysága (bit/s/Hz-ben)'],
+    ans:'A hasznos jel és a zaj teljesítményének aránya (általában dB-ben)'
   },
   {
     id:'T25', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mi a PCM (Pulse Code Modulation) lényege?',
-    opts:['Az analóg jel frekvenciájának digitális kódolása','Az analóg jel mintavételezése, kvantálása és bináris kódolása','A digitális jel analóg vivőre való modulálása','Az adat tömörítése átvitel előtt'],
-    ans:'Az analóg jel mintavételezése, kvantálása és bináris kódolása'
+    opts:['Az analóg jel frekvenciájának mérése és digitális kódolása','Analóg jel mintavételezése, kvantálása, bináris kódolása','A digitális jel analóg vivőre való modulálása rádiós átvitelhez','Az adat tömörítése átvitel előtt, a redundancia elhagyásával'],
+    ans:'Analóg jel mintavételezése, kvantálása, bináris kódolása'
   },
   {
     // 2026-12-12 lektori javítás (ChatGPT-csapat): pontosan 2·fmax-nál egy szinusz minden mintája lehet 0, ezért a feltétel fs > 2·fmax
     id:'T26', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mit jelent a Nyquist-tétel (mintavételi tétel) a jelfeldolgozásban?',
-    opts:['A jel maximális csillapítása optikai kábelen','Egy sávkorlátozott analóg jel akkor állítható vissza torzításmentesen, ha a mintavételi frekvencia nagyobb a jelben előforduló legnagyobb frekvencia kétszeresénél (fs > 2·fmax)','A zaj és a jel egymástól való szétválasztásának módszere','A kvantálási lépések számának meghatározási módja'],
-    ans:'Egy sávkorlátozott analóg jel akkor állítható vissza torzításmentesen, ha a mintavételi frekvencia nagyobb a jelben előforduló legnagyobb frekvencia kétszeresénél (fs > 2·fmax)'
+    opts:['A jel legnagyobb megengedett csillapítása optikai kábelen, km-enként','Hibátlan visszaállításhoz fs > 2·fmax mintavétel kell','A zaj és a hasznos jel szétválasztásának módszere sávszűrővel','A kvantálási szintek számának meghatározása a bitszámból'],
+    ans:'Hibátlan visszaállításhoz fs > 2·fmax mintavétel kell'
   },
   {
     id:'T27', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi a DHCP protokoll feladata?',
-    opts:['Névfeloldás (domain → IP)','Automatikus IP-cím kiosztás hálózati eszközöknek','Titkosított VPN-alagutak létrehozása','E-mail továbbítása'],
-    ans:'Automatikus IP-cím kiosztás hálózati eszközöknek'
+    opts:['Névfeloldás: a domainnév átalakítása IP-címmé','IP-címek automatikus kiosztása az eszközöknek','Titkosított VPN-alagutak létrehozása két telephely között','E-mailek továbbítása a levelezőszerverek között'],
+    ans:'IP-címek automatikus kiosztása az eszközöknek'
   },
   {
     id:'T28', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi a különbség a switch és a hub között?',
-    opts:['A hub drágább és okosabb eszköz','A switch MAC-cím alapján csak a célportnak továbbít; a hub minden portra elküldi a keretet','A hub Layer 3 eszköz, a switch Layer 2','Napjainkban nincs köztük funkcionális különbség'],
-    ans:'A switch MAC-cím alapján csak a célportnak továbbít; a hub minden portra elküldi a keretet'
+    opts:['A hub drágább és okosabb eszköz, mert MAC-táblát is vezet','A switch MAC alapján célportra küld, a hub minden portra','A hub 3. rétegbeli (hálózati), a switch 2. rétegbeli eszköz','Ma már nincs köztük funkcionális különbség, csak a nevük más'],
+    ans:'A switch MAC alapján célportra küld, a hub minden portra'
   },
   {
     id:'T29', type:'single', topic:'IP hálózatok', points:3,
@@ -899,68 +899,68 @@ const QUESTION_BANK = [
   {
     id:'T30', type:'single', topic:'Mobil távközlő rendszerek', points:2,
     q:'Mit jelent a handover (átadás) a mobilhálózatokban?',
-    opts:['Az előfizető megváltoztatja a SIM-kártyáját','Az aktív hívás vagy adatkapcsolat átadása egyik bázisállomástól a másiknak mozgás közben','A roaming bekapcsolása külföldön','Az SMS-küldési folyamat'],
-    ans:'Az aktív hívás vagy adatkapcsolat átadása egyik bázisállomástól a másiknak mozgás közben'
+    opts:['Az előfizető SIM-kártyájának cseréje egy másik szolgáltatóra','Az aktív hívás vagy adatkapcsolat átadása egy másik bázisállomásnak','A roaming bekapcsolása, amikor az előfizető külföldre utazik','Az SMS továbbítása a küldő és a fogadó bázisállomás között'],
+    ans:'Az aktív hívás vagy adatkapcsolat átadása egy másik bázisállomásnak'
   },
   {
     id:'T31', type:'single', topic:'Mobil távközlő rendszerek', points:3,
     q:'Mi az OFDMA szerepe az LTE (4G) rendszerben?',
-    opts:['Titkosítja az adatot a levegőn át','Lehetővé teszi, hogy több felhasználó egyszerre osszon meg frekvencia- és időerőforrásokat','Azonosítja a mobilkészüléket a hálózatban','Az SMS-csatorna modulációs technikája'],
-    ans:'Lehetővé teszi, hogy több felhasználó egyszerre osszon meg frekvencia- és időerőforrásokat'
+    opts:['Titkosítja az adatot a rádiós szakaszon, a levegőn át','Több felhasználó osztozhat egyszerre a frekvencia- és időerőforráson','Azonosítja a mobilkészüléket a hálózatban a SIM-kártya alapján','Az SMS-csatorna modulációs technikája, kizárólag szöveges üzenetekhez'],
+    ans:'Több felhasználó osztozhat egyszerre a frekvencia- és időerőforráson'
   },
   {
     id:'T32', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mi az SFN (Single Frequency Network) előnye a műsorszórásban?',
-    opts:['Minden adó más frekvencián sugároz, így nincs interferencia','Több adó azonos frekvencián, szinkronizáltan sugároz – jobb lefedettség, hatékonyabb frekvenciahasználat','Csak kis cellájú, beltéri sugárzásra alkalmas','Kizárólag műholdas televíziózásban alkalmazzák'],
-    ans:'Több adó azonos frekvencián, szinkronizáltan sugároz – jobb lefedettség, hatékonyabb frekvenciahasználat'
+    opts:['Minden adó más frekvencián sugároz, így nincs interferencia','Több adó azonos frekvencián, szinkronban sugároz, így kevesebb frekvencia kell','Csak kis cellájú, beltéri sugárzásra alkalmas, például bevásárlóközpontokban','Kizárólag műholdas televíziózásban alkalmazzák, földfelszíni adásban nem'],
+    ans:'Több adó azonos frekvencián, szinkronban sugároz, így kevesebb frekvencia kell'
   },
   {
     id:'T33', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Milyen videotömörítést használnak jellemzően a DVB-T2 adásokban (pl.: Magyarországon)?',
-    opts:['MPEG-2','MPEG-4 AVC (H.264) / HEVC (H.265)','VP9','AV1'],
+    opts:['MPEG-2 (H.262) / MPEG-1 Video','MPEG-4 AVC (H.264) / HEVC (H.265)','VP8 / VP9 (Google WebM-kodekek)','AV1 / Theora (nyílt webes kodekek)'],
     ans:'MPEG-4 AVC (H.264) / HEVC (H.265)'
   },
   {
     id:'T34', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a különbség az infrastruktúra és az ad-hoc Wi-Fi üzemmód között?',
-    opts:['Ad-hoc módban csak az internethez lehet csatlakozni','Infrastruktúra módban az eszközök közvetlenül kommunikálnak access point nélkül; ad-hoc módban access pointon keresztül','Infrastruktúra módban access ponton (AP) keresztül zajlik a kommunikáció; ad-hoc módban az eszközök közvetlenül kommunikálnak','Nincs lényeges különbség a két üzemmód között'],
-    ans:'Infrastruktúra módban access ponton (AP) keresztül zajlik a kommunikáció; ad-hoc módban az eszközök közvetlenül kommunikálnak'
+    opts:['Ad-hoc módban csak az internethez lehet csatlakozni, más eszközhöz nem','Infrastruktúra módban közvetlenül, ad-hoc módban hozzáférési ponton (AP) át','Infrastruktúra módban hozzáférési ponton (AP) át, ad-hoc módban közvetlenül','Nincs lényeges különbség, csak a titkosítás módja tér el a kettőben'],
+    ans:'Infrastruktúra módban hozzáférési ponton (AP) át, ad-hoc módban közvetlenül'
   },
   {
     id:'T35', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a MIMO technológia előnye a Wi-Fi hálózatokban?',
-    opts:['Csökkenti a fogyasztást, de a sebesség is alacsonyabb lesz','Több antenna segítségével párhuzamos adatfolyamok révén növeli az átviteli kapacitást','Csak 2,4 GHz-es sávban alkalmazható','Erősebb titkosítást biztosít'],
-    ans:'Több antenna segítségével párhuzamos adatfolyamok révén növeli az átviteli kapacitást'
+    opts:['Csökkenti a fogyasztást, de a sebesség is alacsonyabb lesz','Több antennával párhuzamos adatfolyamokat visz, így nő a kapacitás','Csak a 2,4 GHz-es sávban alkalmazható, az 5 GHz-esben nem','Erősebb titkosítást biztosít, mert több antennán osztja szét a kulcsot'],
+    ans:'Több antennával párhuzamos adatfolyamokat visz, így nő a kapacitás'
   },
   {
     id:'T36', type:'single', topic:'Nagytávolságú IP hálózatok', points:2,
     q:'Mi az anycast cím feladata az IPv6-ban?',
-    opts:['Egy adott csoporthoz tartozó összes eszközre küld','Egy üzenetet a legközelebbi (legjobb útvonalú) taghoz irányít egy csoportból','Közvetlen felhasználó-felhasználó kommunikációt tesz lehetővé','Csak helyi hálózaton belül érvényes cím'],
-    ans:'Egy üzenetet a legközelebbi (legjobb útvonalú) taghoz irányít egy csoportból'
+    opts:['Egy adott csoporthoz tartozó összes eszközre egyszerre küld','A csoport legközelebbi (legjobb útvonalú) tagjához irányítja az üzenetet','Közvetlen, egy feladótól egy címzettig tartó kommunikációt tesz lehetővé','Csak a helyi hálózaton belül érvényes, nem irányítható cím'],
+    ans:'A csoport legközelebbi (legjobb útvonalú) tagjához irányítja az üzenetet'
   },
   {
     id:'T37', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi a BGP (Border Gateway Protocol) fő feladata?',
-    opts:['Vállalati belső hálózatok routing-táblájának kezelése','Autonóm rendszerek (AS) közötti útvonalválasztás az interneten','IP-cím kiosztás nagyvállalati hálózatokban','Forgalomtitkosítás ISP-k között'],
+    opts:['Vállalati belső hálózatok routing-táblájának kezelése','Autonóm rendszerek (AS) közötti útvonalválasztás az interneten','IP-címek automatikus kiosztása nagyvállalati hálózatokban','A forgalom titkosítása az internetszolgáltatók (ISP-k) között'],
     ans:'Autonóm rendszerek (AS) közötti útvonalválasztás az interneten'
   },
   {
     id:'T38', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mit jelent a sávszélesség (bandwidth) az adathálózatokban?',
-    opts:['Az átviteli közeg fizikai szélességét','Az adott időegység alatt átvihető adatmennyiséget (bit/s)','A hálózati kábel maximális hosszát','A hálózati csomagok legnagyobb méretét (MTU)'],
-    ans:'Az adott időegység alatt átvihető adatmennyiséget (bit/s)'
+    opts:['Az átviteli közeg (kábel) fizikai szélessége milliméterben','Az időegység alatt átvihető adatmennyiség (bit/s)','A hálózati kábel legnagyobb megengedett hossza méterben','A hálózati csomagok legnagyobb mérete (MTU) bájtban'],
+    ans:'Az időegység alatt átvihető adatmennyiség (bit/s)'
   },
   {
     id:'T39', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mi a különbség a szimmetrikus és az aszimmetrikus titkosítás között?',
-    opts:['A szimmetrikus titkosítás mindig erősebb','Szimmetrikus esetén ugyanaz a kulcs titkosít és fejt vissza; aszimmetrikusnál két különböző (nyilvános és privát) kulcs van','Aszimmetrikus titkosításban nincs kulcs','Szimmetrikus csak tanúsítványokkal működik'],
-    ans:'Szimmetrikus esetén ugyanaz a kulcs titkosít és fejt vissza; aszimmetrikusnál két különböző (nyilvános és privát) kulcs van'
+    opts:['A szimmetrikus titkosítás mindig erősebb, mert hosszabb a kulcsa','Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs','Aszimmetrikus titkosításban nincs kulcs, csak egy titkos algoritmus','A szimmetrikus titkosítás csak tanúsítványokkal, az aszimmetrikus azok nélkül működik'],
+    ans:'Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs'
   },
   {
     id:'T40', type:'single', topic:'Távközlési architektúrák', points:3,
     q:'Mi az SDN (Software-Defined Networking) alapötlete?',
-    opts:['Az összes hálózati eszközt egyetlen operációs rendszer vezérli','A hálózat vezérlési síkja (control plane) szoftveresen, központilag kezelhető, elkülönítve az adatsíktól (data plane)','Az SDN kizárólag felhőszolgáltatóknak érhető el','Az SDN megszünteti a routerek szükségességét'],
-    ans:'A hálózat vezérlési síkja (control plane) szoftveresen, központilag kezelhető, elkülönítve az adatsíktól (data plane)'
+    opts:['Az összes hálózati eszközt egyetlen közös operációs rendszer vezérli','A vezérlés szoftveres és központi, elkülönül az adatsíktól','Az SDN kizárólag a nagy felhőszolgáltatóknak érhető el, másnak nem','Az SDN megszünteti a routerek és a kapcsolók szükségességét'],
+    ans:'A vezérlés szoftveres és központi, elkülönül az adatsíktól'
   },
 
   // ── KÉPES KÉRDÉSEK (image-q) ─────────────────────────────────────────────
@@ -1027,7 +1027,7 @@ const QUESTION_BANK = [
   {
     id:'T41', type:'single', topic:'Elektrotechnika', points:2,
     q:'Mi a tranzisztor alapvető felhasználási területe az elektronikában?',
-    opts:['Energia tárolása','Erősítés és kapcsolás (switching)','Feszültség stabilitása kizárólag','Egyenirányítás'],
+    opts:['Energia tárolása (mint a kondenzátor)','Erősítés és kapcsolás (switching)','Kizárólag a feszültség stabilizálása','Egyenirányítás (mint a dióda)'],
     ans:'Erősítés és kapcsolás (switching)'
   },
   {
@@ -1039,62 +1039,62 @@ const QUESTION_BANK = [
   {
     id:'T43', type:'single', topic:'Elektrotechnika', points:2,
     q:'Mi a transzformátor elsődleges feladata?',
-    opts:['Egyenáram előállítása','Váltófeszültség szintjének megváltoztatása','Jel erősítése','Frekvencia megduplázása'],
+    opts:['Egyenáram előállítása váltóáramból','Váltófeszültség szintjének megváltoztatása','A jel teljesítményének erősítése (mint az erősítő)','A váltóáram frekvenciájának megduplázása'],
     ans:'Váltófeszültség szintjének megváltoztatása'
   },
   {
     id:'T44', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mi a különbség az analóg és a digitális moduláció között?',
-    opts:['Az analóg moduláció gyorsabb','Analóg modulációnál (AM, FM) a vivőjel folytonosan változik; digitálisnál (ASK, FSK, PSK) diszkrét értékek között vált','A digitális moduláció mindig zajosabb','Analóg moduláció csak optikai szálakon alkalmazható'],
-    ans:'Analóg modulációnál (AM, FM) a vivőjel folytonosan változik; digitálisnál (ASK, FSK, PSK) diszkrét értékek között vált'
+    opts:['Az analóg moduláció gyorsabb, mert a jelet nem kell előtte digitalizálni','Analógnál (AM, FM) folytonosan, digitálisnál (ASK, PSK) lépcsősen változik a vivő','A digitális moduláció mindig zajosabb, ezért csak rövid távon használható','Az analóg moduláció csak optikai szálakon, a digitális csak rádión alkalmazható'],
+    ans:'Analógnál (AM, FM) folytonosan, digitálisnál (ASK, PSK) lépcsősen változik a vivő'
   },
   {
     id:'T45', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mit jelent a QAM (Quadrature Amplitude Modulation)?',
-    opts:['Csak frekvenciaváltozáson alapuló moduláció','Amplitúdó- és fázisváltozást egyszerre alkalmazó moduláció – több bit/szimbólum átvitelére alkalmas','Kizárólag analóg TV-ben alkalmazott technika','Egy speciális antennakonfiguráció elnevezése'],
-    ans:'Amplitúdó- és fázisváltozást egyszerre alkalmazó moduláció – több bit/szimbólum átvitelére alkalmas'
+    opts:['Csak a frekvencia változásán alapuló moduláció (mint az FSK)','Amplitúdót és fázist is változtat, így egy szimbólum több bitet visz','Kizárólag az analóg tévéadásban használt, mára elavult technika','Egy négy, egymásra merőleges antennából álló antennaelrendezés elnevezése'],
+    ans:'Amplitúdót és fázist is változtat, így egy szimbólum több bitet visz'
   },
   {
     id:'T46', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mire való az erősítő (amplifier) a rádióvevőkben?',
-    opts:['A jel frekvenciájának megváltoztatása','A gyenge antennajel erősítése a feldolgozás előtt','Az analóg jel digitalizálása','Az interferencia megszűrése szoftveresen'],
-    ans:'A gyenge antennajel erősítése a feldolgozás előtt'
+    opts:['A jel frekvenciájának megváltoztatása a középfrekvenciára','A gyenge antennajel erősítése feldolgozás előtt','Az analóg jel digitalizálása a hangszóró számára','Az interferencia kiszűrése szoftveres algoritmusokkal'],
+    ans:'A gyenge antennajel erősítése feldolgozás előtt'
   },
   {
     id:'T47', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mi a multiplexelés (multiplex) fogalma a távközlésben?',
-    opts:['Egy jel erősítése több antenna segítségével','Több jel egyidejű átvitele egyetlen fizikai csatornán (pl.: TDM, FDM, WDM)','Jel titkosítása az átvitel előtt','Az átviteli vonal végpontjain alkalmazott szűrési módszer'],
-    ans:'Több jel egyidejű átvitele egyetlen fizikai csatornán (pl.: TDM, FDM, WDM)'
+    opts:['Egy jel erősítése több antenna együttes használatával','Több jel egyidejű átvitele egyetlen csatornán (pl.: TDM, FDM, WDM)','A jel titkosítása az átvitel előtt, több kulcs használatával','Az átviteli vonal két végpontján alkalmazott, szűrőkkel működő zajcsökkentés'],
+    ans:'Több jel egyidejű átvitele egyetlen csatornán (pl.: TDM, FDM, WDM)'
   },
   {
     id:'T48', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mi a különbség az FDMA és a TDMA hozzáférési módszer között?',
-    opts:['Nincs különbség, mindkettő ugyanazt jelenti','FDMA-ban a felhasználók különböző frekvenciasávokat kapnak; TDMA-ban időréseket osztanak szét','TDMA-ban a felhasználók kódok alapján különülnek el; FDMA-ban antennák alapján','Az FDMA digitális, a TDMA analóg technológia'],
-    ans:'FDMA-ban a felhasználók különböző frekvenciasávokat kapnak; TDMA-ban időréseket osztanak szét'
+    opts:['Nincs különbség, mindkét név ugyanazt a hozzáférést jelenti','FDMA-ban külön frekvenciasávot, TDMA-ban külön időrést kap a felhasználó','TDMA-ban kódok, FDMA-ban az antennák iránya szerint különülnek el a felhasználók','Az FDMA digitális, a TDMA viszont analóg átviteli technológia'],
+    ans:'FDMA-ban külön frekvenciasávot, TDMA-ban külön időrést kap a felhasználó'
   },
   {
     id:'T49', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mi az optikai szál fő előnye a rézkábellel szemben adatátvitelre?',
-    opts:['Olcsóbb és könnyebb összekötni','Nem érzékeny elektromágneses interferenciára, és sokkal nagyobb sávszélességet biztosít','Csak analóg jelek átvitelére alkalmas','Jobban bírja a fizikai terhelést'],
-    ans:'Nem érzékeny elektromágneses interferenciára, és sokkal nagyobb sávszélességet biztosít'
+    opts:['Olcsóbb, és a helyszínen könnyebb összekötni (toldani)','Nem zavarja az elektromágneses tér, és nagyobb a sávszélessége','Csak analóg jelek átvitelére alkalmas, digitálisra nem','Jobban bírja a fizikai terhelést, a hajlítást és a törést'],
+    ans:'Nem zavarja az elektromágneses tér, és nagyobb a sávszélessége'
   },
   {
     id:'T50', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi az ARP (Address Resolution Protocol) feladata?',
-    opts:['IP-cím kiosztása DHCP helyett','IP-cím lefordítása MAC-címre a helyi hálózaton','Domain nevek feloldása IP-cím alapján','Csomagok titkosítása az átvitel előtt'],
-    ans:'IP-cím lefordítása MAC-címre a helyi hálózaton'
+    opts:['IP-cím kiosztása a gépeknek a DHCP helyett','IP-címhez MAC-címet keres a helyi hálózaton','Domainnevek feloldása IP-címre a DNS helyett','A csomagok titkosítása az átvitel megkezdése előtt'],
+    ans:'IP-címhez MAC-címet keres a helyi hálózaton'
   },
   {
     id:'T51', type:'single', topic:'IP hálózatok', points:2,
     q:'Melyik OSI rétegen dolgozik a tűzfal (firewall)?',
-    opts:['Kizárólag az 1. (fizikai) rétegen','A 3–4. (hálózati–szállítási) rétegen, de alkalmazásszintű tűzfal a 7. rétegen is','Csak a 2. (adatkapcsolati) rétegen','Kizárólag a 7. (alkalmazási) rétegen'],
-    ans:'A 3–4. (hálózati–szállítási) rétegen, de alkalmazásszintű tűzfal a 7. rétegen is'
+    opts:['Kizárólag az 1. (fizikai) rétegen, a kábelek szintjén','Főleg a 3–4. rétegen; alkalmazástűzfal a 7.-en is','Csak a 2. (adatkapcsolati) rétegen, MAC-címek alapján','Kizárólag a 7. (alkalmazási) rétegen, a programokban'],
+    ans:'Főleg a 3–4. rétegen; alkalmazástűzfal a 7.-en is'
   },
   {
     id:'T52', type:'single', topic:'Mobil távközlő rendszerek', points:2,
     q:'Mi a roaming a mobiltelefóniában?',
-    opts:['Az előfizető más ország mobilhálózatán is használhatja a készülékét','Az adatátvitel sebessége változik a helytől függően','A SIM kártya automatikusan cserélődik külföldön','A hívás titkosítása aktív'],
-    ans:'Az előfizető más ország mobilhálózatán is használhatja a készülékét'
+    opts:['Más ország mobilhálózatán is használható a saját előfizetés','Az adatátvitel sebessége a helytől függően változik','A SIM-kártya külföldön automatikusan helyi kártyára cserélődik','A hívás titkosítása bekapcsol, amikor elhagyjuk az országot'],
+    ans:'Más ország mobilhálózatán is használható a saját előfizetés'
   },
   {
     id:'T53', type:'single', topic:'Mobil távközlő rendszerek', points:3,
@@ -1105,56 +1105,56 @@ const QUESTION_BANK = [
   {
     id:'T54', type:'single', topic:'Mobil távközlő rendszerek', points:2,
     q:'Mi az IMEI szám a mobilkommunikációban?',
-    opts:['Az előfizető azonosítója (SIM-ben tárolt)','A készülék egyedi hardverazonosítója (International Mobile Equipment Identity)','A hálózati szolgáltató kódja','A cellaazonosító szám'],
-    ans:'A készülék egyedi hardverazonosítója (International Mobile Equipment Identity)'
+    opts:['Az előfizető azonosítója, amelyet a SIM-kártya tárol','A készülék (nem a SIM) egyedi hardverazonosítója','A hálózati szolgáltató országkódja és hálózatkódja','Annak a cellának az azonosítója, ahol a készülék van'],
+    ans:'A készülék (nem a SIM) egyedi hardverazonosítója'
   },
   {
     id:'T55', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mi az EPG (Electronic Programme Guide) a digitális televíziózásban?',
-    opts:['Elektronikus felvételkészítő eszköz','A digitális sugárzás titkosítási rendszere','Elektronikus műsorújság – a vevőkészülék a sugárzott adatokból megjeleníti a műsorrendet','Az adóállomás teljesítményének szabályzója'],
-    ans:'Elektronikus műsorújság – a vevőkészülék a sugárzott adatokból megjeleníti a műsorrendet'
+    opts:['Elektronikus felvételkészítő eszköz a tévéadások merevlemezre rögzítéséhez','A digitális sugárzás titkosítási és hozzáférési rendszere','Elektronikus műsorújság: a vevő a sugárzott adatokból mutatja a műsort','Az adóállomás kimenő teljesítményének automatikus szabályzója'],
+    ans:'Elektronikus műsorújság: a vevő a sugárzott adatokból mutatja a műsort'
   },
   {
     id:'T56', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mit jelent a DAB (Digital Audio Broadcasting)?',
-    opts:['Digitális műholdas televíziózás','Digitális rádióadás-technológia – jobb hangminőség, több csatorna, adatszolgáltatás is lehetséges','Analóg AM rádió digitális kiegészítője','Digitális tévéjel visszaszórási módszer'],
-    ans:'Digitális rádióadás-technológia – jobb hangminőség, több csatorna, adatszolgáltatás is lehetséges'
+    opts:['Digitális műholdas televíziózás, parabolaantennával vehető','Digitális rádióadás, jobb hangminőséggel és több csatornával','Az analóg AM rádióadás digitális kiegészítő csatornája','A digitális tévéjel visszaszórására szolgáló módszer'],
+    ans:'Digitális rádióadás, jobb hangminőséggel és több csatornával'
   },
   {
     id:'T57', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a Zigbee protokoll legfőbb jellemzője?',
-    opts:['Nagy hatótávolságú, nagy sebességű adatátvitel','Nagyon alacsony fogyasztású, kis sebességű, IoT és okosotthon eszközökhöz tervezett hálózati protokoll','Kizárólag hangátvitelre alkalmas','A Bluetooth utódja, azzal kompatibilis'],
-    ans:'Nagyon alacsony fogyasztású, kis sebességű, IoT és okosotthon eszközökhöz tervezett hálózati protokoll'
+    opts:['Nagy hatótávolságú, nagy sebességű adatátvitel a videókhoz','Kis fogyasztású, lassú hálózat okosotthon- és IoT-eszközökhöz','Kizárólag hangátvitelre alkalmas, például headsetekhez','A Bluetooth utódja, azzal teljesen kompatibilis szabvány'],
+    ans:'Kis fogyasztású, lassú hálózat okosotthon- és IoT-eszközökhöz'
   },
   {
     id:'T58', type:'single', topic:'Nagytávolságú IP hálózatok', points:2,
     q:'Mi a különbség az ISP (Internet Service Provider) és az IXP (Internet Exchange Point) között?',
-    opts:['Nincs köztük különbség','ISP az internetszolgáltató; IXP egy olyan csomópont, ahol különböző ISP-k hálózatai csatlakoznak egymáshoz','IXP az internetszolgáltató, az ISP az összekapcsolási pont','ISP csak vállalati ügyfeleket szolgál ki'],
-    ans:'ISP az internetszolgáltató; IXP egy olyan csomópont, ahol különböző ISP-k hálózatai csatlakoznak egymáshoz'
+    opts:['Nincs köztük különbség, ugyanannak a cégtípusnak két rövidítése','Az ISP internetszolgáltató, az IXP az ISP-k közös csatlakozási pontja','Az IXP az internetszolgáltató, az ISP az összekapcsolási pont','Az ISP csak vállalati, az IXP csak lakossági ügyfeleket szolgál ki'],
+    ans:'Az ISP internetszolgáltató, az IXP az ISP-k közös csatlakozási pontja'
   },
   {
     id:'T59', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi a CDN (Content Delivery Network) szerepe az interneten?',
-    opts:['Az internetes tartalmak titkosítása','Tartalmak (videók, képek, weboldalak) tárolása földrajzilag elosztott szervereken, hogy a felhasználókhoz közelebb kerüljön az adat','Csak DNS-feloldást végez','Elosztott DDoS-védelmi rendszer'],
-    ans:'Tartalmak (videók, képek, weboldalak) tárolása földrajzilag elosztott szervereken, hogy a felhasználókhoz közelebb kerüljön az adat'
+    opts:['Az internetes tartalmak titkosítása a böngésző és a szerver között','Tartalmak tárolása elosztott szervereken, a felhasználókhoz közel','Csak DNS-feloldást végez, magát a tartalmat nem tárolja','Elosztott DDoS-védelmi rendszer, amely kiszűri a támadó forgalmat'],
+    ans:'Tartalmak tárolása elosztott szervereken, a felhasználókhoz közel'
   },
   {
     id:'T60', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mi az SLA (Service Level Agreement) a távközlési szerződésekben?',
-    opts:['A hálózati biztonsági protokoll neve','A szolgáltatási szintekre vonatkozó megállapodás – garantált rendelkezésre állás, sávszélesség, válaszidő','Az eszközök fizikai telepítési szabványa','A számlázási rendszer neve'],
-    ans:'A szolgáltatási szintekre vonatkozó megállapodás – garantált rendelkezésre állás, sávszélesség, válaszidő'
+    opts:['A hálózati biztonsági protokoll neve, amely a teljes forgalmat titkosítja','Megállapodás a vállalt szolgáltatási szintről (pl.: rendelkezésre állás)','Az eszközök fizikai telepítésének szabványa (rack, kábelezés, földelés)','A szolgáltató számlázási rendszerének neve és díjszabása'],
+    ans:'Megállapodás a vállalt szolgáltatási szintről (pl.: rendelkezésre állás)'
   },
   {
     id:'T61', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mit jelent a redundancia a hálózattervezésben?',
-    opts:['Felesleges, üzemen kívüli eszközök jelenléte','Tartalék útvonalak és eszközök biztosítása, hogy meghibásodás esetén a hálózat tovább működhessen','A hálózati forgalom titkosítása','A sávszélesség dinamikus növelése terhelés esetén'],
-    ans:'Tartalék útvonalak és eszközök biztosítása, hogy meghibásodás esetén a hálózat tovább működhessen'
+    opts:['Felesleges, üzemen kívüli eszközök jelenléte a hálózatban','Tartalék utak és eszközök, hogy hiba esetén is működjön a hálózat','A hálózati forgalom titkosítása több, egymás utáni lépésben, több kulccsal','A sávszélesség dinamikus növelése nagy terhelés esetén'],
+    ans:'Tartalék utak és eszközök, hogy hiba esetén is működjön a hálózat'
   },
   {
     id:'T62', type:'single', topic:'Távközlési architektúrák', points:3,
     q:'Mi az NFV (Network Functions Virtualization) lényege?',
-    opts:['A hálózati funkciók (tűzfal, router, terheléselosztó) dedikált hardver helyett szoftverként, általános célú szervereken (virtuális gépekben) futnak','A hálózat teljes egészének titkosítása','Virtuális LAN (VLAN) szabvány','A hálózati eszközök fizikai összeköttetésének optimalizálása'],
-    ans:'A hálózati funkciók (tűzfal, router, terheléselosztó) dedikált hardver helyett szoftverként, általános célú szervereken (virtuális gépekben) futnak'
+    opts:['Hálózati funkciók (pl.: tűzfal) szoftverként, általános szervereken','A teljes hálózat titkosítása egyetlen központi kulccsal','A virtuális LAN-ok (VLAN-ok) kezelésére szolgáló szabvány','A hálózati eszközök fizikai összeköttetésének optimalizálása kábelcserével'],
+    ans:'Hálózati funkciók (pl.: tűzfal) szoftverként, általános szervereken'
   },
 
   // ── Kiegészítő IGAZ/HAMIS ────────────────────────────────────────────────
@@ -1225,7 +1225,7 @@ const QUESTION_BANK = [
   {
     id:'M15', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Melyik jellemzők igazak az optikai szálra? (3 helyes)',
-    opts:['Elektromágneses interferenciára nem érzékeny','Rézkábelnél kisebb sávszélesség','Nagyon kis csillapítás nagy távolságon','Fényimpulzusok formájában viszi az adatot'],
+    opts:['Elektromágneses interferenciára nem érzékeny','A rézkábelnél kisebb sávszélességet biztosít','Nagyon kis csillapítás nagy távolságon','Fényimpulzusok formájában viszi az adatot'],
     ans:['Elektromágneses interferenciára nem érzékeny','Nagyon kis csillapítás nagy távolságon','Fényimpulzusok formájában viszi az adatot']
   },
   {
@@ -1295,14 +1295,14 @@ const QUESTION_BANK = [
   {
     id:'M18', type:'multiple', topic:'Távközlési ismeretek', points:3,
     q:'Melyik protokollok biztosítanak titkosított adatátvitelt az interneten? (2 helyes)',
-    opts:['HTTP','HTTPS','FTP','TLS (az SSL utódja)'],
-    ans:['HTTPS','TLS (az SSL utódja)']
+    opts:['HTTP','HTTPS','FTP','TLS'],
+    ans:['HTTPS','TLS']
   },
   {
     id:'M19', type:'multiple', topic:'Műsorszóró rendszerek', points:3,
     q:'Melyik jellemzők vonatkoznak a DVB szabványcsaládra? (2 helyes)',
-    opts:['Kizárólag analóg jelek sugárzására alkalmas','DVB-T/T2 (terrestrial – földi), DVB-S/S2 (satellite – műholdas), DVB-C (cable – kábeles) változatok léteznek','A DVB-T2 az OFDM modulációt és FEC hibajavítást alkalmaz','Csak Magyarországon használt szabvány'],
-    ans:['DVB-T/T2 (terrestrial – földi), DVB-S/S2 (satellite – műholdas), DVB-C (cable – kábeles) változatok léteznek','A DVB-T2 az OFDM modulációt és FEC hibajavítást alkalmaz']
+    opts:['Kizárólag analóg jelek sugárzására alkalmas, digitálisra nem','Földi (T/T2), műholdas (S/S2) és kábeles (C) változata is van','A DVB-T2 OFDM modulációt és FEC hibajavítást alkalmaz','Csak Magyarországon használt, nemzeti televíziós szabvány'],
+    ans:['Földi (T/T2), műholdas (S/S2) és kábeles (C) változata is van','A DVB-T2 OFDM modulációt és FEC hibajavítást alkalmaz']
   },
   {
     id:'M20', type:'multiple', topic:'Távközlési architektúrák', points:4,
@@ -1391,46 +1391,46 @@ const QUESTION_BANK = [
   {
     id:'T67', type:'single', topic:'Távközlési ismeretek', points:3,
     q:'A GPS rendszerben minimálisan hány műholdat kell egyszerre "látni" a pontos háromdimenziós helymeghatározáshoz, és miért?',
-    opts:['2 műhold – elegendő a szélességi és hosszúsági koordinátához','3 műhold – kettő a síkbeli, egy a magassági koordinátához','4 műhold – három a térbeli pozícióhoz, egy negyedik az órahiba korrekciójához','6 műhold – minden pályasíkból legalább egy szükséges'],
-    ans:'4 műhold – három a térbeli pozícióhoz, egy negyedik az órahiba korrekciójához'
+    opts:['2 műhold: elegendő a szélességi és a hosszúsági koordinátához','3 műhold: kettő a síkbeli, egy a magassági koordinátához kell','4 műhold: három a térbeli helyhez, egy az órahibához kell','6 műhold: mind a hat pályasíkból legalább egy szükséges hozzá'],
+    ans:'4 műhold: három a térbeli helyhez, egy az órahibához kell'
   },
   {
     id:'T68', type:'single', topic:'Távközlési ismeretek', points:3,
     q:'Mi rontja a valós idejű hangtelefonálás minőségét GEO (geostacionárius) műholdas kapcsolatban, és mi a tipikus keringési magassága?',
-    opts:['Nincs elegendő sávszélessége – max. 1 Mbit/s; ~1 200 km magasságban kering','A ~35 786 km-es magasságból eredő nagy jelkésés: kb. 250 ms egy irányban, egy kérdés–válasz váltásnál kb. 500 ms','Kizárólag analóg jeleket képes közvetíteni; ~800 km magasságban kering','A GEO műholdak nem láthatók a sarkkörön túl; ~20 200 km magasságban keringenek'],
-    ans:'A ~35 786 km-es magasságból eredő nagy jelkésés: kb. 250 ms egy irányban, egy kérdés–válasz váltásnál kb. 500 ms'
+    opts:['Kevés a sávszélessége (legfeljebb 1 Mbit/s); kb. 1200 km magasan kering','A kb. 35 786 km-es magasság miatti nagy késés: kb. 250 ms irányonként','Csak analóg jelet képes közvetíteni; kb. 800 km magasságban kering','A sarkkörön túl nem látható; kb. 20 200 km magasságban kering'],
+    ans:'A kb. 35 786 km-es magasság miatti nagy késés: kb. 250 ms irányonként'
   },
   {
     id:'T69', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mi a J-FET és a MOSFET (szigetelt kapu tranzisztor) közötti legfontosabb különbség?',
-    opts:['Csak a méret különbözik – funkcionalitásban azonosak','A J-FET gate-je p-n átmenettel csatolódik a csatornához; a MOSFET gate-je vékony oxidréteggel (SiO₂) van szigetelve – ezért a MOSFET bemeneti ellenállása nagyságrendekkel magasabb','A J-FET csak N-csatornás lehet; a MOSFET csak P-csatornás','A J-FET nagyobb teljesítményű; a MOSFET kizárólag kis jelekre alkalmas'],
-    ans:'A J-FET gate-je p-n átmenettel csatolódik a csatornához; a MOSFET gate-je vékony oxidréteggel (SiO₂) van szigetelve – ezért a MOSFET bemeneti ellenállása nagyságrendekkel magasabb'
+    opts:['Csak a méretük különbözik, a működésük és a felhasználásuk azonos','A MOSFET kapuja oxiddal szigetelt, így sokkal nagyobb a bemeneti ellenállása','A J-FET csak N-csatornás, a MOSFET pedig csak P-csatornás lehet','A J-FET nagyobb teljesítményű, a MOSFET viszont kizárólag kis jelekre alkalmas'],
+    ans:'A MOSFET kapuja oxiddal szigetelt, így sokkal nagyobb a bemeneti ellenállása'
   },
   {
     id:'T70', type:'single', topic:'Digitális rendszerek üzemeltetése', points:3,
     q:'Mi a különbség az IPsec Transport módja és Tunnel módja között?',
-    opts:['Transport módban a teljes IP-csomag, Tunnel módban csak az adatmező titkosítódik','Transport módban az eredeti IP-fejléc megmarad és csak az adatmező titkosítódik; Tunnel módban az egész IP-csomag titkosítódik és új IP-fejlécet kap – ez jellemző a VPN alagutakra','A két mód között nincs érdemi különbség, csak a konfiguráció neve eltérő','Tunnel módot kizárólag IPv6-hoz, Transport módot kizárólag IPv4-hez alkalmazzák'],
-    ans:'Transport módban az eredeti IP-fejléc megmarad és csak az adatmező titkosítódik; Tunnel módban az egész IP-csomag titkosítódik és új IP-fejlécet kap – ez jellemző a VPN alagutakra'
+    opts:['Transport módban a teljes IP-csomag, Tunnel módban csak az adatmező titkosított','Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)','A két mód között nincs érdemi különbség, csak a beállítás neve eltérő','A Tunnel módot csak IPv6-hoz, a Transport módot csak IPv4-hez használják'],
+    ans:'Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)'
   },
   {
     // 2026-12-12 lektori javítás (ChatGPT-csapat): az utolsó előtti ugrásnál pop történhet, ezért nem „minden” LSR cserél
     id:'T71', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mit jelent az MPLS-ben a "push", "swap" és "pop" művelet?',
-    opts:['Push = csomag küldése; Swap = csomag másolása; Pop = csomag törlése','Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere egy közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)','Mindhárom az adattitkosítás egy-egy fázisa az MPLS hálózatban','Push = prioritás növelése; Swap = QoS frissítése; Pop = csomag ejtése'],
-    ans:'Push = címke ráhelyezése a csomagra (a bemeneti élrouteren); Swap = címkecsere egy közbenső LSR-en; Pop = címke levétele (a kimeneti élrouteren vagy az utolsó előtti ugrásnál)'
+    opts:['Push: csomag küldése; Swap: csomag másolása; Pop: csomag törlése','Push: címke felrakása; Swap: címkecsere útközben; Pop: címke levétele','Mindhárom az adattitkosítás egy-egy fázisa az MPLS-hálózatban','Push: prioritás növelése; Swap: QoS frissítése; Pop: csomag eldobása'],
+    ans:'Push: címke felrakása; Swap: címkecsere útközben; Pop: címke levétele'
   },
   {
     id:'T72', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mit jelent az antenna dBi értéke?',
-    opts:['A decibel értéke a bemeneti és kimeneti teljesítmény arányaként','Az antenna iránynyeresége egy elméleti, minden irányban egyenletesen sugárzó (izotróp) antennához képest – minél nagyobb a dBi, annál irányítottabb a sugárzás','Az antenna fizikai méretét kifejező érték','Az adó és a vevő közötti összesített csillapítás dB-ben'],
-    ans:'Az antenna iránynyeresége egy elméleti, minden irányban egyenletesen sugárzó (izotróp) antennához képest – minél nagyobb a dBi, annál irányítottabb a sugárzás'
+    opts:['A bemeneti és a kimeneti teljesítmény aránya decibelben kifejezve','Az antenna nyeresége az izotróp (minden irányba sugárzó) antennához képest','Az antenna fizikai méretét kifejező, hullámhosszhoz viszonyított érték','Az adó és a vevő közötti összesített csillapítás decibelben'],
+    ans:'Az antenna nyeresége az izotróp (minden irányba sugárzó) antennához képest'
   },
   {
     // 2026-12-12 lektori javítás (ChatGPT-csapat): mintavételi határeset, mint a T26-nál
     id:'T74', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mit mond ki a Nyquist–Shannon mintavételi tétel egy alapsávi, sávkorlátozott jelre?',
-    opts:['A jel maximális frekvenciájánál 10-szer nagyobb mintavételezési frekvencia szükséges','A mintavételi frekvenciának nagyobbnak kell lennie a jel legmagasabb frekvenciájának kétszeresénél (fs > 2·fmax) – különben átlapolódás (aliasing) léphet fel','A digitális jel mindig zajmentesebb, mint az analóg','A bitsebesség megegyezik a mintavételezési frekvenciával'],
-    ans:'A mintavételi frekvenciának nagyobbnak kell lennie a jel legmagasabb frekvenciájának kétszeresénél (fs > 2·fmax) – különben átlapolódás (aliasing) léphet fel'
+    opts:['A jel legnagyobb frekvenciájánál 10-szer nagyobb mintavételi frekvencia kell','A mintavételi frekvencia legyen nagyobb 2·fmax-nál, különben átlapolódás lép fel','A digitális jel mindig zajmentesebb, mint az analóg, ezért jobb mintát ad','A bitsebesség mindig megegyezik a mintavételi frekvenciával'],
+    ans:'A mintavételi frekvencia legyen nagyobb 2·fmax-nál, különben átlapolódás lép fel'
   },
   {
     id:'T73', type:'single', topic:'IP hálózatok', points:3,
@@ -1441,20 +1441,20 @@ const QUESTION_BANK = [
   {
     id:'T63', type:'single', topic:'IP hálózatok', points:3,
     q:'Mi a VLAN (Virtual LAN) működési elve, és melyik szabvány írja le a trunk (törzsvonali) keretjelölést?',
-    opts:['Fizikailag szétválasztott hálózatok kombinációja; 802.3 szabvány','Logikai szegmentálás switcheken belül; a 802.1Q szabvány szerint VLAN-tageket fűznek az Ethernet keretekhez','Routerek által szétválasztott broadcast tartományok; 802.11 szabvány','Kizárólag száloptikai hálózatokban alkalmazható; SDH keretben valósul meg'],
-    ans:'Logikai szegmentálás switcheken belül; a 802.1Q szabvány szerint VLAN-tageket fűznek az Ethernet keretekhez'
+    opts:['Fizikailag szétválasztott hálózatok összessége; a 802.3 szabvány írja le','Logikai szegmentálás a switchen; a 802.1Q szerinti VLAN-tag','Routerekkel szétválasztott szórási tartományok; a 802.11 szabvány írja le','Csak száloptikai hálózatban alkalmazható; az SDH-keretben valósul meg'],
+    ans:'Logikai szegmentálás a switchen; a 802.1Q szerinti VLAN-tag'
   },
   {
     id:'T64', type:'single', topic:'Nagytávolságú IP hálózatok', points:3,
     q:'Mi a legfontosabb különbség az OSPF és a BGP útválasztó protokoll között?',
-    opts:['OSPF távolság-vektor alapú; BGP link-state alapú','OSPF egy autonóm rendszeren belüli (IGP) protokoll; BGP autonóm rendszerek közötti (EGP) protokoll – az internet gerincén alkalmazzák','BGP sokkal gyorsabb konvergenciájú, mint az OSPF','Az OSPF és BGP teljesen felcserélhető; a különbség csak adminisztratív'],
-    ans:'OSPF egy autonóm rendszeren belüli (IGP) protokoll; BGP autonóm rendszerek közötti (EGP) protokoll – az internet gerincén alkalmazzák'
+    opts:['Az OSPF távolságvektor-alapú, a BGP pedig link-state alapú protokoll','Az OSPF AS-en belüli (IGP), a BGP autonóm rendszerek közötti (EGP) protokoll','A BGP sokkal gyorsabban konvergál, ezért a helyi hálózatokban használják','Teljesen felcserélhetők, a különbség csak adminisztratív jellegű'],
+    ans:'Az OSPF AS-en belüli (IGP), a BGP autonóm rendszerek közötti (EGP) protokoll'
   },
   {
     id:'T65', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mi az OFDM (Orthogonal Frequency Division Multiplexing) alapelve, és hol alkalmazzák?',
-    opts:['Egyetlen széles sávú vivőn soros adatátvitel; csak optikai szálban alkalmazható','Sok ortogonális (egymást nem zavaró) vivőfrekvencián párhuzamos adatátvitel – 4G LTE, Wi-Fi (802.11a/g/n/ac) és DVB-T szabványokban alkalmazzák','Frekvenciaváltásos moduláció analóg hangjeleknél; FM rádióban és GSM-ben alkalmazzák','Időosztásos multiplexelés digitális rendszerekben; kizárólag műholdas kommunikációban használatos'],
-    ans:'Sok ortogonális (egymást nem zavaró) vivőfrekvencián párhuzamos adatátvitel – 4G LTE, Wi-Fi (802.11a/g/n/ac) és DVB-T szabványokban alkalmazzák'
+    opts:['Egyetlen széles sávú vivőn soros átvitel; csak optikai szálban használják','Sok ortogonális vivőn párhuzamos átvitel; LTE, Wi-Fi és DVB-T használja','Frekvenciaváltásos moduláció analóg hanghoz; FM rádióban és GSM-ben használják','Időosztásos multiplexelés; kizárólag műholdas kapcsolatokban használják'],
+    ans:'Sok ortogonális vivőn párhuzamos átvitel; LTE, Wi-Fi és DVB-T használja'
   },
 
   // ── OSZTV 2025 – Távközlési technikus (Területi előválogató) ─────────────
@@ -3228,11 +3228,11 @@ const QUESTION_BANK = [
     q:'Mi a kapacitív reaktancia (Xc) és a frekvencia (f) közötti összefüggés?',
     opts:[
       'Xc arányos f-fel: magasabb frekvencián nagyobb a reaktancia',
-      'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia',
-      'Xc független a frekvenciától',
-      'Xc csak egyenáramra értelmezett'
+      'Xc fordítottan arányos f-fel: nagyobb frekvencián kisebb',
+      'Xc független a frekvenciától, csak a kapacitástól függ',
+      'Xc csak egyenáramra értelmezett, váltóáramon nulla'
     ],
-    ans:'Xc fordítottan arányos f-fel: magasabb frekvencián kisebb a reaktancia'
+    ans:'Xc fordítottan arányos f-fel: nagyobb frekvencián kisebb'
   },
   {
     // korábban O26_I4
@@ -3288,12 +3288,12 @@ const QUESTION_BANK = [
     id:'K26_7', type:'single', topic:'Távközlési elektronika', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik állítás igaz az ideális műveleti erősítő (op-amp) bemeneti impedanciájára?',
     opts:[
-      'Bemeneti impedanciája nulla.',
-      'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.',
+      'Bemeneti impedanciája nulla, így minden áramot felvesz.',
+      'Bemeneti impedanciája végtelen nagy, így nem terheli a forrást.',
       'Bemeneti impedanciája egyenlő a kimeneti impedanciával.',
-      'Bemeneti impedanciája frekvenciától függ.'
+      'Bemeneti impedanciája erősen függ a jel frekvenciájától.'
     ],
-    ans:'Bemeneti impedanciája végtelen nagy – így nem terheli meg a forrást.'
+    ans:'Bemeneti impedanciája végtelen nagy, így nem terheli a forrást.'
   },
   {
     // korábban O26_III2 · pontosítás: „tétel alapvető feltétele” → „tétel által megadott feltétel”
@@ -3301,11 +3301,11 @@ const QUESTION_BANK = [
     q:'Mi a Nyquist-féle mintavételezési tétel által megadott feltétel egy alapsávi, sávkorlátozott jel torzításmentes visszaállításához?',
     opts:[
       'A mintavételezési frekvencia legalább a jel sávszélességének tízszerese.',
-      'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).',
-      'A mintavételezési frekvencia egyenlő a jelfrekvenciával.',
-      'A mintavételezési frekvenciát a jel amplitúdója határozza meg.'
+      'fs > 2·fmax: a mintavétel a legnagyobb jelfrekvencia kétszeresénél gyakoribb.',
+      'A mintavételezési frekvencia pontosan egyenlő a legnagyobb jelfrekvenciával.',
+      'A mintavételezési frekvenciát a jel amplitúdója és a zajszint határozza meg.'
     ],
-    ans:'A mintavételezési frekvencia nagyobb a legmagasabb jelfrekvencia kétszeresénél (fs > 2·fmax).'
+    ans:'fs > 2·fmax: a mintavétel a legnagyobb jelfrekvencia kétszeresénél gyakoribb.'
   },
   {
     // korábban O26_IV3 · pontosítás: „Mi az OSPF routing protokoll alapértelmezett elsőbbségi távolsága (administrative distance)?” → „Cisco eszközön mekkora az OSPF routing protokoll alapértelmezett adminisztratív távolsága (administrative distance)?”
@@ -3324,24 +3324,24 @@ const QUESTION_BANK = [
     id:'K26_10', type:'multiple', topic:'IP hálózatok', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik két állítás igaz az OSPF routing protokollra?',
     opts:[
-      'Távolságvektor alapú protokoll, a Bellman–Ford algoritmust használja.',
-      'Linkállapot alapú protokoll – minden router a saját területének (area) teljes topológiájáról tart fenn adatbázist.',
-      'Az OSPF-szomszédok Hello-csomagokkal fedezik fel egymást és tartják fenn a szomszédi kapcsolatot.',
-      'Az OSPF kizárólag kis (<50 router) hálózatokban alkalmazható.'
+      'Távolságvektor-alapú protokoll, a Bellman–Ford-algoritmussal számol útvonalat.',
+      'Linkállapot-alapú: minden router ismeri a saját területe (area) teljes topológiáját.',
+      'A szomszédok Hello-csomagokkal fedezik fel egymást és tartják a kapcsolatot.',
+      'Az OSPF kizárólag kis, 50 routernél kisebb hálózatokban alkalmazható.'
     ],
-    ans:['Linkállapot alapú protokoll – minden router a saját területének (area) teljes topológiájáról tart fenn adatbázist.','Az OSPF-szomszédok Hello-csomagokkal fedezik fel egymást és tartják fenn a szomszédi kapcsolatot.']
+    ans:['Linkállapot-alapú: minden router ismeri a saját területe (area) teljes topológiáját.','A szomszédok Hello-csomagokkal fedezik fel egymást és tartják a kapcsolatot.']
   },
   {
     // korábban O26_VI3
     id:'K26_11', type:'single', topic:'Műsorszóró rendszerek', points:1, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Mi a vevőantenna magas irányítottságának (directivity) legfőbb előnye a műsorszóró rendszerekben?',
     opts:[
-      'Növeli a vevőkészülék fogyasztását.',
-      'Csökkenti a hasznos jel szintjét.',
-      'Csökkenti a szomszédos adóktól és visszavert utakon érkező (multipath) interferenciát.',
-      'Minden irányból egyformán veszi a jeleket.'
+      'Növeli a vevőkészülék fogyasztását, ezért csak kültéren használható.',
+      'Csökkenti a hasznos jel szintjét, ezért gyengébb lesz a vétel.',
+      'Csökkenti a más irányból és visszaverődve érkező (multipath) zavart.',
+      'Minden irányból egyformán veszi a jeleket, ezért nem kell beállítani.'
     ],
-    ans:'Csökkenti a szomszédos adóktól és visszavert utakon érkező (multipath) interferenciát.'
+    ans:'Csökkenti a más irányból és visszaverődve érkező (multipath) zavart.'
   },
   {
     // korábban O26_VII2b · pontosítás: „Melyik két terjedési jelenség okozza leginkább a rádióhullámok épületek körüli és épületeken belüli terjedési veszteségét?” → „Melyik két terjedési jelenség felel azért, hogy a rádióhullám egy épület éle mögé, az árnyékba is eljut, illetve hogy a falon áthaladva energiájának egy része hővé alakul?”
@@ -3397,12 +3397,12 @@ const QUESTION_BANK = [
     id:'K26_16', type:'multiple', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2026 alapján (nem hivatalos)',
     q:'Melyik két állítás jellemzi a geostacionárius (GEO) műholdas pályát?',
     opts:[
-      'Nagyon kis késleltetéssel (~5 ms) alkalmas valós idejű kommunikációra.',
-      'Nagy terjedési késleltetést okoz (földi állomás → műhold → földi állomás: kb. 250–280 ms), ami befolyásolja a valós idejű alkalmazásokat.',
-      'A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.',
-      'Alacsony (~1 000 km) magasságon kering.'
+      'Nagyon kis késleltetéssel (kb. 5 ms) alkalmas valós idejű kommunikációra.',
+      'Nagy a terjedési késleltetés (föld → műhold → föld: kb. 250–280 ms).',
+      'A műhold a Föld felszínéről állandóan ugyanabban az irányban látható.',
+      'Alacsony, kb. 1000 km-es magasságban kering, ezért gyors a kapcsolat.'
     ],
-    ans:['Nagy terjedési késleltetést okoz (földi állomás → műhold → földi állomás: kb. 250–280 ms), ami befolyásolja a valós idejű alkalmazásokat.','A műhold állandóan azonos szögpozícióban látható a Föld felszínéről.']
+    ans:['Nagy a terjedési késleltetés (föld → műhold → föld: kb. 250–280 ms).','A műhold a Föld felszínéről állandóan ugyanabban az irányban látható.']
   },
 ];
 

@@ -235,12 +235,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "NPN tranzisztoros kapcsoló: a +12 V-ról Rₜ a kollektorra, az emitter a földre; a vezérlőbemenetről R_B a bázisra.",
   "q": "Az ábrán a tranzisztor az Rₜ terhelést kapcsolja. A tranzisztor melyik két kivezetése között folyik át a terhelőáram?",
   "opts": [
-   "Kollektor (C) és emitter (E)",
+   "A kollektor (C) és az emitter (E)",
    "Bázis (B) és emitter (E)",
    "Bázis (B) és kollektor (C)",
    "A vezérlőbemenet és a bázis (B)"
   ],
-  "ans": "Kollektor (C) és emitter (E)"
+  "ans": "A kollektor (C) és az emitter (E)"
  },
  {
   "id": "S_EL04_02",
@@ -319,12 +319,12 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "imgAlt": "n-csatornás MOSFET: a +12 V-ról Rₜ a drainre (D), a source (S) és a föld között Rₛ; a vezérlőbemenetről R_G a gate-re (G).",
   "q": "Ebben a kapcsolásban a MOSFET source-a (S) és a föld között Rₛ ellenállás van. Melyik mérés adja a tranzisztor vezérlőfeszültségét (U_GS)?",
   "opts": [
-   "A G és az S pont közötti feszültség",
+   "A G pont és az S pont közötti feszültség",
    "A G pont és a föld közötti feszültség",
    "A D és az S pont közötti feszültség",
    "A D pont és a föld közötti feszültség"
   ],
-  "ans": "A G és az S pont közötti feszültség"
+  "ans": "A G pont és az S pont közötti feszültség"
  },
  {
   "id": "S_EL06_01",
@@ -379,13 +379,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Egy söntstabilizátor rajzát kell ellenőrizned (a bemenet felső vezetéke a pozitív). Milyen hibák vannak a rajzon? Jelöld az összes helyeset!",
   "opts": [
    "A Zener-dióda fordítva van beépítve: nyitóirányban vezetne.",
-   "Az áramkorlátozó ellenállás a terhelés ágába került, nem a bemenet és a Zener-dióda közé.",
-   "A terhelés párhuzamos a Zener-diódával, ez hiba.",
-   "A rajz hibátlan."
+   "Az előtét-ellenállás rossz helyen van: a terhelés ágában, nem a Zener-dióda előtt.",
+   "A terhelés párhuzamosan kapcsolódik a Zener-diódával, ez hiba.",
+   "A rajz hibátlan, a söntstabilizátor így előírásszerűen működik."
   ],
   "ans": [
    "A Zener-dióda fordítva van beépítve: nyitóirányban vezetne.",
-   "Az áramkorlátozó ellenállás a terhelés ágába került, nem a bemenet és a Zener-dióda közé."
+   "Az előtét-ellenállás rossz helyen van: a terhelés ágában, nem a Zener-dióda előtt."
   ]
  },
  {
@@ -1033,13 +1033,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Az üzemi előírás: teljes bekapcsoláshoz U_GS ≥ 10 V; bekapcsolt állapotban U_DS ≤ 0,2 V; a megengedett draináram I_D ≤ 5 A; a bekapcsolt csatorna ellenállása kb. 0,03 Ω. Bekapcsolásra adott vezérlőjel mellett, egyszerre mérve: U_GS = 4,5 V, U_DS = 3,2 V, I_D = 2,0 A. Mely állítások igazak? Jelöld az összes helyeset!",
   "opts": [
    "A kapumeghajtás elégtelen: az U_GS a 10 V-os előírás alatt van.",
-   "A tranzisztor nincs teljesen bekapcsolva, ezért nagy rajta az U_DS és a hőveszteség.",
-   "Túláram folyik.",
-   "A terhelés zárlatos."
+   "A tranzisztor nincs teljesen bekapcsolva: nagy rajta az U_DS és a hőveszteség.",
+   "Túláram folyik: a draináram a megengedett érték fölött van.",
+   "A terhelés zárlatos, ezért esik ekkora feszültség a tranzisztoron."
   ],
   "ans": [
    "A kapumeghajtás elégtelen: az U_GS a 10 V-os előírás alatt van.",
-   "A tranzisztor nincs teljesen bekapcsolva, ezért nagy rajta az U_DS és a hőveszteség."
+   "A tranzisztor nincs teljesen bekapcsolva: nagy rajta az U_DS és a hőveszteség."
   ]
  },
  {
