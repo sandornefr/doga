@@ -665,7 +665,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "SC/APC csatlakozó",
    "Optikai teljesítménymérő vagy OTDR",
    "RJ45 (8P8C) csatlakozó",
-   "Hurokellenállás- és szigetelési ellenállás mérés"
+   "Hurok- és szigetelési ellenállás mérése"
   ],
   "ans": [
    "SC/APC csatlakozó",
@@ -721,13 +721,13 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "Egy réz érpáras xDSL-előfizetői vonalat kell bekötnöd és ellenőrizned. Mely választások megfelelők? Jelöld az összes helyeset!",
   "opts": [
    "Érpáras (RJ11) csatlakozó",
-   "Hurokellenállás- és szigetelési ellenállás mérés",
+   "Hurok- és szigetelési ellenállás mérése",
    "Optikai teljesítménymérő vagy OTDR",
    "F csatlakozó (koaxiális kábelhez)"
   ],
   "ans": [
    "Érpáras (RJ11) csatlakozó",
-   "Hurokellenállás- és szigetelési ellenállás mérés"
+   "Hurok- és szigetelési ellenállás mérése"
   ]
  },
  {
@@ -1929,11 +1929,11 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizető képhibát jelez a magas csatornákon. Hol van a hiba?",
   "opts": [
    "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
-   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti szakaszon)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
-  "ans": "A P1 és a P2 között (a két mérőpont közötti kábelen)"
+  "ans": "A P1 és a P2 között (a két mérőpont közötti szakaszon)"
  },
  {
   "id": "S_TR14_02",
@@ -1958,7 +1958,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetőnél minden csatorna gyenge. Hol van a hiba?",
   "opts": [
    "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
-   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti szakaszon)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
@@ -1987,7 +1987,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetői aljzaton mért szint minden csatornán a tűréshatár alatt van. Hol van a hiba?",
   "opts": [
    "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
-   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti szakaszon)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
@@ -2016,11 +2016,11 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "q": "A mérőpontok sorban: erősítő → P1 → P2 → előfizetői aljzat. A méréseket ugyanazzal a műszerrel, azonos beállítással, egy időben végezték. A tűrés: csatornánként a tervezett 70 dBµV ± 3 dB, vagyis 67–73 dBµV (a 67 még megfelel, a 66 már nem). A hálózatban egyetlen szinthiba van; a hiba utáni összes ponton tűrésen kívüli a szint. Az előfizetőnél minden csatorna gyengébb a vártnál. Hol van a hiba?",
   "opts": [
    "A P1 előtt (az erősítőnél vagy a P1-ig tartó kábelen)",
-   "A P1 és a P2 között (a két mérőpont közötti kábelen)",
+   "A P1 és a P2 között (a két mérőpont közötti szakaszon)",
    "A P2 után (a P2 és az előfizetői aljzat között)",
    "Az előfizető tévékészülékében, a hálózat rendben van"
   ],
-  "ans": "A P1 és a P2 között (a két mérőpont közötti kábelen)"
+  "ans": "A P1 és a P2 között (a két mérőpont közötti szakaszon)"
  },
  {
   "id": "S_TR15_01",

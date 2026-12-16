@@ -505,8 +505,8 @@ const QUESTION_BANK = [
   {
     id:'T5', type:'single', topic:'Távközlési ismeretek', points:2,
     q:'Mit jelent a szimplex adatátviteli mód?',
-    opts:['Egyidejű kétirányú átvitel (pl. telefon)','Felváltva kétirányú átvitel (pl. walkie-talkie)','Csak egyirányú átvitel lehetséges (pl. rádióadás)','Egyszerre több felhasználó adhat'],
-    ans:'Csak egyirányú átvitel lehetséges (pl. rádióadás)'
+    opts:['Egyidejű kétirányú átvitel (pl.: telefon)','Felváltva kétirányú átvitel (pl.: walkie-talkie)','Csak egyirányú átvitel lehetséges (pl.: rádióadás)','Egyszerre több felhasználó adhat'],
+    ans:'Csak egyirányú átvitel lehetséges (pl.: rádióadás)'
   },
   {
     id:'T6', type:'single', topic:'Távközlési ismeretek', points:1,
@@ -528,7 +528,7 @@ const QUESTION_BANK = [
   },
   {
     id:'T9', type:'single', topic:'IP hálózatok', points:2,
-    q:'Mi a NAT (Network Address Translation) fő feladata?',
+    q:'Mi a NAT (Network Address Translation) fő feladata egy otthoni routeren?',
     opts:['A DNS-névfeloldás gyorsítása a gyakori címek tárolásával','Privát IP-cím átfordítása nyilvános IP-címre (és vissza)','A hálózati forgalom titkosítása a router és az internet között','Az IP-csomagok prioritásának beállítása a forgalom típusa szerint'],
     ans:'Privát IP-cím átfordítása nyilvános IP-címre (és vissza)'
   },
@@ -572,7 +572,7 @@ const QUESTION_BANK = [
   {
     id:'T16', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
     q:'Mi a BLE (Bluetooth Low Energy) legfőbb jellemzője?',
-    opts:['Nagyobb hatótávolság a hagyományos Bluetooth-nál, akár 1 km','Nagyon kis fogyasztás, ezért elemes szenzorokhoz ideális','Gyorsabb adatátviteli sebesség, ezért videóátvitelre is alkalmas','Csak hangátvitelre alkalmas, például vezeték nélküli fülhallgatókhoz'],
+    opts:['Folyamatos, nagy adóteljesítmény, ezért hálózati táp kell','Nagyon kis fogyasztás, ezért elemes szenzorokhoz ideális','Gyorsabb adatátviteli sebesség, ezért videóátvitelre is alkalmas','Csak hangátvitelre alkalmas, például vezeték nélküli fülhallgatókhoz'],
     ans:'Nagyon kis fogyasztás, ezért elemes szenzorokhoz ideális'
   },
   {
@@ -772,8 +772,8 @@ const QUESTION_BANK = [
   {
     id:'M12', type:'multiple', topic:'Mobil távközlő rendszerek', points:3,
     q:'Az 5G hálózat milyen frekvenciasávokban képes működni? (2 helyes)',
-    opts:['Sub-6 GHz (pl.: 700 MHz, 3,5 GHz)','mmWave (pl.: 26 GHz, 28 GHz)','Kizárólag 2,4 GHz-en (a WiFi-sávban)','Kizárólag 900 MHz-en (a GSM-sávban)'],
-    ans:['Sub-6 GHz (pl.: 700 MHz, 3,5 GHz)','mmWave (pl.: 26 GHz, 28 GHz)']
+    opts:['FR1, kb. 7 GHz alatt (pl.: 700 MHz, 3,5 GHz)','FR2, milliméterhullám (pl.: 26 GHz, 28 GHz)','Kizárólag 2,4 GHz-en (a WiFi-sávban)','Kizárólag 900 MHz-en (a GSM-sávban)'],
+    ans:['FR1, kb. 7 GHz alatt (pl.: 700 MHz, 3,5 GHz)','FR2, milliméterhullám (pl.: 26 GHz, 28 GHz)']
   },
 
   // ── RANGSOROLÁS ─────────────────────────────────────────────────────────
@@ -887,8 +887,8 @@ const QUESTION_BANK = [
   {
     id:'T28', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi a különbség a switch és a hub között?',
-    opts:['A hub drágább és okosabb eszköz, mert MAC-táblát is vezet','A switch MAC alapján célportra küld, a hub minden portra','A hub 3. rétegbeli (hálózati), a switch 2. rétegbeli eszköz','Ma már nincs köztük funkcionális különbség, csak a nevük más'],
-    ans:'A switch MAC alapján célportra küld, a hub minden portra'
+    opts:['A hub drágább és okosabb eszköz, mert MAC-táblát is vezet','A switch tanult MAC-cím alapján célportra küld, a hub minden portra','A hub 3. rétegbeli (hálózati), a switch 2. rétegbeli eszköz','Ma már nincs köztük funkcionális különbség, csak a nevük más'],
+    ans:'A switch tanult MAC-cím alapján célportra küld, a hub minden portra'
   },
   {
     id:'T29', type:'single', topic:'IP hálózatok', points:3,
@@ -904,7 +904,7 @@ const QUESTION_BANK = [
   },
   {
     id:'T31', type:'single', topic:'Mobil távközlő rendszerek', points:3,
-    q:'Mi az OFDMA szerepe az LTE (4G) rendszerben?',
+    q:'Mi az OFDMA szerepe az LTE (4G) lefelé irányú (bázisállomás → telefon) átvitelében?',
     opts:['Titkosítja az adatot a rádiós szakaszon, a levegőn át','Több felhasználó osztozhat egyszerre a frekvencia- és időerőforráson','Azonosítja a mobilkészüléket a hálózatban a SIM-kártya alapján','Az SMS-csatorna modulációs technikája, kizárólag szöveges üzenetekhez'],
     ans:'Több felhasználó osztozhat egyszerre a frekvencia- és időerőforráson'
   },
@@ -916,7 +916,7 @@ const QUESTION_BANK = [
   },
   {
     id:'T33', type:'single', topic:'Műsorszóró rendszerek', points:2,
-    q:'Milyen videotömörítést használnak jellemzően a DVB-T2 adásokban (pl.: Magyarországon)?',
+    q:'Milyen videotömörítést használnak jellemzően a DVB-T2 adásokban?',
     opts:['MPEG-2 (H.262) / MPEG-1 Video','MPEG-4 AVC (H.264) / HEVC (H.265)','VP8 / VP9 (Google WebM-kodekek)','AV1 / Theora (nyílt webes kodekek)'],
     ans:'MPEG-4 AVC (H.264) / HEVC (H.265)'
   },
@@ -1053,14 +1053,14 @@ const QUESTION_BANK = [
   {
     id:'T44', type:'single', topic:'Távközlési elektronika', points:2,
     q:'Mi a különbség az analóg és a digitális moduláció között?',
-    opts:['Az analóg moduláció gyorsabb, mert a jelet nem kell előtte digitalizálni','Analógnál (AM, FM) folytonosan, digitálisnál (ASK, PSK) lépcsősen változik a vivő','A digitális moduláció mindig zajosabb, ezért csak rövid távon használható','Az analóg moduláció csak optikai szálakon, a digitális csak rádión alkalmazható'],
-    ans:'Analógnál (AM, FM) folytonosan, digitálisnál (ASK, PSK) lépcsősen változik a vivő'
+    opts:['Az analóg moduláció gyorsabb, mert a jelet nem kell előtte digitalizálni','Analóg (AM, FM): folytonos változás; digitális (ASK, PSK): diszkrét állapotok','A digitális moduláció mindig zajosabb, ezért csak rövid távon használható','Az analóg moduláció csak optikai szálakon, a digitális csak rádión alkalmazható'],
+    ans:'Analóg (AM, FM): folytonos változás; digitális (ASK, PSK): diszkrét állapotok'
   },
   {
     id:'T45', type:'single', topic:'Távközlési elektronika', points:3,
     q:'Mit jelent a QAM (Quadrature Amplitude Modulation)?',
-    opts:['Csak a frekvencia változásán alapuló moduláció (mint az FSK)','Amplitúdót és fázist is változtat, így egy szimbólum több bitet visz','Kizárólag az analóg tévéadásban használt, mára elavult technika','Egy négy, egymásra merőleges antennából álló antennaelrendezés elnevezése'],
-    ans:'Amplitúdót és fázist is változtat, így egy szimbólum több bitet visz'
+    opts:['Csak a frekvencia változásán alapuló moduláció (mint az FSK)','Amplitúdót és fázist is változtat, így egy szimbólum több bitet vihet','Kizárólag az analóg tévéadásban használt, mára elavult technika','Egy négy, egymásra merőleges antennából álló antennaelrendezés elnevezése'],
+    ans:'Amplitúdót és fázist is változtat, így egy szimbólum több bitet vihet'
   },
   {
     id:'T46', type:'single', topic:'Távközlési elektronika', points:2,
@@ -1089,8 +1089,8 @@ const QUESTION_BANK = [
   {
     id:'T50', type:'single', topic:'IP hálózatok', points:2,
     q:'Mi az ARP (Address Resolution Protocol) feladata?',
-    opts:['IP-cím kiosztása a gépeknek a DHCP helyett','IP-címhez MAC-címet keres a helyi hálózaton','Domainnevek feloldása IP-címre a DNS helyett','A csomagok titkosítása az átvitel megkezdése előtt'],
-    ans:'IP-címhez MAC-címet keres a helyi hálózaton'
+    opts:['IP-cím kiosztása a gépeknek a DHCP helyett','IPv4-címhez MAC-címet keres a helyi hálózaton','Domainnevek feloldása IP-címre a DNS helyett','A csomagok titkosítása az átvitel megkezdése előtt'],
+    ans:'IPv4-címhez MAC-címet keres a helyi hálózaton'
   },
   {
     id:'T51', type:'single', topic:'IP hálózatok', points:2,
@@ -1112,7 +1112,7 @@ const QUESTION_BANK = [
   },
   {
     id:'T54', type:'single', topic:'Mobil távközlő rendszerek', points:2,
-    q:'Mi az IMEI szám a mobilkommunikációban?',
+    q:'Mi az IMEI-szám a mobilkommunikációban?',
     opts:['Az előfizető azonosítója, amelyet a SIM-kártya tárol','A készülék (nem a SIM) egyedi hardverazonosítója','A hálózati szolgáltató országkódja és hálózatkódja','Annak a cellának az azonosítója, ahol a készülék van'],
     ans:'A készülék (nem a SIM) egyedi hardverazonosítója'
   },
@@ -1125,8 +1125,8 @@ const QUESTION_BANK = [
   {
     id:'T56', type:'single', topic:'Műsorszóró rendszerek', points:2,
     q:'Mit jelent a DAB (Digital Audio Broadcasting)?',
-    opts:['Digitális műholdas televíziózás, parabolaantennával vehető','Digitális rádióadás, jobb hangminőséggel és több csatornával','Az analóg AM rádióadás digitális kiegészítő csatornája','A digitális tévéjel visszaszórására szolgáló módszer'],
-    ans:'Digitális rádióadás, jobb hangminőséggel és több csatornával'
+    opts:['Digitális műholdas televíziózás, parabolaantennával vehető','Digitális rádióműsorszórás, egy frekvencián több csatornával','Az analóg AM rádióadás digitális kiegészítő csatornája','A digitális tévéjel visszaszórására szolgáló módszer'],
+    ans:'Digitális rádióműsorszórás, egy frekvencián több csatornával'
   },
   {
     id:'T57', type:'single', topic:'Vezeték nélküli adatátvitel', points:2,
@@ -1232,7 +1232,7 @@ const QUESTION_BANK = [
   },
   {
     id:'M15', type:'multiple', topic:'Nagytávolságú IP hálózatok', points:3,
-    q:'Melyik jellemzők igazak az optikai szálra? (3 helyes)',
+    q:'Mely jellemzők igazak az optikai szálra? (3 helyes)',
     opts:['Elektromágneses interferenciára nem érzékeny','A rézkábelnél kisebb sávszélességet biztosít','Nagyon kis csillapítás nagy távolságon','Fényimpulzusok formájában viszi az adatot'],
     ans:['Elektromágneses interferenciára nem érzékeny','Nagyon kis csillapítás nagy távolságon','Fényimpulzusok formájában viszi az adatot']
   },
@@ -1302,13 +1302,13 @@ const QUESTION_BANK = [
   },
   {
     id:'M18', type:'multiple', topic:'Távközlési ismeretek', points:3,
-    q:'Melyik protokollok biztosítanak titkosított adatátvitelt az interneten? (2 helyes)',
+    q:'Mely protokollok biztosítanak titkosított adatátvitelt az interneten? (2 helyes)',
     opts:['HTTP','HTTPS','FTP','TLS'],
     ans:['HTTPS','TLS']
   },
   {
     id:'M19', type:'multiple', topic:'Műsorszóró rendszerek', points:3,
-    q:'Melyik jellemzők vonatkoznak a DVB szabványcsaládra? (2 helyes)',
+    q:'Mely jellemzők vonatkoznak a DVB szabványcsaládra? (2 helyes)',
     opts:['Kizárólag analóg jelek sugárzására alkalmas, digitálisra nem','Földi (T/T2), műholdas (S/S2) és kábeles (C) változata is van','A DVB-T2 OFDM modulációt és FEC hibajavítást alkalmaz','Csak Magyarországon használt, nemzeti televíziós szabvány'],
     ans:['Földi (T/T2), műholdas (S/S2) és kábeles (C) változata is van','A DVB-T2 OFDM modulációt és FEC hibajavítást alkalmaz']
   },
@@ -1399,8 +1399,8 @@ const QUESTION_BANK = [
   {
     id:'T67', type:'single', topic:'Távközlési ismeretek', points:3,
     q:'A GPS rendszerben minimálisan hány műholdat kell egyszerre "látni" a pontos háromdimenziós helymeghatározáshoz, és miért?',
-    opts:['2 műhold: elegendő a szélességi és a hosszúsági koordinátához','3 műhold: kettő a síkbeli, egy a magassági koordinátához kell','4 műhold: három a térbeli helyhez, egy az órahibához kell','6 műhold: mind a hat pályasíkból legalább egy szükséges hozzá'],
-    ans:'4 műhold: három a térbeli helyhez, egy az órahibához kell'
+    opts:['2 műhold: elegendő a szélességi és a hosszúsági koordinátához','3 műhold: kettő a síkbeli, egy a magassági koordinátához kell','4 műhold: 4 ismeretlen van, 3 koordináta és a vevő órahibája','6 műhold: mind a hat pályasíkból legalább egy szükséges hozzá'],
+    ans:'4 műhold: 4 ismeretlen van, 3 koordináta és a vevő órahibája'
   },
   {
     id:'T68', type:'single', topic:'Távközlési ismeretek', points:3,
@@ -2579,7 +2579,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 II.3
     id:'O26_II3', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
-    formula:'Nem invertáló erősítő: Aᵤ = 1 + Rv / Rf  (Rv: visszacsatoló, Rf: föld felé vezető ellenállás)',
+    formula:'Nem invertáló erősítő: Aᵤ = 1 + R₂ / R₁  (R₂: visszacsatoló, R₁: a föld felé vezető ellenállás)',
     q:'Egy nem-invertáló műveleti erősítő visszacsatoló ellenállása 30 kΩ, a föld felé vezető ellenállása 10 kΩ. Mekkora a feszültségerősítése?',
     opts:[
       '3',
@@ -3416,10 +3416,10 @@ const QUESTION_BANK = [
     opts:[
       'Nagyon kis késleltetéssel (kb. 5 ms) alkalmas valós idejű kommunikációra.',
       'Nagy a terjedési késleltetés (föld → műhold → föld: kb. 250–280 ms).',
-      'A műhold a Föld felszínéről állandóan ugyanabban az irányban látható.',
+      'A lefedett területről a műhold állandóan ugyanabban az irányban látszik.',
       'Alacsony, kb. 1000 km-es magasságban kering, ezért gyors a kapcsolat.'
     ],
-    ans:['Nagy a terjedési késleltetés (föld → műhold → föld: kb. 250–280 ms).','A műhold a Föld felszínéről állandóan ugyanabban az irányban látható.']
+    ans:['Nagy a terjedési késleltetés (föld → műhold → föld: kb. 250–280 ms).','A lefedett területről a műhold állandóan ugyanabban az irányban látszik.']
   },
 ];
 
