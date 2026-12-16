@@ -28,13 +28,11 @@ table.ell td.p{width:60px;text-align:center;white-space:nowrap;}
 .nz-kod{flex:1;min-height:0;overflow:hidden;display:flex;background:#0f172a;color:#e2e8f0;font:13px/1.45 Consolas,'Courier New',monospace;}
 .nz-kod[hidden],.nz-kinezet[hidden],.nz-kep[hidden],#nz-iframe[hidden]{display:none;}
 .nz-kod .megj,.nz-kod .hiba{padding:12px;}
-.nz-forras{margin:0;padding:8px 10px;flex:1;height:100%;overflow:hidden;column-fill:auto;column-gap:18px;column-rule:1px solid #1e293b;}
-.nz-forras .ks{display:flex;break-inside:avoid;}
+/* a forráskód egy hasábban, állandó betűvel; ami nem fér ki, az görgethető (Réka, 2026-12-16) – a hosszú sor a sorszám után tördelődik */
+.nz-forras{margin:0;padding:8px 10px;flex:1;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
+.nz-forras .ks{display:flex;}
 .nz-forras .ln{flex:none;width:2.6em;text-align:right;padding-right:.7em;color:#64748b;user-select:none;}
 .nz-forras .kt{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}
-/* sortörés nélkül (mint a VS Code): az illesztő a betűméretet és az oszlopszámot a leghosszabb sorhoz igazítja */
-.nz-forras.nowrap .kt{white-space:pre;overflow-wrap:normal;}
-.nz-forras.meres .ks{width:max-content;}
 .sz-tag{color:#93c5fd;} .sz-attr{color:#fcd34d;} .sz-ertek{color:#86efac;} .sz-komment{color:#64748b;font-style:italic;}
 .nz-kinezet{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;}
 #nz-iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0;}

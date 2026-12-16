@@ -59,10 +59,11 @@ button,input,select,textarea{font:inherit;}
 .lp ol li{margin:.15rem 0;break-inside:avoid;}
 .lp ol.ket{columns:2;column-gap:2rem;}
 
-/* Kód fül: tördelt sorok, szükség esetén több oszlopban (column-fill:auto) */
+/* Kód fül (Réka, 2026-12-16: „a kódot tedd görgethetővé”): egy hasáb, állandó, olvasható betű; a hosszú sor behúzással
+   tördelődik, ami nem fér ki, az a dobozon belül görgethető (nincs kicsinyítés, nincs több oszlop) */
 .kod{height:100%;margin:0;padding:.8rem 1rem;background:#0b1020;color:#e2e8f0;font-family:Consolas,'Courier New',monospace;line-height:1.45;
-  white-space:pre-wrap;overflow-wrap:anywhere;column-fill:auto;column-gap:1.6rem;column-rule:1px solid #1e293b;overflow:hidden;}
-.kod .ks{display:block;min-height:1.45em;break-inside:avoid;}
+  font-size:max(.95rem,13px);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
+.kod .ks{display:block;min-height:1.45em;}
 .kod .megj{color:#64748b;}
 
 /* Kinézet fül: a mintaoldal kicsinyítve fér be */
@@ -272,7 +273,7 @@ let jelzesek = {};   // alkalom → { allapot, megjegyzes, updatedAt }
 let aktiv = null;    // a kiválasztott alkalom sorszáma (oktatónál 0 = áttekintés)
 let aktivFul = 'lepes';
 
-// Egy elem betűméretét addig csökkenti, amíg a tartalma befér (nincs görgetés). Kód esetén oszlopokat is próbál.
+// Egy elem betűméretét addig csökkenti, amíg a tartalma befér (nincs görgetés). A Kód fülre nem használjuk: az görgethető.
 function illeszt(el, { min = 0.55, max = 1.05, oszlop = 1 } = {}) {
   if (!el || !el.clientHeight) return;
   for (let fs = max; fs >= min - 0.001; fs -= 0.025) {
@@ -367,7 +368,6 @@ async function kodRajz(a) {
     }
     pre.dataset.kesz = '1';
   }
-  if (aktivFul === 'kod') illeszt(pre, { min: 0.5, max: 1, oszlop: 4 });
 }
 
 // A mintaoldal 1100 px szélesen, a tartalom teljes magasságában, a dobozba kicsinyítve.
