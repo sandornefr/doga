@@ -69,8 +69,8 @@ QB.os_t = [
     opts:['A monitor típusát, hogy kezeli-e a telepítő felbontását','A billentyűzet nyelvét és kiosztását','A hardver eléri-e a minimális rendszerkövetelményt','A hálózati kábel hosszát és kategóriáját'],
     ans:'A hardver eléri-e a minimális rendszerkövetelményt' },
   { id:'T-Á3', q:'Mi a különbség az operációs rendszer „upgrade” és „clean install” telepítése között?',
-    opts:['A clean install után a régi programok automatikusan visszaállnak','A clean install gyorsabb, mert kevesebb fájlt másol','Az upgrade megtartja az adatokat, a clean install nem','Az upgrade ingyenes, a clean install licencet igényel'],
-    ans:'Az upgrade megtartja az adatokat, a clean install nem' },
+    opts:['A clean install után a régi programok automatikusan visszaállnak','A clean install gyorsabb, mert kevesebb fájlt másol','Az upgrade megtarthatja az adatokat, a clean install nem','Az upgrade ingyenes, a clean install licencet igényel'],
+    ans:'Az upgrade megtarthatja az adatokat, a clean install nem' },
   { id:'T-Á4', q:'Mi az illesztőprogram (driver) szerepe telepítéskor?',
     opts:['Az internetkapcsolat beállítása és biztosítása','A merevlemezen tárolt fájlok titkosítása','Kapcsolatot teremt a hardvereszköz és az OS között','A telepített programok automatikus frissítése'],
     ans:'Kapcsolatot teremt a hardvereszköz és az OS között' },
@@ -154,7 +154,7 @@ QB.os_b = [
   { id:'B-M4', q:'Mire való a „repülő üzemmód” mobilon?',
     opts:['A GPS bekapcsolására utazás közben','A telefon teljes leállítására','A mobilhálózati adás kikapcsolására','A képernyő fényerejének csökkentésére repülés alatt'],
     ans:'A mobilhálózati adás kikapcsolására' },
-  { id:'B-M5', q:'Hogyan vonható vissza egy alkalmazásnak korábban tartósan megadott engedély (pl.: kamerahozzáférés) mobilon?',
+  { id:'B-M5', q:'Hogyan vonható vissza egy telepített alkalmazásnak korábban megadott kameraengedély az alkalmazás és az adatai törlése nélkül?',
     opts:['A telefon újraindításával','Gyári visszaállítással, az adatok mentése után','Beállítások → Alkalmazások → Engedélyek','Telepítés után már nem vonható vissza'],
     ans:'Beállítások → Alkalmazások → Engedélyek' },
   { id:'B-Á1', q:'Mire való a felhasználói fiókok kezelése az operációs rendszerben?',
@@ -402,7 +402,7 @@ QB.t8ai = [
     opts:['A gép adatokból, példákból tanul','Emberek által előre megírt, rögzített szabályrendszer','Egy hálózati protokoll a gépek közötti tanuláshoz','Adatok titkosítási módszere tanuló kulccsal'],
     ans:'A gép adatokból, példákból tanul' },
   { id:'AI7', q:'Mire képes ma már a mesterséges intelligencia a képfeldolgozás területén?',
-    opts:['Elmosódott fotón az elveszett részletek hiánytalan visszaállítására','Arcok, tárgyak és szövegek felismerésére képeken','Csak vonalkódok olvasására a pénztárban','A képen látható ember gondolatainak kiolvasására'],
+    opts:['Egy fotóról a lezárt doboz tartalmának felismerésére','Arcok, tárgyak és szövegek felismerésére képeken','Csak vonalkódok olvasására a pénztárban','A felvétel percre pontos idejének megállapítására, metaadatok nélkül'],
     ans:'Arcok, tárgyak és szövegek felismerésére képeken' },
   { id:'AI8', q:'Mi az automatizáció az iparban?',
     opts:['A gyári gépek internetre csatlakoztatása','Emberi munkát gépekkel, szoftverrel váltanak ki','A gyártási adatok felhőbe mentése és archiválása évekig','A gyári hálózatok védelme a támadások ellen'],
@@ -411,7 +411,7 @@ QB.t8ai = [
     opts:['Teljes emberi műtétek elvégzésére, orvosi felügyelet nélkül','Diagnózis segítésére, orvosi képek elemzésére','Új gyógyszer első felírására, orvosi döntés nélkül','A teljes betegvizsgálat kiváltására egyetlen kép elemzésével'],
     ans:'Diagnózis segítésére, orvosi képek elemzésére' },
   { id:'AI10', q:'Milyen veszélyeket hordoz a mesterséges intelligencia terjedése?',
-    opts:['Lassítja az internetkapcsolatot mindenki számára, világszerte','Deepfake és álhírek, munkahelyek megszűnése, adatvédelem','Rádiósugárzása károsítja az egészséget','A válaszok előállítása fizikailag károsítja a merevlemezt'],
+    opts:['Lassítja az internetkapcsolatot mindenki számára, világszerte','Deepfake és álhírek, munkahelyek megszűnése, adatvédelem','Rádiósugárzása károsítja az egészséget','A beszélgetéseink adatai a válasz után azonnal, véglegesen törlődnek'],
     ans:'Deepfake és álhírek, munkahelyek megszűnése, adatvédelem' },
 ];
 
@@ -554,7 +554,7 @@ QB.t10 = [
     opts:['Mert a megrendelő így többet fizet a végén','Hogy időben kiderüljenek a hibák és az új igények','Mert a törvény minden projektnél kötelezően előírja','Mert a csapat így gyorsabban programoz'],
     ans:'Hogy időben kiderüljenek a hibák és az új igények' },
   { id:'P10', q:'Mi a különbség a hagyományos (vízesés) és az agilis projektmenedzsment között?',
-    opts:['A vízesés modellben a fázisok párhuzamosan, egyszerre futnak','Vízesés: egymást követő fázisok; agilis: rugalmas','Az agilis módszer lassabb, mert többször kezd újra','A vízesés modell az építőiparé, az agilis a gyáriparé'],
+    opts:['Az agilis módszerben minden sprint kötelezően pontosan két hét','Vízesés: egymást követő fázisok; agilis: rugalmas','Az agilis módszer lassabb, mert többször kezd újra','A vízesés modell az építőiparé, az agilis a gyáriparé'],
     ans:'Vízesés: egymást követő fázisok; agilis: rugalmas' },
 ];
 

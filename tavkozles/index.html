@@ -953,7 +953,7 @@ const QUESTION_BANK = [
   {
     id:'T39', type:'single', topic:'Digitális rendszerek üzemeltetése', points:2,
     q:'Mi a különbség a szimmetrikus és az aszimmetrikus titkosítás között?',
-    opts:['A szimmetrikus titkosításnál minden üzenethez új kulcspárt generálnak','Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs','Az aszimmetrikus titkosítás gyorsabb, ezért nagy adatmennyiséghez ezt használják','A szimmetrikus kulcsot tanúsítványban teszik közzé, az aszimmetrikust titokban tartják'],
+    opts:['Szimmetrikusnál a küldő és a címzett két különböző kulcsot használ ugyanahhoz az üzenethez','Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs','Az aszimmetrikus titkosítás gyorsabb, ezért nagy adatmennyiséghez ezt használják','A szimmetrikus kulcsot tanúsítványban teszik közzé, az aszimmetrikust titokban tartják'],
     ans:'Szimmetrikusnál egy közös kulcs van; aszimmetrikusnál nyilvános és privát kulcs'
   },
   {
@@ -1094,7 +1094,7 @@ const QUESTION_BANK = [
   },
   {
     id:'T51', type:'single', topic:'IP hálózatok', points:2,
-    q:'Melyik OSI rétegeken dolgozik az IP-címek és TCP/UDP-portok alapján szűrő tűzfal?',
+    q:'Mely OSI-rétegeken dolgozik az IP-címek és TCP/UDP-portok alapján szűrő tűzfal?',
     opts:['Az 1. (fizikai) és a 2. (adatkapcsolati) rétegen','A 3. (hálózati) és a 4. (szállítási) rétegen','A 2. (adatkapcsolati) és a 3. (hálózati) rétegen','Az 5. (viszony) és a 6. (megjelenítési) rétegen'],
     ans:'A 3. (hálózati) és a 4. (szállítási) rétegen'
   },
@@ -1238,7 +1238,7 @@ const QUESTION_BANK = [
   },
   {
     id:'M16', type:'multiple', topic:'Digitális rendszerek üzemeltetése', points:3,
-    q:'Melyik állítások igazak a távoli hozzáférésű VPN-re (pl.: otthonról a céges hálózatra csatlakozva)? (2 helyes)',
+    q:'Mely állítások igazak egy IPsec- vagy TLS-alapú, távoli vállalati VPN-re (pl.: otthonról a céges hálózatra)? (2 helyes)',
     opts:['Titkosított alagút nyilvános hálózaton keresztül','Az alagút titkosítása kiszűri a letöltött fájlokból a kártevőket','Lehetővé teszi a biztonságos távoli hozzáférést','Elrejti a felhasználó tevékenységét a VPN-szolgáltató elől is'],
     ans:['Titkosított alagút nyilvános hálózaton keresztül','Lehetővé teszi a biztonságos távoli hozzáférést']
   },
@@ -1417,7 +1417,7 @@ const QUESTION_BANK = [
   {
     id:'T70', type:'single', topic:'Digitális rendszerek üzemeltetése', points:3,
     q:'Mi a különbség az IPsec Transport módja és Tunnel módja között?',
-    opts:['Tunnel módban a csomag nem nő, Transport módban az új fejléc miatt nő','Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)','Transport módban az AH, Tunnel módban az ESP protokoll védi a forgalmat','A Tunnel mód a TCP-, a Transport mód az UDP-forgalmat védi a két végpont között'],
+    opts:['Tunnel módban elvész az eredeti IP-fejléc, így a túloldal nem kapja meg az eredeti címeket','Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)','Transport módban az AH, Tunnel módban az ESP protokoll védi a forgalmat','A Tunnel mód a TCP-, a Transport mód az UDP-forgalmat védi a két végpont között'],
     ans:'Transport: az eredeti fejléc marad; Tunnel: az egész csomag új fejlécet kap (VPN)'
   },
   {
