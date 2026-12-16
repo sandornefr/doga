@@ -874,7 +874,7 @@ const QUESTION_BANK = [
   {
     // 2026-12-12 lektori javítás (ChatGPT-csapat): pontosan 2·fmax-nál egy szinusz minden mintája lehet 0, ezért a feltétel fs > 2·fmax
     id:'T26', type:'single', topic:'Távközlési ismeretek', points:2,
-    q:'Mit jelent a Nyquist-tétel (mintavételi tétel) a jelfeldolgozásban?',
+    q:'Mit mond ki a Nyquist-tétel (mintavételi tétel) egy sávkorlátozott, fmax-nál nagyobb frekvenciát nem tartalmazó jelre?',
     opts:['A jel legnagyobb megengedett csillapítása optikai kábelen, km-enként','Hibátlan visszaállításhoz fs > 2·fmax mintavétel kell','A zaj és a hasznos jel szétválasztásának módszere sávszűrővel','A kvantálási szintek számának meghatározása a bitszámból'],
     ans:'Hibátlan visszaállításhoz fs > 2·fmax mintavétel kell'
   },
@@ -967,6 +967,7 @@ const QUESTION_BANK = [
   {
     id:'I1', type:'image-q', topic:'Elektrotechnika', calc:true, points:3,
     img:'img/soros.svg',
+    imgAlt:'Áramforrás és három ellenállás (R₁, R₂, R₃) egyetlen áramúton, egymás után',
     formula:'R = R₁ + R₂ + R₃',
     q:'Az ábrán látható soros kapcsolásban R₁ = 15 Ω, R₂ = 25 Ω, R₃ = 40 Ω. Mi az eredő ellenállás?',
     opts:['13,3 Ω','40 Ω','80 Ω','1500 Ω'],
@@ -975,6 +976,7 @@ const QUESTION_BANK = [
   {
     id:'I2', type:'image-q', topic:'Elektrotechnika', calc:true, points:3,
     img:'img/parhuzamos.svg',
+    imgAlt:'Áramforrás és három ellenállás (R₁, R₂, R₃) három külön ágban, ugyanarra a két pontra kötve',
     formula:'1/R = 1/R₁ + 1/R₂ + 1/R₃',
     q:'Az ábrán három egyforma 90 Ω-os ellenállás párhuzamosan kapcsolódik. Mekkora az eredő ellenállás?',
     opts:['270 Ω','90 Ω','45 Ω','30 Ω'],
@@ -983,6 +985,7 @@ const QUESTION_BANK = [
   {
     id:'I3', type:'image-q', topic:'IP hálózatok', points:2,
     img:'img/csillag.svg',
+    imgAlt:'Hat számítógép, mindegyik külön kábellel egyetlen középen álló eszközhöz (SW) csatlakozik',
     q:'Milyen hálózati topológiát ábrázol az ábra?',
     opts:['Gyűrű (ring) topológia','Busz topológia','Csillag (star) topológia','Teljes háló (mesh) topológia'],
     ans:'Csillag (star) topológia'
@@ -990,6 +993,7 @@ const QUESTION_BANK = [
   {
     id:'I4', type:'image-q', topic:'IP hálózatok', points:2,
     img:'img/busz.svg',
+    imgAlt:'Négy számítógép rövid leágazással egyetlen közös vezetékre csatlakozik, a vezeték két végén lezáró (T)',
     q:'Az ábrán látható hálózati topológiának mi a legfőbb hátránya?',
     opts:['Nagyon drága megvalósítani','Ha a közös adatvezeték meghibásodik, az egész hálózat leáll','Minden eszköznek saját kábele van a központhoz','Nem alkalmas számítógépes hálózatokhoz'],
     ans:'Ha a közös adatvezeték meghibásodik, az egész hálózat leáll'
@@ -997,6 +1001,7 @@ const QUESTION_BANK = [
   {
     id:'I5', type:'image-q', topic:'Távközlési elektronika', points:3,
     img:'img/fm.svg',
+    imgAlt:'Fent a moduláló jel, alatta a modulált jel: közel állandó magasságú hullám, amely helyenként sűrűbb, helyenként ritkább',
     q:'Az ábrán látható jel melyik modulációs technikát szemlélteti?',
     opts:['AM – amplitúdómoduláció (az amplitúdó változik)','FM – frekvenciamoduláció (a frekvencia változik)','PM – fázismoduláció (a fázis a moduláló jellel arányosan változik)','ASK – amplitúdóbillentyűzés (digitális)'],
     ans:'FM – frekvenciamoduláció (a frekvencia változik)'
@@ -1004,6 +1009,7 @@ const QUESTION_BANK = [
   {
     id:'I6', type:'image-q', topic:'IP hálózatok', points:2,
     img:'img/osi.svg',
+    imgAlt:'Az OSI modell hét rétege egymás alatt, a legalsó az átviteli közeg felé; egy réteg kék kerettel kiemelve',
     q:'Az OSI modell ábrán kékkel kiemelt réteg felelős az IP-cím alapú útvonalválasztásért. Melyik ez a réteg?',
     opts:['2. réteg – Adatkapcsolati','3. réteg – Hálózati','4. réteg – Szállítási','7. réteg – Alkalmazási'],
     ans:'3. réteg – Hálózati'
@@ -1011,6 +1017,7 @@ const QUESTION_BANK = [
   {
     id:'I7', type:'image-q', topic:'Mobil távközlő rendszerek', points:2,
     img:'img/cellak.svg',
+    imgAlt:'Egymáshoz illeszkedő hatszögletű cellák, mindegyikben egy bázisállomás (BS)',
     q:'Az ábra a mobilhálózatok cellás elrendezését mutatja. Miért hatszöggel (hexagonnal) modellezik a cellákat?',
     opts:['Az antennák fizikai formájából adódik','A hatszögek átfedés és hézag nélkül lefedik a területet, és közel kör alakúak','Csak hatszög cellákban lehetséges frekvenciaismétlés','Műholdas kommunikációs követelmény'],
     ans:'A hatszögek átfedés és hézag nélkül lefedik a területet, és közel kör alakúak'
@@ -1018,6 +1025,7 @@ const QUESTION_BANK = [
   {
     id:'I8', type:'image-q', topic:'IP hálózatok', points:2,
     img:'img/ipv4.svg',
+    imgAlt:'A 192.168.10.5 cím négy, pontokkal elválasztott számra bontva',
     q:'Az ábra egy IPv4-cím felépítését mutatja. Melyik állítás igaz?',
     opts:['IPv4-cím 64 bites, 8 oktettből áll','IPv4-cím 32 bites, 4 oktettből áll, minden oktett értéke 0–255','IPv4-cím 128 bites, hexadecimálisan írják','IPv4-cím 32 bites, de csak 3 oktettet használnak'],
     ans:'IPv4-cím 32 bites, 4 oktettből áll, minden oktett értéke 0–255'
@@ -1326,7 +1334,7 @@ const QUESTION_BANK = [
   },
   {
     id:'S22', type:'single', topic:'Távközlési elektronika', calc:true, points:5,
-    formula:'Av = gm · RD   (forrás-erősítő kapcsolás)',
+    formula:'|Av| ≈ gm · RD   (forrás-erősítő kapcsolás)',
     q:'Egy J-FET forrás-erősítő kapcsolásban gm = 4 mS és RD = 1,5 kΩ. Mekkora a feszültségerősítés abszolút értéke?',
     opts:['2','4','6','8'],
     ans:'6'
@@ -1354,7 +1362,7 @@ const QUESTION_BANK = [
   },
   {
     id:'S26', type:'single', topic:'Távközlési elektronika', calc:true, points:4,
-    formula:'Xc = 1 / (2π · f · C)',
+    formula:'|Xc| = 1 / (2π · f · C)',
     q:'Egy 100 nF-os kondenzátor reaktanciája 1 kHz-es frekvencián (közelítve)?',
     opts:['16 Ω','160 Ω','1,6 kΩ','16 kΩ'],
     ans:'1,6 kΩ'
@@ -2571,6 +2579,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 II.3
     id:'O26_II3', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'Nem invertáló erősítő: Aᵤ = 1 + Rv / Rf  (Rv: visszacsatoló, Rf: föld felé vezető ellenállás)',
     q:'Egy nem-invertáló műveleti erősítő visszacsatoló ellenállása 30 kΩ, a föld felé vezető ellenállása 10 kΩ. Mekkora a feszültségerősítése?',
     opts:[
       '3',
@@ -2607,6 +2616,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 II.6
     id:'O26_II6', type:'single', topic:'Távközlési elektronika', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'Oszd 2-vel, a maradékokat alulról felfelé olvasd; ellenőrzés: N = Σ bᵢ · 2ⁱ',
     q:'Mennyi a 150-es decimális szám bináris megfelelője?',
     opts:[
       '10010110',
@@ -2681,6 +2691,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 III.3
     id:'O26_III3', type:'single', topic:'Távközlési ismeretek', points:2, calc:true, source:'OSZTV-2026-TT',
+    formula:'Γ = (Z_L − Z₀) / (Z_L + Z₀);  rövidzárnál Z_L = 0',
     q:'Egy 75 Ω-os hullámimpedanciájú koaxiális kábelt rövidzárral zárunk le. Mekkora a reflexiós tényező (Γ) értéke a lezárásnál?',
     opts:[
       '+1',
@@ -2717,6 +2728,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 III.6
     id:'O26_III6', type:'single', topic:'Távközlési ismeretek', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'BER = hibás bitek száma / összes átvitt bit száma',
     q:'Egy adatátviteli vonalon 100 millió (10⁸) bit átvitele során 10 hibás bitet detektáltunk. Mekkora a mért bithibaarány?',
     opts:[
       '10⁻⁶',
@@ -2815,6 +2827,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 IV.8
     id:'O26_IV8', type:'single', topic:'IP hálózatok', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'Hálózati cím = IP-cím ÉS maszk (bitenként);  blokkméret = 2^(32 − prefixhossz)',
     q:'Melyik a 172.20.15.70/28 IP címhez tartozó hálózati cím?',
     opts:[
       '172.20.15.0',
@@ -2901,6 +2914,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 V.6
     id:'O26_V6', type:'single', topic:'Mobil távközlő rendszerek', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'P_ki = P_be · 10^(−L/10)  (L: csillapítás dB-ben)',
     q:'Egy bázisállomás adóegysége 40 W teljesítményt ad le. A hozzá csatlakozó tápvonal (feeder) csillapítása 3 dB. Mekkora a teljesítmény az antenna bemenetén?',
     opts:[
       '10 W',
@@ -3013,6 +3027,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 VII.6
     id:'O26_VII6', type:'single', topic:'Vezeték nélküli adatátvitel', points:2, calc:true, source:'OSZTV-2026-TT',
+    formula:'P[dBm] = 10 · log₁₀(P / 1 mW)',
     q:'Egy Wi-Fi hozzáférési pont 100 mW teljesítménnyel sugároz. Hány dBm ez a teljesítményszint?',
     opts:[
       '10 dBm',
@@ -3123,6 +3138,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 VIII.6 · szövegpontosítás: „192.168.16.0 - 192.168.31.255” → „192.168.16.0 – 192.168.31.255”
     id:'O26_VIII6', type:'single', topic:'Nagytávolságú IP hálózatok', points:2, calc:true, source:'OSZTV-2026-TT',
+    formula:'Helyettesítő maszk = 255.255.255.255 − alhálózati maszk',
     q:'Melyik helyettesítő maszk (wildcard mask) illeszkedik pontosan a 192.168.16.0 – 192.168.31.255 címtartományra egy hozzáférési listában (ACL)?',
     opts:[
       '0.0.0.255',
@@ -3149,6 +3165,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2026 IX.2 · szövegpontosítás: „99.9%” → „99,9%”
     id:'O26_IX2', type:'single', topic:'Digitális rendszerek üzemeltetése', points:1, calc:true, source:'OSZTV-2026-TT',
+    formula:'Kiesés = (1 − A) · T  (A: rendelkezésre állás, T: az időszak hossza)',
     q:'Egy szolgáltató 99,9%-os rendelkezésre állást garantál egy évre. Ez körülbelül mennyi megengedett kiesési időt jelent összesen egy év alatt?',
     opts:[
       'Kb. 5 perc',
@@ -3610,6 +3627,14 @@ kartya = KandoKezdokartya.rogzito({ kartya: document.querySelector('#screen-intr
 renderIntro();
 kartya.mer();
 
+// A sorba rendezés induló sorrendje sosem a helyes (különben érintetlenül is „jó” lenne)
+function rangsorKever(helyes) {
+  if (helyes.length < 2) return [...helyes];
+  let a;
+  do { a = shuffle(helyes); } while (a.every((x, i) => x === helyes[i]));
+  return a;
+}
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -3657,7 +3682,7 @@ function startQuiz() {
   });
 
   shuffledQuestions.forEach(q => {
-    if (q.type === 'ranking') q._display = shuffle([...q.ans]);
+    if (q.type === 'ranking') q._display = rangsorKever(q.ans);
   });
   answers = shuffledQuestions.map(q => {
     if (q.type === 'multiple') return [];
@@ -3858,7 +3883,7 @@ function renderQuestion() {
     const img = document.createElement('img');
     img.className = 'q-image';
     img.src = q.img;
-    img.alt = 'Ábra a kérdéshez';
+    img.alt = q.imgAlt || 'Ábra a kérdéshez';
     link.appendChild(img);
     let elem = link;
     if (q.kepMegjegyzes) {

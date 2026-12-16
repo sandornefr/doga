@@ -22,14 +22,14 @@ QB.t1 = [
   { id:'E6', q:'Melyik anyag vezeti az elektromos áramot?',
     opts:['Műanyag','Fa','Réz','Üveg'], ans:'Réz' },
   { id:'E7', q:'Mi látható a képen?',
-    opts:['Kondenzátor','Tranzisztor','Ellenállás','Tekercs'], ans:'Ellenállás', image:'images/ellenallas.jpg' },
+    opts:['Kondenzátor','Tranzisztor','Ellenállás','Tekercs'], ans:'Ellenállás', image:'images/ellenallas.jpg', imgAlt:'Áramköri lapon két kis henger színes gyűrűkkel, mindkettőnek két hajlított kivezetése van' },
   { id:'E8', q:'Mit jelent a LED rövidítés?',
     opts:['Logical Electronic Device (logikai elektronikai eszköz)','Low Energy Display (alacsony fogyasztású kijelző)','Light Emitting Diode (fénykibocsátó dióda)','Linear Electrical Driver (lineáris meghajtó)'],
     ans:'Light Emitting Diode (fénykibocsátó dióda)' },
   { id:'E9', q:'Mi látható a képen?',
-    opts:['Voltmérő','Amperemérő','Multiméter','Oszcilloszkóp'], ans:'Multiméter', image:'images/multimeter.jpg' },
+    opts:['Voltmérő','Amperemérő','Multiméter','Oszcilloszkóp'], ans:'Multiméter', image:'images/multimeter.jpg', imgAlt:'Sárga kézi műszer kijelzővel, forgókapcsolóval, piros és fekete mérőzsinórral' },
   { id:'E10', q:'Mi látható a képen?',
-    opts:['Ellenállás','Tranzisztor','LED','Dióda'], ans:'LED', image:'images/led.jpg' },
+    opts:['Ellenállás','Tranzisztor','LED','Dióda'], ans:'LED', image:'images/led.jpg', imgAlt:'Színes, áttetsző, kerek fejű kis alkatrészek, mindegyiknek két hosszú kivezetése van' },
 ];
 
 // ── 2a. OPERÁCIÓS RENDSZEREK – TELEPÍTÉS ────────────────────────────────────
@@ -50,8 +50,8 @@ QB.os_t = [
     ans:'Az OS telepítésének elindítására' },
   { id:'T-M1', q:'Mi szükséges egy új Android telefon első beállításához?',
     opts:['Apple ID','Microsoft fiók','Google fiók','Rendszergazdai jelszó'], ans:'Google fiók' },
-  { id:'T-M2', q:'Hogyan lehet visszaállítani egy elfelejtett PIN kódú Android telefont?',
-    opts:['Csak hivatalos szervizben, a vásárlási bizonylattal','Automatikusan visszaáll, ha többször rosszul írjuk be','Gyári visszaállítással, de minden adat törlődik','Az operációs rendszer frissítésével'],
+  { id:'T-M2', q:'Hogyan lehet visszaállítani egy elfelejtett PIN-kódú Android-telefont?',
+    opts:['Csak hivatalos szervizben, a vásárlási bizonylattal','A SIM-kártya cseréjével, ami feloldja a zárat','Gyári visszaállítással, de minden adat törlődik','Az operációs rendszer frissítésével'],
     ans:'Gyári visszaállítással, de minden adat törlődik' },
   { id:'T-M3', q:'Hogyan lehet iOS-t visszaállítani számítógépen keresztül?',
     opts:['Google Play áruházon keresztül','Windows Update-tel, a frissítések között','iTunes vagy Finder segítségével','Android Studio fejlesztőkörnyezettel'],
@@ -152,8 +152,8 @@ QB.os_b = [
     opts:['Alkalmazásboltban','Feladatkezelőben','Beállítások → Biztonság','Csak szervizben'],
     ans:'Beállítások → Biztonság' },
   { id:'B-M4', q:'Mire való a „repülő üzemmód" mobilon?',
-    opts:['A GPS bekapcsolására utazás közben','A telefon teljes leállítására','Minden vezeték nélküli kapcsolatot kikapcsol','A képernyő fényerejének csökkentésére repülés alatt'],
-    ans:'Minden vezeték nélküli kapcsolatot kikapcsol' },
+    opts:['A GPS bekapcsolására utazás közben','A telefon teljes leállítására','A mobilhálózati adás kikapcsolására','A képernyő fényerejének csökkentésére repülés alatt'],
+    ans:'A mobilhálózati adás kikapcsolására' },
   { id:'B-M5', q:'Hogyan vonható vissza egy alkalmazás engedélye (pl.: kamerahozzáférés) mobilon?',
     opts:['Csak az alkalmazás törlésével és újratelepítésével','Gyári visszaállítással, az adatok mentése után','Beállítások → Alkalmazások → Engedélyek','Telepítés után már nem vonható vissza'],
     ans:'Beállítások → Alkalmazások → Engedélyek' },
@@ -198,7 +198,7 @@ QB.t3k = [
     ans:'Hordozható tárolás és biztonsági mentés' },
   { id:'K8', q:'Mi az UPS (szünetmentes tápegység) feladata?',
     opts:['Az internet sebességének növelése a hálózaton','Áramszünetkor még egy ideig tovább táplálja a gépet','A hűtőventilátorok fordulatszámának szabályozása','A hangszórók erősítése és tápellátása'],
-    ans:'Áramszünetkor még egy ideig tovább táplálja a gépet', image:'images/ups.jpg' },
+    ans:'Áramszünetkor még egy ideig tovább táplálja a gépet', image:'images/ups.jpg', imgAlt:'Asztali szünetmentes tápegység előlapja jelzőfényekkel és bekapcsológombbal' },
   { id:'K9', q:'Mire való a projektor irodai környezetben?',
     opts:['Fájlok nyomtatására nagy méretben','Képek, prezentációk kivetítésére','Az internetkapcsolat megosztására a teremben','Adatok biztonsági mentésére hálózaton'],
     ans:'Képek, prezentációk kivetítésére' },
@@ -220,7 +220,7 @@ QB.t3a = [
     ans:'A programok és a fájlok tartós tárolására' },
   { id:'A-PC4', q:'Mire való a GPU (grafikus kártya)?',
     opts:['A hang feldolgozására és a hangszórók meghajtására','Képek, videók és 3D grafika feldolgozására','Az internetkapcsolat gyorsítására','A fájlok tárolására és tömörítésére'],
-    ans:'Képek, videók és 3D grafika feldolgozására', image:'images/gpu.jpg' },
+    ans:'Képek, videók és 3D grafika feldolgozására', image:'images/gpu.jpg', imgAlt:'Grafikus kártya három ventilátorral, mögötte a doboza' },
   { id:'A-PC5', q:'Melyik központi áramköri egység nélkül nem tudnának a számítógép részei (CPU, RAM, merevlemez) egymással működni?',
     opts:['GPU','Tápegység','Monitor','Alaplap'], ans:'Alaplap' },
   { id:'A-M1', q:'Mi a mobiltelefon akkumulátorának feladata?',
@@ -233,7 +233,7 @@ QB.t3a = [
     opts:['Hang lejátszása és vezeték nélküli töltés','Megjelenítés és érintéses adatbevitel','Fényképezés és videózás az előlapon','Helymeghatározás és navigáció'],
     ans:'Megjelenítés és érintéses adatbevitel' },
   { id:'A-M4', q:'Mire való a mobiltelefon hátsó kamerája?',
-    opts:['Videóhívásokhoz, hogy lássanak minket','Fényképek és videók rögzítésére','Az ujjlenyomat beolvasására feloldáskor','A hangszóró és a mikrofon vezérlésére'],
+    opts:['A telefon hőmérsékletének figyelésére','Fényképek és videók rögzítésére','Az ujjlenyomat beolvasására feloldáskor','A hangszóró és a mikrofon vezérlésére'],
     ans:'Fényképek és videók rögzítésére' },
   { id:'A-M5', q:'Mi a különbség a mobiltelefon belső tárhelye és a RAM között?',
     opts:['Nincs különbség, a kettő ugyanaz a memória','A RAM mindig nagyobb, mint a belső tárhely, ezért gyorsabb','A tárhely tartósan őriz, a RAM csak futás közben','A belső tárhely csak az operációs rendszert tárolja'],
@@ -269,9 +269,9 @@ QB.t4 = [
   { id:'KT4', q:'Hogyan karbantartható egy mobiltelefon akkumulátora a hosszabb élettartam érdekében?',
     opts:['Mindig 100%-ra tölteni és teljesen lemeríteni','Kerülni a teljes lemerítést és a tartós 100%-ot','Naponta kétszer, lehetőleg egész éjszakán át tölteni','Csak eredeti töltővel tölteni, más nem számít'],
     ans:'Kerülni a teljes lemerítést és a tartós 100%-ot' },
-  { id:'KT5', q:'Mire utal, ha egy hálózati eszköz (router, switch) jelzőfénye pirosra vált vagy kialszik?',
-    opts:['Hogy az eszköz teljesen feltöltött, használható','Hogy az eszköz éppen frissítést tölt le','Hiba van: ellenőrizzük a kábeleket, indítsuk újra','Hogy az eszköz energiatakarékos módba váltott éjszakára'],
-    ans:'Hiba van: ellenőrizzük a kábeleket, indítsuk újra' },
+  { id:'KT5', q:'A router internetjelző fénye eddig zölden világított, most pirosra váltott. Mire utal ez?',
+    opts:['Hogy az eszköz teljesen feltöltött, használható','Hogy az eszköz éppen frissítést tölt le','Kapcsolati hibára: a kézikönyv alapján ellenőrizzük','Hogy az eszköz energiatakarékos módba váltott éjszakára'],
+    ans:'Kapcsolati hibára: a kézikönyv alapján ellenőrizzük' },
 ];
 
 // ── 5. INFORMATIKAI HÁLÓZATOK ────────────────────────────────────────────────
@@ -327,7 +327,7 @@ QB.t6 = [
     opts:['Router','Switch','Hub','Access point'], ans:'Router' },
   { id:'V8', q:'Mi a switch feladata a vállalati hálózatban?',
     opts:['A helyi hálózaton a célgéphez juttatja a csomagot','Az internetkapcsolatot osztja el a dolgozók gépei között','Titkosítja a hálózati forgalmat a gépek között','Sugározza a WiFi-jelet a vállalat irodáiban'],
-    ans:'A helyi hálózaton a célgéphez juttatja a csomagot', image:'images/switch.jpg' },
+    ans:'A helyi hálózaton a célgéphez juttatja a csomagot', image:'images/switch.jpg', imgAlt:'Szekrénybe szerelt hálózati eszközök sok csatlakoztatott hálózati kábellel' },
   { id:'V9', q:'Mi a levelezőszerver (e-mail szerver) feladata?',
     opts:['Fogadja, tárolja és továbbítja az e-maileket','A dolgozók fájljait tárolja egy közös mappában','A nyomtatási feladatokat kezeli és ütemezi','Elosztja az internetkapcsolatot a gépek között'],
     ans:'Fogadja, tárolja és továbbítja az e-maileket' },
@@ -342,8 +342,8 @@ QB.t7 = [
     opts:['Kártékony program, amely más fájlokba másolja magát','Egy hálózati támadás, amely leterheli a szervert','Egy titkosítási protokoll a biztonságos átvitelhez','Egy hálózati eszköz hardverhibája, amely adatvesztést okoz'],
     ans:'Kártékony program, amely más fájlokba másolja magát' },
   { id:'HB2', q:'Mik az erős jelszó ismérvei?',
-    opts:['Kis- és nagybetű, szám és speciális karakter vegyesen','Legalább 4 karakter, ami könnyen megjegyezhető és begépelhető','A felhasználó neve és a születési éve együtt','Egy hosszú szótári szó, hogy ne felejtsük el'],
-    ans:'Kis- és nagybetű, szám és speciális karakter vegyesen' },
+    opts:['Hosszú, nehezen kitalálható és más fiókban nem használt','Legalább 4 karakter, ami könnyen megjegyezhető és begépelhető','A felhasználó neve és a születési éve együtt','Egy hosszú szótári szó, hogy ne felejtsük el'],
+    ans:'Hosszú, nehezen kitalálható és más fiókban nem használt' },
   { id:'HB3', q:'Mi a számítógépes trójai faló (trojan) lényege?',
     opts:['Hasznos programnak tűnik, de a háttérben kárt okoz','Önállóan terjed a hálózaton, gazdafájl nélkül','Titkosítja a fájlokat, majd váltságdíjat követel','Letiltja a tűzfalat és a víruskeresőt'],
     ans:'Hasznos programnak tűnik, de a háttérben kárt okoz' },
@@ -387,8 +387,8 @@ QB.t8ai = [
     opts:['Egy különleges, nagy teljesítményű szuperszámítógép-típus','Emberi gondolkodást utánzó feladatokra képes rendszer','Egy vírusvédelmi szoftver, amely magától tanul','Egy internetes böngésző beépített keresője'],
     ans:'Emberi gondolkodást utánzó feladatokra képes rendszer' },
   { id:'AI2', q:'Mi a chatbot?',
-    opts:['Egy vírusprogram, amely tömegesen küld üzeneteket','AI-t használó, automatikusan válaszoló program','Egy felhőszolgáltatás csoportos csevegéshez és fájlküldéshez','Egy VR-szemüveghez készült kezelőeszköz'],
-    ans:'AI-t használó, automatikusan válaszoló program' },
+    opts:['Egy vírusprogram, amely tömegesen küld üzeneteket','Beszélgetésre készült, automatikusan válaszoló program','Egy felhőszolgáltatás csoportos csevegéshez és fájlküldéshez','Egy VR-szemüveghez készült kezelőeszköz'],
+    ans:'Beszélgetésre készült, automatikusan válaszoló program' },
   { id:'AI3', q:'Mi a szerepe az algoritmusoknak a közösségi médiában?',
     opts:['Kiszűrik a vírusokat a feltöltött képekből','A szokásaink alapján személyre szabják a tartalmat','Titkosítják a felhasználók privát üzeneteit','Gyorsítják az internetkapcsolatot a videók lejátszásakor'],
     ans:'A szokásaink alapján személyre szabják a tartalmat' },
@@ -716,7 +716,7 @@ function showCurrentQuestion() {
   // Kép
   const imgWrap = document.getElementById('q-image');
   const imgEl   = document.getElementById('q-img-el');
-  if (q.image) { imgEl.src = q.image; imgWrap.classList.remove('hidden'); }
+  if (q.image) { imgEl.src = q.image; imgEl.alt = q.imgAlt || 'kérdéshez tartozó kép'; imgWrap.classList.remove('hidden'); }
   else          { imgWrap.classList.add('hidden'); }
 
   // Opciók

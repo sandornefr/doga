@@ -1256,7 +1256,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "erosseg": "konkrét kimenet alkalmazása"
   },
   "img": "img/sajat/DI10_01.svg",
-  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0-tól 0; 1-tól 1; 2-tól 0; 3-tól 1; 4-tól 0; 5-tól 1; 6-tól 0; 7-tól 1; 8-tól 0 | D: 0-tól 0; 0.4-tól 1; 2.4-tól 0; 4.6-tól 1. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1, t2 = 3, t3 = 5, t4 = 7.",
+  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0 időegységtől 0; 1 időegységtől 1; 2 időegységtől 0; 3 időegységtől 1; 4 időegységtől 0; 5 időegységtől 1; 6 időegységtől 0; 7 időegységtől 1; 8 időegységtől 0 | D: 0 időegységtől 0; 0,4 időegységtől 1; 2,4 időegységtől 0; 4,6 időegységtől 1. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1, t2 = 3, t3 = 5, t4 = 7.",
   "optImg": [
    "img/sajat/DI10_01_a.svg",
    "img/sajat/DI10_01_b.svg",
@@ -1266,7 +1266,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "optAlt": [
    "Q: 0 időegységtől 0; 2 időegységtől 1; 4 időegységtől 0; 6 időegységtől 1.",
    "Q: 0 időegységtől 0; 1 időegységtől 1; 3 időegységtől 0; 5 időegységtől 1.",
-   "Q: 0 időegységtől 0; 0.4 időegységtől 1; 2.4 időegységtől 0; 4.6 időegységtől 1.",
+   "Q: 0 időegységtől 0; 0,4 időegységtől 1; 2,4 időegységtől 0; 4,6 időegységtől 1.",
    "Q: 0 időegységtől 1; 1 időegységtől 0; 3 időegységtől 1; 5 időegységtől 0."
   ],
   "q": "Egy felfutó élre mintavételező D tároló idődiagramja látható: az órajel felfutó élén a D értéke kerül a Q kimenetre, máskor a Q tart; kezdetben Q = 0. Melyik a helyes Q jelalak?",
@@ -1297,7 +1297,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "erosseg": "konkrét kimenet alkalmazása"
   },
   "img": "img/sajat/DI10_02.svg",
-  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0-tól 0; 1-tól 1; 2-tól 0; 3-tól 1; 4-tól 0; 5-tól 1; 6-tól 0; 7-tól 1; 8-tól 0 | D: 0-tól 0; 0.6-tól 1; 2.6-tól 0; 4.4-tól 1; 5.6-tól 0 | EN: 0-tól 1; 2.5-tól 0; 4.5-tól 1. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1, t2 = 3, t3 = 5, t4 = 7.",
+  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0 időegységtől 0; 1 időegységtől 1; 2 időegységtől 0; 3 időegységtől 1; 4 időegységtől 0; 5 időegységtől 1; 6 időegységtől 0; 7 időegységtől 1; 8 időegységtől 0 | D: 0 időegységtől 0; 0,6 időegységtől 1; 2,6 időegységtől 0; 4,4 időegységtől 1; 5,6 időegységtől 0 | EN: 0 időegységtől 1; 2,5 időegységtől 0; 4,5 időegységtől 1. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1, t2 = 3, t3 = 5, t4 = 7.",
   "optImg": [
    "img/sajat/DI10_02_a.svg",
    "img/sajat/DI10_02_b.svg",
@@ -1307,7 +1307,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "optAlt": [
    "Q: 0 időegységtől 0; 1 időegységtől 1; 3 időegységtől 0; 5 időegységtől 1; 7 időegységtől 0.",
    "Q: 0 időegységtől 0; 2 időegységtől 1; 6 időegységtől 0.",
-   "Q: 0 időegységtől 0; 0.6 időegységtől 1; 2.6 időegységtől 0; 4.4 időegységtől 1; 5.6 időegységtől 0.",
+   "Q: 0 időegységtől 0; 0,6 időegységtől 1; 2,6 időegységtől 0; 4,4 időegységtől 1; 5,6 időegységtől 0.",
    "Q: 0 időegységtől 0; 1 időegységtől 1; 7 időegységtől 0."
   ],
   "q": "Egy engedélyezett, felfutó élre mintavételező D tároló működési szabálya: az órajel felfutó élén, ha EN = 1, a D értéke kerül a Q kimenetre; ha EN = 0, a Q tart. Kezdetben Q = 0. Melyik a helyes Q jelalak?",
@@ -1338,7 +1338,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "erosseg": "konkrét kimenet alkalmazása"
   },
   "img": "img/sajat/DI10_03.svg",
-  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0-tól 0; 1-tól 1; 2-tól 0; 3-tól 1; 4-tól 0; 5-tól 1; 6-tól 0; 7-tól 1; 8-tól 0 | D: 0-tól 1; 1.5-tól 0; 3.5-tól 1; 6.5-tól 0. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 2, t2 = 4, t3 = 6, t4 = 8.",
+  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): CLK: 0 időegységtől 0; 1 időegységtől 1; 2 időegységtől 0; 3 időegységtől 1; 4 időegységtől 0; 5 időegységtől 1; 6 időegységtől 0; 7 időegységtől 1; 8 időegységtől 0 | D: 0 időegységtől 1; 1,5 időegységtől 0; 3,5 időegységtől 1; 6,5 időegységtől 0. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 2, t2 = 4, t3 = 6, t4 = 8.",
   "optImg": [
    "img/sajat/DI10_03_a.svg",
    "img/sajat/DI10_03_b.svg",
@@ -1348,7 +1348,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   "optAlt": [
    "Q: 0 időegységtől 0; 4 időegységtől 1; 8 időegységtől 0.",
    "Q: 0 időegységtől 0; 1 időegységtől 1; 3 időegységtől 0; 5 időegységtől 1; 7 időegységtől 0.",
-   "Q: 0 időegységtől 1; 1.5 időegységtől 0; 3.5 időegységtől 1; 6.5 időegységtől 0.",
+   "Q: 0 időegységtől 1; 1,5 időegységtől 0; 3,5 időegységtől 1; 6,5 időegységtől 0.",
    "Q: 0 időegységtől 1; 4 időegységtől 0; 8 időegységtől 1."
   ],
   "q": "Egy lefutó élre mintavételező D tároló idődiagramja látható: az órajel lefutó élén a D értéke kerül a Q kimenetre, máskor a Q tart; kezdetben Q = 0. Melyik a helyes Q jelalak?",
@@ -1379,7 +1379,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "erosseg": "konkrét kimenet alkalmazása"
   },
   "img": "img/sajat/DI10_04.svg",
-  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): D: 0-tól 0; 0.8-tól 1; 2.2-tól 0; 3.6-tól 1; 5.2-tól 0; 6.8-tól 1 | EN: 0-tól 0; 1.5-tól 1; 3-tól 0; 4.5-tól 1; 6-tól 0. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1.5, t2 = 3, t3 = 4.5, t4 = 6.",
+  "imgAlt": "Idődiagram, az időskála 0–9 időegység (a tengelyen látható): D: 0 időegységtől 0; 0,8 időegységtől 1; 2,2 időegységtől 0; 3,6 időegységtől 1; 5,2 időegységtől 0; 6,8 időegységtől 1 | EN: 0 időegységtől 0; 1,5 időegységtől 1; 3 időegységtől 0; 4,5 időegységtől 1; 6 időegységtől 0. A szaggatott vonalak (t1, t2, …) a vizsgált időpontok: t1 = 1,5, t2 = 3, t3 = 4,5, t4 = 6.",
   "optImg": [
    "img/sajat/DI10_04_a.svg",
    "img/sajat/DI10_04_b.svg",
@@ -1387,10 +1387,10 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "img/sajat/DI10_04_d.svg"
   ],
   "optAlt": [
-   "Q: 0 időegységtől 0; 1.5 időegységtől 1.",
-   "Q: 0 időegységtől 0; 0.8 időegységtől 1; 2.2 időegységtől 0; 3.6 időegységtől 1; 5.2 időegységtől 0; 6.8 időegységtől 1.",
-   "Q: 0 időegységtől 0; 1.5 időegységtől 1; 2.2 időegységtől 0; 4.5 időegységtől 1; 5.2 időegységtől 0.",
-   "Q: 0 időegységtől 1; 1.5 időegységtől 0; 2.2 időegységtől 1; 4.5 időegységtől 0; 5.2 időegységtől 1."
+   "Q: 0 időegységtől 0; 1,5 időegységtől 1.",
+   "Q: 0 időegységtől 0; 0,8 időegységtől 1; 2,2 időegységtől 0; 3,6 időegységtől 1; 5,2 időegységtől 0; 6,8 időegységtől 1.",
+   "Q: 0 időegységtől 0; 1,5 időegységtől 1; 2,2 időegységtől 0; 4,5 időegységtől 1; 5,2 időegységtől 0.",
+   "Q: 0 időegységtől 1; 1,5 időegységtől 0; 2,2 időegységtől 1; 4,5 időegységtől 0; 5,2 időegységtől 1."
   ],
   "q": "Egy szintvezérelt D tároló működési szabálya: amíg EN = 1, a Q követi a D-t; amikor EN = 0, a Q az utolsó értéket tartja. Kezdetben Q = 0. Melyik a helyes Q jelalak?",
   "opts": [

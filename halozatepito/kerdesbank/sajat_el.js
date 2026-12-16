@@ -630,7 +630,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   },
   "img": "img/sajat/EL10_kapcsolo.svg",
   "imgAlt": "NPN tranzisztoros kapcsoló: a +12 V-ról Rₜ a kollektorra, az emitter a földre; a vezérlőbemenetről R_B a bázisra.",
-  "q": "A kapcsolótranzisztor bázisát 5 V-os vezérlőjel hajtja R_B = 4,3 kΩ-on át (U_BE = 0,7 V). A terhelés Rₜ = 120 Ω a 12 V-os tápról, a tranzisztor legkisebb áramerősítési tényezője β = 50 (a telítési feszültséget hanyagold el). Mely állítások biztosan igazak? Jelöld az összes helyeset!",
+  "q": "A kapcsolótranzisztor bázisát 5 V-os vezérlőjel hajtja R_B = 4,3 kΩ-on át (U_BE = 0,7 V). A terhelés Rₜ = 120 Ω a 12 V-os tápról, a tranzisztor legkisebb áramerősítési tényezője β = 50 (a telítési feszültséget hanyagold el, és számolj az egyszerű kapcsolómodellel: I_C = β · I_B, de legfeljebb 12 V / Rₜ). Mely állítások biztosan igazak? Jelöld az összes helyeset!",
   "opts": [
    "A bázisáram kb. 1 mA.",
    "A garantált telítéshez (β = 50 mellett) legalább 2 mA bázisáram kellene.",
@@ -661,7 +661,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
   },
   "img": "img/sajat/EL10_kapcsolo.svg",
   "imgAlt": "NPN tranzisztoros kapcsoló: a +12 V-ról Rₜ a kollektorra, az emitter a földre; a vezérlőbemenetről R_B a bázisra.",
-  "q": "A kapcsolótranzisztor bázisát 5 V-os vezérlőjel hajtja R_B = 1 kΩ-on át (U_BE = 0,7 V). A terhelés Rₜ = 120 Ω a 12 V-os tápról, a tranzisztor legkisebb áramerősítési tényezője β = 50 (a telítési feszültséget hanyagold el). Mely állítások igazak? Jelöld az összes helyeset!",
+  "q": "A kapcsolótranzisztor bázisát 5 V-os vezérlőjel hajtja R_B = 1 kΩ-on át (U_BE = 0,7 V). A terhelés Rₜ = 120 Ω a 12 V-os tápról, a tranzisztor legkisebb áramerősítési tényezője β = 50 (a telítési feszültséget hanyagold el, és számolj az egyszerű kapcsolómodellel: I_C = β · I_B, de legfeljebb 12 V / Rₜ). Mely állítások igazak? Jelöld az összes helyeset!",
   "opts": [
    "A tranzisztor telítésben van.",
    "A kollektoráramot a terhelés korlátozza, kb. 100 mA.",

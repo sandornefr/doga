@@ -506,7 +506,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    "Árammérő és feszültségmérő is sorosan a vezetékben.",
    "Árammérő és feszültségmérő is a fogyasztóval párhuzamosan."
   ],
-  "q": "Egy 12 V-os tápról működő fogyasztó (Rₜ) áramát és feszültségét egyszerre kell megmérned. Melyik rajzon helyes mindkét műszer bekötése?",
+  "q": "Egy 12 V-os tápról működő fogyasztó (Rₜ) áramát és feszültségét egyszerre kell megmérned. Melyik rajzon helyes mindkét műszer bekötése (a feszültségmérő áramfelvétele elhanyagolható)?",
   "opts": [
    "1. kapcsolás",
    "2. kapcsolás",
