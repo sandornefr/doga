@@ -1464,9 +1464,9 @@ const QUESTION_BANK = [
 
   // ── I. Elektrotechnika ───────────────────────────────────────────────────
   {
-    // OSZTV 2025 I.1 · az ábra a hivatalos rajzzal azonos kapcsolás (R₃–R₁–R₄–R₂ létra), újrarajzolva
+    // OSZTV 2025 I.1 · az ábra a hivatalos feladatlap eredeti képe (R₃–R₁–R₄–R₂ létra)
     id:'O25_I1', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
-    img:'img/negypolus_letra.svg',
+    img:'img/osztv2025_I1.png',
     formula:'Feszültségosztó: U_ki = U_be · R_alsó / (R_felső + R_alsó); az első osztót terheli a mögötte lévő ág',
     q:'Mekkora feszültség esik terheletlen esetben a négypólus kimenetén (u2), ha a bemenetre u1=27 V feszültséget adunk? R1=150 Ω, R2=100 Ω, R3=R4=200 Ω',
     opts:[
@@ -1481,7 +1481,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 I.2 · pontosan −6 dB-hez 100,48 Ω kellene; a 100 Ω a feszültség felezése
     // [SZ] kérdés „feszültség (Uki) 6 dB-lel” → „feszültség (Uki) kb. 6 dB-lel”
     id:'O25_I2', type:'image-q', topic:'Elektrotechnika', points:4, calc:true, source:'OSZTV-2025-TT',
-    img:'img/negypolus_terheles.svg',
+    img:'img/osztv2025_I2.png',
     formula:'−6 dB ⇒ U₂ / U₁ = 10^(−6/20) ≈ 0,5; a kimenet belső ellenállása (Thévenin): R_b = R₁ · R₂ / (R₁ + R₂)',
     q:'Mekkora terhelőellenállást kell a kimenetre kapcsolni, hogy a feszültség (Uki) kb. 6 dB-lel csökkenjen az üresjáráshoz képest? R1=R2=200 Ω',
     opts:[
@@ -1682,7 +1682,7 @@ const QUESTION_BANK = [
     // OSZTV 2025 II.8 · kulcs: C + Ā·B̄ + A·B (a hivatalos tábla alapján ellenőrizve)
     // adat: opciók: a PDF matematikai betűi olvasható jelöléssel (felülvonás = tagadás), a kirajzolt oldalképről ellenőrizve
     id:'O25_II8', type:'image-q', topic:'Távközlési elektronika', points:2, source:'OSZTV-2025-TT',
-    img:'img/karnaugh_3var.svg',
+    img:'img/osztv2025_II8.png',
     q:'Adott egy három változós logikai függvény Veitch-Karnaugh táblája. Válassza ki a függvény legegyszerűbb diszjunktív alakját!',
     opts:[
       'C̄·Ā + A·B + C',
@@ -2067,7 +2067,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2025 VI.4
     id:'O25_VI4', type:'image-q', topic:'Műsorszóró rendszerek', points:2, source:'OSZTV-2025-TT',
-    img:'img/jpeg_zigzag.svg',
+    img:'img/osztv2025_VI4.jpg',
     q:'Miért alkalmazzák a Zig-Zag mintát a JPEG tömörítés során?',
     opts:[
       'Mert a képkocka spektruma a bal felső sarokból sugárirányba csökken.',
@@ -2133,7 +2133,7 @@ const QUESTION_BANK = [
   {
     // OSZTV 2025 VII.5
     id:'O25_VII5', type:'image-q', topic:'Vezeték nélküli adatátvitel', points:2, source:'OSZTV-2025-TT',
-    img:'img/qam16_const.svg',
+    img:'img/osztv2025_VII5.jpg',
     q:'Melyik modulációs eljárás konstellációs ábrája látható az ábrán?',
     opts:[
       'BPSK',

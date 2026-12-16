@@ -74,7 +74,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/I3.svg",
+  "img": "img/osztv2025/I3.png",
   "imgAlt": "Kapcsolási rajz: a felső kapocstól R₁ vezet egy csomópontba; onnan R₂ és R₃ párhuzamosan az alsó, közös pontra fut.",
   "q": "Határozza meg az alábbi kétpólus Norton és Thévenin helyettesítőképének paramétereit! R1 = 2 kΩ, R2 = 9 kΩ, R3 = 1 kΩ",
   "opts": [
@@ -103,7 +103,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/I4.svg",
+  "img": "img/osztv2025/I4.png",
   "imgAlt": "Kapcsolási rajz: R, utána 2R a felső ágban, jobb oldalt R/3; két átlós vezeték köti össze az R utáni csomópontot a jobb alsó, az alsó vezeték csomópontját a jobb felső ponttal.",
   "q": "R értékének hányszorosa az alábbi kétpólus helyettesítő ellenállása?",
   "opts": [
@@ -157,7 +157,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/I6.svg",
+  "img": "img/osztv2025/I6.png",
   "imgAlt": "Kapcsolási rajz: U₁ = +12 V pont, R₁ = 10 kΩ, a keresett U pont, R₂ = 5 kΩ, U₂ = −6 V pont, sorban.",
   "q": "Határozza meg az U pont potenciálját!",
   "opts": [
@@ -476,7 +476,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/III3.svg",
+  "img": "img/osztv2025/III3.jpg",
   "imgAlt": "Műveleti erősítős kapcsolás: a kimenetről soros C–R ág fut a + bemenetre, onnan párhuzamos R–C ág a földre; a − bemenetet 2R′–R′ osztó köti a kimenethez és a földhöz.",
   "q": "Milyen áramkör látható az alábbi ábrán?",
   "opts": [
@@ -527,7 +527,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "témakeret; a konkrét részlet kötelezősége gyenge"
   },
-  "img": "img/osztv2025/III5.svg",
+  "img": "img/osztv2025/III5.png",
   "imgAlt": "Tranzisztoros erősítő: R₁–R₂ bázisosztó, Rc kollektorellenállás, Re emitterellenállás Ce kondenzátorral párhuzamosan, C₁ bemeneti és C₂ kimeneti csatolókondenzátor.",
   "q": "Adott az alábbi erősítő alapkapcsolás. Válassza ki az alábbi lehetőségek közül, a terheletlen feszültségerősítést meghatározó formulát! (A × jel a párhuzamos eredő, vagyis a replusz művelete.)",
   "opts": [
@@ -555,7 +555,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/III6.svg",
+  "img": "img/osztv2025/III6.png",
   "imgAlt": "Térvezérlésű tranzisztoros erősítő: Rg a gate és a föld között, Rd a drain és a tápfeszültség között, Rs a source és a föld között Cs kondenzátorral párhuzamosan, C₁ és C₂ csatolókondenzátor.",
   "q": "Mekkora az alábbi erősítő alapkapcsolásban az RG ellenállás értéke? ID0 = 1mA, UGS0 = -2V, Ut = 20V, UDS0 = 8V",
   "opts": [
@@ -584,7 +584,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/III7.svg",
+  "img": "img/osztv2025/III7.png",
   "imgAlt": "Négy diódás híd (D₁–D₄): U₂ váltakozó feszültség a híd felső és alsó csúcsára kapcsolva; a jobb csúcs a pozitív kimenet, a bal csúcs a föld. A kimeneten Cp kondenzátor és Rt terhelés párhuzamosan, Iki terhelőáram, Uki kimeneti feszültség.",
   "q": "Válassza ki az igaz állításokat!",
   "opts": [
@@ -662,7 +662,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/IV2.svg",
+  "img": "img/osztv2025/IV2.png",
   "imgAlt": "Időfüggvény: szaggatott vonallal az elvárt, ugrásszerű élű négyszögjel; folytonos vonallal a valóságos kimenet, amelynek fel- és lefutó élei ferdék.",
   "q": "A műveleti erősítő mely paraméterét demonstrálja az alábbi ábra?",
   "opts": [
@@ -736,7 +736,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/IV5.svg",
+  "img": "img/osztv2025/IV5.png",
   "imgAlt": "Kapcsolási rajz: ug generátor Rg belső ellenállással; a ube pontról C₁ csatolókondenzátor a + bemenetre, onnan R₃ a földre; a − bemenet R₁-en át a földre, R₂-n át a kimenetre kapcsolódik; a kimeneten C₂ és Rt terhelés, uki.",
   "q": "Határozza meg az uki/ug hányados értékét sávközépi frekvencián! Adatok: R1=30 kΩ; R2=150 kΩ; R3=25 kΩ; Rg = 5 kΩ",
   "opts": [
@@ -762,7 +762,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/IV6.svg",
+  "img": "img/osztv2025/IV6.png",
   "imgAlt": "Műveleti erősítős kapcsolás: ube R₁-en át a + bemenetre; R₂ a kimenetről ugyanerre a + bemenetre; a − bemenet a földön; ud a + bemenet és a föld közti feszültség.",
   "q": "Milyen áramkör látható az ábrán?",
   "opts": [
@@ -788,7 +788,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/IV7.svg",
+  "img": "img/osztv2025/IV7.jpg",
   "imgAlt": "Műveleti erősítős kapcsolás: U₁, U₂, U₃ … bemenetek R₁, R₂, R₃ … ellenálláson át egy közös pontra, a − bemenetre futnak; R a kimenetről a − bemenetre; a + bemenet a földön.",
   "q": "Milyen áramkör látható az ábrán?",
   "opts": [
@@ -814,7 +814,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/IV8.svg",
+  "img": "img/osztv2025/IV8.png",
   "imgAlt": "Műveleti erősítős kapcsolás: ube közvetlenül a + bemenetre; a kimenet közvetlenül a − bemenetre van visszakötve.",
   "q": "Adja meg az alábbi kapcsolás feszültségerősítését (több választ is bejelölhet)!",
   "opts": [
@@ -1000,7 +1000,7 @@ window.HalozatepitoBank = (window.HalozatepitoBank || []).concat(
    ],
    "erosseg": "konkrét kimenet alkalmazása"
   },
-  "img": "img/osztv2025/V7.svg",
+  "img": "img/osztv2025/V7.png",
   "imgAlt": "Logikai kapcsolás négy NAND-kapuval: 1. kapu: A és C; 2. kapu: /B és A; a 3. kapu bemenetei az 1. és 2. kapu kimenetei; a 4. kapu bemenetei a 3. kapu kimenete és /C; a 4. kapu kimenete f.",
   "q": "Válassza ki, hogy az alábbi kombinációs hálózatot mely algebrai alakok írják le! (A logikai változó előtti „/” szimbólum a negált változót jelenti.)",
   "opts": [
