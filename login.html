@@ -369,6 +369,8 @@
                         <option value="A">A</option>
                         <option value="B">B</option>
                         <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
                         <option value="T">T</option>
                         <option value="F">F</option>
                         <option value="K">K</option>
@@ -566,7 +568,7 @@
         } else if (osztaly === 'T') {
             csoportGroup.style.display = 'block';
             csoportSel.innerHTML = `<option value="teszt" selected>teszt</option>`;
-        } else if (['A', 'B', 'C'].includes(osztaly)) {
+        } else if (['A', 'B', 'C', 'D', 'E'].includes(osztaly)) {
             csoportGroup.style.display = 'block';
             csoportSel.innerHTML = `
                 <option value="">– válassz –</option>
