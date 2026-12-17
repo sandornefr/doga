@@ -984,12 +984,18 @@ app.MapPost("/api/auth/update-own-class", (HttpContext ctx, UpdateOwnClassReques
     var (valid, tokenIdentity, tokenRole) = InspectAuthContext(ctx);
     if (!valid) return Results.Unauthorized();
     if (!IsSelfOrPrivileged(tokenIdentity, tokenRole, email)) return NincsJog();
+    // A tanuló csak a tanévváltás utáni kötelező megerősítésnél (needsClassConfirm) írhatja át a saját osztályát/csoportját –
+    // máskor így más csoport számonkérését is megkaphatná (E312 QA). Utána a módosítás az adminé.
+    var sajatAdat = db.GetUserByEmail(email);
+    if (sajatAdat == null) return Results.NotFound(new { error = "Felhasználó nem található" });
+    if (!IsPrivilegedRole(tokenRole) && !sajatAdat.NeedsClassConfirm)
+        return Results.Json(new { error = "Az osztályodat és a csoportodat már megerősítetted. Ha mégis változott, szólj a tanárodnak." }, statusCode: 403);
 
     if (string.IsNullOrWhiteSpace(req.Osztaly) || string.IsNullOrWhiteSpace(req.Csoport))
         return Results.BadRequest(new { error = "Az osztály és a csoport megadása kötelező!" });
 
     var szakma = string.IsNullOrWhiteSpace(req.Szakma) ? null : req.Szakma.Trim();
-    var sajatEvfolyam = db.GetUserByEmail(email)?.Evfolyam;
+    var sajatEvfolyam = sajatAdat.Evfolyam;
     if (szakma != null && !Database.SzakmakEvfolyamra(sajatEvfolyam).Contains(szakma))
         return Results.BadRequest(new { error = "Ezen az évfolyamon ez a szakma nem választható!" });
     if (szakma == null && Database.SzakmaKotelezoMegerositesnel(sajatEvfolyam))

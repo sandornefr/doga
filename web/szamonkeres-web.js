@@ -18,8 +18,16 @@ const S = { aktiv: ID != null, id: ID, sz: null, taskId: '', feladatId: '', ment
   tanulo: false, beadva: false, bekuldes: false, mentoTimer: null, utolsoMentes: '', vege: 0 };
 
 function user() { try { return JSON.parse(sessionStorage.getItem('kandoUser') || '{}'); } catch { return {}; } }
+// Teszt Elek (portálos tanulói mód) tokenje üres: a tanár elmentett belépését használja (mint a szamonkeres-diak.html getToken()-je).
+function token() {
+  const u = user();
+  if (u.token) return u.token;
+  if (u._tesztMod) { try { return JSON.parse(localStorage.getItem('kandoTeacherBackup') || '{}').token || ''; } catch { return ''; } }
+  return '';
+}
 function af(url, opts = {}) {
-  return fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (user().token || ''), ...(opts.headers || {}) } });
+  const t = token();
+  return fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', ...(t ? { 'Authorization': 'Bearer ' + t } : {}), ...(opts.headers || {}) } });
 }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function vissza() { location.replace('../portal.html'); }   // nem a szamonkeres-diak.html-re: az ide irányítana vissza
@@ -57,7 +65,7 @@ async function szamonkeresBetolt(u) {
   const res = await af(`${API}/api/szamonkeres/aktiv?${p}`);
   const lista = res.ok ? await res.json() : [];
   let sz = lista.find(x => x.id === ID) || null;
-  if (!sz && u.szerep === 'oktato') {       // oktatói előnézet: a saját számonkérése
+  if (!sz && (u.szerep === 'oktato' || u._tesztMod)) {   // oktatói előnézet (Teszt Elek is): a saját számonkérése
     const r2 = await af(`${API}/api/szamonkeres/${ID}`);
     if (r2.ok) sz = (await r2.json()).szamonkeres || null;
   }

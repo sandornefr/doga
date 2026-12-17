@@ -182,23 +182,36 @@ public partial class Database
     // Az oktató órarendjében (az adott tanév bármelyik félévében) szereplő csoportok tanulói (kisbetűs email).
     // Csoport nélküli órarend-sor (pl. 11. évfolyamtól) az egész osztályt jelenti.
     // (Teszt Elek nincs benne: a közös tesztfiók a listákat ne zsúfolja.)
+    // Az évfolyam/osztály az OsztalyBontas szerint egyezik (régi "10.A" alak, szóköz), mint a számonkérés csoportkulcsánál –
+    // így az oktató mindenkit lát, akit a kiadott csoportkulcs elér (E312 QA).
     public HashSet<string> OktatoTanuloi(string oktato, string tanev)
     {
+        static string? Szoveg(Microsoft.Data.Sqlite.SqliteDataReader r, int i) => r.IsDBNull(i) ? null : Convert.ToString(r.GetValue(i));
         using var conn = Open();
-        using var cmd = conn.CreateCommand();
-        cmd.CommandText = @"
-            SELECT LOWER(u.email) FROM users u
-            WHERE u.szerep = 'tanulo' AND EXISTS (
-                SELECT 1 FROM orarend o
-                WHERE o.oktato = $o AND o.tanev = $t
-                  AND o.evfolyam = COALESCE(u.evfolyam, '')
-                  AND UPPER(o.osztaly) = UPPER(COALESCE(u.osztaly, ''))
-                  AND (COALESCE(o.csoport, '') = '' OR LOWER(o.csoport) = LOWER(COALESCE(u.csoport, ''))))";
-        cmd.Parameters.AddWithValue("$o", oktato.Trim().ToLowerInvariant());
-        cmd.Parameters.AddWithValue("$t", tanev);
+        var orak = new List<(string Ev, string Betu, string Csoport)>();
+        using (var oc = conn.CreateCommand())
+        {
+            oc.CommandText = "SELECT evfolyam, osztaly, csoport FROM orarend WHERE oktato = $o AND tanev = $t";
+            oc.Parameters.AddWithValue("$o", oktato.Trim().ToLowerInvariant());
+            oc.Parameters.AddWithValue("$t", tanev);
+            using var orr = oc.ExecuteReader();
+            while (orr.Read())
+            {
+                var (ev, betu, _) = OsztalyBontas(Szoveg(orr, 0), Szoveg(orr, 1));
+                orak.Add((ev ?? "", (betu ?? "").ToUpperInvariant(), (Szoveg(orr, 2) ?? "").Trim().ToLowerInvariant()));
+            }
+        }
         var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (orak.Count == 0) return set;
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT LOWER(email), evfolyam, osztaly, csoport FROM users WHERE szerep = 'tanulo'";
         using var r = cmd.ExecuteReader();
-        while (r.Read()) set.Add(r.GetString(0));
+        while (r.Read())
+        {
+            var (ev, betu, _) = OsztalyBontas(Szoveg(r, 1), Szoveg(r, 2));
+            var e = ev ?? ""; var b = (betu ?? "").ToUpperInvariant(); var cs = (Szoveg(r, 3) ?? "").Trim().ToLowerInvariant();
+            if (orak.Any(o => o.Ev == e && o.Betu == b && (o.Csoport == "" || o.Csoport == cs))) set.Add(r.GetString(0));
+        }
         return set;
     }
 

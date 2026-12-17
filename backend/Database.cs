@@ -594,6 +594,18 @@ public partial class Database
     // Ráhagyás a számonkérés időkerete után (perc): eddig még látszik a felugró ablakban.
     public const int SzamonkeresRahagyasPerc = 10;
 
+    // Évfolyam + osztálybetű egy tanuló (vagy órarend-sor) adataiból. A régi, teljes alakú osztályt (pl.: "10.A", "10. A")
+    // is szétbontja; ha az évfolyam meg van adva, az számít. A számonkérés-célzás és az oktató tanulólistája
+    // (OktatoTanuloi) ugyanezt használja, hogy az oktató pontosan azokat lássa, akiket a csoportkulcs elér.
+    public static (string? Ev, string? Betu, string? TeljesEv) OsztalyBontas(string? evfolyam, string? osztaly)
+    {
+        var teljes = System.Text.RegularExpressions.Regex.Match(osztaly?.Trim() ?? "", @"^([0-9]+)\.?\s*([A-Za-z]+)$");
+        var teljesEv = teljes.Success ? teljes.Groups[1].Value : null;
+        var ev = string.IsNullOrWhiteSpace(evfolyam) ? teljesEv : evfolyam.Trim();
+        var betu = teljes.Success ? teljes.Groups[2].Value : osztaly?.Trim();
+        return (ev, betu, teljesEv);
+    }
+
     public List<SzamonkeresItem> GetAktivSzamonkeresForStudent(string email, string? evfolyam, string? osztaly, string? csoport, bool csakFuto = false)
     {
         using var conn = Open();
@@ -605,10 +617,7 @@ public partial class Database
         var all = ReadSzamonkeresItems(cmd);
         // A tanuló saját kulcsa ugyanúgy, ahogy a kiadó oldal (szamonkeres.html) képzi. Az évfolyam is a kulcs része
         // (pl.: "9.A/1"), mert a 9. és a 10. évfolyamon ugyanaz az osztálybetű és csoport is előfordul (a DTSZR N-11 javítása).
-        var teljes = System.Text.RegularExpressions.Regex.Match(osztaly?.Trim() ?? "", @"^([0-9]+)\.?\s*([A-Za-z]+)$");
-        var teljesEvfolyam = teljes.Success ? teljes.Groups[1].Value : null;
-        var ev = string.IsNullOrWhiteSpace(evfolyam) ? teljesEvfolyam : evfolyam.Trim();
-        var betu = teljes.Success ? teljes.Groups[2].Value : osztaly?.Trim();
+        var (ev, betu, teljesEvfolyam) = OsztalyBontas(evfolyam, osztaly);
         var kod = ev is "9" or "10"
             ? string.IsNullOrEmpty(betu) ? ev : $"{ev}.{betu.ToUpperInvariant()}"
             : null;
