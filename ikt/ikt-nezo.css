@@ -29,7 +29,7 @@ table.ell td.p{width:60px;text-align:center;white-space:nowrap;}
 .nz-kod[hidden],.nz-kinezet[hidden],.nz-kep[hidden],#nz-iframe[hidden]{display:none;}
 .nz-kod .megj,.nz-kod .hiba{padding:12px;}
 /* a forráskód egy hasábban, állandó betűvel; ami nem fér ki, az görgethető (Réka, 2026-12-16) – a hosszú sor a sorszám után tördelődik */
-.nz-forras{margin:0;padding:8px 10px;flex:1;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
+.nz-forras{margin:0;padding:8px 10px;flex:1;height:100%;overflow-x:hidden;overflow-y:auto;}
 .nz-forras .ks{display:flex;}
 .nz-forras .ln{flex:none;width:2.6em;text-align:right;padding-right:.7em;color:#64748b;user-select:none;}
 .nz-forras .kt{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}
@@ -78,3 +78,16 @@ table.ell td.p{width:60px;text-align:center;white-space:nowrap;}
 .vegleges-cimke{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(34,197,94,.18);color:#15803d;font-size:.8rem;font-weight:700;}
 body .vegleges-cimke{color:#86efac;}
 .nz-pont table.ell th:last-child{width:76px;}   /* a végleges pont mezője */
+/* Telefonon (D12-84): a fájlok, a kód/kinézet és a pontozás egymás alatt; a néző teste görgethető, a kód doboza belül is. */
+@media (max-width:760px){
+  .nz-fej{flex-wrap:wrap;gap:6px 10px;}
+  .nz-cim{order:-2;flex:1 1 calc(100% - 50px);}
+  .nz-x{order:-1;}
+  .nz-test{display:block;overflow-y:auto;}
+  .nz-fajlok{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid #e2e8f0;}
+  .nz-fajlok button{display:inline-block;width:auto;max-width:100%;}
+  .nz-kozep{height:65vh;}
+  .nz-pont{border-left:0;border-top:1px solid #e2e8f0;overflow:visible;}
+  .nzj-panel{overflow:visible;}
+  .nzj-panel .vj-szerk textarea{min-height:10em;}
+}

@@ -503,9 +503,15 @@ function nzIllesztKod(el) {
   el.classList.remove('nowrap', 'meres'); el.style.columnCount = ''; el.style.fontSize = '';
 }
 function nzIllesztes() {
-  if (!nz || innerWidth < 760) return;
-  nzIllesztElem(document.getElementById('nz-fajlok'), { min: 0.6 });
+  if (!nz) return;
   nzIllesztKod(document.querySelector('#nz-kod .nz-forras'));
+  if (innerWidth < 760) {
+    // Telefonon (D12-84) a részek egymás alatt, a néző görgethető (ikt-nezo.css): nincs betűkicsinyítés, csak a Kinézet méreteződik.
+    document.querySelectorAll('#nz-fajlok, #nz-pont .nzj-panel').forEach(e => { e.style.fontSize = ''; });
+    nzKinezetMeretez();
+    return;
+  }
+  nzIllesztElem(document.getElementById('nz-fajlok'), { min: 0.6 });
   nzIllesztElem(document.querySelector('#nz-pont .nzj-panel:not([hidden])'), { min: 0.55 });
   nzKinezetMeretez();
 }
