@@ -2635,6 +2635,7 @@
             const authHeader = effectiveToken ? { 'Authorization': 'Bearer ' + effectiveToken } : {};
             const TO = 30000;
             const szamParams = new URLSearchParams({ email: u.email || '' });
+            if (u.evfolyam) szamParams.append('evfolyam', u.evfolyam);
             if (u.osztaly) szamParams.append('osztaly', u.osztaly);
             if (u.csoport) szamParams.append('csoport', u.csoport);
             const [res, rankRes, sessRes, szamEredRes, szamAktivRes] = await Promise.all([
@@ -3437,6 +3438,7 @@
         try {
             // futo=1: csak a most zajló (elindított, időn belüli) számonkérés ugorjon fel
             const params = new URLSearchParams({ email: user.email || '', futo: '1' });
+            if (user.evfolyam) params.append('evfolyam', user.evfolyam);
             if (user.osztaly) params.append('osztaly', user.osztaly);
             if (user.csoport) params.append('csoport', user.csoport);
             const res = await fetch(`${API_BASE}/api/szamonkeres/aktiv?${params}`, { headers: authHdr });

@@ -610,6 +610,7 @@ async function loadTanuloProfile(u, page) {
         if (u.csoport)  statsParams.set('csoport',  u.csoport);
 
         const szamParams2 = new URLSearchParams({ email: u.email || '' });
+        if (u.evfolyam) szamParams2.append('evfolyam', u.evfolyam);
         if (u.osztaly) szamParams2.append('osztaly', u.osztaly);
         if (u.csoport) szamParams2.append('csoport', u.csoport);
 

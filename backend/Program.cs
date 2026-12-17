@@ -1674,11 +1674,13 @@ app.MapGet("/api/szamonkeres/aktiv", (HttpContext ctx, Database db) =>
     if (string.IsNullOrEmpty(email) && !IsPrivilegedRole(tokenRole))
         return Results.Unauthorized();
 
+    string? evfolyam;
     string? osztaly;
     string? csoport;
 
     if (IsPrivilegedRole(tokenRole))
     {
+        evfolyam = ctx.Request.Query["evfolyam"].FirstOrDefault();
         osztaly = ctx.Request.Query["osztaly"].FirstOrDefault();
         csoport = ctx.Request.Query["csoport"].FirstOrDefault();
     }
@@ -1686,13 +1688,14 @@ app.MapGet("/api/szamonkeres/aktiv", (HttpContext ctx, Database db) =>
     {
         var user = db.GetUserByEmail(email);
         if (user == null) return NincsJog();
+        evfolyam = user.Evfolyam;
         osztaly = user.Osztaly;
         csoport = user.Csoport;
     }
 
     // futo=1: csak az elindított, még időkereten belüli számonkérések (portál felugró ablaka)
     var csakFuto = ctx.Request.Query["futo"].FirstOrDefault() == "1";
-    return Results.Ok(db.GetAktivSzamonkeresForStudent(email, osztaly, csoport, csakFuto));
+    return Results.Ok(db.GetAktivSzamonkeresForStudent(email, evfolyam, osztaly, csoport, csakFuto));
 });
 
 // Tanuló beadása
@@ -1719,7 +1722,7 @@ app.MapPost("/api/szamonkeres/{id:int}/beadas", (int id, HttpContext ctx, Beadas
     var sz = db.GetSzamonkeres(id);
     if (sz == null || sz.Statusz != "aktiv") return Results.BadRequest(new { error = "Nem aktív számonkérés" });
 
-    var assigned = db.GetAktivSzamonkeresForStudent(tokenEmail, user.Osztaly, user.Csoport)
+    var assigned = db.GetAktivSzamonkeresForStudent(tokenEmail, user.Evfolyam, user.Osztaly, user.Csoport)
         .Any(x => x.Id == id);
     if (!assigned) return NincsJog();
 
@@ -1780,7 +1783,7 @@ app.MapGet("/api/szamonkeres/{id:int}/sajat", (int id, HttpContext ctx, Database
     var sz = db.GetSzamonkeres(id);
     if (sz == null || sz.Statusz != "aktiv")
         return (Results.BadRequest(new { error = "Nem aktív számonkérés" }), "", null);
-    var assigned = db.GetAktivSzamonkeresForStudent(email, user.Osztaly, user.Csoport).Any(x => x.Id == id);
+    var assigned = db.GetAktivSzamonkeresForStudent(email, user.Evfolyam, user.Osztaly, user.Csoport).Any(x => x.Id == id);
     if (!assigned) return (NincsJog(), "", null);
     return (null, email, user);
 }

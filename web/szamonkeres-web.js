@@ -51,6 +51,7 @@ function kodMost(kepekkel) {
 
 async function szamonkeresBetolt(u) {
   const p = new URLSearchParams({ email: u.email || '' });
+  if (u.evfolyam) p.append('evfolyam', u.evfolyam);
   if (u.osztaly) p.append('osztaly', u.osztaly);
   if (u.csoport) p.append('csoport', u.csoport);
   const res = await af(`${API}/api/szamonkeres/aktiv?${p}`);

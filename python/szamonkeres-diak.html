@@ -481,6 +481,7 @@ function openExam(sz) {
 async function loadAktivSzamonkeresek() {
   const u = currentUser;
   const params = new URLSearchParams({ email: u.email || '' });
+  if (u.evfolyam) params.append('evfolyam', u.evfolyam);
   if (u.osztaly) params.append('osztaly', u.osztaly);
   if (u.csoport) params.append('csoport', u.csoport);
   const res = await authFetch(`${API}/api/szamonkeres/aktiv?${params}`);

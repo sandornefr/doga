@@ -768,23 +768,32 @@ function updateStep3Summary() {
 }
 
 // ── Csoportok betöltése ───────────────────────────────────────────────────────
+// A tanuló számonkérés-csoportja: az évfolyam is a kulcs része (pl.: "9.A/1"), mert a 9. és a 10. évfolyamon
+// ugyanaz az osztálybetű és csoport is előfordul. A háttér (GetAktivSzamonkeresForStudent) ugyanígy képzi (DTSZR N-11).
+function szamonkeresCsoport(u) {
+  const osztaly = String(u.osztaly || '').trim();
+  const teljes = /^([0-9]+)\.?\s*([A-Za-z]+)$/.exec(osztaly);
+  const evfolyam = String(u.evfolyam || '').trim() || teljes?.[1];
+  if (evfolyam !== '9' && evfolyam !== '10') return null;
+  const betu = teljes?.[2] || osztaly;
+  const kod = betu ? `${evfolyam}.${betu.toUpperCase()}` : evfolyam;
+  const csoport = String(u.csoport || '').trim();
+  return { evfolyam, kulcs: betu && csoport ? `${kod}/${csoport}` : kod };
+}
 async function loadCsoportok() {
   try {
     const res = await authFetch(`${API}/api/users`);
     const users = await res.json();
     allTanulok = users.filter(u => u.szerep === 'tanulo');
 
-    // 9. és 10. évfolyamos tanulók (WEB számonkérés a 9.-eseknek is)
-    const evf = u => { const o = (u.osztaly || '').toString(), ev = (u.evfolyam || '').toString();
-      return ev === '10' || o.startsWith('10') ? '10' : ev === '9' || /^9(?!\d)/.test(o) ? '9' : ''; };
+    // 9. és 10. évfolyamos tanulók (WEB számonkérés a 9.-eseknek is), évfolyamonként külön csoportban
     csoportGroups = new Map();
-    allTanulok.filter(u => evf(u)).forEach(u => {
-      const key = u.osztaly && u.csoport ? `${u.osztaly}/${u.csoport}`
-                : u.osztaly ? u.osztaly
-                : u.evfolyam || 'ismeretlen';
-      if (!csoportGroups.has(key)) csoportGroups.set(key, []);
-      csoportGroups.get(key).push(u);
-    });
+    for (const u of allTanulok) {
+      const cs = szamonkeresCsoport(u);
+      if (!cs) continue;
+      if (!csoportGroups.has(cs.kulcs)) csoportGroups.set(cs.kulcs, []);
+      csoportGroups.get(cs.kulcs).push(u);
+    }
 
     const el = document.getElementById('csoport-lista');
     if (csoportGroups.size === 0) {
@@ -793,7 +802,7 @@ async function loadCsoportok() {
     }
     el.innerHTML = '';
     ['10', '9'].forEach(e => {
-      const lista = [...csoportGroups.entries()].filter(([, m]) => evf(m[0]) === e).sort(([a],[b]) => a.localeCompare(b));
+      const lista = [...csoportGroups.entries()].filter(([, m]) => szamonkeresCsoport(m[0])?.evfolyam === e).sort(([a],[b]) => a.localeCompare(b));
       if (!lista.length) return;
       el.insertAdjacentHTML('beforeend', `<div style="font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:${el.children.length ? '18px' : '0'} 0 10px"><i class="fas fa-graduation-cap" style="color:#3b82f6;margin-right:5px"></i>${e}. évfolyam</div>`);
       lista.forEach(([key, members]) => el.appendChild(buildCsoportCard(key, members)));
@@ -812,6 +821,7 @@ function formatOsztaly(o) {
 function formatCsoportKey(key) {
   if (!key || key.startsWith('email:')) return key;
   const [osztaly, csoport] = key.split('/');
+  if (!csoport && /^(9|10)$/.test(osztaly)) return `${osztaly}. évfolyam, osztály nélkül`;
   let label = formatOsztaly(osztaly || key);
   if (csoport) label += ` / ${csoport}. csoport`;
   return label;
@@ -879,7 +889,7 @@ function toggleCsoportGroup(key, evt, checked) {
   if (evt) { evt.preventDefault(); evt.stopPropagation(); }
   const cardId = 'ccard-' + key.replace(/[^a-zA-Z0-9]/g,'_');
   const cb = document.getElementById('cgCheck-' + cardId);
-  if (checked === undefined && cb) checked = cb.checked;
+  if (checked === undefined && cb) checked = !cb.checked;   // a csoport nevére kattintva is váltson
   if (cb) cb.checked = checked;
 
   const card = document.getElementById(cardId);
@@ -900,35 +910,17 @@ function toggleCsoportStudent(email, evt, checked) {
   const itemId = 'cs-' + email;
   const cbId = 'csCheck-' + email;
   const cb = document.getElementById(cbId);
-  if (checked === undefined && cb) checked = cb.checked;
+  if (checked === undefined && cb) checked = !cb.checked;   // a tanuló sorára kattintva is váltson
   if (cb) cb.checked = checked;
 
   const item = document.getElementById(itemId);
   const emailKey = 'email:' + email;
-  if (checked) {
-    selectedCsoportok.add(emailKey);
-    item?.classList.add('selected');
-    // Jelöljük a kártyát is
-    const user = allTanulok.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (user) {
-      const gkey = user.osztaly && user.csoport ? `${user.osztaly}/${user.csoport}` : user.osztaly || user.evfolyam || 'ismeretlen';
-      document.getElementById('ccard-' + gkey.replace(/[^a-zA-Z0-9]/g,'_'))?.classList.add('has-selection');
-    }
-  } else {
-    selectedCsoportok.delete(emailKey);
-    item?.classList.remove('selected');
-    // Ha sem a csoport, sem más tanuló nincs kiválasztva, vegyük le a kiemelést
-    const user = allTanulok.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (user) {
-      const gkey = user.osztaly && user.csoport ? `${user.osztaly}/${user.csoport}` : user.osztaly || user.evfolyam || 'ismeretlen';
-      const members = csoportGroups.get(gkey) || [];
-      const groupSelected = selectedCsoportok.has(gkey);
-      const anyIndividual = members.some(u => selectedCsoportok.has('email:' + u.email));
-      if (!groupSelected && !anyIndividual) {
-        document.getElementById('ccard-' + gkey.replace(/[^a-zA-Z0-9]/g,'_'))?.classList.remove('has-selection');
-      }
-    }
-  }
+  if (checked) selectedCsoportok.add(emailKey);
+  else selectedCsoportok.delete(emailKey);
+  item?.classList.toggle('selected', checked);
+  // a kártya kiemelése: van-e benne bármilyen jelölés (a csoport vagy egy tanuló)
+  const card = item?.closest('.csoport-card');
+  if (card) card.classList.toggle('has-selection', !!card.querySelector('input:checked'));
   updateStep1Counter();
 }
 

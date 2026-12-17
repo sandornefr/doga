@@ -594,7 +594,7 @@ public partial class Database
     // Ráhagyás a számonkérés időkerete után (perc): eddig még látszik a felugró ablakban.
     public const int SzamonkeresRahagyasPerc = 10;
 
-    public List<SzamonkeresItem> GetAktivSzamonkeresForStudent(string email, string? osztaly, string? csoport, bool csakFuto = false)
+    public List<SzamonkeresItem> GetAktivSzamonkeresForStudent(string email, string? evfolyam, string? osztaly, string? csoport, bool csakFuto = false)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
@@ -603,18 +603,29 @@ public partial class Database
                    COALESCE(started_at,'') as started_at, COALESCE(perc_limit,60) as perc_limit
             FROM szamonkeres WHERE statusz IN ('varakozas','aktiv')";
         var all = ReadSzamonkeresItems(cmd);
-        // A tanuló saját kulcsa ugyanúgy, ahogy a kiadó oldal (szamonkeres.html) képzi:
-        // "osztály/csoport", csoport nélkül csak "osztály".
-        var tanuloCsoport = string.IsNullOrEmpty(osztaly) ? null
-            : string.IsNullOrEmpty(csoport) ? osztaly
-            : $"{osztaly}/{csoport}";
+        // A tanuló saját kulcsa ugyanúgy, ahogy a kiadó oldal (szamonkeres.html) képzi. Az évfolyam is a kulcs része
+        // (pl.: "9.A/1"), mert a 9. és a 10. évfolyamon ugyanaz az osztálybetű és csoport is előfordul (a DTSZR N-11 javítása).
+        var teljes = System.Text.RegularExpressions.Regex.Match(osztaly?.Trim() ?? "", @"^([0-9]+)\.?\s*([A-Za-z]+)$");
+        var teljesEvfolyam = teljes.Success ? teljes.Groups[1].Value : null;
+        var ev = string.IsNullOrWhiteSpace(evfolyam) ? teljesEvfolyam : evfolyam.Trim();
+        var betu = teljes.Success ? teljes.Groups[2].Value : osztaly?.Trim();
+        var kod = ev is "9" or "10"
+            ? string.IsNullOrEmpty(betu) ? ev : $"{ev}.{betu.ToUpperInvariant()}"
+            : null;
+        var ujKulcs = kod == null || string.IsNullOrEmpty(betu) || string.IsNullOrWhiteSpace(csoport)
+            ? kod : $"{kod}/{csoport.Trim()}";
+
+        // A régi (évfolyam nélküli) kiosztások eredeti kulcsát is elfogadjuk.
+        var regiKulcs = string.IsNullOrEmpty(osztaly) || (teljesEvfolyam != null && ev != teljesEvfolyam)
+            ? null : string.IsNullOrEmpty(csoport) ? osztaly : $"{osztaly}/{csoport}";
         return all.Where(s => {
             if (csakFuto && !SzamonkeresFut(s)) return false;
             var cs = System.Text.Json.JsonSerializer.Deserialize<List<string>>(s.Csoportok) ?? new();
             return cs.Any(c =>
                 // Csoport alapú egyezés: csak a pontos kulcs.
                 // (Korábban az osztály-kulcs, pl.: "10.C", minden csoportnak szólt, így a másik csoport is megkapta.)
-                (tanuloCsoport != null && c.Equals(tanuloCsoport, StringComparison.OrdinalIgnoreCase)) ||
+                (ujKulcs != null && string.Equals(c, ujKulcs, StringComparison.OrdinalIgnoreCase)) ||
+                (regiKulcs != null && string.Equals(c, regiKulcs, StringComparison.OrdinalIgnoreCase)) ||
                 // Egyéni tanuló email alapú egyezés (pl.: "email:tanuloname@kkszki.hu")
                 c.Equals($"email:{email}", StringComparison.OrdinalIgnoreCase));
         }).ToList();
