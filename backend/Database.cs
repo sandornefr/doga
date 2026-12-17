@@ -1265,18 +1265,48 @@ public partial class Database
         return cmd.ExecuteNonQuery() > 0;
     }
 
+    // Admin szerkesztés. Ha a tanuló évfolyama változik, a szakma igazodik az új évfolyamhoz (D12-86 QA):
+    // az ott nem választható szakma törlődik, és ha az új évfolyamon kötelező a szakma, de nincs, a következő
+    // belépéskor a megerősítő ablak kéri (needs_class_confirm = 1, mint a félévi szakmaválasztásnál).
     public bool UpdateUserBasic(string email, string vezeteknev, string keresztnev, string? csoport, string? evfolyam, string? osztaly)
     {
+        var e = email.ToLower().Trim();
         using var conn = Open();
+        using var tx = conn.BeginTransaction();
+        string? regiEvfolyam = null, szakma = null, szerep = null;
+        using (var get = conn.CreateCommand())
+        {
+            get.Transaction = tx;
+            get.CommandText = "SELECT evfolyam, szakma, szerep FROM users WHERE email = $e";
+            get.Parameters.AddWithValue("$e", e);
+            using var r = get.ExecuteReader();
+            if (!r.Read()) return false;
+            regiEvfolyam = r.IsDBNull(0) ? null : r.GetString(0);
+            szakma = r.IsDBNull(1) ? null : r.GetString(1);
+            szerep = r.IsDBNull(2) ? null : r.GetString(2);
+        }
+        var evfolyamValtozott = (regiEvfolyam ?? "") != (evfolyam ?? "");
+        var ujSzakma = szakma;
+        var megerosites = false;
+        if (evfolyamValtozott && szerep == "tanulo")
+        {
+            if (ujSzakma != null && !SzakmakEvfolyamra(evfolyam).Contains(ujSzakma)) ujSzakma = null;
+            megerosites = ujSzakma == null && SzakmaKotelezoRegisztracional(evfolyam);
+        }
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "UPDATE users SET vezeteknev = $v, keresztnev = $k, csoport = $c, evfolyam = $ef, osztaly = $o WHERE email = $e";
+        cmd.Transaction = tx;
+        cmd.CommandText = "UPDATE users SET vezeteknev = $v, keresztnev = $k, csoport = $c, evfolyam = $ef, osztaly = $o, szakma = $sz"
+            + (megerosites ? ", needs_class_confirm = 1" : "") + " WHERE email = $e";
         cmd.Parameters.AddWithValue("$v", vezeteknev);
         cmd.Parameters.AddWithValue("$k", keresztnev);
         cmd.Parameters.AddWithValue("$c", (object?)csoport ?? DBNull.Value);
         cmd.Parameters.AddWithValue("$ef", (object?)evfolyam ?? DBNull.Value);
         cmd.Parameters.AddWithValue("$o", (object?)osztaly ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("$e", email.ToLower().Trim());
-        return cmd.ExecuteNonQuery() > 0;
+        cmd.Parameters.AddWithValue("$sz", (object?)ujSzakma ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("$e", e);
+        var ok = cmd.ExecuteNonQuery() > 0;
+        tx.Commit();
+        return ok;
     }
 
     // csakMegerositesnel: a tanuló saját kérése – csak akkor ír, ha még megerősítésre vár, és ugyanabban a lépésben

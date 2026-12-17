@@ -1602,13 +1602,12 @@
                 const tanulok = users.filter(u => u.szerep !== 'oktato');
                 const evfolyamMap = {};
                 tanulok.forEach(u => {
-                    const efRaw = parseInt(u.evfolyam) || null;
-                    const ef = efRaw ? String(efRaw) : '–';
+                    const ef = evfKod(u.evfolyam) || '–';
                     const osz = u.osztaly || '–';
                     if (!evfolyamMap[ef]) evfolyamMap[ef] = {};
                     evfolyamMap[ef][osz] = (evfolyamMap[ef][osz] || 0) + 1;
                 });
-                const efSorted = Object.keys(evfolyamMap).sort();
+                const efSorted = Object.keys(evfolyamMap).sort(evfSorrend);
                 const statEl = document.getElementById('evfolyam-stat');
                 statEl.style.display = 'block';
                 statEl.innerHTML = `
@@ -1639,6 +1638,18 @@
             }
         }
 
+        // Évfolyamkód a szűréshez és az összesítőhöz: "10." → "10", a felnőttképzés "1/13" / "2/14" alakja megmarad
+        // (a parseInt "1"-et, ill. "2"-t adott – D12-86 QA).
+        function evfKod(e) {
+            const s = String(e ?? '').trim().replace(/\.$/, '');
+            return /^\d+\/\d+$/.test(s) ? s : String(parseInt(s) || '');
+        }
+        function evfSorrend(a, b) {   // nappali (9–13) számsorrendben, utána a felnőttképzés, végül a „–”
+            const k = x => x === '–' ? [2, 0] : x.includes('/') ? [1, parseInt(x)] : [0, parseInt(x)];
+            const [ka, kb] = [k(a), k(b)];
+            return ka[0] - kb[0] || ka[1] - kb[1];
+        }
+
         function renderUsersTable() {
             const tbody = document.getElementById('users-tbody');
             if (!_cachedUsers.length) return;
@@ -1649,7 +1660,7 @@
             const filtered = _cachedUsers.filter((u, i) => {
                 u._idx = i;
                 if (q && !(u.nev||'').toLowerCase().includes(q) && !(u.email||'').toLowerCase().includes(q)) return false;
-                if (fef && String(parseInt(u.evfolyam)||'') !== fef) return false;
+                if (fef && evfKod(u.evfolyam) !== fef) return false;
                 if (fo && (u.osztaly||'').toUpperCase() !== fo) return false;
                 if (fc && String(u.csoport||'').toLowerCase() !== fc) return false;
                 return true;
@@ -1762,7 +1773,7 @@
 
             grid.innerHTML = CSOPORT_GROUPS.map(g => {
                 const regTanulok = tanulok.filter(u =>
-                    String(parseInt(u.evfolyam)||'') === g.ef &&
+                    evfKod(u.evfolyam) === g.ef &&
                     (u.osztaly || '').toUpperCase() === g.osz &&
                     String(u.csoport || '').toLowerCase() === g.cs.toLowerCase()
                 );

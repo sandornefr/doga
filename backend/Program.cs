@@ -455,6 +455,10 @@ app.MapPost("/api/auth/register", async (RegisterRequest req, Database db) =>
     if (req.Jelszo != req.JelszoMegerosites)
         return Results.BadRequest(new { error = "A két jelszó nem egyezik!" });
 
+    // 9–10. évfolyamon a csoport kötelező (az űrlap is megköveteli; az F osztálynak nincs csoportja) – D12-86 QA.
+    if (requestedRole == "tanulo" && req.Evfolyam?.Trim() is "9" or "10" && req.Osztaly?.Trim() != "F" && string.IsNullOrWhiteSpace(req.Csoport))
+        return Results.BadRequest(new { error = "Kérlek válassz csoportot!" });
+
     // Szakma: tanulónál 11. évfolyamtól kötelező, és csak a listából választható.
     var regSzakma = requestedRole == "tanulo" && !string.IsNullOrWhiteSpace(req.Szakma) ? req.Szakma.Trim() : null;
     if (regSzakma != null && !Database.SzakmakEvfolyamra(req.Evfolyam).Contains(regSzakma))
@@ -574,7 +578,10 @@ app.MapPost("/api/users/{email}/update", (HttpContext ctx, string email, UpdateU
         return Results.BadRequest(new { error = "A név csak betűket, szóközt, kötőjelet és pontot tartalmazhat (max. 50 karakter)." });
     if (!ErvenyesEvfolyam(req.Evfolyam?.Trim()) || !ErvenyesOsztaly(req.Osztaly?.Trim()) || !ErvenyesCsoport(req.Csoport?.Trim()))
         return Results.BadRequest(new { error = "Érvénytelen évfolyam, osztály vagy csoport." });
-    var ok = db.UpdateUserBasic(Uri.UnescapeDataString(email), req.Vezeteknev.Trim(), req.Keresztnev.Trim(), req.Csoport?.Trim(), req.Evfolyam?.Trim(), req.Osztaly?.Trim());
+    // 11. évfolyamtól és felnőttképzésben nincs csoport (mint a regisztrációnál és a megerősítésnél).
+    var ujEvfolyam = req.Evfolyam?.Trim();
+    var ujCsoport = Database.NincsCsoportEvfolyam(ujEvfolyam) ? null : req.Csoport?.Trim();
+    var ok = db.UpdateUserBasic(Uri.UnescapeDataString(email), req.Vezeteknev.Trim(), req.Keresztnev.Trim(), ujCsoport, ujEvfolyam, req.Osztaly?.Trim());
     return ok ? Results.Ok(new { success = true }) : Results.NotFound(new { error = "Felhasználó nem található" });
 });
 
