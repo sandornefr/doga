@@ -1279,11 +1279,14 @@ public partial class Database
         return cmd.ExecuteNonQuery() > 0;
     }
 
-    public bool UpdateOwnClass(string email, string osztaly, string? csoport, string? szakma)
+    // csakMegerositesnel: a tanuló saját kérése – csak akkor ír, ha még megerősítésre vár, és ugyanabban a lépésben
+    // törli a jelzőt (két egyszerre küldött kérésből csak az egyik sikerül; E312 visszamérés). Oktató/admin: feltétel nélkül.
+    public bool UpdateOwnClass(string email, string osztaly, string? csoport, string? szakma, bool csakMegerositesnel = false)
     {
         using var conn = Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "UPDATE users SET osztaly = $o, csoport = $c, szakma = $sz, needs_class_confirm = 0 WHERE email = $e";
+        cmd.CommandText = "UPDATE users SET osztaly = $o, csoport = $c, szakma = $sz, needs_class_confirm = 0 WHERE email = $e"
+            + (csakMegerositesnel ? " AND needs_class_confirm = 1" : "");
         cmd.Parameters.AddWithValue("$o",  osztaly);
         cmd.Parameters.AddWithValue("$c",  (object?)csoport ?? DBNull.Value);
         cmd.Parameters.AddWithValue("$sz", (object?)szakma ?? DBNull.Value);

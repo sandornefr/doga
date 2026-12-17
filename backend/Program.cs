@@ -1005,7 +1005,10 @@ app.MapPost("/api/auth/update-own-class", (HttpContext ctx, UpdateOwnClassReques
     if (csoport == "nincs" || Database.NincsCsoportEvfolyam(sajatEvfolyam)) csoport = null;
     if (!ErvenyesOsztaly(req.Osztaly.Trim()) || !ErvenyesCsoport(csoport))
         return Results.BadRequest(new { error = "Érvénytelen osztály vagy csoport." });
-    var ok = db.UpdateOwnClass(email, req.Osztaly.Trim(), csoport, szakma);
+    var tanuloiKeres = !IsPrivilegedRole(tokenRole);
+    var ok = db.UpdateOwnClass(email, req.Osztaly.Trim(), csoport, szakma, csakMegerositesnel: tanuloiKeres);
+    if (!ok && tanuloiKeres)   // közben egy másik kérés már megerősítette
+        return Results.Json(new { error = "Az osztályodat és a csoportodat már megerősítetted. Ha mégis változott, szólj a tanárodnak." }, statusCode: 403);
     return ok ? Results.Ok(new { success = true }) : Results.NotFound(new { error = "Felhasználó nem található" });
 });
 
